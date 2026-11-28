@@ -155,6 +155,12 @@ export interface WordCard {
   /** 词频分位（0-1 万）；0 = 最高频；99999 = 极低频 */
   frequencyRank: number;
   difficulty: Difficulty;
+  /**
+   * 中文释义，限定 1-2 个最常用义项。
+   * 题库 MeaningMcq.options / SpellQuestion.clueZh 的单一事实源——
+   * 释义写在卡上，题目从卡派生，避免多处维护必然漂移。
+   */
+  gloss: string;
   /** 结构化词素拆解（有序） */
   decomposition: Decomposition;
   /** 拆解语义串讲：一句话讲清「为什么是这个意思」 */
@@ -343,6 +349,12 @@ export function validateWordCard(card: WordCard): ValidationError[] {
   }
   if (card.rootIds.length === 0) {
     errors.push({ path: 'rootIds', message: '词条必须至少归属一个词根' });
+  }
+  if (card.gloss.trim().length === 0) {
+    errors.push({
+      path: 'gloss',
+      message: '缺少中文释义（题库释义的单一事实源，不可为空）',
+    });
   }
   // 进阶门槛：默认 C1+；B2 词需显式标注教学理由（标记在 irregularities 首位）
   if (

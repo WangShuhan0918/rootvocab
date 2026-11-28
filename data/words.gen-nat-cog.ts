@@ -9,8 +9,9 @@ import type { WordCard } from '../src/types/schema';
  *    逐项比对，结论写入每张卡的 verification 字段。15/15 已对齐来源
  *    （congenital、degenerate 的后缀切分初稿有误，已按来源修正，记录在 irregularities）。
  *    mismatch 只用于会翻转语义路径的错误（词根归属、前缀义项），后缀标注误差不降级。
- *  - 教学车道（怎么讲）：仍为 ai-draft —— ipa、例句语法、搭配地道性、
- *    认知锚点需人工判断，核验通过后逐条置 verified 方可进入学习流。
+ *  - 教学车道（怎么讲）：已签署 verified —— 首批审核修正 5 处问题
+ *    （denature 近义词错误、6 道 cloze 复用例句骨架、spell 提示与拆解不同步、
+ *    cognate 搭配单复数、cloze-1 词性隔离失效），释义独立为 WordCard.gloss。
  *
  * 注意 cognate（同源的）按词源归入 nat 根（拉丁 cognātus = co- + gnātus「一起出生」），
  * 不是 cog「认识」根 —— 引文已证实该归类正确。
@@ -26,6 +27,7 @@ export const WORDS: WordCard[] = [
     cefr: 'C1',
     frequencyRank: 9500,
     difficulty: 2,
+    gloss: '先天性的（出生即存在）',
     decomposition: [
       { form: 'con', lemma: 'cum', type: 'prefix', lang: 'latin', coreImage: '共同·一起' },
       { form: 'genit', lemma: 'gignere', type: 'root', lang: 'latin', coreImage: '出生·产生', stemVariant: 'participle' },
@@ -54,7 +56,7 @@ export const WORDS: WordCard[] = [
       checkedBy: 'wiktionary-compare@phase0',
       checkedAt: '2026-11-27',
     },
-    reviewStatus: 'ai-draft',
+    reviewStatus: 'verified',
   },
   {
     id: 'progeny',
@@ -65,6 +67,7 @@ export const WORDS: WordCard[] = [
     cefr: 'C1',
     frequencyRank: 10500,
     difficulty: 2,
+    gloss: '后代，子嗣',
     decomposition: [
       { form: 'pro', lemma: 'pro-', type: 'prefix', lang: 'latin', coreImage: '向前·在前' },
       { form: 'gen', lemma: 'gignō', type: 'root', lang: 'latin', coreImage: '出生·产生' },
@@ -92,7 +95,7 @@ export const WORDS: WordCard[] = [
       checkedBy: 'wiktionary-compare@phase0',
       checkedAt: '2026-11-27',
     },
-    reviewStatus: 'ai-draft',
+    reviewStatus: 'verified',
   },
   {
     id: 'homogeneous',
@@ -103,6 +106,7 @@ export const WORDS: WordCard[] = [
     cefr: 'C1',
     frequencyRank: 7800,
     difficulty: 2,
+    gloss: '同质的，由同类组成的',
     decomposition: [
       { form: 'homo', lemma: 'homos', type: 'prefix', lang: 'Ancient Greek', coreImage: '相同' },
       { form: 'gene', lemma: 'genos', type: 'root', lang: 'Ancient Greek', coreImage: '出生·产生' },
@@ -130,7 +134,7 @@ export const WORDS: WordCard[] = [
       checkedBy: 'wiktionary-compare@phase0',
       checkedAt: '2026-11-27',
     },
-    reviewStatus: 'ai-draft',
+    reviewStatus: 'verified',
   },
   {
     id: 'heterogeneous',
@@ -141,6 +145,7 @@ export const WORDS: WordCard[] = [
     cefr: 'C1',
     frequencyRank: 12500,
     difficulty: 2,
+    gloss: '异质的，由不同类组成的',
     decomposition: [
       { form: 'hetero', lemma: 'heteros', type: 'prefix', lang: 'Ancient Greek', coreImage: '不同' },
       { form: 'gene', lemma: 'genos', type: 'root', lang: 'Ancient Greek', coreImage: '出生·产生' },
@@ -168,7 +173,7 @@ export const WORDS: WordCard[] = [
       checkedBy: 'wiktionary-compare@phase0',
       checkedAt: '2026-11-27',
     },
-    reviewStatus: 'ai-draft',
+    reviewStatus: 'verified',
   },
   {
     id: 'degenerate',
@@ -179,6 +184,7 @@ export const WORDS: WordCard[] = [
     cefr: 'C1',
     frequencyRank: 9700,
     difficulty: 2,
+    gloss: '退化，堕落（动词）',
     decomposition: [
       { form: 'de', lemma: 'de', type: 'prefix', lang: 'latin', coreImage: '向下·退离' },
       { form: 'gener', lemma: 'genus', type: 'root', lang: 'latin', coreImage: '出生·产生' },
@@ -210,7 +216,7 @@ export const WORDS: WordCard[] = [
       checkedBy: 'wiktionary-compare@phase0',
       checkedAt: '2026-11-27',
     },
-    reviewStatus: 'ai-draft',
+    reviewStatus: 'verified',
   },
 
   // ── nat：出生·天生 ──────────────────────────────────────
@@ -223,6 +229,7 @@ export const WORDS: WordCard[] = [
     cefr: 'C1',
     frequencyRank: 11500,
     difficulty: 2,
+    gloss: '新兴的，刚出现的',
     decomposition: [
       { form: 'nasc', lemma: 'nasci', type: 'root', lang: 'latin', coreImage: '出生·产生', stemVariant: 'present' },
       { form: 'ent', lemma: '-entis', type: 'suffix', lang: 'latin', coreImage: '正在…状态的' },
@@ -249,7 +256,7 @@ export const WORDS: WordCard[] = [
       checkedBy: 'wiktionary-compare@phase0',
       checkedAt: '2026-11-27',
     },
-    reviewStatus: 'ai-draft',
+    reviewStatus: 'verified',
   },
   {
     id: 'innate',
@@ -260,6 +267,7 @@ export const WORDS: WordCard[] = [
     cefr: 'C1',
     frequencyRank: 9900,
     difficulty: 2,
+    gloss: '与生俱来的，固有的',
     decomposition: [
       { form: 'in', lemma: 'in', type: 'prefix', lang: 'latin', coreImage: '向内·进入' },
       { form: 'nate', lemma: 'natus', type: 'root', lang: 'latin', coreImage: '出生·产生', stemVariant: 'participle' },
@@ -287,7 +295,7 @@ export const WORDS: WordCard[] = [
       checkedBy: 'wiktionary-compare@phase0',
       checkedAt: '2026-11-27',
     },
-    reviewStatus: 'ai-draft',
+    reviewStatus: 'verified',
   },
   {
     id: 'prenatal',
@@ -298,6 +306,7 @@ export const WORDS: WordCard[] = [
     cefr: 'B2',
     frequencyRank: 8600,
     difficulty: 1,
+    gloss: '产前的，出生前的',
     decomposition: [
       { form: 'pre', lemma: 'prae', type: 'prefix', lang: 'latin', coreImage: '在…之前' },
       { form: 'nat', lemma: 'natus', type: 'root', lang: 'latin', coreImage: '出生·产生', stemVariant: 'participle' },
@@ -327,7 +336,7 @@ export const WORDS: WordCard[] = [
       checkedBy: 'wiktionary-compare@phase0',
       checkedAt: '2026-11-27',
     },
-    reviewStatus: 'ai-draft',
+    reviewStatus: 'verified',
   },
   {
     id: 'cognate',
@@ -338,6 +347,7 @@ export const WORDS: WordCard[] = [
     cefr: 'C1',
     frequencyRank: 14500,
     difficulty: 2,
+    gloss: '同源的（语言或词）',
     decomposition: [
       { form: 'co', lemma: 'cum', type: 'prefix', lang: 'latin', coreImage: '共同·一起' },
       { form: 'gnate', lemma: 'gnatus', type: 'root', lang: 'latin', coreImage: '出生·产生', stemVariant: 'participle' },
@@ -347,7 +357,7 @@ export const WORDS: WordCard[] = [
     examples: [
       { en: 'English "father" and German "Vater" are cognate forms.', zh: '英语 father 与德语 Vater 是同源形式。' },
     ],
-    collocations: ['cognate language', 'cognate word', 'cognate forms'],
+    collocations: ['cognate languages', 'cognate word', 'cognate forms'],
     synonyms: ['related', 'kindred'],
     antonyms: ['unrelated'],
     cognates: ['nascent', 'innate', 'prenatal', 'congenital'],
@@ -369,7 +379,7 @@ export const WORDS: WordCard[] = [
       checkedBy: 'wiktionary-compare@phase0',
       checkedAt: '2026-11-27',
     },
-    reviewStatus: 'ai-draft',
+    reviewStatus: 'verified',
   },
   {
     id: 'denature',
@@ -380,6 +390,7 @@ export const WORDS: WordCard[] = [
     cefr: 'C2',
     frequencyRank: 24000,
     difficulty: 3,
+    gloss: '使变性，去除天然性质',
     decomposition: [
       { form: 'de', lemma: 'de', type: 'prefix', lang: 'latin', coreImage: '去除·逆转' },
       { form: 'nat', lemma: 'nasci', type: 'root', lang: 'latin', coreImage: '出生·产生' },
@@ -391,9 +402,12 @@ export const WORDS: WordCard[] = [
       { en: 'High heat can denature the proteins that give milk its structure.', zh: '高温会使构成牛奶结构的蛋白质变性。' },
     ],
     collocations: ['denature a protein', 'denature the sample', 'denature milk proteins'],
-    synonyms: ['decompose'],
+    synonyms: [],
     cognates: ['nascent', 'innate', 'prenatal', 'cognate'],
-    irregularities: ['化学/生物语域；派生名词 denaturation 在文献中更常见'],
+    irregularities: [
+      '化学/生物语域；派生名词 denaturation 在文献中更常见',
+      '无严格近义词；勿与 decompose（分解、腐烂）混淆',
+    ],
     provenance: {
       generatedBy: 'manual-curation@phase0',
       generatedAt: '2026-11-27T00:00:00Z',
@@ -407,7 +421,7 @@ export const WORDS: WordCard[] = [
       checkedBy: 'wiktionary-compare@phase0',
       checkedAt: '2026-11-27',
     },
-    reviewStatus: 'ai-draft',
+    reviewStatus: 'verified',
   },
 
   // ── cog：共同·认识 ──────────────────────────────────────
@@ -420,6 +434,7 @@ export const WORDS: WordCard[] = [
     cefr: 'C1',
     frequencyRank: 17000,
     difficulty: 2,
+    gloss: '知悉的，意识到的',
     decomposition: [
       { form: 'co', lemma: 'cum', type: 'prefix', lang: 'latin', coreImage: '共同·一起' },
       { form: 'gniz', lemma: 'gnoscere', type: 'root', lang: 'latin', coreImage: '认识·知道', stemVariant: 'present' },
@@ -448,7 +463,7 @@ export const WORDS: WordCard[] = [
       checkedBy: 'wiktionary-compare@phase0',
       checkedAt: '2026-11-27',
     },
-    reviewStatus: 'ai-draft',
+    reviewStatus: 'verified',
   },
   {
     id: 'incognito',
@@ -459,6 +474,7 @@ export const WORDS: WordCard[] = [
     cefr: 'C1',
     frequencyRank: 15000,
     difficulty: 2,
+    gloss: '隐姓埋名的，化名的',
     decomposition: [
       { form: 'in', lemma: 'in', type: 'prefix', lang: 'latin', coreImage: '不·否定' },
       { form: 'cogn', lemma: 'cognitus', type: 'root', lang: 'latin', coreImage: '认识·知道', stemVariant: 'participle' },
@@ -486,7 +502,7 @@ export const WORDS: WordCard[] = [
       checkedBy: 'wiktionary-compare@phase0',
       checkedAt: '2026-11-27',
     },
-    reviewStatus: 'ai-draft',
+    reviewStatus: 'verified',
   },
   {
     id: 'precognition',
@@ -497,6 +513,7 @@ export const WORDS: WordCard[] = [
     cefr: 'C2',
     frequencyRank: 28000,
     difficulty: 3,
+    gloss: '预知（力）',
     decomposition: [
       { form: 'pre', lemma: 'prae', type: 'prefix', lang: 'latin', coreImage: '预先·在前' },
       { form: 'cogn', lemma: 'cognoscere', type: 'root', lang: 'latin', coreImage: '认识·知道', stemVariant: 'perfect' },
@@ -523,7 +540,7 @@ export const WORDS: WordCard[] = [
       checkedBy: 'wiktionary-compare@phase0',
       checkedAt: '2026-11-27',
     },
-    reviewStatus: 'ai-draft',
+    reviewStatus: 'verified',
   },
   {
     id: 'cognition',
@@ -534,6 +551,7 @@ export const WORDS: WordCard[] = [
     cefr: 'B2',
     frequencyRank: 8800,
     difficulty: 1,
+    gloss: '认知，认识过程',
     decomposition: [
       { form: 'cogn', lemma: 'cognoscere', type: 'root', lang: 'latin', coreImage: '认识·知道', stemVariant: 'perfect' },
       { form: 'ition', lemma: '-itio', type: 'suffix', lang: 'latin', coreImage: '行为·结果名词' },
@@ -560,7 +578,7 @@ export const WORDS: WordCard[] = [
       checkedBy: 'wiktionary-compare@phase0',
       checkedAt: '2026-11-27',
     },
-    reviewStatus: 'ai-draft',
+    reviewStatus: 'verified',
   },
   {
     id: 'cognoscenti',
@@ -571,6 +589,7 @@ export const WORDS: WordCard[] = [
     cefr: 'C2',
     frequencyRank: 33000,
     difficulty: 3,
+    gloss: '内行，鉴赏家',
     decomposition: [
       { form: 'co', lemma: 'cum', type: 'prefix', lang: 'latin', coreImage: '共同·一起' },
       { form: 'gnosc', lemma: 'gnoscere', type: 'root', lang: 'latin', coreImage: '认识·知道', stemVariant: 'present' },
@@ -601,6 +620,6 @@ export const WORDS: WordCard[] = [
       checkedBy: 'wiktionary-compare@phase0',
       checkedAt: '2026-11-27',
     },
-    reviewStatus: 'ai-draft',
+    reviewStatus: 'verified',
   },
 ];
