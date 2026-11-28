@@ -25,7 +25,7 @@
 
 英语可用词根约 400+，覆盖考试词汇的核心约 **200-300 个**。冻结口径以 PLAN.md 为准：
 
-- **冻结清单目标 300 个**（见 `data/roots.sample.ts`，当前 54 条为起始批次，对应 50 个教学序号、同形异义已拆分，按语义家族排序，分批补齐至 300）
+- **冻结清单 300 个**（见 `data/roots.sample.ts`：`ROOTS_BASE` 起始 54 条 / 50 个教学序号 + `ROOTS_EXPANSION` 扩容 246 条 / order 51–257；同形异义已拆分为独立 id 并互指 homographs，按语义家族排序。来源为 Wikipedia 词根列表筛选，全部 ai-draft，核验表见 `data/cache/root-verify-batch{1,2,3}.md`）
 - 覆盖 GRE/GMAT/考研核心词汇
 - 用户输入**未收录词根**时：进入「候选队列」，由 AI 生成草案 + 人工审核后入库，而非实时返回未审核结果
 
