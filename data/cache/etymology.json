@@ -1,0 +1,62 @@
+{
+  "congenital": {
+    "url": "https://en.wiktionary.org/wiki/congenital",
+    "etymology": "===Etymology===\n{{ety|en|:af|la:congenitus|-al<id:adjectival suffix>|:afeq|con-<id:with>|genital|tree=1}}\nFrom {{af|en|la:congenitus|-al}}, equivalent to {{af|en|con-|genital}}."
+  },
+  "progeny": {
+    "url": "https://en.wiktionary.org/wiki/progeny",
+    "etymology": "===Etymology===\n{{ety|en|:inh|enm:progenie<ety:der<fro:progenie<ety:der<la:prōgeniēs>>>>|tree=1}}\nFrom {{inh|en|enm|progenie}}, from {{der|en|fro|progenie}}, from {{der|en|la|prōgeniēs}}, from {{m|la|prōgignō||beget}}."
+  },
+  "homogeneous": {
+    "url": "https://en.wiktionary.org/wiki/homogeneous",
+    "etymology": "===Etymology===\nFrom {{der|en|la-med|homogeneus}}, from {{der|en|grc|ὁμογενής||of the same race, family or kind}}, from {{m|grc|ὁμός||same}} + {{m|grc|γένος||kind}}. Compare {{m|en|homo-||same}} and {{m|en|-ous|pos=adjectival suffix}}."
+  },
+  "heterogeneous": {
+    "url": "https://en.wiktionary.org/wiki/heterogeneous",
+    "etymology": "===Etymology===\nFrom {{der|en|la-med|heterogeneus}}, from {{der|en|grc|ἑτερογενής|t=of different kinds}}, from {{m|grc|ἕτερος|t=other, another, different}} + {{m|grc|γένος|t=kind}}. Compare {{m|en|hetero-}} and {{m|en|-ous}}."
+  },
+  "degenerate": {
+    "url": "https://en.wiktionary.org/wiki/degenerate",
+    "etymology": "===Etymology 1===\n{{root|en|ine-pro|*ǵenh₁-}}\n{{lbor|en|la|dēgenerātus}}. See {{af|en|-ate|id1=adjective|pos1=adjective-forming suffix}} for more.\n\n====Adjective====\n{{en-adj}}\n\n# {{lb|en|of qualities}} Having [[deteriorated]], [[degrade]]d or fallen from [[normal]], [[coherent]], [[balanced]] and [[desire|desirable]] to undesirable and typically [[abnormal]].\n# {{lb|en|of a person or system}} Having lost good or desirable qualities; hence also having bad [[character]] or [[habit]]s, [[base]], [[immoral]], [[corrupt]].\n#* {{RQ:Shakespeare Henry 6-3|act=I|scene=i|passage=Farwell faint-hearted and '''degenerate''' King, / In whose cold blood no sparke of Honor bides.}}\n#* {{RQ:Addison Cato|2|text=But what can ''Cato'' do<br>Againſt a World, a baſe '''degenerate''' World,<br>That courts the Yoke, and bows the Neck to ''Cæſar''?}}\n#* {{RQ:Swift Works|volume=VII|page=341|title=Verses on St. Patrick's Well|passage=As you grew more '''degenerate''' and base, / I sent you millions of the croaking race}}\n#* {{quote-book|en|year=1918|author=Alexander Corkey|title=The Vision of Joy, or When \"Billy\" Sunday Came to Town\n|passage=If my boy is not tempted to gamble at a fashionable card party he will never learn from the '''degenerate''', blackleg gamblers in the joint.}}\n#* {{quote-journal|en|date=2 Feb 85|volume=12|number=28|journal=Gay Community News|page=10|author=Tim Broadbent|title=Kindred Spirits (review)|text=The author explores the gap between the '''degenerate''', elitist society of the domes and the working population. He criticizes the world of luxury and ease that easily ignores the sufferings of the majority.}}\n#* {{quote-book|en|year=2013|author=w:Artie Lange|title=[[w:Crash and Burn (book)|Crash and Burn]]|passage=What are the odds that an alcoholic and '''degenerate''' gambler with no money management skills could survive in a city that ate addicts for lunch and dreams for dinner?}}\n#* {{RQ:en:New York Times|author=Nitsuh Abebe|title=Has There Ever Been a Better Time to Be a ‘Degenerate’?|date=2026-07-09|url=https://www.nytimes.com/2026/07/09/magazine/degenerate.html|passage=Whole communities laughingly self-identify as '''degenerate'''. Gamers complain about “'''degenerate''' play styles” that ruin competition.}}\n# Having lost [[functionality]] in general.\n#* {{quote-journal\n|en\n|date=2013-03\n|author=w:Harold J. Morowitz\n|title=The Smallest Cell\n|volume=101\n|issue=2\n|page=83\n|magazine=w:American Scientist\n|url=http://www.americanscientist.org/issues/pub/2013/2/the-smallest-cell\n|passage=It is likely that the long evolutionary trajectory of ''Mycoplasma'' went from a reductive autotroph to oxidative heterotroph to a cell-wall–defective '''degenerate''' parasite. This evolutionary trajectory assumes the simplicity to complexity route of biogenesis, a point of view that is not universally accepted.\n|accessdate=10 May 2013\n|archiveurl=https://web.archive.org/web/20170104021624/http://www.americanscientist.org/issues/pub/2013/2/the-smallest-cell\n|archivedate=4 January 2017\n}}\n# {{lb|en|of an encoding or function}} Having multiple [[domain]] elements [[correspond]] to one element of the [[range]].\n#: {{ux|en|The [[genetic code]] is '''degenerate''' because a single amino acid can be coded by one of several [[codon|codons]].}}\n# {{lb|en|mathematics}} Qualitatively different, usually simpler, than typical objects of its class.\n#: {{ux|en|A '''degenerate''' circle, having radius zero, consists of a single point.}}\n#* {{quote-journal|en|year=1921|journal=Journal of the Indian Institute of Science|volume=4|page=102|title=Phase Transformation and Phase Balancing |first=A.|last=Hay|passage=We now apply the geometrical construction explained in the appendix to the '''degenerate''' triangle ABC.}}\n# {{lb|en|mathematics|of an eigenvalue}} Having multiple different ([[linearly independent]]) [[eigenvector]]s.\n# {{lb|en|physics}} Having the same [[quantum]] [[energy level]].\n\n=====Derived terms=====\n{{col|en|degeneracy\n|degenerate conic\n|degenerately\n|degenerate matrix\n|degenerate matter\n|degenerateness\n|degenerative\n|hemidegenerate\n|neutron-degenerate matter\n|non-degenerate\n|nondegenerate\n|undegenerate\n}}\n\n=====Translations=====\n{{trans-top|having deteriorated, degraded or fallen from normal}}\n* Albanian: {{t+|sq|zvetënoj}}\n* Bulgarian: {{t+|bg|изроден}}, {{t+|bg|дегенерирал}}\n* Chinese:\n*: Mandarin: {{t+|cmn|惡化}}, {{t+|cmn|墮落}}, {{t+|cmn|變質}}\n* Danish: {{t|da|degenereret}}\n* Finnish: {{t|fi|rappeutunut}}, {{t|fi|rappioitunut}}, {{t|fi|[[rappio]]-}}\n* French: {{t+|fr|dégradé}}, {{t+|fr|dégénéré}}\n* Galician: {{t+|gl|dexenerado|m}}\n* German: {{t+|de|entartet}}\n* Hebrew: {{t|he|מנוון|tr=menuvan}}\n* Italian: {{t+|it|snaturato}}\n* Latin: {{t+|la|dēgener}}\n* Māori: {{t|mi|pūwhenua}}, {{t|mi|tāmatemate}}\n* Polish: {{t|pl|zdegenerowany}}\n* Portuguese: {{t+|pt|degenerado}}\n* Romanian: {{t+|ro|degenerat}}, {{t+|ro|degradat}}\n* Russian: {{t+|ru|дегради́ровавший}}\n* Spanish: {{t+|es|degenerado}}\n* Tamil: {{t|ta|சீரழிந்த}}\n* Turkish: {{t+|tr|dejenere}}, {{t+|tr|yoz}}, {{t|tr|yozlaşmış}}, {{t+|tr|soysuz}}\n*: Ottoman Turkish: {{t|ota|صویسز|tr=soysuz}}\n{{trans-bottom}}\n\n{{trans-top|having lost good or desirable qualities}}\n* Arabic: {{t|ar| مُنْحَطّ|m}}\n* Danish: {{t|da|degenereret}}\n* Finnish: {{t|fi|rappeutunut}}, {{t|fi|rappioitunut}}, {{t|fi|[[rappio]]-}}\n* French: {{t+|fr|dégradé}}, {{t+|fr|dégénéré}}\n* Galician: {{t+|gl|dexenerado|m}}\n* German: {{t+|de|widernatürlich}}, {{t+|de|dekadent}}, {{t+|de|degeneriert}}, {{t+|de|entartet}}\n* Hungarian: {{t+|hu|elfajult}}\n* Italian: {{t+|it|snaturato}}, {{t+|it|scellerato}}, {{t+|it|degenerato}}\n* Māori: {{t|mi|pūwhenua}}\n* Polish: {{t|pl|zdegenerowany}}, {{t+|pl|zwyrodniały}}\n* Portuguese: {{t+|pt|degenerado}}\n* Russian: {{t+|ru|вы́родившийся}}, {{t+|ru|вы́рожденный}}, {{t+|ru|опусти́вшийся}}\n* Scottish Gaelic: {{t|gd|daoidh|m}}, {{t|gd|truaillte|m}}\n* Spanish: {{t+|es|degenerado}}\n* Tamil: {{t|ta|சீரழிந்த}}\n* Turkish: {{t+|tr|dejenere}}, {{t|tr|yozlaşmış}}, {{t+|tr|soysuz}}\n*: Ottoman Turkish: {{t|ota|صویسز|tr=soysuz}}\n* Ukrainian: {{t|uk|ви́роджений}}\n{{trans-bottom}}\n\n{{trans-top|qualitatively different, usually simpler, than typical objects of its class}}\n* Russian: {{t+|ru|вы́рожденный}}\n{{trans-bottom}}\n\n{{trans-top|having multiple domain elements correspond to one element of the range}}\n* Finnish: {{t+|fi|degeneratiivinen}}\n* Russian: {{t+|ru|вы́рожденный}}\n{{trans-bottom}}\n\n{{trans-top|having the same quantum energy level}}\n* Danish: {{t|da|degenereret}}, {{t|da|udartet}}\n* Dutch: {{t+|nl|ontaard}}\n* Finnish: {{t+|fi|degeneroitunut}}\n* German: {{t+|de|entartet}}\n* Russian: {{t+|ru|вы́рожденный}}\n{{trans-bottom}}"
+  },
+  "nascent": {
+    "url": "https://en.wiktionary.org/wiki/nascent",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*ǵenh₁-}}\nBorrowed from {{bor|en|la|nāscēns|nāscēns, nāscentis}}, present participle of {{m|la|nāscor||to be born}}. {{doublet|en|naissant}}."
+  },
+  "innate": {
+    "url": "https://en.wiktionary.org/wiki/innate",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*ǵenh₁-}}\nThe {{glossary|adjective}} is {{etydate|1420s|nocap=1}}, the {{glossary|verb}} in 1602; from {{inh|en|enm|innat|innat(e)|t=innate, inborn}}, borrowed from {{der|en|la|innātus|t=inborn, innate}} (see {{af|en|-ate|id1=adjective|pos1=adjective-forming suffix}}), {{glossary|perfect}} {{glossary|active}} {{glossary|participle}} of {{m|la|innāscor|t=to be born in, grow up in}}, from {{m|la|in-|t=in, at on|id=in}} + {{m|la|nāscor|t=to be born}}; see {{m|en|natal}}, {{m|en|native}}. The {{glossary|verb}} is derived from the {{glossary|adjective}}, see {{af|en|-ate|id1=verb|pos1=verb-forming suffix}}."
+  },
+  "prenatal": {
+    "url": "https://en.wiktionary.org/wiki/prenatal",
+    "etymology": "===Etymology===\n{{ety|en|:af|pre-|natal|text=+|tree=1}}"
+  },
+  "cognate": {
+    "url": "https://en.wiktionary.org/wiki/cognate",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*ǵenh₁-}}\nBorrowed from {{bor|en|la|cognātus|t=related by blood}}, from {{m|la|co-|co-}} + {{m|la|gnatus|gnātus|born}}. Compare {{cog|pt|cognato}} and {{cog|es|cognado}}. {{doublet|en|connate|cognatus}}."
+  },
+  "denature": {
+    "url": "https://en.wiktionary.org/wiki/denature",
+    "etymology": "===Etymology===\n{{ety|en|:bor|fr:dénaturer|:afeq|de-<id:undo>|nature}}\n{{bor+|en|fr|dénaturer}}. {{surf|en|de-<id:undo>|nature}}."
+  },
+  "cognizant": {
+    "url": "https://en.wiktionary.org/wiki/cognizant",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*ǵneh₃-}}\nA new formation from {{suffix|en|cognizance|ant}}; first attested in the 19th century.<ref>{{R:New English Dictionary|Cognizant|II|597|1}}</ref> Compare {{cog|fro|conoissant}} (present participle of {{m|fro|conoistre}}; modern {{cog|fr|connaissant}}), from {{cog|la|cognōscentem}} (accusative singular present participle of {{m|la|cōgnōscō}})."
+  },
+  "incognito": {
+    "url": "https://en.wiktionary.org/wiki/incognito",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*ǵneh₃-}}\n{{bor+|en|it|incognito}}, from {{der|en|la|incognitus|t=unknown}}, from {{af|la|in-|t1=not|cognitus|t2=known|nocat=1}}, [[perfect passive participle]] of {{m|la|cognoscere}}."
+  },
+  "precognition": {
+    "url": "https://en.wiktionary.org/wiki/precognition",
+    "etymology": "===Etymology===\nBorrowed from {{bor|en|frm|precognition}} or its source, {{bor|en|la|praecognitio}}, from {{m|la|praecognōscō||to know beforehand}}. Doublet of Germanic-based {{m|en|foreknowledge}} and Greek-based {{m|en|prognosis}}. Equivalent to {{af|en|pre-|cognition}}."
+  },
+  "cognition": {
+    "url": "https://en.wiktionary.org/wiki/cognition",
+    "etymology": "===Etymology===\n{{ety|en|:inh|enm:cognicioun|tree=1}}\nFrom {{inh|en|enm|cognicion}}, {{m|enm|cognicioun}} from {{der|en|la|cognitiō||knowledge, perception, a judicial examination, trial}}, from {{m|la|cognitus}}, past participle of {{m|la|cognoscere||to know}}, from {{m|la|co-||together}} + {{m|la|*gnoscere}}, older form of {{m|la|noscere||to know}}; see [[know]], and compare [[cognize]], [[cognizance]], [[cognizor]], [[cognosce]], [[connoisseur]]."
+  },
+  "cognoscenti": {
+    "url": "https://en.wiktionary.org/wiki/cognoscenti",
+    "etymology": "===Etymology===\nBorrowed from {{bor|en|it|cognoscente }}, from {{der|en|la|cognōscere}} (“to know, become aware of”)."
+  }
+}

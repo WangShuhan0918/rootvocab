@@ -23,10 +23,10 @@
 
 ### 1.1 词根范围
 
-英语可用词根约 400+，覆盖考试词汇的核心约 **200-300 个**。建议：
+英语可用词根约 400+，覆盖考试词汇的核心约 **200-300 个**。冻结口径以 PLAN.md 为准：
 
-- **首批冻结 50 个**（见 `data/roots.sample.ts`，已按语义家族排序）
-- 二期扩到 200（覆盖 GRE/GMAT/考研核心）
+- **冻结清单目标 300 个**（见 `data/roots.sample.ts`，当前 54 条为起始批次，对应 50 个教学序号、同形异义已拆分，按语义家族排序，分批补齐至 300）
+- 覆盖 GRE/GMAT/考研核心词汇
 - 用户输入**未收录词根**时：进入「候选队列」，由 AI 生成草案 + 人工审核后入库，而非实时返回未审核结果
 
 ### 1.2 「进阶词」判定标准
@@ -35,11 +35,34 @@
 
 判定数据源：CEFR 用 [New General Service List](https://www.newgeneralservicelist.org/) / Oxford 5000；词频用 COCA / BNC 排名。
 
-### 1.3 词源核验基准
+### 1.3 词源核验：两车道模型（A+B+C）
 
-- 一级：Etymonline（免费、覆盖全）
-- 二级：OED / Merriam-Webster etymology（争议时仲裁）
-- 每条 `WordCard.provenance.sources` 必须记录核验链接
+背景：维护者不是语言学者，无法裁决词源真伪。因此「人工审核」不是一个人签字，而是拆成互不替代的两条车道 + 一个降级开关（与 PLAN.md §1.1.1 一致）：
+
+**事实车道（词源真伪，可核验）**
+
+- **A · 引文比对流水线（每词全覆盖）**：`scripts/fetch-etymology.ts` 调 Wiktionary API 抽取 Etymology 原文（只抽取、不解读），缓存于 `data/cache/etymology.json`；再与 `decomposition` 逐项比对，结论落库为 `WordCard.verification`：
+
+  ```ts
+  verification: {
+    method: 'source-quote',
+    quote: '...Wiktionary Etymology 原文...',   // 证据，不是转述
+    sourceUrl: 'https://en.wiktionary.org/wiki/<word>',
+    mismatch?: '与来源矛盾之处 + 拟修正方向',     // 记录而非静默修正
+    checkedBy: 'wiktionary-compare@phase0',
+    checkedAt: '2026-11-27',
+  }
+  ```
+
+  首批 15 词跑通：15/15 与来源对齐（`congenital`、`degenerate` 后缀切分初稿有误，已按来源修正并记入 `irregularities`）。
+- **B · 300 词根主干外包核验**：`RootDefinition` 的 id、lemma、核心意象、同形异义根拆分（如 `gen` 身兼「生」与「类」）是全产品事实地基，外包给有词源背景的人核验签字。A 核「词条对不对」，B 核「骨架对不对」，不能互相替代。**同形异义一律拆成独立条目**（当前起始批次 54 条 / 50 个教学序号，`homographs` 互相指向、UI 分列展示）；词干变体（fac/fic、pel/puls、grad/gress）不算同形异义，保持合并。
+- 争议仲裁：OED / Merriam-Webster etymology，低频调用。
+
+**教学车道（怎么讲，只能维护者判断）**：ipa、例句语法、搭配地道性、认知锚点、助记。`reviewStatus: ai-draft → verified` 由维护者签署；事实车道通过**不等于**可进学习流（`assertLearningReady()` 单独闸门）。
+
+**C · 降级展示**：`isDecompositionTrusted(card)` 为 false（`method === 'none'` 或存在未解决 `mismatch`）时，前端只展示「属于 X 家族」，不渲染词素拆解、不出拆解类题目。`mismatch` 只标会翻转语义路径的错误（词根归属、前缀义项）；后缀标注误差按来源修正、记入 `irregularities`，不降级——记忆主线是词根。宁可少说，不可错说。
+
+每条 `WordCard.provenance.sources` 仍必须记录核验链接（Etymonline 保留为人工参考的二级来源）。
 
 ---
 
@@ -103,19 +126,26 @@ LLM 结构化生成（Prompt v1，见 §6）
     │ error ──▶ 重试 1 次 → 仍失败则报「暂不支持该词根」
     │ warning / 通过
     ▼
-状态 = ai-draft ──▶ 人工审核（你）
+状态 = ai-draft
+    │
+    ▼
+事实车道 A：抓 Wiktionary 引文 → 与 decomposition 逐项比对 → 写 verification
+    │  mismatch ──▶ C 降级（只显家族，不进拆解流），记录待裁决
+    │  一致
+    ▼
+教学车道：人工审核（你）—— 只判「怎么讲」，不判词源真伪
     │                  ├ 确认 → verified，进正式库
     │                  └ 驳回 → rejected，回流 Prompt 改进
     ▼
 入库 + 缓存
 ```
 
-**审核界面最小形态**：左栏词根/词条 JSON，右栏三色拆解预览 + 例句，快捷键 `V` 通过 / `R` 驳回 / `E` 编辑。MVP 阶段审核 50 词根 × 2-3 词 ≈ 120 条，一个晚上可完成。
+**审核界面最小形态**：左栏词条 JSON + verification 引文与 mismatch 提示，右栏三色拆解预览 + 例句，快捷键 `V` 通过 / `R` 驳回 / `E` 编辑。事实车道已机器化，人工只处理教学车道队列。
 
-**为什么不能跳过人工**：
-- `innate` 的 `in-` 是「向内」还是「否定」，LLM 常搞反
-- `cognate` 在语言学与遗传学语域不同
-- `orthodox` 的 `dox` 是「意见」不是「医生」（与 doctor 混淆）
+**为什么两条车道都不能省**：
+- 事实车道拦词源错误：`congenital` 的 -italis 切分、`degenerate` 的 -ate 词性，LLM 常编错——A 引文比对发现后直接按来源修正（后缀不影响词根义项，不降级）；词根归属/前缀义项级矛盾才标 mismatch 并降级。全程无需维护者懂词源
+- 教学车道拦讲法错误：`innate` 的 `in-` 讲成「否定」会让助记串味；例句语法、搭配是否地道、`cognate` 在语言学/遗传学语域的取舍——来源不管这些，只能维护者判断
+- 两条都通过才算可教：`assertLearningReady()` 与 `isDecompositionTrusted()` 是两个独立闸门
 - 这些错误一旦缓存，会被所有用户反复学到
 
 ---
@@ -277,10 +307,10 @@ Esc   退出本轮
 1. `schema.ts` 落地 + `validateRoot` / `validateWordCard` 单测
 2. LLM Prompt v1 编写，跑通「输入 gen → 输出 3 张 verified 词卡」
 3. 审核界面（Expo web，键盘 `V/R/E`）
-4. 人工审核完首批 50 词根 ≈ 120 词卡
+4. 教学车道审核完首批 50 词根 ≈ 120 词卡（事实车道 A 已机器化，mismatch 卡自动进降级队列）
 5. TTS 发音接入
 
-**验收**：随机抽 10 张词卡，词源拆解 100% 正确、例句无语法错误。
+**验收**：随机抽 10 张词卡，`verification` 引文齐备且与拆解一致（不一致的已带 mismatch 并降级）、例句无语法错误。
 
 ### Phase 2 — 双模式评测台（交付：单次完整闭环可跑）
 
@@ -316,7 +346,7 @@ Esc   退出本轮
 
 | 风险 | 等级 | 对策 |
 | --- | --- | --- |
-| LLM 词源幻觉 | **高** | §3 审核流水线，verified 才入库 |
+| LLM 词源幻觉 | **高** | §1.3 两车道：A 引文比对（后缀误差按来源修正、不降级）；词根/前缀级矛盾 → C 降级只显家族；B 外包核验 300 词根主干（同形异义拆条目）；教学车道 `verified` 才入库 |
 | 无护城河，大厂复制 | **高** | 数据飞轮：confusionPair + 自建助记 + 审核词库 |
 | 进阶词判定标准错 | 中 | Phase 0 冻结 CEFR+词频双门槛，先小样本验证 |
 | 题目多解歧义 | 中 | 词性隔离规则（`assertClozeUnique`） |
@@ -328,10 +358,10 @@ Esc   退出本轮
 
 ## 10. 立即可执行的下一步
 
-1. **确认内容策略**：50 词根清单（`data/roots.sample.ts`）是否符合你的目标考试范围
-2. **跑通 Prompt v1**：选 5 个词根（如 `gen` `spect` `port` `dict` `form`）让 LLM 生成，对照 `data/words.sample.ts` 检查质量差距
-3. **初始化 Expo 工程**：`npx create-expo-app rootvocab-app --template tabs`
-4. **实现审核界面**：这是 Phase 1 的第一个真实用户故事
+1. **提交 Phase 0 批次 #1**：schema 两车道字段 + 15 词条核验结论 + 39 题 + 校验脚本（尚未 commit）
+2. **教学车道审核 15 词**：ipa/例句/搭配过一遍 → `verified`（15 张均已对齐来源，当前无降级卡）
+3. **词根起始批次（54 条 / 50 序号）→ 300 补齐**：骨架走 §1.3 的 B 外包核验，词条继续用 A 流水线比对
+4. **初始化 Expo 工程 + 审核界面**：`npx create-expo-app`；审核界面左栏必须显示 verification 引文与（若有）mismatch（这是 Phase 1 的第一个真实用户故事）
 
 ---
 

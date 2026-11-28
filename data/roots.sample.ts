@@ -1,12 +1,18 @@
 import type { RootDefinition } from '../src/types/schema';
 
 /**
- * 首批 50 词根（Phase 0 冻结清单）
+ * 冻结词根清单（目标 300 个；当前起始批次 54 条，对应 50 个教学序号）
+ *
+ * 同形异义一律拆成独立条目（不同 id、各自 originForm/coreImage），
+ * 用 homographs 互相指向，UI 分列展示；词干变体（fac/fic、pel/puls、
+ * grad/gress）不算同形异义，保持合并、lemma 指向同一原形。
  *
  * 状态：ai-draft —— 每条的 originForm / coreImage / homographs
- * 必须对照 Etymonline 核验后才可置为 verified。
+ * 必须经 B 车道（外包核验）签字后才可置为 verified。
  *
- * order 即教学顺序：先高频语义家族（出生/看/说），后自然类。
+ * order 即教学顺序：先高频语义家族（出生/看/说），后自然类；
+ * 拆分出的同形异义条目与母条目共用同一 order。
+ * 300 个补齐时沿用同一 order 轴，追加在现有序号之后。
  */
 export const ROOTS_SAMPLE: RootDefinition[] = [
   // ── 出生·起源 ──────────────────────────────────────────
@@ -43,11 +49,11 @@ export const ROOTS_SAMPLE: RootDefinition[] = [
     id: 'vern',
     spelling: 'vern',
     sourceLang: 'Latin',
-    originForm: 'ver, vernus / vertere',
+    originForm: 'ver, verna, vernus（春天）',
     coreImage: '春天·新生',
     order: 4,
     family: 'birth-origin',
-    verificationNote: '核验：vernal(春) 的词源是否独立于 vertere(转)',
+    homographs: ['ver(vērus 真实) —— 见 ver', 'ver/vers(vertere 转) —— 见 vers'],
   },
 
   // ── 知识·思维 ──────────────────────────────────────────
@@ -62,15 +68,24 @@ export const ROOTS_SAMPLE: RootDefinition[] = [
     assimilationNotes: 'co- 在 gn 前不变；con- 在 c 前同化为 com-',
   },
   {
-    id: 'noc',
+    id: 'noc-know',
     spelling: 'noc',
     sourceLang: 'Latin',
-    originForm: 'noscere（知道）/ nocēre（伤害）',
-    coreImage: '知道 / 伤害',
+    originForm: 'noscere（知道）',
+    coreImage: '知道',
     order: 6,
     family: 'knowledge-thought',
-    homographs: ['noc 知道(noscere)', 'noc 伤害(nocēre)'],
-    verificationNote: '同形异义双根，UI 必须分列展示，不可合并',
+    homographs: ['noc(nocēre 伤害) —— 见 noc-harm'],
+  },
+  {
+    id: 'noc-harm',
+    spelling: 'noc',
+    sourceLang: 'Latin',
+    originForm: 'nocēre（伤害）',
+    coreImage: '伤害',
+    order: 6,
+    family: 'knowledge-thought',
+    homographs: ['noc(noscere 知道) —— 见 noc-know'],
   },
   {
     id: 'nov',
@@ -99,8 +114,17 @@ export const ROOTS_SAMPLE: RootDefinition[] = [
     coreImage: '心智',
     order: 9,
     family: 'knowledge-thought',
-    homographs: ['ment(metiri 测量) —— 见 mensural'],
-    verificationNote: 'mens 心智 与 mens 测量 为同形异义，需分列',
+    homographs: ['ment(mēnsus 测量) —— 见 ment-measure'],
+  },
+  {
+    id: 'ment-measure',
+    spelling: 'ment',
+    sourceLang: 'Latin',
+    originForm: 'metīri, mēnsus（测量）',
+    coreImage: '测量',
+    order: 9,
+    family: 'knowledge-thought',
+    homographs: ['ment(mens 心智) —— 见 ment'],
   },
 
   // ── 看·出现 ────────────────────────────────────────────
@@ -284,8 +308,17 @@ export const ROOTS_SAMPLE: RootDefinition[] = [
     coreImage: '搬运',
     order: 27,
     family: 'movement-force',
-    homographs: ['port(porta 门) —— 见 portal'],
-    verificationNote: 'portare(搬) 与 porta(门) 同形异义，需分列',
+    homographs: ['port(porta 门) —— 见 porta'],
+  },
+  {
+    id: 'porta',
+    spelling: 'port',
+    sourceLang: 'Latin',
+    originForm: 'porta（门）',
+    coreImage: '门',
+    order: 27,
+    family: 'structure-body',
+    homographs: ['port(portāre 搬运) —— 见 port'],
   },
   {
     id: 'duct',
@@ -376,12 +409,12 @@ export const ROOTS_SAMPLE: RootDefinition[] = [
     id: 'pend',
     spelling: 'pend',
     sourceLang: 'Latin',
-    originForm: 'pendēre（悬挂）/ pendere（称量、支付）',
-    coreImage: '悬挂·权衡',
+    originForm: 'pendēre（悬挂）',
+    coreImage: '悬挂',
     order: 37,
     family: 'change-state',
-    homographs: ['pend 悬挂(pendēre)', 'pend 称量(pendere)'],
-    verificationNote: '两个 pendēre 音同形同义近，核验是否合并展示',
+    homographs: ['pend(pendere 称量·支付) —— 见 pend-body'],
+    verificationNote: '已按同形异义与 pend-body 分列；待 B 核验两 pend 是否同源同动词，若证实同源再合并',
   },
   {
     id: 'cess',
@@ -416,11 +449,12 @@ export const ROOTS_SAMPLE: RootDefinition[] = [
     id: 'pend-body',
     spelling: 'pend',
     sourceLang: 'Latin',
-    originForm: 'pendēre',
+    originForm: 'pendere（称量、支付）',
     coreImage: '称量·支出',
     order: 41,
     family: 'structure-body',
-    verificationNote: '与 #37 pend 是否合并，Phase 0 需决策',
+    homographs: ['pend(pendēre 悬挂) —— 见 pend'],
+    verificationNote: '已决策与 #37 pend 分列（同形异义）；待 B 核验是否同源同动词',
   },
   {
     id: 'card',
@@ -468,8 +502,17 @@ export const ROOTS_SAMPLE: RootDefinition[] = [
     coreImage: '土地',
     order: 46,
     family: 'nature',
-    homographs: ['terr(terrēre 恐吓) —— 见 deter'],
-    verificationNote: 'terra(地) 与 terrēre(恐吓) 同形异义',
+    homographs: ['terr(terrēre 恐吓) —— 见 terre'],
+  },
+  {
+    id: 'terre',
+    spelling: 'terr',
+    sourceLang: 'Latin',
+    originForm: 'terrēre（恐吓）',
+    coreImage: '恐吓',
+    order: 46,
+    family: 'change-state',
+    homographs: ['terr(terra 土地) —— 见 terr'],
   },
   {
     id: 'phon',

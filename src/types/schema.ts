@@ -105,6 +105,39 @@ export interface Provenance {
   reviewedAt?: string;
 }
 
+// ─────────────────────────── 核验 ───────────────────────────
+
+/**
+ * 事实性核验方式。非语言学背景的维护者无法直接判断词源对错，
+ * 因此只有两种合法的「已核验」来源：权威来源引文比对、外包语言学审稿。
+ */
+export type VerificationMethod = 'source-quote' | 'freelancer' | 'none';
+
+export interface Verification {
+  method: VerificationMethod;
+  /** 权威来源原文引文（source-quote 必填），与拆解逐项比对的依据 */
+  quote?: string;
+  sourceUrl?: string;
+  /**
+   * 比对发现的不一致：记录而非静默「修正」，留给人工裁决。
+   * 只记会翻转所教语义路径的错误（词根归属错、前缀义项/否定方向错）；
+   * 后缀标注这类不影响词根义项的误差不写这里——直接按来源修正并记入
+   * irregularities，不触发降级：本产品的记忆主线是词根。
+   */
+  mismatch?: string;
+  checkedBy?: string;
+  checkedAt?: string;
+}
+
+/**
+ * 拆解可信度判定：method='none' 或存在未解决 mismatch 时不可信。
+ * 前端据此降级展示——只显示「属于 X 家族」，不渲染词素拆解。
+ * 宁可少说，不可错说：会讲错词源的拆解比没有拆解更糟。
+ */
+export function isDecompositionTrusted(card: WordCard): boolean {
+  return card.verification.method !== 'none' && !card.verification.mismatch;
+}
+
 export interface WordCard {
   /** 规范化词形：全小写、连字符保留，如 "nonexistent" */
   id: string;
@@ -115,6 +148,9 @@ export interface WordCard {
   };
   /** 主词性（出题用）；多词性词取最高频用法 */
   pos: Pos;
+  /** 所属词根 id。与 decomposition 中 root 词素对应，但显式声明，
+   *  因为跨语言变体的 lemma 无法机械映射（homogeneous 的 -gene- 是希腊 genos） */
+  rootIds: string[];
   cefr: Cefr;
   /** 词频分位（0-1 万）；0 = 最高频；99999 = 极低频 */
   frequencyRank: number;
@@ -139,6 +175,8 @@ export interface WordCard {
   /** 同根词组：用于对比视图与混淆干扰项 */
   cognates: string[];
   provenance: Provenance;
+  /** 事实性核验状态（必填）；method='none' 时前端降级为家族标签展示 */
+  verification: Verification;
   reviewStatus: ReviewStatus;
 }
 
@@ -167,10 +205,14 @@ export interface MeaningMcq extends QuestionBase {
   type: 'meaning-mcq';
   /** 干扰项必须来自同根/易混词，禁用随机词 */
   stem: string; // 待测英文单词
-  options: string[]; // 4 个中文释义
+  options: string[]; // 4 个中文释义，与 optionWordIds 一一同位
+  /**
+   * 与 options 等长同位的词条 id；`optionWordIds[correctIndex]` 必须是被测词。
+   * 答错时直接用 `optionWordIds[choice]` 构造 confusionPair，
+   * 不再单独维护 distractorWordIds（两份数据必然失同步）。
+   */
+  optionWordIds: string[];
   correctIndex: number;
-  /** 混淆词对：答错时记入 confusionPairs */
-  distractorWordIds: string[];
 }
 
 export interface SpellQuestion extends QuestionBase {
@@ -188,8 +230,9 @@ export interface ClozeQuestion extends QuestionBase {
   requiredPos: Pos;
   /** 本题唯一正确词 */
   correctWordId: string;
-  /** 同批干扰词（已按词性隔离） */
-  options: string[]; // surface forms
+  /** 候选词条 id（含正确词）。存 id 而非 surface：
+   *  前端按 id 解析 surface，题目与词条展示永不失同步；唯一性校验也基于 id。 */
+  options: string[];
 }
 
 export interface MorphemeMatch extends QuestionBase {
@@ -279,8 +322,9 @@ export interface ValidationError {
  */
 export function validateRoot(root: RootDefinition): ValidationError[] {
   const errors: ValidationError[] = [];
-  if (!/^[a-z]+$/.test(root.id)) {
-    errors.push({ path: 'id', message: '词根 id 必须为全小写字母' });
+  // 允许连字符：同形异义词根需要消歧 id，如 pend-body vs pend
+  if (!/^[a-z][a-z-]*$/.test(root.id)) {
+    errors.push({ path: 'id', message: '词根 id 必须为全小写字母（可含连字符）' });
   }
   if (root.coreImage.length > 12) {
     errors.push({ path: 'coreImage', message: '核心意象超过 12 字，不利于助记' });
@@ -297,8 +341,14 @@ export function validateWordCard(card: WordCard): ValidationError[] {
   if (roots.length === 0) {
     errors.push({ path: 'decomposition', message: '词条必须至少包含一个词根' });
   }
-  // 进阶门槛：默认 C1+；B2 词需显式标注教学理由
-  if (card.cefr <= 'B2' && !card.irregularities?.includes('root-teaching-required')) {
+  if (card.rootIds.length === 0) {
+    errors.push({ path: 'rootIds', message: '词条必须至少归属一个词根' });
+  }
+  // 进阶门槛：默认 C1+；B2 词需显式标注教学理由（标记在 irregularities 首位）
+  if (
+    card.cefr <= 'B2' &&
+    !card.irregularities?.some((s) => s.startsWith('root-teaching-required'))
+  ) {
     errors.push({
       path: 'cefr',
       message: `进阶词门槛为 C1+，${card.surface}(${card.cefr}) 需标注教学理由或移除`,
@@ -313,37 +363,157 @@ export function validateWordCard(card: WordCard): ValidationError[] {
       message: '缺少搭配锚点，cloze 题无法保证唯一解',
     });
   }
-  if (card.reviewStatus !== 'verified') {
+  if (card.verification.method === 'source-quote' && !card.verification.quote) {
     errors.push({
-      path: 'reviewStatus',
-      message: '仅 verified 状态的词条可进入学习流',
+      path: 'verification.quote',
+      message: 'source-quote 核验必须附权威来源原文引文',
     });
   }
   return errors;
 }
 
+/** 学习流准入闸门（与结构校验分离）：未 verified 的词条/题目不得下发给用户 */
+export function assertLearningReady(cards: WordCard[]): ValidationError[] {
+  return cards
+    .filter((c) => c.reviewStatus !== 'verified')
+    .map((c) => ({
+      path: `word.${c.id}.reviewStatus`,
+      message: `${c.surface} 当前为 ${c.reviewStatus}，仅 verified 可进入学习流`,
+    }));
+}
+
 /**
- * Cloze 唯一性硬规则：同一批题内，相同 requiredPos 的词不得互相作干扰项。
- * 这是规则级保证，不依赖 LLM 自检。
+ * Cloze 唯一性硬规则（规则级保证，不依赖 LLM 自检）：
+ *  1. requiredPos 必须等于正确词的主词性；
+ *  2. 干扰项必须全部为其他词性 —— 空位所需词性即可唯一定位答案；
+ *  3. 批内不得有两个题考查同一个 (pos, word)，避免题目互相剧透。
+ * 需要词表索引：options 存 wordId，校验才能读到干扰词的真实词性。
  */
-export function assertClozeUnique(questions: ClozeQuestion[]): ValidationError[] {
+export function assertClozeUnique(
+  questions: ClozeQuestion[],
+  words: Map<string, WordCard>,
+): ValidationError[] {
   const errors: ValidationError[] = [];
-  const seen = new Map<string, string>(); // `${pos}:${option}` -> questionId
+  const seen = new Map<string, string>(); // `${pos}:${correctWordId}` -> questionId
   for (const q of questions) {
+    const correct = words.get(q.correctWordId);
+    if (!correct) {
+      errors.push({
+        path: `cloze[${q.id}].correctWordId`,
+        message: `正确词 ${q.correctWordId} 不在词表中`,
+      });
+      continue;
+    }
+    if (correct.pos !== q.requiredPos) {
+      errors.push({
+        path: `cloze[${q.id}].requiredPos`,
+        message: `${correct.surface} 主词性为 ${correct.pos}，与 requiredPos=${q.requiredPos} 不符`,
+      });
+    }
+    if (!q.options.includes(q.correctWordId)) {
+      errors.push({
+        path: `cloze[${q.id}].options`,
+        message: '选项必须包含正确词 id',
+      });
+    }
+    if (new Set(q.options).size !== q.options.length) {
+      errors.push({ path: `cloze[${q.id}].options`, message: '选项存在重复词条' });
+    }
+    for (const optId of q.options) {
+      const opt = words.get(optId);
+      if (!opt) {
+        errors.push({
+          path: `cloze[${q.id}].options`,
+          message: `候选词条 ${optId} 不在词表中`,
+        });
+        continue;
+      }
+      if (optId !== q.correctWordId && opt.pos === q.requiredPos) {
+        errors.push({
+          path: `cloze[${q.id}].options`,
+          message: `干扰项 ${opt.surface} 与正确词同为 ${q.requiredPos}，破坏唯一解`,
+        });
+      }
+    }
     const key = `${q.requiredPos}:${q.correctWordId}`;
     const prev = seen.get(key);
     if (prev && prev !== q.id) {
       errors.push({
         path: `cloze[${q.id}]`,
-        message: `与 ${prev} 存在同词性重复，cloze 唯一性冲突`,
+        message: `与 ${prev} 重复考查同一词，批内互相剧透`,
       });
     }
     seen.set(key, q.id);
-    // 干扰项不得与正确词同词性（保证唯一解）
-    for (const opt of q.options) {
-      if (opt === q.correctWordId) continue;
-      // 干扰词的词性需在调用侧校验；此处仅防同词自指
+  }
+  return errors;
+}
+
+/** 题目结构校验（不含 reviewStatus 判定：draft 允许入库待审，只是不能进学习流） */
+export function validateQuestion(
+  q: Question,
+  words: Map<string, WordCard>,
+  roots: Map<string, RootDefinition>,
+): ValidationError[] {
+  const errors: ValidationError[] = [];
+  for (const id of q.rootIds) {
+    if (!roots.has(id)) {
+      errors.push({ path: `question[${q.id}].rootIds`, message: `词根 ${id} 不在清单中` });
     }
+  }
+  for (const id of q.wordIds) {
+    if (!words.has(id)) {
+      errors.push({ path: `question[${q.id}].wordIds`, message: `词条 ${id} 不在词表中` });
+    }
+  }
+  switch (q.type) {
+    case 'meaning-mcq': {
+      if (q.options.length !== 4 || q.optionWordIds.length !== 4) {
+        errors.push({ path: `mcq[${q.id}]`, message: '四选一必须有 4 个释义与 4 个同位词条 id' });
+        break;
+      }
+      if (new Set(q.optionWordIds).size !== 4) {
+        errors.push({ path: `mcq[${q.id}]`, message: '选项词条 id 重复' });
+      }
+      for (const id of q.optionWordIds) {
+        if (!words.has(id)) {
+          errors.push({ path: `mcq[${q.id}]`, message: `选项词条 ${id} 不在词表中` });
+        }
+      }
+      if (q.optionWordIds[q.correctIndex] !== q.wordIds[0]) {
+        errors.push({
+          path: `mcq[${q.id}].correctIndex`,
+          message: 'optionWordIds[correctIndex] 必须指向被测词',
+        });
+      }
+      const stemCard = words.get(q.wordIds[0]);
+      if (stemCard && q.stem !== stemCard.surface) {
+        errors.push({ path: `mcq[${q.id}].stem`, message: 'stem 与被测词 surface 不一致' });
+      }
+      break;
+    }
+    case 'spell': {
+      if (q.accepted.length === 0) {
+        errors.push({ path: `spell[${q.id}].accepted`, message: '至少要有一个可接受拼写' });
+      }
+      if (q.rootHint.trim() === '') {
+        errors.push({ path: `spell[${q.id}].rootHint`, message: '缺少词根提示' });
+      }
+      break;
+    }
+    case 'morpheme-match': {
+      if (q.options.length !== 4) {
+        errors.push({ path: `mm[${q.id}]`, message: '词素匹配必须 4 选 1' });
+      }
+      if (!roots.has(q.stem)) {
+        errors.push({ path: `mm[${q.id}].stem`, message: `词根 ${q.stem} 不在清单中` });
+      }
+      if (q.correctIndex < 0 || q.correctIndex >= q.options.length) {
+        errors.push({ path: `mm[${q.id}].correctIndex`, message: 'correctIndex 越界' });
+      }
+      break;
+    }
+    case 'cloze':
+      break; // 唯一性由 assertClozeUnique 批量校验
   }
   return errors;
 }
