@@ -108,8 +108,8 @@ export const WORDS: WordCard[] = [
     difficulty: 2,
     gloss: '同质的，由同类组成的',
     decomposition: [
-      { form: 'homo', lemma: 'homos', type: 'prefix', lang: 'Ancient Greek', coreImage: '相同' },
-      { form: 'gene', lemma: 'genos', type: 'root', lang: 'Ancient Greek', coreImage: '出生·产生' },
+      { form: 'homo', lemma: 'homos', type: 'prefix', lang: 'greek', coreImage: '相同' },
+      { form: 'gene', lemma: 'genos', type: 'root', lang: 'greek', coreImage: '出生·产生' },
       { form: 'ous', lemma: '-ous', type: 'suffix', lang: 'latin', coreImage: '具有…性质的' },
     ],
     morphemeGloss: 'homo-(相同) + gene(种类) + -ous(…的)：全部同一类 → 同质的',
@@ -147,8 +147,8 @@ export const WORDS: WordCard[] = [
     difficulty: 2,
     gloss: '异质的，由不同类组成的',
     decomposition: [
-      { form: 'hetero', lemma: 'heteros', type: 'prefix', lang: 'Ancient Greek', coreImage: '不同' },
-      { form: 'gene', lemma: 'genos', type: 'root', lang: 'Ancient Greek', coreImage: '出生·产生' },
+      { form: 'hetero', lemma: 'heteros', type: 'prefix', lang: 'greek', coreImage: '不同' },
+      { form: 'gene', lemma: 'genos', type: 'root', lang: 'greek', coreImage: '出生·产生' },
       { form: 'ous', lemma: '-ous', type: 'suffix', lang: 'latin', coreImage: '具有…性质的' },
     ],
     morphemeGloss: 'hetero-(不同) + gene(种类) + -ous：不同种类混在一起 → 异质的',

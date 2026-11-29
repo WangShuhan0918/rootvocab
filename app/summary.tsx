@@ -1,0 +1,227 @@
+import { useCallback, useEffect, useState } from 'react';
+import { Link, useLocalSearchParams, useRouter } from 'expo-router';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { RootStatusBadge } from '@/components/RootStatusBadge';
+import { UNVERIFIED_ROOT_IDS, getDataBundle } from '@/lib/data';
+import { finishActiveSessions, getLastSession, initStorage } from '@/lib/storage';
+import { createSession, type SessionState, type WordStatus } from '@/lib/session';
+
+const STATUS_LABEL: Record<WordStatus, { text: string; fg: string; bg: string }> = {
+  clean: { text: '已掌握', fg: '#15803D', bg: '#DCFCE7' },
+  skipped: { text: '—（无题跳过）', fg: '#6B7280', bg: '#F3F4F6' },
+  drilled: { text: '强化通过', fg: '#1D4ED8', bg: '#DBEAFE' },
+  hard: { text: '三次未过', fg: '#B91C1C', bg: '#FEE2E2' },
+  pending: { text: '未覆盖', fg: '#92400E', bg: '#FEF3C7' },
+};
+
+export default function SummaryScreen() {
+  const { rootId } = useLocalSearchParams<{ rootId: string }>();
+  const router = useRouter();
+  const bundle = getDataBundle();
+  const [state, setState] = useState<SessionState | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        await initStorage();
+        const last = rootId ? await getLastSession(rootId) : null;
+        if (!cancelled) setState(last);
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [rootId]);
+
+  const restart = useCallback(async () => {
+    if (!state) return;
+    await finishActiveSessions(state.rootId);
+    const fresh = createSession(state.rootId);
+    router.replace(`/quiz/${fresh.rootId}`);
+  }, [state, router]);
+
+  if (loading) {
+    return (
+      <View style={styles.center}>
+        <Text style={styles.muted}>加载结果…</Text>
+      </View>
+    );
+  }
+
+  if (!state || state.phase !== 'summary') {
+    return (
+      <View style={styles.center}>
+        <Text style={styles.muted}>暂无完成记录</Text>
+        <Link href="/" asChild>
+          <Pressable style={styles.btn}>
+            <Text style={styles.btnText}>返回首页</Text>
+          </Pressable>
+        </Link>
+      </View>
+    );
+  }
+
+  const root = bundle.rootById.get(state.rootId);
+  const words = bundle.wordsByRoot.get(state.rootId) ?? [];
+  const counts = { clean: 0, drilled: 0, hard: 0, skipped: 0, pending: 0 };
+  for (const w of words) {
+    const s = state.wordStatuses[w.id] ?? 'pending';
+    counts[s] += 1;
+  }
+
+  return (
+    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+      <View style={styles.headerRow}>
+        <View>
+          <Text style={styles.title}>训练完成</Text>
+          <Text style={styles.rootLine}>
+            {state.rootId} · {root?.coreImage ?? ''}{' '}
+            <RootStatusBadge rootId={state.rootId} />
+          </Text>
+        </View>
+      </View>
+
+      <View style={styles.statRow}>
+        <Stat value={counts.clean} label="已掌握" color="#15803D" />
+        <Stat value={counts.drilled} label="强化通过" color="#1D4ED8" />
+        <Stat value={counts.hard} label="三次未过" color="#B91C1C" />
+        <Stat value={counts.skipped} label="跳过" color="#6B7280" />
+      </View>
+
+      <View style={styles.card}>
+        <Text style={styles.cardTitle}>词条结果矩阵</Text>
+        {words.map((w) => {
+          const status = state.wordStatuses[w.id] ?? 'pending';
+          const badge = STATUS_LABEL[status];
+          return (
+            <Link key={w.id} href={`/word/${w.id}`} asChild>
+              <Pressable style={styles.row}>
+                <View style={styles.rowLeft}>
+                  <Text style={styles.word}>{w.surface}</Text>
+                  <Text style={styles.gloss} numberOfLines={1}>
+                    {w.gloss}
+                  </Text>
+                </View>
+                <View style={[styles.pill, { backgroundColor: badge.bg }]}>
+                  <Text style={[styles.pillText, { color: badge.fg }]}>{badge.text}</Text>
+                </View>
+              </Pressable>
+            </Link>
+          );
+        })}
+      </View>
+
+      {state.wrongWords.length > 0 ? (
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>本轮踩坑词</Text>
+          <Text style={styles.wrongList}>{state.wrongWords.join('、')}</Text>
+        </View>
+      ) : null}
+
+      {UNVERIFIED_ROOT_IDS.has(state.rootId) ? (
+        <View style={styles.disclaimer}>
+          <Text style={styles.disclaimerText}>
+            词根 {state.rootId} 主干尚未外包核验（等效 ai-draft），本结果仅作教学骨架参考。
+          </Text>
+        </View>
+      ) : null}
+
+      <View style={styles.actions}>
+        <Pressable style={({ pressed }) => [styles.btn, pressed ? styles.pressed : null]} onPress={restart}>
+          <Text style={styles.btnText}>再来一轮</Text>
+        </Pressable>
+        <Link href="/" asChild>
+          <Pressable style={({ pressed }) => [styles.btnSecondary, pressed ? styles.pressed : null]}>
+            <Text style={styles.btnSecondaryText}>返回首页</Text>
+          </Pressable>
+        </Link>
+      </View>
+    </ScrollView>
+  );
+}
+
+function Stat({ value, label, color }: { value: number; label: string; color: string }) {
+  return (
+    <View style={styles.stat}>
+      <Text style={[styles.statValue, { color }]}>{value}</Text>
+      <Text style={styles.statLabel}>{label}</Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1, backgroundColor: '#F9FAFB' },
+  content: { padding: 16, paddingBottom: 40 },
+  center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 14 },
+  muted: { fontSize: 14, color: '#9CA3AF' },
+  headerRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  title: { fontSize: 24, fontWeight: '800', color: '#111827' },
+  rootLine: { marginTop: 4, fontSize: 14, color: '#6B7280' },
+  statRow: { flexDirection: 'row', gap: 8, marginTop: 18 },
+  stat: {
+    flex: 1,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: '#E5E7EB',
+    paddingVertical: 12,
+    alignItems: 'center',
+  },
+  statValue: { fontSize: 22, fontWeight: '800' },
+  statLabel: { marginTop: 2, fontSize: 11, color: '#6B7280' },
+  card: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: '#E5E7EB',
+    padding: 16,
+    marginTop: 16,
+  },
+  cardTitle: { fontSize: 13, fontWeight: '700', color: '#6B7280', marginBottom: 10 },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingVertical: 10,
+    borderTopWidth: 1,
+    borderTopColor: '#F3F4F6',
+  },
+  rowLeft: { flex: 1, marginRight: 10 },
+  word: { fontSize: 15, fontWeight: '700', color: '#111827' },
+  gloss: { marginTop: 2, fontSize: 12, color: '#6B7280' },
+  pill: { borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 },
+  pillText: { fontSize: 12, fontWeight: '600' },
+  wrongList: { fontSize: 14, color: '#374151', lineHeight: 20 },
+  disclaimer: {
+    marginTop: 16,
+    backgroundColor: '#FFFBEB',
+    borderColor: '#FCD34D',
+    borderWidth: 1,
+    borderRadius: 12,
+    padding: 12,
+  },
+  disclaimerText: { fontSize: 12, color: '#78350F', lineHeight: 18 },
+  actions: { flexDirection: 'row', gap: 10, marginTop: 22 },
+  btn: {
+    flex: 1,
+    backgroundColor: '#2563EB',
+    borderRadius: 12,
+    paddingVertical: 13,
+    alignItems: 'center',
+  },
+  btnText: { color: '#FFFFFF', fontWeight: '700', fontSize: 15 },
+  btnSecondary: {
+    flex: 1,
+    borderWidth: 1.5,
+    borderColor: '#D1D5DB',
+    borderRadius: 12,
+    paddingVertical: 13,
+    alignItems: 'center',
+  },
+  btnSecondaryText: { color: '#374151', fontWeight: '600', fontSize: 15 },
+  pressed: { opacity: 0.7 },
+});

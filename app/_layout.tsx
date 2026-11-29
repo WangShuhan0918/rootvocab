@@ -1,0 +1,48 @@
+import { Stack } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+
+export const unstable_settings = {
+  anchor: 'index',
+};
+
+export default function RootLayout() {
+  return (
+    <>
+      <StatusBar style="auto" />
+      <Stack>
+        <Stack.Screen name="index" options={{ title: 'RootVocab' }} />
+        <Stack.Screen name="word/[id]" options={{ title: '词条详情' }} />
+        <Stack.Screen name="quiz/[rootId]" options={{ title: '答题', headerShown: false }} />
+        <Stack.Screen name="summary" options={{ title: '训练总结' }} />
+        <Stack.Screen name="debug" options={{ title: '调试' }} />
+      </Stack>
+    </>
+  );
+}
+
+/** 路由级错误边界：数据错误与运行时崩溃统一落这里 */
+export function ErrorBoundary({ error, retry }: { error: Error; retry: () => void }) {
+  return (
+    <View style={styles.errorWrap}>
+      <Text style={styles.errorTitle}>页面出错了</Text>
+      <Text style={styles.errorMessage}>{error.message}</Text>
+      <Pressable style={styles.retryBtn} onPress={retry}>
+        <Text style={styles.retryText}>重试</Text>
+      </Pressable>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  errorWrap: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, gap: 14 },
+  errorTitle: { fontSize: 20, fontWeight: '800', color: '#B91C1C' },
+  errorMessage: { fontSize: 13, color: '#7F1D1D', lineHeight: 20, textAlign: 'center' },
+  retryBtn: {
+    backgroundColor: '#2563EB',
+    borderRadius: 12,
+    paddingHorizontal: 24,
+    paddingVertical: 12,
+  },
+  retryText: { color: '#FFFFFF', fontWeight: '700' },
+});

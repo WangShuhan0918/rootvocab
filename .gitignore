@@ -5,6 +5,7 @@ node_modules/
 .env
 .env.*
 !.env.example
+.env*.local
 
 # Expo / React Native
 .expo/
@@ -20,11 +21,23 @@ expo-env.d.ts
 # Native builds (if prebuild is used)
 android/
 ios/
+.kotlin/
+*.orig.*
+
+# Metro
+.metro-health-check*
 
 # Logs & OS
 *.log
+npm-debug.*
+yarn-debug.*
+yarn-error.*
 .DS_Store
+*.pem
 
 # Editor
 .vscode/
 .idea/
+
+# TypeScript
+*.tsbuildinfo
