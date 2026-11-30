@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { Link, useLocalSearchParams, useRouter } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { DecompositionChips } from '@/components/DecompositionChips';
@@ -16,6 +16,7 @@ export default function WordDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
   const bundle = useMemo(() => getDataBundle(), []);
+  const [expandedSyn, setExpandedSyn] = useState<string | null>(null);
   const card = id ? bundle.wordById.get(id) : undefined;
 
   if (!card) {
@@ -49,6 +50,15 @@ export default function WordDetailScreen() {
           ))}
         </View>
       </View>
+      <View style={styles.rootRow}>
+        {card.rootIds.map((rid) => (
+          <Link key={rid} href={`/root/${rid}`} asChild>
+            <Pressable style={styles.rootTag}>
+              <Text style={styles.rootTagText}>词根 {rid} →</Text>
+            </Pressable>
+          </Link>
+        ))}
+      </View>
       <Text style={styles.meta}>
         {POS_LABEL[card.pos] ?? card.pos} · {card.ipa.us} · CEFR {card.cefr}
       </Text>
@@ -57,6 +67,24 @@ export default function WordDetailScreen() {
       <Section title="词素拆解">
         <DecompositionChips card={card} />
       </Section>
+
+      {card.rootIds.map((rid) => {
+        const memory = bundle.rootMemoryById.get(rid);
+        if (!memory) return null;
+        return (
+          <View key={rid} style={styles.rootAssoc}>
+            <Text style={styles.rootAssocTitle}>根联想 · {rid}</Text>
+            <Text style={styles.rootAssocText} numberOfLines={3}>
+              {memory.memoryHook}
+            </Text>
+            <Link href={`/root/${rid}`} asChild>
+              <Pressable>
+                <Text style={styles.rootAssocLink}>查看 {rid} 含义束与例词 →</Text>
+              </Pressable>
+            </Link>
+          </View>
+        );
+      })}
 
       <Section title="助记">
         <Text style={styles.body}>{card.mnemonic}</Text>
@@ -104,8 +132,42 @@ export default function WordDetailScreen() {
       {card.synonyms.length > 0 || (card.antonyms?.length ?? 0) > 0 ? (
         <Section title="近义 / 反义">
           {card.synonyms.length > 0 ? (
-            <Text style={styles.body}>近义：{card.synonyms.join('、')}</Text>
+            <View style={styles.tagRow}>
+              {card.synonyms.map((surface) => {
+                const synCard = bundle.cognateIndex.get(surface);
+                const disc = synCard
+                  ? bundle.discriminationByPair.get(`${card.id}::${synCard.id}`)
+                  : undefined;
+                return (
+                  <Pressable
+                    key={surface}
+                    style={[styles.tag, disc ? styles.tagDisc : null]}
+                    onPress={disc ? () => setExpandedSyn((cur) => (cur === surface ? null : surface)) : undefined}
+                  >
+                    <Text style={[styles.tagText, disc ? styles.tagDiscText : null]}>
+                      {surface}{disc ? ' · 辨析' : ''}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
           ) : null}
+          {card.synonyms.map((surface) => {
+            const synCard = bundle.cognateIndex.get(surface);
+            const disc = synCard
+              ? bundle.discriminationByPair.get(`${card.id}::${synCard.id}`)
+              : undefined;
+            if (!disc || expandedSyn !== surface) return null;
+            return (
+              <View key={`disc-${surface}`} style={styles.discBox}>
+                <Text style={styles.discTitle}>为什么不是 {surface}</Text>
+                <Text style={styles.discText}>{disc.whyNot}</Text>
+                {disc.anchor ? (
+                  <Text style={styles.discAnchor}>语域锚点：{disc.anchor}</Text>
+                ) : null}
+              </View>
+            );
+          })}
           {(card.antonyms?.length ?? 0) > 0 ? (
             <Text style={styles.body}>反义：{card.antonyms?.join('、')}</Text>
           ) : null}
@@ -136,11 +198,32 @@ const styles = StyleSheet.create({
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 6 },
   surface: { fontSize: 30, fontWeight: '800', color: '#111827' },
   badges: { flexDirection: 'row', gap: 6, flexWrap: 'wrap' },
+  rootRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 8 },
+  rootTag: {
+    backgroundColor: '#F5F3FF',
+    borderWidth: 1,
+    borderColor: '#DDD6FE',
+    borderRadius: 8,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+  },
+  rootTagText: { fontSize: 12, color: '#6D28D9', fontWeight: '700' },
   meta: { marginTop: 4, fontSize: 13, color: '#6B7280' },
   gloss: { marginTop: 8, fontSize: 18, color: '#111827', fontWeight: '600' },
   section: { marginTop: 22 },
   sectionTitle: { fontSize: 13, fontWeight: '700', color: '#6B7280', marginBottom: 10 },
   body: { fontSize: 14, color: '#374151', lineHeight: 21 },
+  rootAssoc: {
+    marginTop: 10,
+    backgroundColor: '#F5F3FF',
+    borderColor: '#DDD6FE',
+    borderWidth: 1,
+    borderRadius: 10,
+    padding: 12,
+  },
+  rootAssocTitle: { fontSize: 13, fontWeight: '700', color: '#6D28D9' },
+  rootAssocText: { marginTop: 6, fontSize: 13, color: '#4C1D95', lineHeight: 19 },
+  rootAssocLink: { marginTop: 8, fontSize: 13, color: '#2563EB', fontWeight: '600' },
   example: {
     backgroundColor: '#F9FAFB',
     borderRadius: 10,
@@ -159,6 +242,19 @@ const styles = StyleSheet.create({
   tagText: { fontSize: 13, color: '#374151' },
   tagLink: { backgroundColor: '#EFF6FF', borderWidth: 1, borderColor: '#BFDBFE' },
   tagLinkText: { color: '#1D4ED8' },
+  tagDisc: { backgroundColor: '#FFF7ED', borderWidth: 1, borderColor: '#FED7AA' },
+  tagDiscText: { color: '#C2410C', fontWeight: '700' },
+  discBox: {
+    marginTop: 10,
+    backgroundColor: '#FFF7ED',
+    borderColor: '#FED7AA',
+    borderWidth: 1,
+    borderRadius: 10,
+    padding: 12,
+  },
+  discTitle: { fontSize: 13, fontWeight: '700', color: '#C2410C' },
+  discText: { marginTop: 6, fontSize: 13, color: '#7C2D12', lineHeight: 19 },
+  discAnchor: { marginTop: 8, fontSize: 12, color: '#9A3412', fontWeight: '600', lineHeight: 18 },
   tagPending: { backgroundColor: '#F9FAFB', borderWidth: 1, borderColor: '#E5E7EB', borderStyle: 'dashed' },
   tagPendingText: { color: '#9CA3AF' },
   quizBtn: {

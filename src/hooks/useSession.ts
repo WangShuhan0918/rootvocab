@@ -5,6 +5,8 @@ import type { GradeResult } from '@/lib/grading';
 import {
   createSession,
   getCurrentQuestion,
+  isScaffoldPass,
+  occurrenceNo,
   submitAnswer,
   type SessionState,
 } from '@/lib/session';
@@ -29,6 +31,10 @@ export interface UseSession {
   lastResult: GradeResult | null;
   /** 刚提交的题目 id（反馈条重建答案解析用） */
   lastQuestionId: string | null;
+  /** 刚提交前该题在本层队列中是第几次出现（拼写两遍轨迹标注用） */
+  lastPassNo: number | null;
+  /** 刚提交前是否为拼写 scaffold pass（第一遍看着拆词拼） */
+  lastScaffolded: boolean | null;
   resumed: boolean;
   submit: (input: string | number, meta: SubmitMeta) => Promise<GradeResult | null>;
   dismissResult: () => void;
@@ -41,6 +47,8 @@ export function useSession(rootId: string): UseSession {
   const [error, setError] = useState<Error | null>(null);
   const [lastResult, setLastResult] = useState<GradeResult | null>(null);
   const [lastQuestionId, setLastQuestionId] = useState<string | null>(null);
+  const [lastPassNo, setLastPassNo] = useState<number | null>(null);
+  const [lastScaffolded, setLastScaffolded] = useState<boolean | null>(null);
   const [resumed, setResumed] = useState(false);
 
   const stateRef = useRef<SessionState | null>(null);
@@ -51,6 +59,8 @@ export function useSession(rootId: string): UseSession {
     setLoading(true);
     setLastResult(null);
     setLastQuestionId(null);
+    setLastPassNo(null);
+    setLastScaffolded(null);
     setResumed(false);
 
     (async () => {
@@ -94,6 +104,8 @@ export function useSession(rootId: string): UseSession {
       const preAttempt = preDrillWordId
         ? current.drills[preDrillWordId]?.attemptCount
         : undefined;
+      const prePassNo = occurrenceNo(current, question.id);
+      const preScaffolded = isScaffoldPass(current, question);
 
       const { state: next, gradeResult } = submitAnswer(
         current,
@@ -106,6 +118,8 @@ export function useSession(rootId: string): UseSession {
       setState(next);
       setLastResult(gradeResult);
       setLastQuestionId(question.id);
+      setLastPassNo(prePassNo);
+      setLastScaffolded(preScaffolded);
 
       await recordResponse(next, question, gradeResult, {
         responseTimeMs: meta.responseTimeMs,
@@ -114,6 +128,8 @@ export function useSession(rootId: string): UseSession {
         level: preLevel,
         drillWordId: preDrillWordId,
         attemptCount: preAttempt,
+        passNo: prePassNo,
+        scaffolded: preScaffolded,
       });
 
       return gradeResult;
@@ -124,6 +140,8 @@ export function useSession(rootId: string): UseSession {
   const dismissResult = useCallback(() => {
     setLastResult(null);
     setLastQuestionId(null);
+    setLastPassNo(null);
+    setLastScaffolded(null);
   }, []);
 
   const restart = useCallback(async () => {
@@ -134,6 +152,8 @@ export function useSession(rootId: string): UseSession {
     setState(fresh);
     setLastResult(null);
     setLastQuestionId(null);
+    setLastPassNo(null);
+    setLastScaffolded(null);
     setResumed(false);
   }, [rootId]);
 
@@ -143,6 +163,8 @@ export function useSession(rootId: string): UseSession {
     error,
     lastResult,
     lastQuestionId,
+    lastPassNo,
+    lastScaffolded,
     resumed,
     submit,
     dismissResult,

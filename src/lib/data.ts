@@ -1,4 +1,13 @@
+import {
+  DISCRIMINATIONS,
+  discriminationKey,
+  type DiscriminationEntry,
+} from '../../data/discrimination.gen-nat-cog';
 import { QUESTIONS } from '../../data/questions.gen-nat-cog';
+import {
+  ROOT_MEMORIES,
+  type RootMemoryEntry,
+} from '../../data/roots.memory.gen-nat-cog';
 import { ROOTS_SAMPLE } from '../../data/roots.sample';
 import { WORDS } from '../../data/words.gen-nat-cog';
 import {
@@ -8,7 +17,9 @@ import {
   validateRoot,
   validateWordCard,
   type ClozeQuestion,
+  type MeaningMcq,
   type Question,
+  type ReviewStatus,
   type RootDefinition,
   type ValidationError,
   type WordCard,
@@ -36,6 +47,10 @@ export interface DataBundle {
   questionsByWord: Map<string, Question[]>;
   clozeByWord: Map<string, ClozeQuestion[]>;
   cognateIndex: Map<string, WordCard>;
+  /** 词根记忆扩展（含义束 + 钩子），app 扩展数据 */
+  rootMemoryById: Map<string, RootMemoryEntry>;
+  /** 近义辨析，key = `${wordId}::${confusionWordId}` */
+  discriminationByPair: Map<string, DiscriminationEntry>;
   report: DataReport;
 }
 
@@ -55,6 +70,126 @@ export class DataValidationError extends Error {
  * 首批三个根等效 ai-draft：可见、可学、但必须带 amber 徽章声明。
  */
 export const UNVERIFIED_ROOT_IDS = new Set(['gen', 'nat', 'cog']);
+
+const REVIEW_STATUSES: ReviewStatus[] = ['ai-draft', 'needs-review', 'verified', 'rejected'];
+
+function mcqOptionWordIdSet(questions: Question[]): Set<string> {
+  return new Set(
+    questions
+      .filter((q): q is MeaningMcq => q.type === 'meaning-mcq')
+      .flatMap((q) => q.optionWordIds),
+  );
+}
+
+/**
+ * 词根记忆扩展校验（app 扩展数据，schema.ts 不参与）：
+ *  error = 死引用/结构缺失；warning = 未核验（ai-draft 等）。
+ */
+export function validateRootMemory(
+  entries: RootMemoryEntry[] = ROOT_MEMORIES,
+  rootById: Map<string, RootDefinition> = new Map(ROOTS_SAMPLE.map((r) => [r.id, r])),
+): { errors: ValidationError[]; warnings: ValidationError[] } {
+  const errors: ValidationError[] = [];
+  const warnings: ValidationError[] = [];
+
+  for (const entry of entries) {
+    const label = `rootMemory.${entry.rootId}`;
+    if (!rootById.has(entry.rootId)) {
+      errors.push({
+        path: `${label}.rootId`,
+        message: `词根 ${entry.rootId} 不在冻结清单中`,
+      });
+    }
+    if (!Array.isArray(entry.senses) || entry.senses.length === 0) {
+      errors.push({ path: `${label}.senses`, message: '含义束至少要有 1 个义项' });
+    } else {
+      entry.senses.forEach((sense, i) => {
+        if (sense.hook.trim() === '') {
+          errors.push({
+            path: `${label}.senses[${i}].hook`,
+            message: '义项缺少记忆钩子',
+          });
+        }
+      });
+    }
+    if (entry.memoryHook.trim() === '') {
+      errors.push({ path: `${label}.memoryHook`, message: '缺少词根记忆钩子' });
+    }
+    if (!REVIEW_STATUSES.includes(entry.reviewStatus)) {
+      errors.push({
+        path: `${label}.reviewStatus`,
+        message: `非法审核态 ${String(entry.reviewStatus)}`,
+      });
+    } else if (entry.reviewStatus !== 'verified') {
+      warnings.push({
+        path: `${label}.reviewStatus`,
+        message: `${entry.rootId} 记忆扩展当前为 ${entry.reviewStatus}（等效 ai-draft），仅作教学参考`,
+      });
+    }
+  }
+
+  return { errors, warnings };
+}
+
+/**
+ * 近义辨析校验：confusionWordId 必须是某道 meaning-mcq 的真实选项，
+ * 否则用户永远选不到它，属于死数据 → error 阻断。
+ */
+export function validateDiscriminations(
+  entries: DiscriminationEntry[] = DISCRIMINATIONS,
+  wordById: Map<string, WordCard> = new Map(WORDS.map((w) => [w.id, w])),
+  mcqOptionWordIds: Set<string> = mcqOptionWordIdSet(QUESTIONS),
+): { errors: ValidationError[]; warnings: ValidationError[] } {
+  const errors: ValidationError[] = [];
+  const warnings: ValidationError[] = [];
+
+  for (const entry of entries) {
+    const key = discriminationKey(entry.wordId, entry.confusionWordId);
+    const label = `discrimination.${key}`;
+    if (!wordById.has(entry.wordId)) {
+      errors.push({
+        path: `${label}.wordId`,
+        message: `被测词 ${entry.wordId} 不在词表中`,
+      });
+    }
+    if (!mcqOptionWordIds.has(entry.confusionWordId)) {
+      errors.push({
+        path: `${label}.confusionWordId`,
+        message: `${entry.confusionWordId} 不是任何 meaning-mcq 的选项词条，属于永远无法触发的死数据`,
+      });
+    }
+    if (!REVIEW_STATUSES.includes(entry.reviewStatus)) {
+      errors.push({
+        path: `${label}.reviewStatus`,
+        message: `非法审核态 ${String(entry.reviewStatus)}`,
+      });
+    } else if (entry.reviewStatus !== 'verified') {
+      warnings.push({
+        path: `${label}.reviewStatus`,
+        message: `${key} 辨析当前为 ${entry.reviewStatus}（等效 ai-draft），仅作教学参考`,
+      });
+    }
+  }
+
+  return { errors, warnings };
+}
+
+/** 按 rootId 取词根记忆扩展（供 validate-phase0 与单测复用） */
+export function getRootMemory(
+  rootId: string,
+  entries: RootMemoryEntry[] = ROOT_MEMORIES,
+): RootMemoryEntry | undefined {
+  return entries.find((e) => e.rootId === rootId);
+}
+
+/** 按「被测词 × 误选词」取辨析条目（供 validate-phase0 与单测复用） */
+export function getDiscrimination(
+  wordId: string,
+  confusionWordId: string,
+  entries: DiscriminationEntry[] = DISCRIMINATIONS,
+): DiscriminationEntry | undefined {
+  return entries.find((e) => e.wordId === wordId && e.confusionWordId === confusionWordId);
+}
 
 function uniqueIds<T extends { id: string }>(
   label: string,
@@ -78,6 +213,8 @@ export function validateBundleData(
   roots: RootDefinition[] = ROOTS_SAMPLE,
   words: WordCard[] = WORDS,
   questions: Question[] = QUESTIONS,
+  rootMemories: RootMemoryEntry[] = ROOT_MEMORIES,
+  discriminations: DiscriminationEntry[] = DISCRIMINATIONS,
 ): DataReport {
   const errors: ValidationError[] = [];
   const warnings: ValidationError[] = [];
@@ -165,6 +302,19 @@ export function validateBundleData(
     }
   }
 
+  // app 扩展数据：词根记忆（含义束 + 钩子）与近义辨析
+  const memoryReport = validateRootMemory(rootMemories, rootById);
+  errors.push(...memoryReport.errors);
+  warnings.push(...memoryReport.warnings);
+
+  const discriminationReport = validateDiscriminations(
+    discriminations,
+    wordById,
+    mcqOptionWordIdSet(questions),
+  );
+  errors.push(...discriminationReport.errors);
+  warnings.push(...discriminationReport.warnings);
+
   // 覆盖率：每个词必须有 mcq + spell，否则无法组成 MiniDrill
   for (const word of words) {
     const hasMcq = questions.some(
@@ -230,6 +380,11 @@ function buildBundle(report: DataReport): DataBundle {
     cognateIndex.set(word.surface.toLowerCase(), word);
   }
 
+  const rootMemoryById = new Map(ROOT_MEMORIES.map((m) => [m.rootId, m]));
+  const discriminationByPair = new Map(
+    DISCRIMINATIONS.map((d) => [discriminationKey(d.wordId, d.confusionWordId), d]),
+  );
+
   return {
     roots: ROOTS_SAMPLE,
     words: WORDS,
@@ -241,6 +396,8 @@ function buildBundle(report: DataReport): DataBundle {
     questionsByWord,
     clozeByWord,
     cognateIndex,
+    rootMemoryById,
+    discriminationByPair,
     report,
   };
 }

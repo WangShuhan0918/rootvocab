@@ -140,6 +140,12 @@ export default function SummaryScreen() {
           </Pressable>
         </Link>
       </View>
+
+      <Text style={styles.bookBoundary}>
+        方法边界：联想记忆、对比辨析、渐进遮蔽、模块化组合的依据来自《科学之路》（LeCun，2019
+        截面）；L1→L2→L3、重试上限与两遍拼写是本项目工程裁决，不归因于该书。间隔重复/遗忘曲线（FSRS
+        一系）尚未实现，后续再补。
+      </Text>
     </ScrollView>
   );
 }
@@ -224,4 +230,11 @@ const styles = StyleSheet.create({
   },
   btnSecondaryText: { color: '#374151', fontWeight: '600', fontSize: 15 },
   pressed: { opacity: 0.7 },
+  bookBoundary: {
+    marginTop: 22,
+    fontSize: 11,
+    color: '#9CA3AF',
+    lineHeight: 16,
+    textAlign: 'center',
+  },
 });

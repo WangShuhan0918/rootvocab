@@ -3,9 +3,16 @@
  *
  * error = 阻断入库；warning = 进人工审核队列。
  */
+import { DISCRIMINATIONS } from '../data/discrimination.gen-nat-cog';
+import { QUESTIONS } from '../data/questions.gen-nat-cog';
+import { ROOT_MEMORIES } from '../data/roots.memory.gen-nat-cog';
 import { ROOTS_SAMPLE } from '../data/roots.sample';
 import { WORDS } from '../data/words.gen-nat-cog';
-import { QUESTIONS } from '../data/questions.gen-nat-cog';
+import {
+  getRootMemory,
+  validateDiscriminations,
+  validateRootMemory,
+} from '../src/lib/data';
 import {
   assertClozeUnique,
   assertLearningReady,
@@ -78,8 +85,35 @@ for (const word of WORDS) {
   if (!hasSpell) errors.push({ path: `coverage.${word.id}`, message: '缺少 spell' });
 }
 
+// app 扩展数据：词根记忆（含义束 + 钩子）与近义辨析
+const memoryReport = validateRootMemory(ROOT_MEMORIES, rootById);
+errors.push(...memoryReport.errors);
+warnings.push(...memoryReport.warnings);
+
+const discriminationReport = validateDiscriminations(
+  DISCRIMINATIONS,
+  wordById,
+  new Set(
+    QUESTIONS.filter((q) => q.type === 'meaning-mcq').flatMap((q) => q.optionWordIds),
+  ),
+);
+errors.push(...discriminationReport.errors);
+warnings.push(...discriminationReport.warnings);
+
+// 记忆扩展覆盖率：本批次在教的根必须有含义束，否则「一个含义」的老问题仍在
+for (const rid of new Set(WORDS.flatMap((w) => w.rootIds))) {
+  if (!getRootMemory(rid, ROOT_MEMORIES)) {
+    warnings.push({
+      path: `rootMemory.${rid}`,
+      message: `词根 ${rid} 尚无含义束/记忆钩子扩展（后续批次补齐）`,
+    });
+  }
+}
+
 const count = (t: string) => QUESTIONS.filter((q) => q.type === t).length;
-console.log(`词根 ${ROOTS_SAMPLE.length} | 词条 ${WORDS.length} | 题目 ${QUESTIONS.length}`);
+console.log(
+  `词根 ${ROOTS_SAMPLE.length} | 词条 ${WORDS.length} | 题目 ${QUESTIONS.length} | 词根记忆 ${ROOT_MEMORIES.length} | 辨析 ${DISCRIMINATIONS.length}`,
+);
 console.log(
   `  mcq ${count('meaning-mcq')} | spell ${count('spell')} | cloze ${count('cloze')} | morpheme-match ${count('morpheme-match')}`,
 );

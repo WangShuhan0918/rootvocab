@@ -68,7 +68,9 @@ export function makeId(): string {
 
 /**
  * 组词构建：5 词条 / 5 mcq / 5 spell / 组内 cloze / 1 mm。
- * L1 队列 = mcq + spell（includeL1b 硬默认 true）。
+ * L1 队列（第二轮迭代）默认 16 槽：
+ *   mcq ×5 + mm ×1（仅 1 次）+ spell ×10（每词两遍）
+ * includeL1b 硬默认 true；false 时 = [mcq, mm]（语义收窄为「是否含拼写层」）。
  */
 export function buildGroup(
   rootId: string,
@@ -107,7 +109,18 @@ export function buildGroup(
   );
   const mmId = mm?.id ?? '';
 
-  const l1Queue = includeL1b ? [...mcqIds, ...spellIds] : [...mcqIds];
+  /**
+   * 两遍拼写 = 同一 spell qid 在队列中占两个槽位。
+   * 不拆成两条 question 记录：buildGroup 的 spellByWord Map 会覆盖，
+   * 且污染 coverage「每词 ≥1 spell」的 .some() 口径。
+   * occurrenceNo(state, qid) 由 levelQueue + queueIndex 推导第几遍，
+   * 因此队列一旦持久化，断点恢复天然正确，SessionState 零改动。
+   */
+  const l1Queue = [
+    ...mcqIds,
+    ...(mmId ? [mmId] : []),
+    ...(includeL1b ? spellIds.flatMap((id) => [id, id]) : []),
+  ];
   const l2Queue = [...clozeIds];
 
   return {
@@ -121,11 +134,13 @@ export function buildGroup(
     mmId,
     l1Queue,
     l2Queue,
-    l3QuestionIds: (wordId: string) => [
-      mcqByWord.get(wordId) ?? '',
-      spellByWord.get(wordId) ?? '',
-      mmId,
-    ],
+    // D3：L3 统一 [mcq, spell, spell]，mm 永不进 L3；长度 ≤3 保住 MiniDrill 协议
+    l3QuestionIds: (wordId: string) =>
+      [
+        mcqByWord.get(wordId) ?? '',
+        spellByWord.get(wordId) ?? '',
+        spellByWord.get(wordId) ?? '',
+      ].filter((id): id is string => id.length > 0),
   };
 }
 
@@ -178,6 +193,20 @@ export function getCurrentQuestion(
   const qid = state.levelQueue[state.queueIndex];
   if (!qid) return null;
   return bundle.questionById.get(qid) ?? null;
+}
+
+/**
+ * 本题在当前层队列中是第几次出现（1 起）。
+ * 纯函数，由已持久化的 levelQueue + queueIndex 推导 →
+ * 断点恢复天然正确，SessionState 零改动（qid 重复进队列是唯一机制点）。
+ */
+export function occurrenceNo(state: SessionState, qid: string): number {
+  return state.levelQueue.slice(0, state.queueIndex).filter((id) => id === qid).length + 1;
+}
+
+/** 拼写第一遍 = 看着拆词拼（scaffold pass）；第二遍及以后 = 盲拼 */
+export function isScaffoldPass(state: SessionState, q: Question): boolean {
+  return q.type === 'spell' && occurrenceNo(state, q.id) === 1;
 }
 
 export function buildWordPosMap(bundle: DataBundle = getDataBundle()): Record<string, Pos> {
@@ -301,6 +330,14 @@ function advanceFromL1(state: SessionState, bundle: DataBundle): SessionState {
     const wrongWords = group.wordIds.filter(
       (id) => (l1ByWord[id] ?? []).some((g) => g < 1),
     );
+
+    // D1：morpheme-match 答错但词级 grades 全 1（mm 的 wordIds 为空，
+    // 不会进入 l1ByWord）→ 直接 finish 会漏掉根义错误的强化。
+    // fallback 送组内首词进 L3，其 status 随下方循环显式置 pending。
+    if (hasErrors && wrongWords.length === 0 && group.wordIds.length > 0) {
+      wrongWords.push(group.wordIds[0]);
+    }
+
     const wordStatuses = { ...state.wordStatuses };
     for (const w of group.words) {
       if (wrongWords.includes(w.id)) {
@@ -509,7 +546,11 @@ function l1GradesByWord(
 ): Record<string, Grade[]> {
   const result: Record<string, Grade[]> = {};
   for (const id of group.wordIds) result[id] = [];
-  group.l1Queue.forEach((qid, index) => {
+  // D6：按 state.levelQueue（已持久化的实际队列）而非 group.l1Queue 收集——
+  // 旧会话仍是单遍 10 槽，新 group 已是 16 槽，若按新队列索引会错位读分。
+  // 新会话两者恒等（createSession 直接拷贝 group.l1Queue），故行为不变。
+  // 按 queue 顺序 push、不按 qid 去重：qid 重复是两遍拼写的机制点。
+  state.levelQueue.forEach((qid, index) => {
     const q = bundle.questionById.get(qid);
     if (!q) return;
     const wordId = q.wordIds[0];

@@ -15,6 +15,10 @@ export interface RecordContext {
   /** 提交前的 L3 词 / 题目目标词（状态机可能已推进） */
   drillWordId?: string;
   attemptCount?: number;
+  /** 提交前该 qid 在本层队列中是第几次出现（两遍拼写的轨迹） */
+  passNo?: number;
+  /** 提交前是否为拼写 scaffold pass（第一遍看着拆词拼） */
+  scaffolded?: boolean;
 }
 
 function modeForPhase(phase: SessionState['phase']): EventMode | null {
@@ -45,6 +49,15 @@ export async function recordResponse(
   const mode = modeForPhase(ctx.phase);
   const rootId = question.rootIds[0] ?? state.rootId;
 
+  // flags 编码两遍拼写轨迹：scaffold/blind + passN。
+  // 判分 flags（fast-correct / hint-used）原样保留；
+  // mode 列仍是答题模式的唯一权威口径。
+  const flags = [
+    ...result.flags,
+    ctx.scaffolded ? 'scaffold' : 'blind',
+    ctx.passNo ? `pass${ctx.passNo}` : null,
+  ].filter((f): f is string => f !== null);
+
   await db.withTransactionAsync(async () => {
     await db.runAsync(
       `INSERT INTO response_events
@@ -65,7 +78,7 @@ export async function recordResponse(
       mode,
       ctx.level,
       ctx.hintUsed ? 1 : 0,
-      result.flags.join(','),
+      flags.join(','),
       result.confusionWordId ?? null,
       ctx.attemptCount ?? null,
       new Date().toISOString(),

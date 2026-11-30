@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { Link, useLocalSearchParams, useRouter } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { ClozeBlank } from '@/components/ClozeBlank';
+import { DecompositionChips } from '@/components/DecompositionChips';
 import { HintPanel } from '@/components/HintPanel';
 import { LevelProgress } from '@/components/LevelProgress';
 import { OptionGrid } from '@/components/OptionGrid';
@@ -11,7 +12,7 @@ import { useSession } from '@/hooks/useSession';
 import { getDataBundle, type DataBundle } from '@/lib/data';
 import type { GradeResult } from '@/lib/grading';
 import { useHotkeys } from '@/lib/keyboard';
-import { getCurrentQuestion, type SessionState } from '@/lib/session';
+import { getCurrentQuestion, isScaffoldPass, type SessionState } from '@/lib/session';
 
 const POS_LABEL: Record<string, string> = {
   n: '名词',
@@ -30,6 +31,8 @@ export default function QuizScreen() {
     error,
     lastResult,
     lastQuestionId,
+    lastPassNo,
+    lastScaffolded,
     resumed,
     submit,
     dismissResult,
@@ -177,6 +180,8 @@ export default function QuizScreen() {
             question={answeredQuestion}
             result={lastResult}
             bundle={bundle}
+            passNo={lastPassNo}
+            scaffolded={lastScaffolded}
             onDismiss={handleDismiss}
           />
         ) : question ? (
@@ -232,12 +237,20 @@ function QuestionBody({
   onRequestHint: () => void;
   onSubmit: () => void;
 }) {
+  const spellCard =
+    question.type === 'spell' ? bundle.wordById.get(question.wordIds[0]) : undefined;
+  const scaffoldPass = question.type === 'spell' && isScaffoldPass(state, question);
+
   let hintText = '稍后再看';
-  if (state.phase === 'l3' && state.currentDrillWordId) {
+  // L3 目标提示行只对非拼写题给（拼写题的提示按两遍语义单独处理）
+  if (state.phase === 'l3' && state.currentDrillWordId && question.type !== 'spell') {
     const w = bundle.wordById.get(state.currentDrillWordId);
     if (w) hintText = `目标词 ${w.surface} · 词根 ${w.rootIds.join('/')} = ${bundle.rootById.get(w.rootIds[0])?.coreImage ?? '—'}`;
   } else if (question.type === 'spell') {
-    hintText = question.rootHint;
+    // 第一遍已给拆词脚手架，提示换成助记钩子；第二遍才用拆词当提示（按 ? 才 cap）
+    hintText = scaffoldPass
+      ? (spellCard?.mnemonic ?? question.rootHint)
+      : `拆词：${question.rootHint}${spellCard?.morphemeGloss ? `；${spellCard.morphemeGloss}` : ''}`;
   } else if (question.type === 'cloze') {
     hintText = `注意词性：${POS_LABEL[question.requiredPos] ?? question.requiredPos}`;
   } else {
@@ -290,9 +303,15 @@ function QuestionBody({
 
       {question.type === 'spell' ? (
         <>
-          <Text style={styles.kicker}>拼出英文单词</Text>
+          <Text style={styles.kicker}>
+            {scaffoldPass ? '第一遍 · 看着拆词拼' : '第二遍 · 盲拼'}
+          </Text>
           <Text style={styles.clue}>{question.clueZh}</Text>
-          <Text style={styles.rootHint}>{question.rootHint}</Text>
+          {scaffoldPass && spellCard ? (
+            <View style={styles.scaffoldBox}>
+              <DecompositionChips card={spellCard} />
+            </View>
+          ) : null}
           <View style={styles.inputArea}>
             <SpellInput
               value={inputText}
@@ -357,12 +376,16 @@ function Feedback({
   question,
   result,
   bundle,
+  passNo,
+  scaffolded,
   onDismiss,
 }: {
   state: SessionState;
   question: NonNullable<ReturnType<typeof getCurrentQuestion>>;
   result: GradeResult;
   bundle: DataBundle;
+  passNo: number | null;
+  scaffolded: boolean | null;
   onDismiss: () => void;
 }) {
   const color = result.grade === 1 ? '#16A34A' : result.grade === 0 ? '#DC2626' : '#D97706';
@@ -376,9 +399,20 @@ function Feedback({
           : '0 分 · 错误';
 
   let answerLine = '';
+  let wrongChoice: { label: string; surface: string } | null = null;
   if (question.type === 'meaning-mcq') {
     const correctSurface = bundle.wordById.get(question.optionWordIds[question.correctIndex])?.surface;
     answerLine = `正确答案：${question.options[question.correctIndex]}${correctSurface ? `（${correctSurface}）` : ''}`;
+    // 错选才取「你选了 X」；confusionWordId 由 gradeChoice 在选错时写入
+    if (result.confusionWordId) {
+      const idx = question.optionWordIds.indexOf(result.confusionWordId);
+      if (idx >= 0) {
+        wrongChoice = {
+          label: question.options[idx],
+          surface: bundle.wordById.get(result.confusionWordId)?.surface ?? result.confusionWordId,
+        };
+      }
+    }
   } else if (question.type === 'morpheme-match') {
     answerLine = `正确答案：${question.options[question.correctIndex]}`;
   } else if (question.type === 'spell') {
@@ -387,12 +421,60 @@ function Feedback({
     answerLine = `正确答案：${bundle.wordById.get(question.correctWordId)?.surface ?? question.correctWordId}`;
   }
 
+  // 近义辨析：被测词 × 误选词，命中才展示（D2：仅错选时展示）
+  const discrimination =
+    question.type === 'meaning-mcq' && result.confusionWordId
+      ? bundle.discriminationByPair.get(
+          `${question.wordIds[0]}::${result.confusionWordId}`,
+        )
+      : undefined;
+
+  // mm 答错时给该词根的含义束 + 跳根屏（D1：mm 错会进 L3，反馈先补含义）
+  const mmRootId = question.type === 'morpheme-match' ? question.rootIds[0] : undefined;
+  const mmMemory = mmRootId ? bundle.rootMemoryById.get(mmRootId) : undefined;
+
   const willDrill = state.phase === 'l3';
 
   return (
     <View style={styles.feedback}>
       <Text style={[styles.grade, { color }]}>{label}</Text>
+      {question.type === 'spell' && passNo ? (
+        <Text style={styles.passLine}>
+          {passNo === 1
+            ? '第一遍 · 看着拆词拼'
+            : `第${passNo}遍 · ${scaffolded ? '看着拆词拼' : '盲拼'}`}
+        </Text>
+      ) : null}
       <Text style={styles.answerLine}>{answerLine}</Text>
+      {wrongChoice ? (
+        <Text style={styles.answerLine}>
+          你选了 {wrongChoice.label}（{wrongChoice.surface}）
+        </Text>
+      ) : null}
+      {discrimination ? (
+        <View style={styles.discrimination}>
+          <Text style={styles.discriminationTitle}>为什么不是它</Text>
+          <Text style={styles.discriminationText}>{discrimination.whyNot}</Text>
+          {discrimination.anchor ? (
+            <Text style={styles.discriminationAnchor}>语域锚点：{discrimination.anchor}</Text>
+          ) : null}
+        </View>
+      ) : null}
+      {mmRootId && mmMemory ? (
+        <View style={styles.mmSenses}>
+          <Text style={styles.mmSensesTitle}>词根 {mmRootId} 的含义束</Text>
+          {mmMemory.senses.map((s) => (
+            <Text key={s.sense} style={styles.mmSenseLine}>
+              {s.sense} — {s.gloss}
+            </Text>
+          ))}
+          <Link href={`/root/${mmRootId}`} asChild>
+            <Pressable>
+              <Text style={styles.mmLink}>查看 {mmRootId} 词根屏 →</Text>
+            </Pressable>
+          </Link>
+        </View>
+      ) : null}
       {result.flags.includes('fast-correct') ? (
         <Text style={styles.flagLine}>用时少于 800ms，判为蒙对 0.5 分</Text>
       ) : null}
@@ -446,7 +528,14 @@ const styles = StyleSheet.create({
   kicker: { fontSize: 12, fontWeight: '600', color: '#6B7280', marginBottom: 8 },
   stem: { fontSize: 24, fontWeight: '800', color: '#111827', marginBottom: 16 },
   clue: { fontSize: 18, fontWeight: '700', color: '#111827' },
-  rootHint: { marginTop: 6, fontSize: 14, color: '#6B7280' },
+  scaffoldBox: {
+    marginTop: 12,
+    backgroundColor: '#F0FDF4',
+    borderColor: '#BBF7D0',
+    borderWidth: 1,
+    borderRadius: 12,
+    padding: 12,
+  },
   options: { marginTop: 14 },
   inputArea: { marginTop: 16 },
   hintArea: { marginTop: 18 },
@@ -463,7 +552,30 @@ const styles = StyleSheet.create({
   pressed: { opacity: 0.7 },
   feedback: {},
   grade: { fontSize: 20, fontWeight: '800' },
+  passLine: { marginTop: 6, fontSize: 13, color: '#7C3AED', fontWeight: '600' },
   answerLine: { marginTop: 8, fontSize: 15, color: '#111827', lineHeight: 21 },
+  discrimination: {
+    marginTop: 12,
+    backgroundColor: '#FFF7ED',
+    borderColor: '#FED7AA',
+    borderWidth: 1,
+    borderRadius: 10,
+    padding: 12,
+  },
+  discriminationTitle: { fontSize: 13, fontWeight: '700', color: '#C2410C' },
+  discriminationText: { marginTop: 6, fontSize: 13, color: '#7C2D12', lineHeight: 19 },
+  discriminationAnchor: { marginTop: 8, fontSize: 12, color: '#9A3412', fontWeight: '600', lineHeight: 18 },
+  mmSenses: {
+    marginTop: 12,
+    backgroundColor: '#F5F3FF',
+    borderColor: '#DDD6FE',
+    borderWidth: 1,
+    borderRadius: 10,
+    padding: 12,
+  },
+  mmSensesTitle: { fontSize: 13, fontWeight: '700', color: '#6D28D9' },
+  mmSenseLine: { marginTop: 4, fontSize: 13, color: '#4C1D95', lineHeight: 19 },
+  mmLink: { marginTop: 8, fontSize: 13, color: '#2563EB', fontWeight: '600' },
   flagLine: { marginTop: 6, fontSize: 13, color: '#6B7280' },
   footerHint: { marginTop: 16, fontSize: 11, color: '#9CA3AF', textAlign: 'center' },
   errorTitle: { fontSize: 18, fontWeight: '800', color: '#B91C1C' },

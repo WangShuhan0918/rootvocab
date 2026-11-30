@@ -13,6 +13,7 @@ export default function RootLayout() {
       <Stack>
         <Stack.Screen name="index" options={{ title: 'RootVocab' }} />
         <Stack.Screen name="word/[id]" options={{ title: '词条详情' }} />
+        <Stack.Screen name="root/[id]" options={{ title: '词根记忆' }} />
         <Stack.Screen name="quiz/[rootId]" options={{ title: '答题', headerShown: false }} />
         <Stack.Screen name="summary" options={{ title: '训练总结' }} />
         <Stack.Screen name="debug" options={{ title: '调试' }} />

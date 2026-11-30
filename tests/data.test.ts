@@ -2,10 +2,14 @@ import { describe, expect, it } from 'vitest';
 import { QUESTIONS } from '../data/questions.gen-nat-cog';
 import { ROOTS_SAMPLE } from '../data/roots.sample';
 import { WORDS } from '../data/words.gen-nat-cog';
+import { ROOT_MEMORIES } from '../data/roots.memory.gen-nat-cog';
+import { DISCRIMINATIONS } from '../data/discrimination.gen-nat-cog';
 import {
   getDataBundle,
   resolveCognates,
   validateBundleData,
+  validateDiscriminations,
+  validateRootMemory,
 } from '../src/lib/data';
 
 describe('数据闸门报告', () => {
@@ -32,6 +36,21 @@ describe('数据闸门报告', () => {
     const report = validateBundleData(ROOTS_SAMPLE, withGhost, QUESTIONS);
     expect(report.errors).toEqual([]);
     expect(report.warnings.some((w) => w.message.includes('ghostword'))).toBe(true);
+  });
+
+  it('扩展数据未核验 → 并入 warnings（ai-draft 预期）', () => {
+    const memoryReport = validateRootMemory(ROOT_MEMORIES);
+    const discReport = validateDiscriminations(DISCRIMINATIONS);
+    expect(memoryReport.errors).toEqual([]);
+    expect(memoryReport.warnings.length).toBeGreaterThan(0);
+    expect(discReport.errors).toEqual([]);
+    expect(discReport.warnings.length).toBeGreaterThan(0);
+  });
+
+  it('死辨析（confusion 不是任何 mcq 选项）→ error', () => {
+    const dead = [{ ...DISCRIMINATIONS[0], confusionWordId: 'inborn' }];
+    const report = validateDiscriminations(dead);
+    expect(report.errors.some((e) => e.path.includes('confusionWordId'))).toBe(true);
   });
 
   it('getDataBundle 单例与索引可用', () => {

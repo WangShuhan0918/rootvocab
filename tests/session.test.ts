@@ -51,21 +51,39 @@ function advanceAll(
 }
 
 describe('buildGroup 组词结构', () => {
-  it('gen 组：5 词 / 5 mcq / 5 spell / 2 cloze / 1 mm', () => {
+  it('gen 组：5 词 / 5 mcq / 5 spell / 2 cloze / 1 mm；L1 = 16 槽', () => {
     const g = buildGroup('gen', {}, bundle);
     expect(g.wordIds).toHaveLength(5);
     expect(g.mcqIds).toHaveLength(5);
     expect(g.spellIds).toHaveLength(5);
     expect(g.clozeIds).toHaveLength(2);
     expect(g.mmId).toBeTruthy();
-    expect(g.l1Queue).toHaveLength(10);
+    // 5 mcq + 1 mm（仅 1 次）+ 10 spell（每词两遍）
+    expect(g.l1Queue).toHaveLength(16);
+    expect(g.l1Queue.filter((id) => id === g.mmId)).toHaveLength(1);
+    for (const spellId of g.spellIds) {
+      expect(g.l1Queue.filter((id) => id === spellId)).toHaveLength(2);
+    }
     expect(g.l2Queue).toHaveLength(2);
-    expect(g.l3QuestionIds(g.wordIds[0])).toHaveLength(3);
   });
 
-  it('includeL1b=false 时 L1 只剩 mcq', () => {
+  it('L3 = [mcq, spell, spell]，长度 3，mm 永不进 L3', () => {
+    const g = buildGroup('gen', {}, bundle);
+    for (const wordId of g.wordIds) {
+      const ids = g.l3QuestionIds(wordId);
+      expect(ids).toHaveLength(3);
+      expect(ids[0]).toBe(g.mcqIds[g.wordIds.indexOf(wordId)]);
+      expect(ids[1]).toBe(g.spellIds[g.wordIds.indexOf(wordId)]);
+      expect(ids[2]).toBe(ids[1]); // 同一 spell qid 重复 = 两遍
+      expect(ids).not.toContain(g.mmId);
+      expect(ids.every((id) => id.length > 0)).toBe(true);
+    }
+  });
+
+  it('includeL1b=false 时 L1 = [mcq, mm]，无拼写', () => {
     const g = buildGroup('gen', { includeL1b: false }, bundle);
-    expect(g.l1Queue).toEqual(g.mcqIds);
+    expect(g.l1Queue).toEqual([...g.mcqIds, g.mmId]);
+    expect(g.l1Queue.some((id) => g.spellIds.includes(id))).toBe(false);
   });
 
   it('createSession 初始态', () => {
@@ -74,14 +92,15 @@ describe('buildGroup 组词结构', () => {
     expect(s.phase).toBe('l1');
     expect(s.assessment.level).toBe(1);
     expect(s.queueIndex).toBe(0);
+    expect(s.levelQueue).toHaveLength(16);
     expect(Object.values(s.wordStatuses).every((v) => v === 'pending')).toBe(true);
   });
 });
 
 describe('全对流转', () => {
-  it('L1(10) → L2(2) → summary，无 cloze 词标 skipped', () => {
+  it('L1(16) → L2(2) → summary，无 cloze 词标 skipped', () => {
     let s = createSession('gen', { now: '2026-01-01T00:00:00.000Z' }, bundle);
-    expect(s.levelQueue).toHaveLength(10);
+    expect(s.levelQueue).toHaveLength(16);
 
     // 答完 L1
     s = advanceAll(s, true, bundle);
@@ -157,6 +176,65 @@ describe('L3 连错 3 轮 → hard', () => {
     expect(drillWord).toBeTruthy();
     expect(s.drills[drillWord!].attemptCount).toBe(3);
     expect(s.wordStatuses[drillWord!]).toBe('hard');
+  });
+});
+
+describe('D1：mm-only-error 也进 L3', () => {
+  it('仅 mm 答错 → 组内首词 fallback 进 L3，状态显式 pending', () => {
+    const group = buildGroup('gen', {}, bundle);
+    let s = createSession('gen', { now: '2026-01-01T00:00:00.000Z' }, bundle);
+
+    while (s.phase === 'l1') {
+      const q = getCurrentQuestion(s, bundle)!;
+      const ok = q.id !== group.mmId; // 除 mm 外全对
+      const { state: next } = submitAnswer(
+        s,
+        q,
+        inputFor(q, ok, bundle),
+        { responseTimeMs: 1200, hintUsed: false },
+        bundle,
+      );
+      s = next;
+    }
+
+    expect(s.phase).toBe('l3');
+    const fallbackWord = group.wordIds[0];
+    expect(s.wrongWords).toEqual([fallbackWord]);
+    expect(s.l3Queue).toEqual([fallbackWord]);
+    expect(s.currentDrillWordId).toBe(fallbackWord);
+    expect(s.wordStatuses[fallbackWord]).toBe('pending');
+    // 其余词按 clean/skipped，不被 fallback 误标
+    for (const w of group.wordIds.slice(1)) {
+      expect(s.wordStatuses[w]).not.toBe('pending');
+    }
+  });
+});
+
+describe('D6：旧单遍在途会话按旧队列收分', () => {
+  it('levelQueue 为旧 10 槽时，错词判定不被新 16 槽错位', () => {
+    const group = buildGroup('gen', {}, bundle);
+    const oldQueue = [...group.mcqIds, ...group.spellIds]; // 旧 L1：mcq + 单遍 spell，无 mm
+    let s = createSession('gen', { now: '2026-01-01T00:00:00.000Z', id: 'old' }, bundle);
+    s = { ...s, levelQueue: oldQueue };
+    expect(s.levelQueue).toHaveLength(10);
+
+    const missWord = group.wordIds[0];
+    while (s.phase === 'l1') {
+      const q = getCurrentQuestion(s, bundle)!;
+      const ok = !(q.type === 'spell' && q.wordIds[0] === missWord);
+      const { state: next } = submitAnswer(
+        s,
+        q,
+        inputFor(q, ok, bundle),
+        { responseTimeMs: 1200, hintUsed: false },
+        bundle,
+      );
+      s = next;
+    }
+
+    expect(s.phase).toBe('l3');
+    expect(s.l3Queue).toEqual([missWord]);
+    expect(s.wordStatuses[missWord]).toBe('pending');
   });
 });
 

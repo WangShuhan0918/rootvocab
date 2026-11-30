@@ -97,7 +97,11 @@ export default function HomeScreen() {
           <View key={root.id} style={styles.card}>
             <View style={styles.cardHeader}>
               <View style={styles.rootTitleRow}>
-                <Text style={styles.rootLemma}>{root.id}</Text>
+                <Link href={`/root/${root.id}`} asChild>
+                  <Pressable>
+                    <Text style={styles.rootLemma}>{root.id}</Text>
+                  </Pressable>
+                </Link>
                 <RootStatusBadge rootId={root.id} />
               </View>
               <Text style={styles.rootImage}>{root.coreImage}</Text>
@@ -105,6 +109,26 @@ export default function HomeScreen() {
             <Text style={styles.rootOrigin}>
               {root.originForm} · {root.sourceLang}
             </Text>
+            {(() => {
+              const memory = bundle.rootMemoryById.get(root.id);
+              if (!memory) return null;
+              return (
+                <Link href={`/root/${root.id}`} asChild>
+                  <Pressable style={styles.memoryPreview}>
+                    <View style={styles.senseChips}>
+                      {memory.senses.map((s) => (
+                        <View key={s.sense} style={styles.senseChip}>
+                          <Text style={styles.senseChipText}>{s.sense}</Text>
+                        </View>
+                      ))}
+                    </View>
+                    <Text style={styles.memoryHook} numberOfLines={2}>
+                      {memory.memoryHook}
+                    </Text>
+                  </Pressable>
+                </Link>
+              );
+            })()}
 
             <View style={styles.wordList}>
               {words.map((w) => (
@@ -180,6 +204,18 @@ const styles = StyleSheet.create({
   rootLemma: { fontSize: 22, fontWeight: '800', color: '#111827' },
   rootImage: { fontSize: 14, fontWeight: '600', color: '#2563EB' },
   rootOrigin: { marginTop: 2, fontSize: 12, color: '#9CA3AF' },
+  memoryPreview: {
+    marginTop: 10,
+    backgroundColor: '#F0FDF4',
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: '#BBF7D0',
+    padding: 10,
+  },
+  senseChips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
+  senseChip: { backgroundColor: '#DCFCE7', borderRadius: 6, paddingHorizontal: 8, paddingVertical: 3 },
+  senseChipText: { fontSize: 11, color: '#15803D', fontWeight: '700' },
+  memoryHook: { marginTop: 8, fontSize: 12, color: '#374151', lineHeight: 17 },
   wordList: { marginTop: 12, borderTopWidth: 1, borderTopColor: '#F3F4F6' },
   wordRow: {
     flexDirection: 'row',
