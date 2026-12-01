@@ -52,14 +52,31 @@ export interface GroupDefinition {
   clozeWordIds: string[];
   mmId: string;
   l1Queue: string[];
+  /** 尾段（第三遍拼写）起点；createSession 只对 slice(l1TailStart) 打乱 */
+  l1TailStart: number;
   l2Queue: string[];
   l3QuestionIds: (wordId: string) => string[];
 }
 
 export interface CreateSessionOptions {
   includeL1b?: boolean;
+  /** 用户自选起始层级；缺省 1（D11）。仅 createSession 消费，不落 SessionState */
+  startLevel?: StartLevel;
   now?: string;
   id?: string;
+}
+
+/** 用户自选的起始层级（路由参数 → 领域值的载体；不进 SessionState） */
+export type StartLevel = 1 | 2 | 3;
+
+/**
+ * 路由参数 → 领域值；非法/缺失回 undefined（createSession 默认 1）。
+ * expo-router 对单段参数返回 string|string[]，这里两种都吃。
+ */
+export function parseStartLevel(value: unknown): StartLevel | undefined {
+  const raw = Array.isArray(value) ? value[0] : value;
+  if (raw === '1' || raw === '2' || raw === '3') return Number(raw) as StartLevel;
+  return undefined;
 }
 
 export function makeId(): string {
@@ -68,9 +85,10 @@ export function makeId(): string {
 
 /**
  * 组词构建：5 词条 / 5 mcq / 5 spell / 组内 cloze / 1 mm。
- * L1 队列（第二轮迭代）默认 16 槽：
- *   mcq ×5 + mm ×1（仅 1 次）+ spell ×10（每词两遍）
- * includeL1b 硬默认 true；false 时 = [mcq, mm]（语义收窄为「是否含拼写层」）。
+ * L1 队列（第三轮 D12）默认 21 槽：
+ *   [mcq ×5 + mm ×1 + spell ×10（同词两遍相邻）] + 尾段 spell ×5（第三遍，全词各一次）
+ * 尾段 buildGroup 内按 wordIds 顺序铺，打乱交给 createSession（同 id 可复现）。
+ * includeL1b 硬默认 true；false 时 = [mcq, mm]，无尾（语义收窄为「是否含拼写层」）。
  */
 export function buildGroup(
   rootId: string,
@@ -110,17 +128,21 @@ export function buildGroup(
   const mmId = mm?.id ?? '';
 
   /**
-   * 两遍拼写 = 同一 spell qid 在队列中占两个槽位。
+   * 三遍拼写 = 同一 spell qid 在队列中占三个槽位。
    * 不拆成两条 question 记录：buildGroup 的 spellByWord Map 会覆盖，
    * 且污染 coverage「每词 ≥1 spell」的 .some() 口径。
    * occurrenceNo(state, qid) 由 levelQueue + queueIndex 推导第几遍，
    * 因此队列一旦持久化，断点恢复天然正确，SessionState 零改动。
+   * 前两遍相邻（D7 不动）；尾段 = 全词 spell 各一次，与前两遍拉开队列内距离。
    */
-  const l1Queue = [
+  const l1Head = [
     ...mcqIds,
     ...(mmId ? [mmId] : []),
     ...(includeL1b ? spellIds.flatMap((id) => [id, id]) : []),
   ];
+  const l1Tail = includeL1b ? [...spellIds] : [];
+  const l1Queue = [...l1Head, ...l1Tail];
+  const l1TailStart = l1Head.length; // 默认 16；无尾时 slice(l1TailStart) 为空，不打乱
   const l2Queue = [...clozeIds];
 
   return {
@@ -133,6 +155,7 @@ export function buildGroup(
     clozeWordIds,
     mmId,
     l1Queue,
+    l1TailStart,
     l2Queue,
     // D3：L3 统一 [mcq, spell, spell]，mm 永不进 L3；长度 ≤3 保住 MiniDrill 协议
     l3QuestionIds: (wordId: string) =>
@@ -144,6 +167,64 @@ export function buildGroup(
   };
 }
 
+/** FNV-1a 32 位：字符串 → 种子（同 id → 同打乱顺序，随机 id → 每轮不同） */
+function hashString(s: string): number {
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+/** mulberry32：确定性 PRNG，种子 → [0,1) */
+function mulberry32(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/**
+ * 只打乱 L1 尾段（第三遍拼写），头部（前两遍相邻对）不动。
+ * Fisher-Yates + id 哈希种子：同 id 可复现（断点/测试确定性），
+ * buildGroup 保持纯确定（尾按 wordIds 顺序），打乱唯一发生在 createSession。
+ */
+function seededShuffleTail(group: GroupDefinition, seed: string): string[] {
+  const head = group.l1Queue.slice(0, group.l1TailStart);
+  const tail = group.l1Queue.slice(group.l1TailStart);
+  const rand = mulberry32(hashString(seed));
+  for (let i = tail.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [tail[i], tail[j]] = [tail[j], tail[i]];
+  }
+  return [...head, ...tail];
+}
+
+/**
+ * 起始层级兜底（D11）：请求的层在本组无题可用时降级到 1，
+ * 不产空队列会话。D10 全覆盖下两者恒不触发，纯防御。
+ */
+function resolveStartLevel(requested: StartLevel, group: GroupDefinition): StartLevel {
+  if (requested === 2 && group.l2Queue.length === 0) return 1;
+  if (
+    requested === 3 &&
+    group.wordIds.every((id) => group.l3QuestionIds(id).length === 0)
+  ) {
+    return 1;
+  }
+  return requested;
+}
+
+/**
+ * 建会话（D11 直起层级三分支）。
+ * startLevel 只在本函数消费：assessment.level 记录起点，
+ * 后续流转仍由 nextLevel/hasErrors 驱动（L2 错 → L3 等）。
+ * D6：在途恢复在 useSession 层优先，旧会话队列来自 state_json，不经本函数。
+ */
 export function createSession(
   rootId: string,
   options: CreateSessionOptions = {},
@@ -155,34 +236,82 @@ export function createSession(
     throw new Error(`词根 ${rootId} 没有可用词条`);
   }
 
+  // 先算 now/id：id 用作尾段打乱种子（同 id → 同顺序）
   const now = options.now ?? new Date().toISOString();
   const id = options.id ?? makeId();
-  const assessment: AssessmentSession = {
-    id,
-    rootIds: [rootId],
-    level: 1,
-    startedAt: now,
-    finishedAt: null,
-  };
+  const startLevel = resolveStartLevel(options.startLevel ?? 1, group);
 
-  const wordStatuses: Record<string, WordStatus> = {};
-  for (const wordId of group.wordIds) wordStatuses[wordId] = 'pending';
-
-  return {
+  const base = {
     id,
     rootId,
     includeL1b,
-    assessment,
-    phase: 'l1',
-    levelQueue: group.l1Queue,
-    queueIndex: 0,
-    currentGrades: [],
-    wordStatuses,
-    wrongWords: [],
-    l3Queue: [],
-    drills: {},
     startedAt: now,
+    assessment: {
+      id,
+      rootIds: [rootId],
+      level: startLevel,
+      startedAt: now,
+      finishedAt: null,
+    } satisfies AssessmentSession,
   };
+
+  // L1 直起：全 pending，尾段按 id 种子打乱 → 21 槽
+  if (startLevel === 1) {
+    const wordStatuses: Record<string, WordStatus> = {};
+    for (const wordId of group.wordIds) wordStatuses[wordId] = 'pending';
+    return {
+      ...base,
+      phase: 'l1',
+      levelQueue: seededShuffleTail(group, id),
+      queueIndex: 0,
+      currentGrades: [],
+      wordStatuses,
+      wrongWords: [],
+      l3Queue: [],
+      drills: {},
+    };
+  }
+
+  // L2 直起：5 槽 cloze；无 cloze 的词标 skipped（防御，D10 下不触发）
+  if (startLevel === 2) {
+    const wordStatuses: Record<string, WordStatus> = {};
+    const clozeWordIdSet = new Set(group.clozeWordIds);
+    for (const wordId of group.wordIds) {
+      wordStatuses[wordId] = clozeWordIdSet.has(wordId) ? 'pending' : 'skipped';
+    }
+    return {
+      ...base,
+      phase: 'l2',
+      levelQueue: [...group.l2Queue],
+      queueIndex: 0,
+      currentGrades: [],
+      wordStatuses,
+      wrongWords: [],
+      l3Queue: [],
+      drills: {},
+    };
+  }
+
+  // L3 直起：自评全弱 → wrongWords = 全词（可组 [mcq,spell,spell] 的词），
+  // 立即开首个 drill；resolveStartLevel 保证 l3Queue[0] 必有定义。
+  const l3Queue = group.wordIds.filter((w) => group.l3QuestionIds(w).length > 0);
+  const wordStatuses: Record<string, WordStatus> = {};
+  for (const wordId of group.wordIds) wordStatuses[wordId] = 'pending';
+  return startDrill(
+    {
+      ...base,
+      phase: 'l3',
+      levelQueue: [],
+      queueIndex: 0,
+      currentGrades: [],
+      wordStatuses,
+      wrongWords: [...l3Queue],
+      l3Queue,
+      drills: {},
+    },
+    l3Queue[0],
+    group,
+  );
 }
 
 export function getCurrentQuestion(
@@ -387,7 +516,7 @@ function advanceFromL2(state: SessionState, bundle: DataBundle): SessionState {
   const hasErrors = collapseHasErrors(state.currentGrades);
   const next = nextLevel(state.assessment, hasErrors);
   const base = cloneBase(state);
-  const l2ByWord = l2GradesByWord(state, group, bundle);
+  const l2ByWord = l2GradesByWord(state, bundle);
   const wordStatuses = { ...state.wordStatuses };
 
   for (const w of group.words) {
@@ -547,9 +676,9 @@ function l1GradesByWord(
   const result: Record<string, Grade[]> = {};
   for (const id of group.wordIds) result[id] = [];
   // D6：按 state.levelQueue（已持久化的实际队列）而非 group.l1Queue 收集——
-  // 旧会话仍是单遍 10 槽，新 group 已是 16 槽，若按新队列索引会错位读分。
-  // 新会话两者恒等（createSession 直接拷贝 group.l1Queue），故行为不变。
-  // 按 queue 顺序 push、不按 qid 去重：qid 重复是两遍拼写的机制点。
+  // 旧会话可能是单遍 10 槽 / 两遍 16 槽，新 group 已是 21 槽，
+  // 若按新队列索引会错位读分。新会话两者恒等，故行为不变。
+  // 按 queue 顺序 push、不按 qid 去重：qid 重复是三遍拼写的机制点。
   state.levelQueue.forEach((qid, index) => {
     const q = bundle.questionById.get(qid);
     if (!q) return;
@@ -562,11 +691,13 @@ function l1GradesByWord(
 
 function l2GradesByWord(
   state: SessionState,
-  group: GroupDefinition,
   bundle: DataBundle,
 ): Record<string, Grade> {
   const result: Record<string, Grade> = {};
-  group.l2Queue.forEach((qid, index) => {
+  // D6 同款：按 state.levelQueue（已持久化的实际队列）而非 group.l2Queue 收分——
+  // cloze 覆盖从 2 词补到 5 词后，旧在途 L2 会话仍是 2 槽队列，
+  // 若按新队列索引会把新词读成 currentGrades 缺位 → 误判 0 分进 L3。
+  state.levelQueue.forEach((qid, index) => {
     const q = bundle.questionById.get(qid);
     if (!q || q.type !== 'cloze') return;
     result[q.correctWordId] = state.currentGrades[index] ?? 0;

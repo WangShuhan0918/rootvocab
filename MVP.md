@@ -1,12 +1,12 @@
 # 学习闭环 MVP
 
-已 verified 的 15 词条（gen / nat / cog 三根）跑通 `L1 盲测 → L2 语境 → L3 强化` 最小闭环，进入软件使用测试。
+已 verified 的 20 词条（gen / nat / cog / spect 四根）跑通 `L1 盲测 → L2 语境 → L3 强化` 最小闭环，进入软件使用测试。
 
 ## 默认裁决（本轮已落实）
 
 | # | 裁决 | 落点 |
 | --- | --- | --- |
-| 1 | 无 TTS → 不做音频；Space = Enter 提交别名，S 不绑定 | `src/lib/keyboard.ts` |
+| 1 | TTS 用系统发音（D13）：词条详情英/美 IPA chip 点按播 en-GB/en-US，不引入音频素材；Space = Enter 提交别名，S 不绑定 | `app/word/[id].tsx`、`expo-speech` |
 | 2 | `hasErrors` 基准 = `grade < 1`（非 `!isCorrect`）：蒙对 0.5、提示后 0.5 都触发 L3 | `src/lib/grading.ts` `collapseHasErrors` |
 | 3 | 无 cloze 的词：L1 clean 即 `skipped`；组级 0 cloze 整层跳过 | `src/lib/session.ts` `advanceFromL1` |
 | 4 | L3 重轮复用同 3 题，`attemptCount` 上限 3，超则 `hard` | `src/lib/session.ts` `advanceFromL3` |
@@ -14,6 +14,7 @@
 | 6 | `ResponseEvent` schema 不动；level/hint/flags/confusion/attempt 用 `response_events` 扩展列 | `src/lib/storage.ts`、`src/lib/events.ts` |
 | 7 | 键盘流 web only，移动端纯触控，功能对等 | `useHotkeys` + 触控按钮一一回退 |
 | 8 | Expo 非空目录：临时 scaffold 拷入，手动合并 .gitignore | 工程初始化方式 |
+| 9 | 根核验状态唯一事实源 = `data/root-status.ts` 账本（缺省 ai-draft，fail-safe）；三处写死 3 根（运行时 `UNVERIFIED_ROOT_IDS`、首页 `ROOT_ORDER`、CLI 缺镜像）已全部移除或改为派生 | `data/root-status.ts`、`src/lib/data.ts` `isRootVerified`/`UNVERIFIED_ROOT_IDS`、`app/index.tsx`、`scripts/validate-phase0.ts` |
 
 ## 第二轮迭代裁决（记忆机制重设计）
 
@@ -27,19 +28,30 @@
 | D6 | 旧在途会话不重建队列：`l1GradesByWord` 按 `state.levelQueue` 收分，旧单遍 10 槽照常跑完；新会话走 16 槽新队列 | `src/lib/session.ts` |
 | D7 | 拼写两遍 = 同一 spell qid 在队列占两槽；`occurrenceNo` 由已持久化 `levelQueue + queueIndex` 推导 → 断点恢复天然正确，SessionState 零改动 | `src/lib/session.ts` `occurrenceNo`/`isScaffoldPass` |
 | D8 | scaffold 脚手架（设计内）**不写 hintUsed、不 cap grade**；capForHint 只认显式 `?` | 判分链路不变（`grading.test.ts` 零改动） |
+| D9 | L2 语境题解析（英文原句+选项→中文翻译+理解）走 app 扩展 `cloze.notes.*`：schema 冻结不加字段；悬空 questionId 死数据 → error；对错都展示，带 ai-draft 声明；解析排在题干语境正下方 | `data/cloze.notes.gen-nat-cog.ts`、`src/lib/data.ts`、`app/quiz/[rootId].tsx` Feedback（`ClozeBlank` + `OptionGrid` 复用） |
+| D10 | 每词必有 L2 语境测验：补 cloze-7..15（15 词全覆盖，干扰项异词性）+ 对应解析；`coverage.*.cloze` 硬闸门防回落；`l2GradesByWord` 改按 `state.levelQueue` 收分（D6 同款），旧在途 2 槽 L2 不被新 5 槽错位 | `data/questions.*`、`data/cloze.notes.*`、`src/lib/data.ts`、`src/lib/session.ts`、`scripts/validate-phase0.ts` |
+| D11 | 首页每张根卡可直选起始层级（L1 盲测 / L2 语境 / L3 全词强化）：`startLevel` 只在 `createSession` 消费一次，经路由参数透传，**SessionState/SQLite 零字段**；在途恢复永远优先（D6）；起点后正常流转（L2 错→L3）；L2 空题组 / L3 无可强化词 → 防御性降级 L1 | `src/lib/session.ts` `StartLevel`/`parseStartLevel`/`resolveStartLevel`/`createSession` 三分支；`src/hooks/useSession.ts` `startLevelRef`（render 定格）；`app/index.tsx` 层级 chip；`app/quiz/[rootId].tsx`、`app/summary.tsx` 路由参数 |
+| D12 | L1 拼写三遍（中译英）：前两遍同词相邻（第一遍看着拆词拼、第二遍盲拼），第三遍等 5 词两遍拼完后**打乱顺序**再来一遍（无脚手架、`?` 仍可用）；仅 L1，判分链路零改动，尾段打乱用 session id 作种子（同 id 可复现）；L3 仍是两遍不变 | `src/lib/session.ts` `l1TailStart`/`seededShuffleTail`（FNV-1a + mulberry32 + Fisher-Yates，只打乱 slice(l1TailStart)）；`app/quiz/[rootId].tsx` QuestionBody kicker/scaffoldBox/hintText + Feedback passLine |
+| D13 | 词条详情音标行插英美双发音：schema `ipa.{us,uk}` 已存在（冻结不动），meta 行只留「词性 · CEFR」，其下两枚蓝色 chip「英 /ipa.uk/」「美 /ipa.us/」，点按经 `expo-speech` 系统 TTS 播 `en-GB`/`en-US`（无音频素材、无持久化、无事件、无快捷键）；挂载时 `getAvailableVoicesAsync` 按名称优先级钉最佳可用 voice、排除 macOS 机械音黑名单，避免系统默认挑中 Fred/Ralph 这类音色；us/uk 非空为每词硬闸门（`ipa.*`，运行时 + CLI 双镜像，D10 同款）；仅词条详情页，根卡/root 详情/答题页不加 | `app/word/[id].tsx`（Speech + phonRow chips）、`src/lib/data.ts`、`scripts/validate-phase0.ts`、`tests/data.test.ts` |
+| D14 | **根核验账本 + 批次流水线**：核验状态唯一事实源 = `data/root-status.ts` 账本，缺省 ai-draft（fail-safe：不在台账即未核验），gen/nat/cog 祖传豁免 `verified`（lane=`grandfathered-phase0`）、spect 试点 ai-draft；`UNVERIFIED_ROOT_IDS` 由账本 × 冻结 300 根派生（297 = 300 − 3），三处写死 3 根全部移除或改派生；批次流水线按**草稿（AI 语义）→ 机械证据抽取（Wiktionary 词源+IPA）→ 确定性模板出题 → 形状闸门 → 签署**顺序执行，`--sign` 才落 verified；spect 5 词（circumspect/introspection/retrospect/suspect/prospect，全 C1）走完全流程，新增 16 题（5 mcq + 5 spell + 5 cloze + 1 morpheme-match），首页根卡随账本动态扩展；闸门只加不放（`ipa.*`、题 id/词 id 冲突、cloze 同词性候选破坏唯一解均硬拦） | `data/root-status.ts`、`data/drafts/`、`data/words.batch2-spect.ts`、`data/questions.batch2-spect.ts`、`scripts/fetch-etymology.ts`、`scripts/etymology-types.ts`、`scripts/batch-lib.ts`、`scripts/assemble-batch.ts`、`src/lib/data.ts`、`scripts/validate-phase0.ts`、`app/index.tsx` |
 
-**方法边界（必须保留）**：联想记忆/能量模型、对比学习、自监督渐进遮蔽、模块化组合的依据来自《科学之路》（LeCun，2019 截面，split0081/0083/0091/0039-0041）。该书**不覆盖**遗忘曲线/间隔重复/记忆巩固——那是 Ebbinghaus/FSRS 一系（认知心理学），本项目 FSRS 仍后置。**L1→L2→L3、重试上限、两遍拼写均为本项目工程裁决，不得归因于 LeCun。**
+**方法边界（必须保留）**：联想记忆/能量模型、对比学习、自监督渐进遮蔽、模块化组合的依据来自《科学之路》（LeCun，2019 截面，split0081/0083/0091/0039-0041）。该书**不覆盖**遗忘曲线/间隔重复/记忆巩固——那是 Ebbinghaus/FSRS 一系（认知心理学），本项目 FSRS 仍后置。**L1→L2→L3、重试上限、直起层级（D11）、三遍拼写（D12）均为本项目工程裁决，不得归因于 LeCun。**D12 的「间隔」只是队列内与前两遍拉开距离，**不是时间间隔**。D13 的发音是系统 TTS 朗读，非记忆机制，与 LeCun/FSRS 均无关。**D14 的模板出题是确定性规则生成（同 seed 同输出、可单测），不是记忆机制；B 车道词根核验仍是人的语言学判断，脚本只负责抽取证据（词源/IPA/引文），不代替核验。**
 
 ## 已知缺口
 
-- **根未核验**：gen/nat/cog 主干尚未走 B 车道外包核验，等效 ai-draft，仅作教学骨架。
-- **cloze 覆盖**：6/15 词有填空题（每根 2 题）；其余 9 词 L1 clean 后直接 `skipped`，不进 L2。
+- **根未核验（D14 账本口径）**：297 / 300 根缺省 ai-draft（`UNVERIFIED_ROOT_IDS`，fail-safe：不在 `data/root-status.ts` 账本即未核验）。gen/nat/cog 以 `lane: 'grandfathered-phase0'` 祖传豁免 `verified`（Phase 0 时无账本、手选小样本建闸，补登台账非重核），仅作教学骨架；spect 试点 ai-draft。B 车道（外包核验）尚未执行——徽章/警告 ≠ 核验完成。
+- **语义字段无权威源**：gloss/CEFR/examples/collocations/mnemonic 为 Claude 按词源草拟，无逐词人核；frequencyRank/difficulty 为估算值（无词频表来源）。模板题（mcq/spell/cloze/morpheme-match）为确定性规则生成、经形状闸门与单测，但内容语义仍待核验。
+- **IPA/locale 抽取启发式**：批次流水线的 IPA 从 Wiktionary 模板机械抽取（UK/US 模板优先、a=RP/GA 次之、block 去重兜底），偶发口径偏差需人工抽查；非发音学权威。
+- **cloze 覆盖**：已补齐 20/20 词（D10 + D14 批次2，每词 1 道）+ `coverage.*.cloze` 硬闸门；组级 0 cloze 仍整层跳过（无题可用时的兜底）。
 - **morpheme-match**：每根仅 1 题；第二轮起 mm 移出 L3（D3），L1 也只考 1 次，错则按 D1 用首词拼写组强化。
-- **记忆扩展未核验**：`roots.memory.*` 与 `discrimination.*` 全 ai-draft，UI 带 amber 声明；死数据（confusion 不是任何 mcq 选项）已由 `validateDiscriminations` 硬校验阻断。
+- **记忆扩展未核验**：`roots.memory.*`（4 条）、`discrimination.*`（1 条）、`cloze.notes.*`（20 条语境解析）全 ai-draft，UI 带 amber 声明；死数据（confusion 不是任何 mcq 选项、解析 questionId 不是 cloze 题）已由校验器硬阻断。
 - **辨析覆盖窄**：当前仅 congenital×innate 1 对；后续按错题频次补条目。
 - **词性错选 0 分分支**：真实题库无「同词性但语义错」干扰项，0.25 分分支由单测夹具覆盖。
 - **样式**：React Native StyleSheet，未上 NativeWind（与原设计稿偏差，记录备查）。
 - **FSRS / Mastered / 导出 / 图谱**：Phase 3-5，本 MVP 不做（间隔重复仍后置）。
+- **startLevel 不持久化（D11）**：起始层级只经路由参数透传，不落 SessionState/SQLite。「再来一轮」的层级取自 URL 参数；手输 summary 链接无参回退 L1。恢复的在途会话若 URL 层级与原点不同，以 URL 为准显示，但会话本身按 D6 不变——不得用 `assessment.level` 反推起始层级（L1 流入 L3 会被误判）。
+- **打乱是队列内间隔，非时间间隔（D12）**：第三遍与前两遍在队列中拉开距离，但同一轮内完成，不构成 Ebbinghaus/FSRS 意义上的间隔重复。
+- **系统 TTS 音色与静音（D13）**：英/美发音由设备系统 TTS 产出，音色/口音保真度依设备而异（iOS/Android 系统英语包），非真人录音；页面挂载时按 `VOICE_NAME_PRIORITY`（Google/Microsoft/Alex/Samantha…）钉最佳可用 voice、并排除 macOS 玩具/机械音黑名单，但可用 voice 集合仍取决于设备——本机未装 Alex 时美音会落到 Samantha（女声），想要美音男声须在 macOS「系统设置 → 辅助功能 → 朗读内容 → 系统嗓音 → 管理嗓音」安装 Alex；iOS 静音键开启时可能无声；无离线音源保证。若后续需真人发音，走音频素材目录（届时须重开「不做音频素材」裁决）。
 - **web 部署**：dev server 已配 COOP/COEP；静态部署需自行加同名响应头，否则 wa-sqlite worker 不可用（本地 SQLite 回退）。
 - **iOS 模拟器**：本机未装完整 Xcode，仅验证 web；iPhone 用 Expo Go 实测。
 
@@ -50,11 +62,11 @@
 ```bash
 npm install
 npm run validate:data   # 数据闸门
-npm test                # 74 个单测
+npm test                # 119 个单测
 npx expo start --web
 ```
 
-打开 `http://localhost:8081`，点「开始训练」。快捷键：`1-4` 选择 · `Enter/空格` 提交 · `?` 提示 · `Esc` 退出。
+打开 `http://localhost:8081`：根卡清单由核验账本 × 冻结 300 根动态派生（当前 4 张，spect 靠后带 amber 徽章），随词条落库自动扩展；每张根卡先选「起始层级」（L1 盲测 / L2 语境 / L3 全词，缺省 L1），再点「开始训练」。快捷键：`1-4` 选择 · `Enter/空格` 提交 · `?` 提示 · `Esc` 退出。
 
 ### iPhone（触控）
 
@@ -62,17 +74,21 @@ npx expo start --web
 npx expo start
 ```
 
-手机装 Expo Go，扫二维码。移动端无键盘快捷键，所有操作均可点按完成（选择题点选 + 提交按钮，拼写用软键盘 + 提交）。
+手机装 Expo Go，扫二维码。移动端无键盘快捷键，所有操作均可点按完成（选择题点选 + 提交按钮，拼写用软键盘 + 提交）。词条详情页音标下方有「英」「美」两枚 chip，点按播对应口音发音。
 
 ### 查看埋点
 
-首页底部「调试 · 事件表 / 闸门报告」，或答完一轮后进 `app/debug.tsx`：最近 50 条事件含 grade / 延迟 / flags / 混淆词 / 提示 / 轮次。第二轮起 flags 追加两遍拼写轨迹：`scaffold`/`blind` + `pass1`/`pass2`（mode 列仍是答题模式唯一权威口径）。
+首页底部「调试 · 事件表 / 闸门报告」，或答完一轮后进 `app/debug.tsx`：最近 50 条事件含 grade / 延迟 / flags / 混淆词 / 提示 / 轮次。第三轮起 flags 追加三遍拼写轨迹：`scaffold`/`blind` + `pass1`/`pass2`/`pass3`（L3 仍是两遍；mode 列由 phase 自动判定，是直起会话 mode/level 的唯一权威口径）。
 
 ## 验收清单（PLAN §6）
 
-- [x] **Phase 1**：查词根（首页根卡）→ 看拆解（词条详情三色词素 chips + 串讲）→ 做一轮四选一 + 拼写（L1）+ 填空（L2）→ `response_events` 有记录。
-  - 范围收窄：当前仅 3 根 / 15 词（PLAN 原口径 50 根），以本批次已 verified 数据为准。
-- [x] **Phase 2**：错题自动触发 3 题强化组（mcq + spell×2，按错词靶向，mm 不进 L3）；拼写两遍（第一遍拆词 scaffold、第二遍盲拼）；全键盘可完成整轮练习（Web）。
+- [x] **Phase 1**：查词根（首页根卡）→ 看拆解（词条详情三色词素 chips + 串讲）→ 做一轮四选一 + 拼写（L1）+ 填空（L2，答后给中文句意与理解解析）→ `response_events` 有记录。
+  - 范围收窄：当前 4 根 / 20 词（PLAN 原口径 50 根；gen/nat/cog 祖传豁免 + spect 试点），以本批次已 verified 数据为准。
+- [x] **Phase 2**：错题自动触发 3 题强化组（mcq + spell×2，按错词靶向，mm 不进 L3）；L3 拼写两遍（第一遍拆词 scaffold、第二遍盲拼）；全键盘可完成整轮练习（Web）。
+- [x] **直起层级（D11）**：首页每卡三档 chip 可选 L1/L2/L3 起点；L2 直起 5 槽语境全对 summary 全 clean；L3 直起 5 词×3 题强化全过 summary 全强化通过；在途会话「继续」忽略所选层级、「重新开始」/「再来一轮」尊重它。
+- [x] **拼写第三遍（D12）**：L1 进度 21 槽，前两遍同词相邻，尾 5 槽为打乱盲拼（kicker「第三遍 · 打乱盲拼」、无脚手架、`?` 可用）；第三遍答错照样进 L3。
+- [x] **英美发音（D13）**：词条详情音标行为「英 /ipa.uk/」「美 /ipa.us/」双 chip；点「英」播 en-GB、点「美」播 en-US（Web 与 iPhone Expo Go 均有声，连点不叠音）；坏数据（ipa 为空）被 `ipa.*` 闸门拦死。
+- [x] **根核验账本 + 批次流水线（D14）**：首页 4 张根卡随账本动态派生，spect 卡带 amber 徽章；spect 训练流（L1 mcq 池来自 20 词、L2 cloze、拼写、morpheme-match）可跑，无辨析不渲染混淆框；`/root/spect` 记忆（3 义项）、`/word/circumspect` 词源/IPA/串讲可读；CLI 与运行时闸门同构：0 error / 26 warning（1 root.spect + 4 记忆 + 1 辨析 + 20 解析，全 ai-draft 类）；`UNVERIFIED_ROOT_IDS` = 297，三处写死 3 根已移除。
 - [ ] Phase 3：FSRS 调度状态保持（后置，本 MVP 用断点恢复 SQLite 代替调度持久化）。
 - [ ] Phase 4：15 分钟专注模式 / 导出（后置）。
 - [ ] Phase 5：图谱混淆词对（后置）。
@@ -82,18 +98,30 @@ npx expo start
 ```
 app/            6 屏（index / word/[id] / root/[id] / quiz/[rootId] / summary / debug）
 data/           冻结题库（words/questions/roots.sample）+ 第二轮 app 扩展
-                （roots.memory.* 含义束/钩子 · discrimination.* 近义辨析，schema.ts 不动）
-src/lib/        data 闸门 · grading 判分 · session 状态机（occurrenceNo 两遍拼写）·
+                （roots.memory.* 含义束/钩子 · discrimination.* 近义辨析 ·
+                 cloze.notes.* 语境题中文翻译/理解解析，schema.ts 不动）· words ipa.{us,uk} 完整性闸门
+                · root-status.ts 核验账本（D14 唯一事实源，缺省 ai-draft）·
+                drafts/ 批次草稿（batch2-spect，D14）· words.batch2-spect / questions.batch2-spect（D14 汇聚产物）
+src/lib/        data 闸门（含 ipa 双闸门：运行时 + CLI；ALL_WORDS/ALL_QUESTIONS 汇聚批次；UNVERIFIED_ROOT_IDS 账本派生）· grading 判分 · session 状态机（直起三分支 + occurrenceNo 三遍拼写 + 尾段种子打乱）·
                 storage SQLite · events 埋点（flags 编码 scaffold/blind/passN）· keyboard 快捷键
-src/hooks/      useSession（断点恢复 + 提交前后上下文捕获 + lastPassNo/lastScaffolded）
+src/hooks/      useSession（断点恢复 + startLevel render 定格 + 提交前后上下文捕获 + lastPassNo/lastScaffolded）
 src/components/ OptionGrid · SpellInput · ClozeBlank · HintPanel · LevelProgress · DecompositionChips · RootStatusBadge · WarningBanner
-tests/          nextLevel 6 分支 · grading · session 流转 · spellPass 两遍拼写 ·
-                extension 扩展数据 · data 闸门（74 tests）
+scripts/        validate-phase0 CLI 闸门（与运行时同构，D14 汇聚 + 账本镜像）· fetch-etymology（Wiktionary 词源+IPA 抽取，D14）·
+                etymology-types（纯类型模块，解耦 node 脚本与 app tsc 图，SSR 安全）· batch-lib（草稿→模板→形状闸门纯函数库，D14）·
+                assemble-batch（批次流水线 CLI：fetch→assemble→gate→--sign，D14）
+tests/          nextLevel 6 分支 · grading · session 流转（直起 L2/L3 + 三遍拼写）·
+                spellPass 三遍结构/L3 两遍 · extension 扩展数据 · data 闸门含 ipa 完整性 ·
+                batch-lib 批次流水线（16 例：确定性/干扰项/模板/组装/形状闸门）（119 tests）
 ```
 
 ## 已验证
 
-- `npm run typecheck` / `npm test`（74 例）/ `npm run validate:data` 全绿。
+- `npm run typecheck` / `npm test`（119 例）/ `npm run validate:data`（0 error / 26 条 ai-draft 预期警告：1 root.spect + 4 记忆扩展 + 1 辨析 + 20 语境解析）全绿；数据规模 300 根 / 20 词条 / 64 题（D14 汇聚批次2 spect 5 词 + 16 题）。
+- `UNVERIFIED_ROOT_IDS` 派生集 = 297（300 − 祖传 3），`isRootVerified` fail-safe（不在台账即未核验）由单测覆盖；三处写死 3 根已移除或改派生（运行时账本镜像、首页动态根清单、CLI 账本镜像）。
+- 批次流水线实测（D14）：`batch:fetch`（Wiktionary 词源+IPA 机械抽取）→ `batch:assemble`（草稿→assembleWordCard→模板出题→validateBatchShape 零错 →落库 words/questions.batch2-spect）→ 运行时 + CLI 闸门 0 error / 26 warning；`--sign` 路径在单测覆盖（signed→verified / 未签→ai-draft，词源/IPA 缺失抛错）。
+- 词条详情英/美发音（D13）：Web + iPhone Expo Go 双端点按 chip 有声（en-GB/en-US 可辨），坏 ipa 数据被 `ipa.*` 闸门拦截；批次2 spect 5 词 IPA 均过双闸门。
 - `npx expo export --platform web` 打包通过，`wa-sqlite.wasm` 已入包。
 - `npx expo start --web` 返回 200，带 COOP/COEP 头，entry bundle 编译通过。
-- 断点恢复专项：拼写 pass1 中途序列化/恢复后 occurrenceNo 与 scaffold 判定不变（`tests/spellPass.test.ts` round-trip）。
+- 断点恢复专项：拼写 pass1 中途序列化/恢复后 occurrenceNo 与 scaffold 判定不变（`tests/spellPass.test.ts` round-trip）；第三轮补直起 L2 JSON round-trip 与 L3 在途 drill round-trip（`tests/session.test.ts`）。
+- 第三轮新增：L1 队列 21 槽（16 头 + 5 尾）、直起 L2/L3 全流转与降级、尾段打乱同种子可复现/异种子不同序（`seed-a` vs `seed-b`）、L2 Feedback 原句+选项四段解析。
+- 第五轮（D14）新增：根核验账本 fail-safe 与派生集（297）、批次形状闸门边界（证据缺失/IPA 不齐/词题 id 冲突/rootId 不符/cloze 同词性候选破坏唯一解/MCQ 池枯竭均硬拦）、模板出题确定性（同 meta 同输出）、干扰项选择（同根优先/释义去重/异词性/整词边界不泄露）。

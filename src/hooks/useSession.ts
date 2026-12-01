@@ -9,6 +9,7 @@ import {
   occurrenceNo,
   submitAnswer,
   type SessionState,
+  type StartLevel,
 } from '@/lib/session';
 import { recordResponse } from '@/lib/events';
 import {
@@ -41,7 +42,16 @@ export interface UseSession {
   restart: () => Promise<void>;
 }
 
-export function useSession(rootId: string): UseSession {
+/**
+ * 会话 hook（D11）：startLevel 只在「新建会话」时消费一次，不进 SessionState。
+ * - render 期把 options.startLevel 定格进 ref；effect deps 仍 [rootId]，
+ *   所以参数变化不会重跑 effect、不清 lastResult、不误建会话。
+ * - 在途恢复优先（D6）：恢复分支完全忽略 startLevel。
+ */
+export function useSession(
+  rootId: string,
+  options?: { startLevel?: StartLevel },
+): UseSession {
   const [state, setState] = useState<SessionState | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<Error | null>(null);
@@ -54,7 +64,13 @@ export function useSession(rootId: string): UseSession {
   const stateRef = useRef<SessionState | null>(null);
   stateRef.current = state;
 
+  // render 期定格（见上）：effect 与 restart 通过 ref 取值，不闭包捕获 options
+  const startLevelRef = useRef<StartLevel | undefined>(options?.startLevel);
+  startLevelRef.current = options?.startLevel;
+
   useEffect(() => {
+    // 效果开始时快照：后续异步流程只认本次 rootId 变化对应的起点
+    const requestedLevel = startLevelRef.current;
     let cancelled = false;
     setLoading(true);
     setLastResult(null);
@@ -73,8 +89,9 @@ export function useSession(rootId: string): UseSession {
           setResumed(true);
         } else {
           // 开新轮：旧 active 标 finished（同根组）
+          // startLevel 只在这条新建分支消费；恢复分支（上方 existing）忽略它（D6）
           await finishActiveSessions(rootId);
-          const fresh = createSession(rootId);
+          const fresh = createSession(rootId, { startLevel: requestedLevel });
           await saveSession(fresh);
           if (!cancelled) setState(fresh);
         }
@@ -146,7 +163,8 @@ export function useSession(rootId: string): UseSession {
 
   const restart = useCallback(async () => {
     await finishActiveSessions(rootId);
-    const fresh = createSession(rootId);
+    // 重新开始 = 用户显式动作，尊重当前选中的起始层级（D11）
+    const fresh = createSession(rootId, { startLevel: startLevelRef.current });
     await saveSession(fresh);
     stateRef.current = fresh;
     setState(fresh);

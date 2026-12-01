@@ -5,12 +5,16 @@ import {
   buildGroup,
   createSession,
   getCurrentQuestion,
+  isScaffoldPass,
   normalizeSessionState,
+  occurrenceNo,
+  parseStartLevel,
   submitAnswer,
   type SessionState,
 } from '../src/lib/session';
 
 const bundle = getDataBundle();
+const NOW = '2026-01-01T00:00:00.000Z';
 
 /** 生成判分输入：全对 / 全错 */
 function inputFor(q: Question, correct: boolean, bundle: DataBundle): string | number {
@@ -25,6 +29,27 @@ function inputFor(q: Question, correct: boolean, bundle: DataBundle): string | n
   }
   // cloze
   return correct ? q.correctWordId : (q.options.find((id) => id !== q.correctWordId) ?? q.correctWordId);
+}
+
+/** 按当前题作答一次（新用例的便捷入口） */
+function answer(
+  state: SessionState,
+  correct: boolean,
+  opts: { responseTimeMs?: number; hintUsed?: boolean } = {},
+): SessionState {
+  const q = getCurrentQuestion(state, bundle);
+  if (!q) throw new Error('当前无题可答');
+  const { state: next } = submitAnswer(
+    state,
+    q,
+    inputFor(q, correct, bundle),
+    {
+      responseTimeMs: opts.responseTimeMs ?? 1200,
+      hintUsed: opts.hintUsed ?? false,
+    },
+    bundle,
+  );
+  return next;
 }
 
 function advanceAll(
@@ -50,21 +75,39 @@ function advanceAll(
   return cur;
 }
 
+/** qid 在队列中的全部槽位下标 */
+function occurrencesOf(queue: string[], qid: string): number[] {
+  const idx: number[] = [];
+  queue.forEach((id, i) => {
+    if (id === qid) idx.push(i);
+  });
+  return idx;
+}
+
 describe('buildGroup 组词结构', () => {
-  it('gen 组：5 词 / 5 mcq / 5 spell / 2 cloze / 1 mm；L1 = 16 槽', () => {
+  it('gen 组：5 词 / 5 mcq / 5 spell / 5 cloze / 1 mm；L1 = 21 槽', () => {
     const g = buildGroup('gen', {}, bundle);
     expect(g.wordIds).toHaveLength(5);
     expect(g.mcqIds).toHaveLength(5);
     expect(g.spellIds).toHaveLength(5);
-    expect(g.clozeIds).toHaveLength(2);
+    // D10：每词必有 cloze → 每个词都有 L2 语境测验
+    expect(g.clozeIds).toHaveLength(5);
+    expect([...g.clozeWordIds].sort()).toEqual([...g.wordIds].sort());
     expect(g.mmId).toBeTruthy();
-    // 5 mcq + 1 mm（仅 1 次）+ 10 spell（每词两遍）
-    expect(g.l1Queue).toHaveLength(16);
+    // 5 mcq + 1 mm（仅 1 次）+ 15 spell（每词三遍：前两遍相邻 + 尾段第三遍）
+    expect(g.l1Queue).toHaveLength(21);
+    expect(g.l1TailStart).toBe(16);
     expect(g.l1Queue.filter((id) => id === g.mmId)).toHaveLength(1);
     for (const spellId of g.spellIds) {
-      expect(g.l1Queue.filter((id) => id === spellId)).toHaveLength(2);
+      const idx = occurrencesOf(g.l1Queue, spellId);
+      expect(idx).toHaveLength(3);
+      // D7：同词前两遍相邻；第三遍落在尾段
+      expect(idx[1]).toBe(idx[0] + 1);
+      expect(idx[2]).toBeGreaterThanOrEqual(g.l1TailStart);
     }
-    expect(g.l2Queue).toHaveLength(2);
+    // 尾 5 槽 = 全词 spell 各一次（buildGroup 纯确定，按 wordIds 顺序）
+    expect([...g.l1Queue.slice(g.l1TailStart)].sort()).toEqual([...g.spellIds].sort());
+    expect(g.l2Queue).toHaveLength(5);
   });
 
   it('L3 = [mcq, spell, spell]，长度 3，mm 永不进 L3', () => {
@@ -80,45 +123,272 @@ describe('buildGroup 组词结构', () => {
     }
   });
 
-  it('includeL1b=false 时 L1 = [mcq, mm]，无拼写', () => {
+  it('includeL1b=false 时 L1 = [mcq, mm]，无尾、不打乱', () => {
     const g = buildGroup('gen', { includeL1b: false }, bundle);
     expect(g.l1Queue).toEqual([...g.mcqIds, g.mmId]);
     expect(g.l1Queue.some((id) => g.spellIds.includes(id))).toBe(false);
+    // 无尾：l1TailStart 指向队尾，slice 为空 → createSession 不打乱
+    expect(g.l1TailStart).toBe(g.l1Queue.length);
+    expect(g.l1Queue.slice(g.l1TailStart)).toEqual([]);
   });
 
   it('createSession 初始态', () => {
-    const s = createSession('gen', { now: '2026-01-01T00:00:00.000Z', id: 'fixed' }, bundle);
+    const s = createSession('gen', { now: NOW, id: 'fixed' }, bundle);
     expect(s.id).toBe('fixed');
     expect(s.phase).toBe('l1');
     expect(s.assessment.level).toBe(1);
     expect(s.queueIndex).toBe(0);
-    expect(s.levelQueue).toHaveLength(16);
+    expect(s.levelQueue).toHaveLength(21);
     expect(Object.values(s.wordStatuses).every((v) => v === 'pending')).toBe(true);
   });
 });
 
-describe('全对流转', () => {
-  it('L1(16) → L2(2) → summary，无 cloze 词标 skipped', () => {
-    let s = createSession('gen', { now: '2026-01-01T00:00:00.000Z' }, bundle);
-    expect(s.levelQueue).toHaveLength(16);
+describe('parseStartLevel 路由参数解析', () => {
+  it("'1'/'2'/'3' / ['2'] → 对应层级", () => {
+    expect(parseStartLevel('1')).toBe(1);
+    expect(parseStartLevel('2')).toBe(2);
+    expect(parseStartLevel('3')).toBe(3);
+    expect(parseStartLevel(['2'])).toBe(2);
+  });
 
-    // 答完 L1
+  it('非法 / 缺失 / 非字符串 → undefined（createSession 默认 1）', () => {
+    expect(parseStartLevel('0')).toBeUndefined();
+    expect(parseStartLevel('x')).toBeUndefined();
+    expect(parseStartLevel('')).toBeUndefined();
+    expect(parseStartLevel(undefined)).toBeUndefined();
+    expect(parseStartLevel(null)).toBeUndefined();
+    expect(parseStartLevel([])).toBeUndefined();
+    expect(parseStartLevel(2)).toBeUndefined();
+  });
+});
+
+describe('全对流转', () => {
+  it('L1(21) → L2(5) → summary，15 词全覆盖后无 skipped', () => {
+    let s = createSession('gen', { now: NOW }, bundle);
+    expect(s.levelQueue).toHaveLength(21);
+
+    // 手动走完 L1，确认进 L2 时队列是 5 槽
+    while (s.phase === 'l1') {
+      const q = getCurrentQuestion(s, bundle)!;
+      const { state: next } = submitAnswer(
+        s,
+        q,
+        inputFor(q, true, bundle),
+        { responseTimeMs: 1200, hintUsed: false },
+        bundle,
+      );
+      s = next;
+    }
+    expect(s.phase).toBe('l2');
+    expect(s.levelQueue).toHaveLength(5);
+
+    // L2 全对 → summary，5 词全 clean
     s = advanceAll(s, true, bundle);
-    // advanceAll 会一路冲到 summary；先单独验 L2 阶段
     expect(s.phase).toBe('summary');
     expect(s.finishedAt).toBeTruthy();
-    // 无 cloze 的三个词 skipped
-    expect(s.wordStatuses['homogeneous']).toBe('skipped');
-    expect(s.wordStatuses['heterogeneous']).toBe('skipped');
-    // 有 cloze 且全对 → clean
-    expect(s.wordStatuses['progeny']).toBe('clean');
-    expect(s.wordStatuses['degenerate']).toBe('clean');
+    for (const w of buildGroup('gen', {}, bundle).wordIds) {
+      expect(s.wordStatuses[w]).toBe('clean');
+    }
+  });
+});
+
+describe('直起 L2（D11）', () => {
+  it('初始态：phase l2 · 5 槽 cloze · cloze 词 pending', () => {
+    const g = buildGroup('gen', {}, bundle);
+    const s = createSession('gen', { startLevel: 2, now: NOW, id: 's2' }, bundle);
+    expect(s.phase).toBe('l2');
+    expect(s.assessment.level).toBe(2);
+    expect(s.levelQueue).toEqual(g.l2Queue);
+    expect(s.levelQueue).toHaveLength(5);
+    expect(s.queueIndex).toBe(0);
+    expect(s.currentGrades).toEqual([]);
+    for (const w of g.wordIds) expect(s.wordStatuses[w]).toBe('pending');
+  });
+
+  it('全对 → summary，全 clean', () => {
+    const g = buildGroup('gen', {}, bundle);
+    let s = createSession('gen', { startLevel: 2, now: NOW, id: 's2all' }, bundle);
+    s = advanceAll(s, true, bundle);
+    expect(s.phase).toBe('summary');
+    for (const w of g.wordIds) expect(s.wordStatuses[w]).toBe('clean');
+  });
+
+  it('错 1 个 cloze → L3 靶向该词，其余 clean', () => {
+    const g = buildGroup('gen', {}, bundle);
+    let s = createSession('gen', { startLevel: 2, now: NOW, id: 's2miss' }, bundle);
+    const missWord = g.clozeWordIds[0]; // 首槽 cloze 的正确词（每词 1 道 cloze）
+
+    let answered = 0;
+    while (s.phase === 'l2') {
+      const q = getCurrentQuestion(s, bundle)!;
+      const { state: next } = submitAnswer(
+        s,
+        q,
+        inputFor(q, answered !== 0, bundle), // 首题错，其余对
+        { responseTimeMs: 1200, hintUsed: false },
+        bundle,
+      );
+      s = next;
+      answered += 1;
+    }
+
+    expect(s.phase).toBe('l3');
+    expect(s.l3Queue).toEqual([missWord]);
+    expect(s.currentDrillWordId).toBe(missWord);
+    expect(s.wrongWords).toEqual([missWord]);
+    expect(s.wordStatuses[missWord]).toBe('pending');
+    for (const w of g.wordIds.filter((w) => w !== missWord)) {
+      expect(s.wordStatuses[w]).toBe('clean');
+    }
+
+    // 该词 drill 全过 → summary，drilled
+    s = advanceAll(s, true, bundle);
+    expect(s.phase).toBe('summary');
+    expect(s.wordStatuses[missWord]).toBe('drilled');
+  });
+
+  it('组级 0 cloze → 降级 L1（防御，不产空队列会话）', () => {
+    const noCloze: DataBundle = { ...bundle, clozeByWord: new Map() };
+    expect(buildGroup('gen', {}, noCloze).l2Queue).toHaveLength(0);
+    const s = createSession('gen', { startLevel: 2, now: NOW, id: 's2zero' }, noCloze);
+    expect(s.phase).toBe('l1');
+    expect(s.assessment.level).toBe(1);
+    expect(s.levelQueue).toHaveLength(21);
+  });
+});
+
+describe('直起 L3（D11）', () => {
+  it('初始态：wrongWords=全词 · 首词已开 drill · 3 槽队列', () => {
+    const g = buildGroup('gen', {}, bundle);
+    const s = createSession('gen', { startLevel: 3, now: NOW, id: 's3' }, bundle);
+    expect(s.phase).toBe('l3');
+    expect(s.assessment.level).toBe(3);
+    // 自评全弱：可组 [mcq,spell,spell] 的词全部入队
+    expect(s.l3Queue).toEqual(g.wordIds);
+    expect(s.wrongWords).toEqual(g.wordIds);
+    expect(s.currentDrillWordId).toBe(g.wordIds[0]);
+    expect(s.levelQueue).toEqual(g.l3QuestionIds(g.wordIds[0]));
+    expect(s.levelQueue).toHaveLength(3);
+    expect(s.queueIndex).toBe(0);
+    expect(s.currentGrades).toEqual([]);
+    expect(s.drills[g.wordIds[0]]).toEqual({
+      questionIds: g.l3QuestionIds(g.wordIds[0]),
+      attemptCount: 0,
+      passed: false,
+    });
+    for (const w of g.wordIds) expect(s.wordStatuses[w]).toBe('pending');
+  });
+
+  it('全词通过 → 全 drilled', () => {
+    const g = buildGroup('gen', {}, bundle);
+    let s = createSession('gen', { startLevel: 3, now: NOW, id: 's3all' }, bundle);
+    s = advanceAll(s, true, bundle);
+    expect(s.phase).toBe('summary');
+    for (const w of g.wordIds) {
+      expect(s.wordStatuses[w]).toBe('drilled');
+      expect(s.drills[w]).toMatchObject({ attemptCount: 1, passed: true });
+    }
+  });
+
+  it('首词连错 3 轮 → hard，后续词照常 drilled', () => {
+    const g = buildGroup('gen', {}, bundle);
+    let s = createSession('gen', { startLevel: 3, now: NOW, id: 's3hard' }, bundle);
+    const first = g.wordIds[0];
+
+    // 首词 drill 连错 3 轮（每轮 3 题 = 9 次作答）
+    let guard = 0;
+    while (s.phase === 'l3' && s.currentDrillWordId === first && guard < 20) {
+      s = answer(s, false);
+      guard += 1;
+    }
+    expect(s.phase).toBe('l3');
+    expect(s.wordStatuses[first]).toBe('hard');
+    expect(s.drills[first].attemptCount).toBe(3);
+    expect(s.currentDrillWordId).toBe(g.wordIds[1]); // 已转入下一词
+
+    // 后续词全过 → summary
+    s = advanceAll(s, true, bundle);
+    expect(s.phase).toBe('summary');
+    expect(s.wordStatuses[first]).toBe('hard');
+    for (const w of g.wordIds.slice(1)) expect(s.wordStatuses[w]).toBe('drilled');
+  });
+
+  it('请求 L3 但组内无可组题词 → 降级 L1（防御）', () => {
+    const noDrill: DataBundle = {
+      ...bundle,
+      questions: bundle.questions.filter((q) => q.type === 'morpheme-match'),
+    };
+    const g = buildGroup('gen', {}, noDrill);
+    expect(g.wordIds.every((w) => g.l3QuestionIds(w).length === 0)).toBe(true);
+    const s = createSession('gen', { startLevel: 3, now: NOW, id: 's3zero' }, noDrill);
+    expect(s.phase).toBe('l1');
+    expect(s.assessment.level).toBe(1);
+  });
+});
+
+describe('拼写第三遍与尾段打乱（D12）', () => {
+  it('尾段 occurrenceNo=3 且非 scaffold', () => {
+    const g = buildGroup('gen', {}, bundle);
+    let s = createSession('gen', { now: NOW, id: 'tail' }, bundle);
+    expect(s.levelQueue.slice(g.l1TailStart)).toHaveLength(5);
+
+    // 走到尾段第一槽（前 16 槽全对）
+    let guard = 0;
+    while (s.phase === 'l1' && s.queueIndex < g.l1TailStart && guard < 40) {
+      s = answer(s, true);
+      guard += 1;
+    }
+    expect(s.phase).toBe('l1');
+    expect(s.queueIndex).toBe(g.l1TailStart);
+    const q = getCurrentQuestion(s, bundle);
+    if (!q || q.type !== 'spell') throw new Error('尾段应为 spell 题');
+    expect(occurrenceNo(s, q.id)).toBe(3);
+    expect(isScaffoldPass(s, q)).toBe(false);
+  });
+
+  it('第三遍答错 → 该词进 L3', () => {
+    const g = buildGroup('gen', {}, bundle);
+    let s = createSession('gen', { now: NOW, id: 'tail3' }, bundle);
+    let guard = 0;
+    while (s.phase === 'l1' && s.queueIndex < g.l1TailStart && guard < 40) {
+      s = answer(s, true);
+      guard += 1;
+    }
+    const q = getCurrentQuestion(s, bundle);
+    if (!q || q.type !== 'spell') throw new Error('尾段应为 spell 题');
+    const missWord = q.wordIds[0];
+
+    s = answer(s, false); // 第三遍答错
+    while (s.phase === 'l1' && guard < 60) {
+      s = answer(s, true);
+      guard += 1;
+    }
+    expect(s.phase).toBe('l3');
+    expect(s.l3Queue).toEqual([missWord]);
+  });
+
+  it('同 id 尾段打乱可复现、不同 id 可不同（种子有效性）', () => {
+    const g = buildGroup('gen', {}, bundle);
+    const a1 = createSession('gen', { now: NOW, id: 'seed-a' }, bundle);
+    const a2 = createSession('gen', { now: NOW, id: 'seed-a' }, bundle);
+    expect(a1.levelQueue).toEqual(a2.levelQueue); // 同 id → 同顺序
+
+    const b = createSession('gen', { now: NOW, id: 'seed-b' }, bundle);
+    const tailA = a1.levelQueue.slice(g.l1TailStart);
+    const tailB = b.levelQueue.slice(g.l1TailStart);
+    expect(tailB).not.toEqual(tailA); // 不同 id → 不同顺序
+
+    // 头部（前两遍相邻对）不受打乱影响；尾段仍是 spellIds 的排列
+    expect(a1.levelQueue.slice(0, g.l1TailStart)).toEqual(
+      g.l1Queue.slice(0, g.l1TailStart),
+    );
+    expect([...tailA].sort()).toEqual([...g.spellIds].sort());
   });
 });
 
 describe('L1 错误 → L3 强化', () => {
   it('错 1 个词后进 L3，全部通过 → drilled', () => {
-    let s = createSession('gen', { now: '2026-01-01T00:00:00.000Z' }, bundle);
+    let s = createSession('gen', { now: NOW }, bundle);
 
     // 手动走完 L1：第一题答错
     let answered = 0;
@@ -151,7 +421,7 @@ describe('L1 错误 → L3 强化', () => {
 
 describe('L3 连错 3 轮 → hard', () => {
   it('attemptCount 到 3 后标 hard 并结束', () => {
-    let s = createSession('gen', { now: '2026-01-01T00:00:00.000Z' }, bundle);
+    let s = createSession('gen', { now: NOW }, bundle);
 
     // L1 全对但用 <800ms 制造蒙对，触发 L3（hasErrors=grade<1）
     let answered = 0;
@@ -182,7 +452,7 @@ describe('L3 连错 3 轮 → hard', () => {
 describe('D1：mm-only-error 也进 L3', () => {
   it('仅 mm 答错 → 组内首词 fallback 进 L3，状态显式 pending', () => {
     const group = buildGroup('gen', {}, bundle);
-    let s = createSession('gen', { now: '2026-01-01T00:00:00.000Z' }, bundle);
+    let s = createSession('gen', { now: NOW }, bundle);
 
     while (s.phase === 'l1') {
       const q = getCurrentQuestion(s, bundle)!;
@@ -210,11 +480,11 @@ describe('D1：mm-only-error 也进 L3', () => {
   });
 });
 
-describe('D6：旧单遍在途会话按旧队列收分', () => {
-  it('levelQueue 为旧 10 槽时，错词判定不被新 16 槽错位', () => {
+describe('D6：旧在途会话按旧队列收分', () => {
+  it('levelQueue 为旧 10 槽时，错词判定不被新 21 槽错位', () => {
     const group = buildGroup('gen', {}, bundle);
     const oldQueue = [...group.mcqIds, ...group.spellIds]; // 旧 L1：mcq + 单遍 spell，无 mm
-    let s = createSession('gen', { now: '2026-01-01T00:00:00.000Z', id: 'old' }, bundle);
+    let s = createSession('gen', { now: NOW, id: 'old' }, bundle);
     s = { ...s, levelQueue: oldQueue };
     expect(s.levelQueue).toHaveLength(10);
 
@@ -236,12 +506,49 @@ describe('D6：旧单遍在途会话按旧队列收分', () => {
     expect(s.l3Queue).toEqual([missWord]);
     expect(s.wordStatuses[missWord]).toBe('pending');
   });
+
+  it('旧在途 L2（2 槽队列）收分不被新 5 槽错位，不误进 L3', () => {
+    const group = buildGroup('gen', {}, bundle);
+    let s = createSession('gen', { now: NOW, id: 'oldL2' }, bundle);
+
+    // 模拟 cloze 只有 2 词时的旧在途会话：走完 L1 进 L2 后，队列覆写成旧 2 槽
+    while (s.phase === 'l1') {
+      const q = getCurrentQuestion(s, bundle)!;
+      const { state: next } = submitAnswer(
+        s, q, inputFor(q, true, bundle),
+        { responseTimeMs: 1200, hintUsed: false }, bundle,
+      );
+      s = next;
+    }
+    expect(s.phase).toBe('l2');
+    const oldL2Queue = group.clozeIds.slice(0, 2);
+    s = { ...s, levelQueue: oldL2Queue, queueIndex: 0, currentGrades: [] };
+
+    // 旧队列 2 槽全对答完
+    for (const _ of oldL2Queue) {
+      const q = getCurrentQuestion(s, bundle)!;
+      const { state: next } = submitAnswer(
+        s, q, inputFor(q, true, bundle),
+        { responseTimeMs: 1200, hintUsed: false }, bundle,
+      );
+      s = next;
+    }
+    expect(s.phase).toBe('summary');
+    // 旧队列 2 词 clean；新增 cloze 的 3 词保持 pending，不被误判为 L3 错词
+    const oldWords = oldL2Queue.map(
+      (qid) => (bundle.questionById.get(qid) as { correctWordId: string }).correctWordId,
+    );
+    for (const w of oldWords) expect(s.wordStatuses[w]).toBe('clean');
+    const newWords = group.wordIds.filter((w) => !oldWords.includes(w));
+    for (const w of newWords) expect(s.wordStatuses[w]).toBe('pending');
+    expect(s.phase).toBe('summary'); // 未误进 L3
+  });
 });
 
 describe('组级 0 cloze 跳过整层', () => {
   it('cloze 索引为空时 L1 全对直接结束，全 skipped', () => {
     const noCloze: DataBundle = { ...bundle, clozeByWord: new Map() };
-    let s = createSession('gen', { now: '2026-01-01T00:00:00.000Z' }, noCloze);
+    let s = createSession('gen', { now: NOW }, noCloze);
     expect(buildGroup('gen', {}, noCloze).l2Queue).toHaveLength(0);
 
     s = advanceAll(s, true, noCloze);
@@ -252,13 +559,45 @@ describe('组级 0 cloze 跳过整层', () => {
 
 describe('JSON 恢复', () => {
   it('round-trip 保留关键字段', () => {
-    const s = createSession('gen', { now: '2026-01-01T00:00:00.000Z', id: 'r1' }, bundle);
+    const s = createSession('gen', { now: NOW, id: 'r1' }, bundle);
     const back = normalizeSessionState(JSON.parse(JSON.stringify(s)));
     expect(back).not.toBeNull();
     expect(back!.id).toBe('r1');
     expect(back!.rootId).toBe('gen');
     expect(back!.phase).toBe('l1');
     expect(back!.levelQueue).toEqual(s.levelQueue);
+  });
+
+  it('直起 L2 round-trip 保留 phase/level/队列', () => {
+    const s = createSession('gen', { startLevel: 2, now: NOW, id: 'rt2' }, bundle);
+    const back = normalizeSessionState(JSON.parse(JSON.stringify(s)));
+    expect(back).not.toBeNull();
+    expect(back!.phase).toBe('l2');
+    expect(back!.assessment.level).toBe(2);
+    expect(back!.levelQueue).toEqual(s.levelQueue);
+    expect(back!.queueIndex).toBe(0);
+  });
+
+  it('直起 L3 在途 drill round-trip 保留同 drill 与 queueIndex', () => {
+    const g = buildGroup('gen', {}, bundle);
+    let s = createSession('gen', { startLevel: 3, now: NOW, id: 'rt3' }, bundle);
+    const drillWord = s.currentDrillWordId!;
+
+    s = answer(s, true); // 答完 drill 首题 mcq，停在 spell pass1
+    expect(s.phase).toBe('l3');
+    expect(s.queueIndex).toBe(1);
+
+    const back = normalizeSessionState(JSON.parse(JSON.stringify(s)));
+    expect(back).not.toBeNull();
+    expect(back!.phase).toBe('l3');
+    expect(back!.currentDrillWordId).toBe(drillWord);
+    expect(back!.l3Queue).toEqual(s.l3Queue);
+    expect(back!.levelQueue).toEqual(g.l3QuestionIds(drillWord));
+    expect(back!.queueIndex).toBe(1);
+    expect(back!.drills[drillWord].attemptCount).toBe(0);
+    expect(getCurrentQuestion(back!, bundle)?.id).toBe(
+      g.spellIds[g.wordIds.indexOf(drillWord)],
+    );
   });
 
   it('非法输入返回 null', () => {

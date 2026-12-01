@@ -4,7 +4,12 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { RootStatusBadge } from '@/components/RootStatusBadge';
 import { UNVERIFIED_ROOT_IDS, getDataBundle } from '@/lib/data';
 import { finishActiveSessions, getLastSession, initStorage } from '@/lib/storage';
-import { createSession, type SessionState, type WordStatus } from '@/lib/session';
+import {
+  parseStartLevel,
+  type SessionState,
+  type StartLevel,
+  type WordStatus,
+} from '@/lib/session';
 
 const STATUS_LABEL: Record<WordStatus, { text: string; fg: string; bg: string }> = {
   clean: { text: '已掌握', fg: '#15803D', bg: '#DCFCE7' },
@@ -15,7 +20,9 @@ const STATUS_LABEL: Record<WordStatus, { text: string; fg: string; bg: string }>
 };
 
 export default function SummaryScreen() {
-  const { rootId } = useLocalSearchParams<{ rootId: string }>();
+  const { rootId, level } = useLocalSearchParams<{ rootId: string; level?: string }>();
+  // D11：startLevel 不持久化，总结页的层级来自路由参数（手输无参回退 L1）
+  const startLevel: StartLevel = parseStartLevel(level) ?? 1;
   const router = useRouter();
   const bundle = getDataBundle();
   const [state, setState] = useState<SessionState | null>(null);
@@ -40,9 +47,12 @@ export default function SummaryScreen() {
   const restart = useCallback(async () => {
     if (!state) return;
     await finishActiveSessions(state.rootId);
-    const fresh = createSession(state.rootId);
-    router.replace(`/quiz/${fresh.rootId}`);
-  }, [state, router]);
+    // 不再 createSession：层级只经路由参数透传给 quiz（startLevel 零持久化，D11）
+    router.replace({
+      pathname: '/quiz/[rootId]',
+      params: { rootId: state.rootId, level: String(startLevel) },
+    });
+  }, [state, router, startLevel]);
 
   if (loading) {
     return (
@@ -117,7 +127,10 @@ export default function SummaryScreen() {
 
       {state.wrongWords.length > 0 ? (
         <View style={styles.card}>
-          <Text style={styles.cardTitle}>本轮踩坑词</Text>
+          {/* L3 直起 wrongWords=全词（自评全弱），语义是「本轮强化词」而非「踩坑」 */}
+          <Text style={styles.cardTitle}>
+            {startLevel === 3 ? '本轮强化词' : '本轮踩坑词'}
+          </Text>
           <Text style={styles.wrongList}>{state.wrongWords.join('、')}</Text>
         </View>
       ) : null}
@@ -143,7 +156,7 @@ export default function SummaryScreen() {
 
       <Text style={styles.bookBoundary}>
         方法边界：联想记忆、对比辨析、渐进遮蔽、模块化组合的依据来自《科学之路》（LeCun，2019
-        截面）；L1→L2→L3、重试上限与两遍拼写是本项目工程裁决，不归因于该书。间隔重复/遗忘曲线（FSRS
+        截面）；L1→L2→L3、重试上限与三遍拼写是本项目工程裁决，不归因于该书。间隔重复/遗忘曲线（FSRS
         一系）尚未实现，后续再补。
       </Text>
     </ScrollView>

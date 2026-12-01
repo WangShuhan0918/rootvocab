@@ -12,7 +12,12 @@ import { useSession } from '@/hooks/useSession';
 import { getDataBundle, type DataBundle } from '@/lib/data';
 import type { GradeResult } from '@/lib/grading';
 import { useHotkeys } from '@/lib/keyboard';
-import { getCurrentQuestion, isScaffoldPass, type SessionState } from '@/lib/session';
+import {
+  getCurrentQuestion,
+  occurrenceNo,
+  parseStartLevel,
+  type SessionState,
+} from '@/lib/session';
 
 const POS_LABEL: Record<string, string> = {
   n: '名词',
@@ -22,7 +27,9 @@ const POS_LABEL: Record<string, string> = {
 };
 
 export default function QuizScreen() {
-  const { rootId } = useLocalSearchParams<{ rootId: string }>();
+  // D11：起始层级走路由参数，不落 SessionState；恢复分支会忽略它（D6）
+  const { rootId, level } = useLocalSearchParams<{ rootId: string; level?: string }>();
+  const startLevel = parseStartLevel(level);
   const router = useRouter();
   const bundle = useMemo<DataBundle>(() => getDataBundle(), []);
   const {
@@ -36,10 +43,12 @@ export default function QuizScreen() {
     resumed,
     submit,
     dismissResult,
-  } = useSession(rootId);
+  } = useSession(rootId, { startLevel });
 
   const question = state ? getCurrentQuestion(state, bundle) : null;
-  const questionKey = question?.id ?? 'none';
+  // 多遍拼写共用同一个 qid，必须把出现次序并进 key，否则后一遍不会清空前一遍的输入
+  const questionKey =
+    state && question ? `${question.id}#${occurrenceNo(state, question.id)}` : 'none';
 
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [inputText, setInputText] = useState('');
@@ -55,12 +64,15 @@ export default function QuizScreen() {
     shownAtRef.current = Date.now();
   }, [questionKey]);
 
-  // 反馈条关掉后进入总结页
+  // 反馈条关掉后进入总结页（level 透传：总结页「再来一轮」与标题依赖它，D11）
   useEffect(() => {
     if (state?.phase === 'summary' && !lastResult) {
-      router.replace({ pathname: '/summary', params: { rootId } });
+      router.replace({
+        pathname: '/summary',
+        params: { rootId, level: String(startLevel ?? 1) },
+      });
     }
-  }, [state?.phase, lastResult, router, rootId]);
+  }, [state?.phase, lastResult, router, rootId, startLevel]);
 
   const attemptSubmit = useCallback(async () => {
     if (busy || lastResult || !state || !question) return;
@@ -239,15 +251,18 @@ function QuestionBody({
 }) {
   const spellCard =
     question.type === 'spell' ? bundle.wordById.get(question.wordIds[0]) : undefined;
-  const scaffoldPass = question.type === 'spell' && isScaffoldPass(state, question);
+  // D12 拼写三遍：第 1 遍 scaffold，第 2 遍盲拼，第 3 遍（尾段，L1 only）打乱盲拼。
+  // 由已持久化 levelQueue + queueIndex 推导 → 断点恢复天然正确，SessionState 零改动。
+  const spellPassNo = question.type === 'spell' ? occurrenceNo(state, question.id) : 0;
+  const scaffoldPass = spellPassNo === 1;
 
   let hintText = '稍后再看';
-  // L3 目标提示行只对非拼写题给（拼写题的提示按两遍语义单独处理）
+  // L3 目标提示行只对非拼写题给（拼写题的提示按遍数语义单独处理）
   if (state.phase === 'l3' && state.currentDrillWordId && question.type !== 'spell') {
     const w = bundle.wordById.get(state.currentDrillWordId);
     if (w) hintText = `目标词 ${w.surface} · 词根 ${w.rootIds.join('/')} = ${bundle.rootById.get(w.rootIds[0])?.coreImage ?? '—'}`;
   } else if (question.type === 'spell') {
-    // 第一遍已给拆词脚手架，提示换成助记钩子；第二遍才用拆词当提示（按 ? 才 cap）
+    // pass1 已给拆词脚手架，提示换助记钩子；pass2/3 用拆词当提示（按 ? 才 cap，第三遍按钮仍可用）
     hintText = scaffoldPass
       ? (spellCard?.mnemonic ?? question.rootHint)
       : `拆词：${question.rootHint}${spellCard?.morphemeGloss ? `；${spellCard.morphemeGloss}` : ''}`;
@@ -304,7 +319,11 @@ function QuestionBody({
       {question.type === 'spell' ? (
         <>
           <Text style={styles.kicker}>
-            {scaffoldPass ? '第一遍 · 看着拆词拼' : '第二遍 · 盲拼'}
+            {scaffoldPass
+              ? '第一遍 · 看着拆词拼'
+              : spellPassNo >= 3
+                ? '第三遍 · 打乱盲拼'
+                : '第二遍 · 盲拼'}
           </Text>
           <Text style={styles.clue}>{question.clueZh}</Text>
           {scaffoldPass && spellCard ? (
@@ -433,6 +452,14 @@ function Feedback({
   const mmRootId = question.type === 'morpheme-match' ? question.rootIds[0] : undefined;
   const mmMemory = mmRootId ? bundle.rootMemoryById.get(mmRootId) : undefined;
 
+  // R3/D9 L2 语境题解析：原句（填好正确词）+ 选项（绿对红错）+ 再给句意 + 理解。
+  // 无论对错都给，答对也要讲清楚为什么；提交后题干被本 Feedback 替换，故在此重现。
+  const cloze = question.type === 'cloze' ? question : null;
+  const clozeNote = cloze ? bundle.clozeNoteById.get(cloze.id) : undefined;
+  // result.response 对 cloze = 用户选的词 id（grading.ts gradeCloze）
+  const clozeChosenIdx = cloze ? cloze.options.indexOf(result.response) : -1;
+  const clozeCorrectIdx = cloze ? cloze.options.indexOf(cloze.correctWordId) : -1;
+
   const willDrill = state.phase === 'l3';
 
   return (
@@ -440,12 +467,41 @@ function Feedback({
       <Text style={[styles.grade, { color }]}>{label}</Text>
       {question.type === 'spell' && passNo ? (
         <Text style={styles.passLine}>
-          {passNo === 1
-            ? '第一遍 · 看着拆词拼'
-            : `第${passNo}遍 · ${scaffolded ? '看着拆词拼' : '盲拼'}`}
+          {`第${passNo}遍 · ${scaffolded ? '看着拆词拼' : passNo >= 3 ? '打乱盲拼' : '盲拼'}`}
         </Text>
       ) : null}
       <Text style={styles.answerLine}>{answerLine}</Text>
+      {cloze && clozeNote ? (
+        <View style={styles.clozeNote}>
+          <Text style={styles.clozeNoteTitle}>原句</Text>
+          <ClozeBlank
+            sentence={cloze.sentence}
+            selected={
+              bundle.wordById.get(cloze.correctWordId)?.surface ?? cloze.correctWordId
+            }
+            requiredPos={cloze.requiredPos}
+          />
+          <Text style={[styles.clozeNoteTitle, styles.clozeNoteTitleSecond]}>选项</Text>
+          <OptionGrid
+            options={cloze.options.map(
+              (id) => bundle.wordById.get(id)?.surface ?? id,
+            )}
+            selectedIndex={clozeChosenIdx >= 0 ? clozeChosenIdx : null}
+            correctIndex={clozeCorrectIdx >= 0 ? clozeCorrectIdx : null}
+            disabled
+            onSelect={() => {}}
+            showNumbers={false}
+            columns={2}
+          />
+          <Text style={[styles.clozeNoteTitle, styles.clozeNoteTitleSecond]}>句意</Text>
+          <Text style={styles.clozeNoteText}>{clozeNote.translation}</Text>
+          <Text style={[styles.clozeNoteTitle, styles.clozeNoteTitleSecond]}>理解</Text>
+          <Text style={styles.clozeNoteText}>{clozeNote.explanation}</Text>
+          {clozeNote.reviewStatus !== 'verified' ? (
+            <Text style={styles.clozeNoteDraft}>解析为 ai-draft，仅供教学参考</Text>
+          ) : null}
+        </View>
+      ) : null}
       {wrongChoice ? (
         <Text style={styles.answerLine}>
           你选了 {wrongChoice.label}（{wrongChoice.surface}）
@@ -554,6 +610,18 @@ const styles = StyleSheet.create({
   grade: { fontSize: 20, fontWeight: '800' },
   passLine: { marginTop: 6, fontSize: 13, color: '#7C3AED', fontWeight: '600' },
   answerLine: { marginTop: 8, fontSize: 15, color: '#111827', lineHeight: 21 },
+  clozeNote: {
+    marginTop: 12,
+    backgroundColor: '#F0F9FF',
+    borderColor: '#BAE6FD',
+    borderWidth: 1,
+    borderRadius: 10,
+    padding: 12,
+  },
+  clozeNoteTitle: { fontSize: 13, fontWeight: '700', color: '#0369A1' },
+  clozeNoteTitleSecond: { marginTop: 10 },
+  clozeNoteText: { marginTop: 6, fontSize: 13, color: '#0C4A6E', lineHeight: 19 },
+  clozeNoteDraft: { marginTop: 8, fontSize: 11, color: '#64748B' },
   discrimination: {
     marginTop: 12,
     backgroundColor: '#FFF7ED',

@@ -8,9 +8,9 @@ import {
   getDataBundle,
   type DataBundle,
 } from '@/lib/data';
+import type { StartLevel } from '@/lib/session';
 import { finishActiveSessions, getAnyActiveSession, initStorage } from '@/lib/storage';
-
-const ROOT_ORDER = ['gen', 'nat', 'cog'];
+import type { RootDefinition } from '@/types/schema';
 
 const POS_LABEL: Record<string, string> = {
   n: '名',
@@ -19,11 +19,20 @@ const POS_LABEL: Record<string, string> = {
   adv: '副',
 };
 
+/** D11 直起层级三档 */
+const START_LEVELS: Array<{ level: StartLevel; label: string }> = [
+  { level: 1, label: 'L1 盲测' },
+  { level: 2, label: 'L2 语境' },
+  { level: 3, label: 'L3 全词' },
+];
+
 export default function HomeScreen() {
   const router = useRouter();
   const [bundle, setBundle] = useState<DataBundle | null>(null);
   const [dataError, setDataError] = useState<DataValidationError | null>(null);
   const [activeRootId, setActiveRootId] = useState<string | null>(null);
+  // 每张根卡独立的起始层级选择（D11）；缺省 1
+  const [startLevels, setStartLevels] = useState<Record<string, StartLevel>>({});
 
   useEffect(() => {
     try {
@@ -51,12 +60,16 @@ export default function HomeScreen() {
   }, []);
 
   const startRoot = useCallback(
-    async (rootId: string, restart: boolean) => {
+    async (rootId: string, restart: boolean, level: StartLevel) => {
       if (restart) {
+        // 重新开始 = 尊重所选层级（D11）；继续 = 在途恢复优先，level 会被忽略（D6）
         await finishActiveSessions(rootId);
         setActiveRootId((cur) => (cur === rootId ? null : cur));
       }
-      router.push(`/quiz/${rootId}`);
+      router.push({
+        pathname: '/quiz/[rootId]',
+        params: { rootId, level: String(level) },
+      });
     },
     [router],
   );
@@ -77,7 +90,11 @@ export default function HomeScreen() {
 
   if (!bundle) return null;
 
-  const roots = ROOT_ORDER.map((id) => bundle.rootById.get(id)).filter(Boolean);
+  // 有词条的根按 root.order 升序（spect 有词后自动出现，无需改入口）
+  const roots = [...bundle.wordsByRoot.keys()]
+    .map((id) => bundle.rootById.get(id))
+    .filter((r): r is RootDefinition => !!r)
+    .sort((a, b) => a.order - b.order);
   const warnings = bundle.report.warnings;
 
   return (
@@ -147,18 +164,50 @@ export default function HomeScreen() {
               {words.length} 词 · 题库 {bundle.report.counts.questions} 题 · CEFR {words[0]?.cefr ?? '—'}
             </Text>
 
+            {/* D11 直起层级：始终可点（继续忽略它、重新开始尊重它） */}
+            <View style={styles.levelPicker}>
+              <Text style={styles.levelPickerLabel}>起始层级</Text>
+              <View style={styles.levelChips}>
+                {START_LEVELS.map(({ level, label }) => {
+                  const selected = (startLevels[root.id] ?? 1) === level;
+                  return (
+                    <Pressable
+                      key={level}
+                      style={({ pressed }) => [
+                        styles.levelChip,
+                        selected ? styles.levelChipSelected : null,
+                        pressed ? styles.pressed : null,
+                      ]}
+                      onPress={() =>
+                        setStartLevels((cur) => ({ ...cur, [root.id]: level }))
+                      }
+                    >
+                      <Text
+                        style={[
+                          styles.levelChipText,
+                          selected ? styles.levelChipTextSelected : null,
+                        ]}
+                      >
+                        {label}
+                      </Text>
+                    </Pressable>
+                  );
+                })}
+              </View>
+            </View>
+
             <View style={styles.actions}>
               {isActive ? (
                 <>
                   <Pressable
                     style={({ pressed }) => [styles.primaryBtn, pressed ? styles.pressed : null]}
-                    onPress={() => startRoot(root.id, false)}
+                    onPress={() => startRoot(root.id, false, startLevels[root.id] ?? 1)}
                   >
                     <Text style={styles.primaryText}>继续未完成</Text>
                   </Pressable>
                   <Pressable
                     style={({ pressed }) => [styles.secondaryBtn, pressed ? styles.pressed : null]}
-                    onPress={() => startRoot(root.id, true)}
+                    onPress={() => startRoot(root.id, true, startLevels[root.id] ?? 1)}
                   >
                     <Text style={styles.secondaryText}>重新开始</Text>
                   </Pressable>
@@ -166,7 +215,7 @@ export default function HomeScreen() {
               ) : (
                 <Pressable
                   style={({ pressed }) => [styles.primaryBtn, pressed ? styles.pressed : null]}
-                  onPress={() => startRoot(root.id, false)}
+                  onPress={() => startRoot(root.id, false, startLevels[root.id] ?? 1)}
                 >
                   <Text style={styles.primaryText}>开始训练</Text>
                 </Pressable>
@@ -228,6 +277,20 @@ const styles = StyleSheet.create({
   wordSurface: { fontSize: 15, fontWeight: '600', color: '#111827' },
   wordGloss: { flex: 1, marginLeft: 12, fontSize: 13, color: '#6B7280', textAlign: 'right' },
   meta: { marginTop: 10, fontSize: 12, color: '#9CA3AF' },
+  levelPicker: { marginTop: 10 },
+  levelPickerLabel: { fontSize: 12, fontWeight: '600', color: '#6B7280' },
+  levelChips: { flexDirection: 'row', gap: 8, marginTop: 8 },
+  levelChip: {
+    flex: 1,
+    borderWidth: 1.5,
+    borderColor: '#D1D5DB',
+    borderRadius: 10,
+    paddingVertical: 9,
+    alignItems: 'center',
+  },
+  levelChipSelected: { backgroundColor: '#EFF6FF', borderColor: '#BFDBFE' },
+  levelChipText: { fontSize: 13, fontWeight: '600', color: '#374151' },
+  levelChipTextSelected: { color: '#1D4ED8' },
   actions: { flexDirection: 'row', gap: 10, marginTop: 14 },
   primaryBtn: {
     flex: 1,

@@ -1,0 +1,539 @@
+/**
+ * 批次流水线纯函数库（D14 M3b）：供 scripts/assemble-batch.ts 与 tests/ 双向 import。
+ *
+ * 约束：
+ *  - 无 node API、无副作用、无网络（证据类型仅 type import，运行时被擦除——
+ *    因此 tests import 本文件不会触发 fetch-etymology 的 void main()）
+ *  - scripts/ 被 tsconfig 排除，但本文件被 tests/ import 后进入 tsc 程序图，
+ *    获得类型覆盖；生成逻辑全部确定性（FNV-1a 种子 + mulberry32 + Fisher-Yates）
+ *  - 执行序红线（PLAN.md:125）：本库只做「证据 → 词卡」「词卡 → 模板题」，
+ *    不做语义判断；reviewStatus 仅由 assembleWordCard 的 sign 参数决定，
+ *    未签署 = ai-draft，不得绕过签署进 verified
+ */
+import type {
+  ClozeQuestion,
+  MeaningMcq,
+  MorphemeMatch,
+  Pos,
+  Provenance,
+  ReviewStatus,
+  RootDefinition,
+  SpellQuestion,
+  ValidationError,
+  WordCard,
+} from '../src/types/schema';
+import type { BatchDraft, DraftWord } from '../data/drafts/batch2-spect.draft';
+// 纯类型模块：不引入 fetch 脚本的 node API 与其 void main()
+import type { EtymologyCacheEntry } from './etymology-types';
+
+export type { EtymologyCacheEntry };
+
+// ─────────────────────── 确定性随机（与 session.ts 同算法） ───────────────────────
+
+/** FNV-1a 32 位：字符串 → 种子（同 id → 同打乱顺序） */
+function hashString(s: string): number {
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+/** mulberry32：确定性 PRNG，种子 → [0,1) */
+function mulberry32(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** Fisher-Yates + id 哈希种子：同 seed 可复现（坏题回溯/测试断言） */
+export function seededShuffle<T>(items: readonly T[], seed: string): T[] {
+  const out = [...items];
+  const rand = mulberry32(hashString(seed));
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
+// ─────────────────────── 候选池（MCQ / cloze 共用） ───────────────────────
+
+export interface McqCandidate {
+  id: string;
+  surface: string;
+  gloss: string;
+  rootIds: string[];
+}
+
+export interface ClozeCandidate {
+  id: string;
+  surface: string;
+  pos: Pos;
+  rootIds: string[];
+}
+
+/** surface 是否以整词形式出现在语境句中（避免干扰项在句内泄露/干扰） */
+export function surfaceInSentence(sentence: string, surface: string): boolean {
+  const esc = surface.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`\\b${esc}\\b`, 'i').test(sentence);
+}
+
+const sharesRoot = (a: { rootIds: string[] }, b: { rootIds: string[] }): boolean =>
+  a.rootIds.some((r) => b.rootIds.includes(r));
+
+/**
+ * MCQ 干扰项：同根词释义优先、跨根次之；排除自身与重复释义；
+ * 组内确定性洗牌。返回候选（可能少于 n——由 validateBatchShape 拦截）。
+ */
+export function pickMcqDistractors(
+  word: McqCandidate,
+  pool: readonly McqCandidate[],
+  n = 3,
+): McqCandidate[] {
+  const eligible = pool.filter((c) => c.id !== word.id && c.gloss !== word.gloss);
+  const seenGloss = new Set([word.gloss]);
+  const distinct = eligible.filter((c) => {
+    if (seenGloss.has(c.gloss)) return false;
+    seenGloss.add(c.gloss);
+    return true;
+  });
+  const same = distinct.filter((c) => sharesRoot(c, word));
+  const cross = distinct.filter((c) => !sharesRoot(c, word));
+  return [
+    ...seededShuffle(same, `mcq-pick:${word.id}`),
+    ...seededShuffle(cross, `mcq-pick:${word.id}:cross`),
+  ].slice(0, n);
+}
+
+/**
+ * Cloze 干扰项：**异词性**（assertClozeUnique 硬规则：同词性即破坏唯一解），
+ * 句中已出现的 surface 排除；同根异词性优先、跨根次之，组内确定性洗牌。
+ */
+export function pickClozeDistractors(
+  word: ClozeCandidate & { pos: Pos },
+  pool: readonly ClozeCandidate[],
+  sentence: string,
+  n = 3,
+): ClozeCandidate[] {
+  const eligible = pool.filter(
+    (c) =>
+      c.id !== word.id &&
+      c.pos !== word.pos &&
+      !surfaceInSentence(sentence, c.surface),
+  );
+  const same = eligible.filter((c) => sharesRoot(c, word));
+  const cross = eligible.filter((c) => !sharesRoot(c, word));
+  return [
+    ...seededShuffle(same, `cloze-pick:${word.id}`),
+    ...seededShuffle(cross, `cloze-pick:${word.id}:cross`),
+  ].slice(0, n);
+}
+
+/**
+ * morpheme-match 干扰意象：其他词根的 coreImage，去重（含目标意象），
+ * 确定性洗牌后全部返回（调用方取前 3 并校验数量）。
+ */
+export function pickMorphemeDistractors(
+  root: RootDefinition,
+  allRoots: readonly RootDefinition[],
+): string[] {
+  const seen = new Set([root.coreImage]);
+  const out: string[] = [];
+  for (const r of seededShuffle(
+    allRoots.filter((x) => x.id !== root.id),
+    `mm-pick:${root.id}`,
+  )) {
+    if (seen.has(r.coreImage)) continue;
+    seen.add(r.coreImage);
+    out.push(r.coreImage);
+  }
+  return out;
+}
+
+// ─────────────────────── 词卡组装（draft + evidence → WordCard） ───────────────────────
+
+export interface WordAssembleOptions {
+  /** 组装时间（ISO 8601），写入 provenance.generatedAt */
+  generatedAt: string;
+  /** 词源比对执行者/日期，写入 verification.checkedBy/At */
+  evidenceCheckedBy: string;
+  evidenceCheckedAt: string;
+  /** --sign 显式签署：reviewStatus=verified 并记 provenance.reviewedBy/At */
+  sign?: { by: string; at: string };
+}
+
+/**
+ * 草稿语义层 + Wiktionary 证据 → WordCard（机械填入，零语义判断）。
+ * 证据不全（缺词源原文 / 缺 uk 或 us IPA）直接抛错——闸门前置于组装，
+ * 绝不产出缺字段的卡。reviewStatus：签署→verified，否则 ai-draft。
+ */
+export function assembleWordCard(
+  draft: DraftWord,
+  evidence: EtymologyCacheEntry,
+  rootId: string,
+  opts: WordAssembleOptions,
+): WordCard {
+  const surface = draft.surface;
+  if (!evidence.etymology) {
+    throw new Error(`${surface}: 证据缺词源原文（source-quote 引文不可为空）`);
+  }
+  const uk = evidence.ipa?.uk?.trim();
+  const us = evidence.ipa?.us?.trim();
+  if (!uk || !us) {
+    throw new Error(`${surface}: 证据缺 IPA（uk/us 必须齐备，发音闸门依赖）`);
+  }
+  const provenance: Provenance = {
+    generatedBy: 'assemble-batch@round5',
+    generatedAt: opts.generatedAt,
+    sources: [`Wiktionary '${surface}'`],
+    ...(opts.sign ? { reviewedBy: opts.sign.by, reviewedAt: opts.sign.at } : {}),
+  };
+  return {
+    id: surface.toLowerCase(),
+    surface,
+    ipa: { uk, us },
+    pos: draft.pos,
+    rootIds: [rootId],
+    cefr: draft.cefr,
+    frequencyRank: draft.frequencyRank,
+    difficulty: draft.difficulty,
+    gloss: draft.gloss,
+    decomposition: draft.decomposition,
+    morphemeGloss: draft.morphemeGloss,
+    mnemonic: draft.mnemonic,
+    examples: draft.examples,
+    collocations: draft.collocations,
+    synonyms: draft.synonyms,
+    ...(draft.antonyms ? { antonyms: draft.antonyms } : {}),
+    cognates: draft.cognates,
+    provenance,
+    verification: {
+      method: 'source-quote',
+      quote: evidence.etymology,
+      sourceUrl: evidence.url,
+      checkedBy: opts.evidenceCheckedBy,
+      checkedAt: opts.evidenceCheckedAt,
+    },
+    reviewStatus: opts.sign ? 'verified' : 'ai-draft',
+  };
+}
+
+// ─────────────────────── 模板出题（WordCard → Question） ───────────────────────
+
+export interface QuestionMeta {
+  generatorVersion: string;
+  provenance: Provenance;
+  reviewStatus: ReviewStatus;
+}
+
+const metaOf = (meta: QuestionMeta) => ({
+  generatorVersion: meta.generatorVersion,
+  provenance: meta.provenance,
+  reviewStatus: meta.reviewStatus,
+});
+
+/** meaning-mcq：正确项 + 3 干扰释义，optionWordIds 与 options 严格同位 */
+export function generateMeaningMcq(
+  word: WordCard,
+  pool: readonly McqCandidate[],
+  meta: QuestionMeta,
+): MeaningMcq {
+  const distractors = pickMcqDistractors(word, pool);
+  if (distractors.length < 3) {
+    throw new Error(`${word.surface}: MCQ 干扰项不足 3（同根/跨根释义池枯竭）`);
+  }
+  const pairs: Array<[string, string]> = [
+    [word.id, word.gloss],
+    ...distractors.map((d): [string, string] => [d.id, d.gloss]),
+  ];
+  const shuffled = seededShuffle(pairs, `mcq-opt:${word.id}`);
+  const optionWordIds = shuffled.map((p) => p[0]);
+  return {
+    id: `mcq-${word.id}`,
+    type: 'meaning-mcq',
+    wordIds: [word.id],
+    rootIds: word.rootIds,
+    difficulty: word.difficulty,
+    ...metaOf(meta),
+    stem: word.surface,
+    options: shuffled.map((p) => p[1]),
+    optionWordIds,
+    correctIndex: optionWordIds.indexOf(word.id),
+  };
+}
+
+/** spell：中文释义 + 词根提示（root = 看） → 拼出英文 */
+export function generateSpell(
+  word: WordCard,
+  root: RootDefinition,
+  meta: QuestionMeta,
+): SpellQuestion {
+  return {
+    id: `spell-${word.id}`,
+    type: 'spell',
+    wordIds: [word.id],
+    rootIds: word.rootIds,
+    difficulty: word.difficulty,
+    ...metaOf(meta),
+    clueZh: word.gloss,
+    rootHint: `${root.id} = ${root.coreImage}`,
+    accepted: [word.surface],
+  };
+}
+
+/** cloze：异词性干扰项保证唯一解；干扰项与正确词 surface 均不得出现在句中 */
+export function generateCloze(
+  word: WordCard,
+  sentence: string,
+  pool: readonly ClozeCandidate[],
+  meta: QuestionMeta,
+): ClozeQuestion {
+  if (!/_{4,}/.test(sentence)) {
+    throw new Error(`${word.surface}: cloze 句缺少 ____ 空位`);
+  }
+  if (surfaceInSentence(sentence, word.surface)) {
+    throw new Error(`${word.surface}: cloze 句含正确词 surface（答案泄露）`);
+  }
+  const distractors = pickClozeDistractors(word, pool, sentence);
+  if (distractors.length < 3) {
+    throw new Error(`${word.surface}: cloze 异词性干扰项不足 3`);
+  }
+  const ns = word.rootIds[0];
+  if (!ns) throw new Error(`${word.surface}: 词条无 rootIds，cloze 无法命名空间化`);
+  const options = seededShuffle(
+    [word.id, ...distractors.map((d) => d.id)],
+    `cloze-opt:${word.id}`,
+  );
+  return {
+    id: `cloze-${ns}-${word.id}`,
+    type: 'cloze',
+    wordIds: [word.id],
+    rootIds: word.rootIds,
+    difficulty: word.difficulty,
+    ...metaOf(meta),
+    sentence,
+    requiredPos: word.pos,
+    correctWordId: word.id,
+    options,
+  };
+}
+
+/** morpheme-match：根 id → 核心意象，4 选 1（词性/释义不可见） */
+export function generateMorphemeMatch(
+  root: RootDefinition,
+  allRoots: readonly RootDefinition[],
+  meta: QuestionMeta,
+): MorphemeMatch {
+  const distractors = pickMorphemeDistractors(root, allRoots).slice(0, 3);
+  if (distractors.length < 3) {
+    throw new Error(`${root.id}: morpheme-match 其他根核心意象不足 3`);
+  }
+  const options = seededShuffle(
+    [root.coreImage, ...distractors],
+    `mm-opt:${root.id}`,
+  );
+  return {
+    id: `mm-${root.id}`,
+    type: 'morpheme-match',
+    wordIds: [],
+    rootIds: [root.id],
+    difficulty: 1,
+    ...metaOf(meta),
+    stem: root.id,
+    options,
+    correctIndex: options.indexOf(root.coreImage),
+  };
+}
+
+// ─────────────────────── 批次形状前置校验 ───────────────────────
+
+export interface ShapeContext {
+  root: RootDefinition;
+  /** 既有批次词卡（干扰项/唯一性池） */
+  existingPool: readonly WordCard[];
+  allRoots: readonly RootDefinition[];
+  existingWordIds: ReadonlySet<string>;
+  existingQuestionIds: ReadonlySet<string>;
+  existingSurfaces: ReadonlySet<string>;
+}
+
+interface Candidate extends McqCandidate, ClozeCandidate {}
+
+const toCandidate = (w: {
+  id: string;
+  surface: string;
+  pos: Pos;
+  gloss: string;
+  rootIds: string[];
+}): Candidate => ({
+  id: w.id,
+  surface: w.surface,
+  pos: w.pos,
+  gloss: w.gloss,
+  rootIds: w.rootIds,
+});
+
+const draftToCandidate = (d: DraftWord, rootId: string): Candidate =>
+  toCandidate({
+    id: d.surface.toLowerCase(),
+    surface: d.surface,
+    pos: d.pos,
+    gloss: d.gloss,
+    rootIds: [rootId],
+  });
+
+/**
+ * 组装前拦截：证据缺失、id 冲突、干扰项池不足（cloze 为异词性池）。
+ * 与生成器共用 pick* 函数，保证「校验通过的形状 = 生成器可产出的形状」。
+ */
+export function validateBatchShape(
+  draft: BatchDraft,
+  evidence: Record<string, EtymologyCacheEntry>,
+  ctx: ShapeContext,
+): ValidationError[] {
+  const errors: ValidationError[] = [];
+  const rootId = ctx.root.id;
+
+  if (draft.rootId !== rootId) {
+    errors.push({
+      path: `draft.rootId`,
+      message: `草稿 rootId=${draft.rootId} 与目标词根 ${rootId} 不符`,
+    });
+  }
+  if (draft.words.length === 0) {
+    errors.push({ path: 'draft.words', message: '批次无词条' });
+    return errors;
+  }
+
+  const surfaces = draft.words.map((w) => w.surface);
+  const lowerSurfaces = surfaces.map((s) => s.toLowerCase());
+  const draftSurfaceSet = new Set(lowerSurfaces);
+  const seenSurfaces = new Set<string>();
+  for (const s of lowerSurfaces) {
+    if (seenSurfaces.has(s)) {
+      errors.push({ path: `draft.words.${s}`, message: `surface 重复：${s}` });
+    }
+    seenSurfaces.add(s);
+  }
+
+  // 词条 id 冲突 + 证据齐备性
+  for (const word of draft.words) {
+    const key = word.surface.toLowerCase();
+    if (ctx.existingWordIds.has(key)) {
+      errors.push({
+        path: `word.${key}`,
+        message: `词条 id 与既有批次冲突：${key}`,
+      });
+    }
+    const ev = evidence[key];
+    if (!ev) {
+      errors.push({
+        path: `evidence.${key}`,
+        message: '无证据缓存（先跑 fetch-etymology --words=<draft>）',
+      });
+      continue;
+    }
+    if (!ev.etymology) {
+      errors.push({ path: `evidence.${key}.etymology`, message: '缺词源原文引文' });
+    }
+    if (!ev.ipa?.uk || !ev.ipa?.us) {
+      errors.push({
+        path: `evidence.${key}.ipa`,
+        message: `IPA 不齐（uk=${ev.ipa?.uk ?? '缺'}, us=${ev.ipa?.us ?? '缺'}）`,
+      });
+    }
+  }
+
+  // cognates 必须落在「本批次 + 既有词条」内（悬空 = 下游 warning）
+  for (const word of draft.words) {
+    for (const c of word.cognates) {
+      if (!ctx.existingSurfaces.has(c) && !draftSurfaceSet.has(c.toLowerCase())) {
+        errors.push({
+          path: `word.${word.surface}.cognates`,
+          message: `同根词 ${c} 不在本批次或既有词表内`,
+        });
+      }
+    }
+  }
+
+  // 生成题目 id 与既有题库冲突
+  const generatedQuestionIds: string[] = [];
+  for (const word of draft.words) {
+    const id = word.surface.toLowerCase();
+    generatedQuestionIds.push(`mcq-${id}`, `spell-${id}`, `cloze-${rootId}-${id}`);
+  }
+  generatedQuestionIds.push(`mm-${rootId}`);
+  for (const qid of generatedQuestionIds) {
+    if (ctx.existingQuestionIds.has(qid)) {
+      errors.push({ path: `question.${qid}`, message: `题目 id 与既有题库冲突：${qid}` });
+    }
+  }
+
+  // 全量候选池 = 既有词 + 本批草稿（形状校验阶段无需装配完整词卡）
+  const pool: Candidate[] = [
+    ...ctx.existingPool.map(toCandidate),
+    ...draft.words.map((w) => draftToCandidate(w, rootId)),
+  ];
+
+  // MCQ 干扰项池（释义去重后 ≥3）
+  for (const word of draft.words) {
+    const c = draftToCandidate(word, rootId);
+    const n = pickMcqDistractors(c, pool).length;
+    if (n < 3) {
+      errors.push({
+        path: `mcq.${c.id}`,
+        message: `MCQ 干扰项不足 3（可用 ${n}）`,
+      });
+    }
+  }
+
+  // cloze：词性隔离（异词性池 ≥3）、空位、答案不泄露、wordId 有效
+  const seenClozeWords = new Set<string>();
+  for (const c of draft.cloze) {
+    const key = c.wordId.toLowerCase();
+    if (seenClozeWords.has(key)) {
+      errors.push({ path: `cloze.${key}`, message: `cloze 重复考查同一词：${key}` });
+    }
+    seenClozeWords.add(key);
+    if (!draftSurfaceSet.has(key)) {
+      errors.push({ path: `cloze.${key}`, message: `cloze wordId ${c.wordId} 不在本批次词条中` });
+      continue;
+    }
+    const word = draft.words.find((w) => w.surface.toLowerCase() === key)!;
+    if (!/_{4,}/.test(c.sentence)) {
+      errors.push({ path: `cloze.${key}.sentence`, message: '语境句缺少 ____ 空位' });
+      continue;
+    }
+    if (surfaceInSentence(c.sentence, word.surface)) {
+      errors.push({
+        path: `cloze.${key}.sentence`,
+        message: `语境句含正确词 ${word.surface}（答案泄露）`,
+      });
+    }
+    const cand = draftToCandidate(word, rootId);
+    const n = pickClozeDistractors(cand, pool, c.sentence).length;
+    if (n < 3) {
+      errors.push({
+        path: `cloze.${key}.options`,
+        message: `异词性干扰项不足 3（可用 ${n}；同词性候选破坏唯一解）`,
+      });
+    }
+  }
+
+  // morpheme-match 意象池 ≥3（去重后）
+  const mmDistractors = pickMorphemeDistractors(ctx.root, ctx.allRoots).length;
+  if (mmDistractors < 3) {
+    errors.push({
+      path: `mm.${rootId}`,
+      message: `其他词根核心意象去重后不足 3（可用 ${mmDistractors}）`,
+    });
+  }
+
+  return errors;
+}

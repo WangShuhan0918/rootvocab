@@ -1,6 +1,7 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocalSearchParams, useRouter } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import * as Speech from 'expo-speech';
 import { DecompositionChips } from '@/components/DecompositionChips';
 import { RootStatusBadge } from '@/components/RootStatusBadge';
 import { getDataBundle, resolveCognates } from '@/lib/data';
@@ -12,11 +13,95 @@ const POS_LABEL: Record<string, string> = {
   adv: '副词',
 };
 
+// 系统默认 voice 不可控：本机 en-US 默认会挑中 Fred/Ralph 这类机械男声（听感「被扼住喉咙」）。
+// 按已知高质量 voice 名称优先级钉一个；web 传 voiceURI，iOS 传 identifier，同一字段。
+const VOICE_NAME_PRIORITY: Record<string, string[]> = {
+  'en-US': [
+    'Google US English',
+    'Microsoft Aria',
+    'Microsoft Jenny',
+    'Microsoft Guy',
+    'Alex',
+    'Samantha',
+    'Victoria',
+    'Vicki',
+  ],
+  'en-GB': [
+    'Google UK English Male',
+    'Google UK English Female',
+    'Daniel',
+    'Serena',
+    'Kate',
+    'Moira',
+  ],
+};
+
+// macOS 玩具/机械音：优先级全落空时也不退回这些
+const AVOID_VOICE_NAMES = new Set([
+  'albert',
+  'bahh',
+  'bad news',
+  'bells',
+  'boing',
+  'bubbles',
+  'cellos',
+  'fred',
+  'good news',
+  'jester',
+  'junior',
+  'organ',
+  'ralph',
+  'superstar',
+  'trinoids',
+  'whisper',
+  'wobble',
+  'zarvox',
+]);
+
+function pickBestVoice(voices: Speech.Voice[], lang: string): string | undefined {
+  const byLang = voices.filter((v) => v.language.toLowerCase().startsWith(lang.toLowerCase()));
+  if (byLang.length === 0) return undefined;
+
+  const usable = byLang.filter((v) => !AVOID_VOICE_NAMES.has(v.name.toLowerCase()));
+  const pool = usable.length > 0 ? usable : byLang;
+
+  for (const preferred of VOICE_NAME_PRIORITY[lang] ?? []) {
+    const hits = pool.filter((v) => v.name.toLowerCase().includes(preferred.toLowerCase()));
+    if (hits.length > 0) {
+      const enhanced = hits.find((v) => v.quality === Speech.VoiceQuality.Enhanced);
+      return (enhanced ?? hits[0]).identifier;
+    }
+  }
+
+  const enhanced = pool.find((v) => v.quality === Speech.VoiceQuality.Enhanced);
+  return (enhanced ?? pool[0]).identifier;
+}
+
 export default function WordDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
   const bundle = useMemo(() => getDataBundle(), []);
   const [expandedSyn, setExpandedSyn] = useState<string | null>(null);
+  const [pinnedVoices, setPinnedVoices] = useState<{ uk?: string; us?: string }>({});
+
+  useEffect(() => {
+    let alive = true;
+    Speech.getAvailableVoicesAsync()
+      .then((voices) => {
+        if (!alive) return;
+        setPinnedVoices({
+          uk: pickBestVoice(voices, 'en-GB'),
+          us: pickBestVoice(voices, 'en-US'),
+        });
+      })
+      .catch(() => {
+        // 无 TTS 或 voice 列表不可用：保持不传 voice，退回浏览器默认
+      });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
   const card = id ? bundle.wordById.get(id) : undefined;
 
   if (!card) {
@@ -60,8 +145,42 @@ export default function WordDetailScreen() {
         ))}
       </View>
       <Text style={styles.meta}>
-        {POS_LABEL[card.pos] ?? card.pos} · {card.ipa.us} · CEFR {card.cefr}
+        {POS_LABEL[card.pos] ?? card.pos} · CEFR {card.cefr}
       </Text>
+      <View style={[styles.tagRow, styles.phonRow]}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={`英式发音 ${card.surface}`}
+          hitSlop={6}
+          onPress={() => {
+            void Speech.stop();
+            Speech.speak(card.surface, { language: 'en-GB', voice: pinnedVoices.uk });
+          }}
+          style={({ pressed }) => [
+            styles.tag,
+            styles.tagLink,
+            pressed ? styles.pressed : null,
+          ]}
+        >
+          <Text style={[styles.tagText, styles.tagLinkText]}>英 {card.ipa.uk}</Text>
+        </Pressable>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={`美式发音 ${card.surface}`}
+          hitSlop={6}
+          onPress={() => {
+            void Speech.stop();
+            Speech.speak(card.surface, { language: 'en-US', voice: pinnedVoices.us });
+          }}
+          style={({ pressed }) => [
+            styles.tag,
+            styles.tagLink,
+            pressed ? styles.pressed : null,
+          ]}
+        >
+          <Text style={[styles.tagText, styles.tagLinkText]}>美 {card.ipa.us}</Text>
+        </Pressable>
+      </View>
       <Text style={styles.gloss}>{card.gloss}</Text>
 
       <Section title="词素拆解">
@@ -116,7 +235,7 @@ export default function WordDetailScreen() {
           {cognates.map((c) =>
             c.resolved && c.word ? (
               <Link key={c.surface} href={`/word/${c.word.id}`} asChild>
-                <Pressable style={[styles.tag, styles.tagLink]}>
+                <Pressable style={StyleSheet.flatten([styles.tag, styles.tagLink])}>
                   <Text style={[styles.tagText, styles.tagLinkText]}>{c.surface}</Text>
                 </Pressable>
               </Link>
@@ -209,6 +328,8 @@ const styles = StyleSheet.create({
   },
   rootTagText: { fontSize: 12, color: '#6D28D9', fontWeight: '700' },
   meta: { marginTop: 4, fontSize: 13, color: '#6B7280' },
+  phonRow: { marginTop: 6, gap: 8 },
+  pressed: { opacity: 0.65 },
   gloss: { marginTop: 8, fontSize: 18, color: '#111827', fontWeight: '600' },
   section: { marginTop: 22 },
   sectionTitle: { fontSize: 13, fontWeight: '700', color: '#6B7280', marginBottom: 10 },

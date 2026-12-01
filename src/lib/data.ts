@@ -1,15 +1,22 @@
 import {
+  CLOZE_NOTES,
+  type ClozeNote,
+} from '../../data/cloze.notes.gen-nat-cog';
+import {
   DISCRIMINATIONS,
   discriminationKey,
   type DiscriminationEntry,
 } from '../../data/discrimination.gen-nat-cog';
 import { QUESTIONS } from '../../data/questions.gen-nat-cog';
+import { QUESTIONS_BATCH2 } from '../../data/questions.batch2-spect';
 import {
   ROOT_MEMORIES,
   type RootMemoryEntry,
 } from '../../data/roots.memory.gen-nat-cog';
+import { ROOT_STATUSES } from '../../data/root-status';
 import { ROOTS_SAMPLE } from '../../data/roots.sample';
 import { WORDS } from '../../data/words.gen-nat-cog';
+import { WORDS_BATCH2 } from '../../data/words.batch2-spect';
 import {
   assertClozeUnique,
   assertLearningReady,
@@ -24,6 +31,10 @@ import {
   type ValidationError,
   type WordCard,
 } from '../types/schema';
+
+/** 全量词条与题目（祖传批次 + 批次2 spect），闸门与 bundle 的唯一输入 */
+export const ALL_WORDS: WordCard[] = [...WORDS, ...WORDS_BATCH2];
+export const ALL_QUESTIONS: Question[] = [...QUESTIONS, ...QUESTIONS_BATCH2];
 
 export interface DataReport {
   errors: ValidationError[];
@@ -51,6 +62,8 @@ export interface DataBundle {
   rootMemoryById: Map<string, RootMemoryEntry>;
   /** 近义辨析，key = `${wordId}::${confusionWordId}` */
   discriminationByPair: Map<string, DiscriminationEntry>;
+  /** L2 语境题解析（中文翻译 + 理解），key = cloze questionId */
+  clozeNoteById: Map<string, ClozeNote>;
   report: DataReport;
 }
 
@@ -66,10 +79,24 @@ export class DataValidationError extends Error {
 }
 
 /**
- * 词根主干（id、lemma、核心意象）尚未走 B 车道外包核验。
- * 首批三个根等效 ai-draft：可见、可学、但必须带 amber 徽章声明。
+ * 根核验判定（唯一事实源 = data/root-status.ts 账本）。
+ * 缺省 = ai-draft：不在台账的根视为未核验（fail-safe）。
  */
-export const UNVERIFIED_ROOT_IDS = new Set(['gen', 'nat', 'cog']);
+export function isRootVerified(
+  rootId: string,
+  statuses = ROOT_STATUSES,
+): boolean {
+  return statuses.find((e) => e.rootId === rootId)?.status === 'verified';
+}
+
+/**
+ * 未核验根 id 集合（派生自账本 + 冻结清单）：
+ * gen/nat/cog 祖传 verified（第五轮豁免），其余 297 根 ai-draft。
+ * 消费方（RootStatusBadge / root 详情 / warning 循环）零改动即可正确工作。
+ */
+export const UNVERIFIED_ROOT_IDS = new Set(
+  ROOTS_SAMPLE.filter((r) => !isRootVerified(r.id)).map((r) => r.id),
+);
 
 const REVIEW_STATUSES: ReviewStatus[] = ['ai-draft', 'needs-review', 'verified', 'rejected'];
 
@@ -137,8 +164,8 @@ export function validateRootMemory(
  */
 export function validateDiscriminations(
   entries: DiscriminationEntry[] = DISCRIMINATIONS,
-  wordById: Map<string, WordCard> = new Map(WORDS.map((w) => [w.id, w])),
-  mcqOptionWordIds: Set<string> = mcqOptionWordIdSet(QUESTIONS),
+  wordById: Map<string, WordCard> = new Map(ALL_WORDS.map((w) => [w.id, w])),
+  mcqOptionWordIds: Set<string> = mcqOptionWordIdSet(ALL_QUESTIONS),
 ): { errors: ValidationError[]; warnings: ValidationError[] } {
   const errors: ValidationError[] = [];
   const warnings: ValidationError[] = [];
@@ -172,6 +199,57 @@ export function validateDiscriminations(
   }
 
   return { errors, warnings };
+}
+
+/**
+ * L2 语境题解析校验：questionId 必须命中某道 cloze 题，否则是死数据 → error 阻断。
+ * translation / explanation 为空同样 error（解析是本功能的全部价值）。
+ */
+export function validateClozeNotes(
+  entries: ClozeNote[] = CLOZE_NOTES,
+  clozeQuestionIds: Set<string> = new Set(
+    ALL_QUESTIONS.filter((q): q is ClozeQuestion => q.type === 'cloze').map((q) => q.id),
+  ),
+): { errors: ValidationError[]; warnings: ValidationError[] } {
+  const errors: ValidationError[] = [];
+  const warnings: ValidationError[] = [];
+
+  for (const entry of entries) {
+    const label = `clozeNote.${entry.questionId}`;
+    if (!clozeQuestionIds.has(entry.questionId)) {
+      errors.push({
+        path: `${label}.questionId`,
+        message: `${entry.questionId} 不是任何 cloze 题的 id，属于永远无法展示的死数据`,
+      });
+    }
+    if (entry.translation.trim() === '') {
+      errors.push({ path: `${label}.translation`, message: '缺少中文翻译' });
+    }
+    if (entry.explanation.trim() === '') {
+      errors.push({ path: `${label}.explanation`, message: '缺少理解解析' });
+    }
+    if (!REVIEW_STATUSES.includes(entry.reviewStatus)) {
+      errors.push({
+        path: `${label}.reviewStatus`,
+        message: `非法审核态 ${String(entry.reviewStatus)}`,
+      });
+    } else if (entry.reviewStatus !== 'verified') {
+      warnings.push({
+        path: `${label}.reviewStatus`,
+        message: `${entry.questionId} 解析当前为 ${entry.reviewStatus}（等效 ai-draft），仅作教学参考`,
+      });
+    }
+  }
+
+  return { errors, warnings };
+}
+
+/** 按 cloze 题 id 取解析条目（供 validate-phase0 与单测复用） */
+export function getClozeNote(
+  questionId: string,
+  entries: ClozeNote[] = CLOZE_NOTES,
+): ClozeNote | undefined {
+  return entries.find((e) => e.questionId === questionId);
 }
 
 /** 按 rootId 取词根记忆扩展（供 validate-phase0 与单测复用） */
@@ -211,10 +289,11 @@ function uniqueIds<T extends { id: string }>(
  */
 export function validateBundleData(
   roots: RootDefinition[] = ROOTS_SAMPLE,
-  words: WordCard[] = WORDS,
-  questions: Question[] = QUESTIONS,
+  words: WordCard[] = ALL_WORDS,
+  questions: Question[] = ALL_QUESTIONS,
   rootMemories: RootMemoryEntry[] = ROOT_MEMORIES,
   discriminations: DiscriminationEntry[] = DISCRIMINATIONS,
+  clozeNotes: ClozeNote[] = CLOZE_NOTES,
 ): DataReport {
   const errors: ValidationError[] = [];
   const warnings: ValidationError[] = [];
@@ -315,17 +394,42 @@ export function validateBundleData(
   errors.push(...discriminationReport.errors);
   warnings.push(...discriminationReport.warnings);
 
-  // 覆盖率：每个词必须有 mcq + spell，否则无法组成 MiniDrill
+  const clozeNoteReport = validateClozeNotes(
+    clozeNotes,
+    new Set(clozes.map((q) => q.id)),
+  );
+  errors.push(...clozeNoteReport.errors);
+  warnings.push(...clozeNoteReport.warnings);
+
+  // 发音闸门：词条详情页英/美 IPA chip 展示依赖 us/uk 非空
+  // （schema.ts 冻结，validateWordCard 不校验 ipa；与 coverage 同为每词硬闸门）
+  for (const word of words) {
+    if (word.ipa.uk.trim() === '') {
+      errors.push({ path: `ipa.${word.id}.uk`, message: '缺少 UK IPA（发音 chip 展示依赖）' });
+    }
+    if (word.ipa.us.trim() === '') {
+      errors.push({ path: `ipa.${word.id}.us`, message: '缺少 US IPA（发音 chip 展示依赖）' });
+    }
+  }
+
+  // 覆盖率：每词必须有 mcq + spell（MiniDrill）与 cloze（L2 语境层）
   for (const word of words) {
     const hasMcq = questions.some(
       (q) => q.type === 'meaning-mcq' && q.wordIds[0] === word.id,
     );
     const hasSpell = questions.some((q) => q.type === 'spell' && q.wordIds[0] === word.id);
+    const hasCloze = clozes.some((q) => q.correctWordId === word.id);
     if (!hasMcq) {
       errors.push({ path: `coverage.${word.id}`, message: '缺少 meaning-mcq' });
     }
     if (!hasSpell) {
       errors.push({ path: `coverage.${word.id}`, message: '缺少 spell' });
+    }
+    if (!hasCloze) {
+      errors.push({
+        path: `coverage.${word.id}`,
+        message: '缺少 cloze（该词没有 L2 语境测验）',
+      });
     }
   }
 
@@ -348,11 +452,11 @@ export function validateBundleData(
 
 function buildBundle(report: DataReport): DataBundle {
   const rootById = new Map(ROOTS_SAMPLE.map((r) => [r.id, r]));
-  const wordById = new Map(WORDS.map((w) => [w.id, w]));
-  const questionById = new Map(QUESTIONS.map((q) => [q.id, q]));
+  const wordById = new Map(ALL_WORDS.map((w) => [w.id, w]));
+  const questionById = new Map(ALL_QUESTIONS.map((q) => [q.id, q]));
 
   const wordsByRoot = new Map<string, WordCard[]>();
-  for (const word of WORDS) {
+  for (const word of ALL_WORDS) {
     for (const rid of word.rootIds) {
       const list = wordsByRoot.get(rid) ?? [];
       list.push(word);
@@ -362,7 +466,7 @@ function buildBundle(report: DataReport): DataBundle {
 
   const questionsByWord = new Map<string, Question[]>();
   const clozeByWord = new Map<string, ClozeQuestion[]>();
-  for (const q of QUESTIONS) {
+  for (const q of ALL_QUESTIONS) {
     const targetWordId = q.type === 'cloze' ? q.correctWordId : q.wordIds[0];
     if (!targetWordId) continue;
     const list = questionsByWord.get(targetWordId) ?? [];
@@ -376,7 +480,7 @@ function buildBundle(report: DataReport): DataBundle {
   }
 
   const cognateIndex = new Map<string, WordCard>();
-  for (const word of WORDS) {
+  for (const word of ALL_WORDS) {
     cognateIndex.set(word.surface.toLowerCase(), word);
   }
 
@@ -384,11 +488,12 @@ function buildBundle(report: DataReport): DataBundle {
   const discriminationByPair = new Map(
     DISCRIMINATIONS.map((d) => [discriminationKey(d.wordId, d.confusionWordId), d]),
   );
+  const clozeNoteById = new Map(CLOZE_NOTES.map((n) => [n.questionId, n]));
 
   return {
     roots: ROOTS_SAMPLE,
-    words: WORDS,
-    questions: QUESTIONS,
+    words: ALL_WORDS,
+    questions: ALL_QUESTIONS,
     rootById,
     wordById,
     questionById,
@@ -398,6 +503,7 @@ function buildBundle(report: DataReport): DataBundle {
     cognateIndex,
     rootMemoryById,
     discriminationByPair,
+    clozeNoteById,
     report,
   };
 }

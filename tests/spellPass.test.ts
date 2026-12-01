@@ -78,7 +78,7 @@ function firstSpellOf(state: SessionState): SpellQuestion | null {
 }
 
 describe('occurrenceNo 与 scaffold 判定', () => {
-  it('队首 occurrenceNo=1；spell 槽两遍依次为 1、2', () => {
+  it('队首 occurrenceNo=1；前两遍拼写相邻依次为 1、2', () => {
     let s = createSession('gen', { now: '2026-01-01T00:00:00.000Z' }, bundle);
     expect(occurrenceNo(s, s.levelQueue[0])).toBe(1);
 
@@ -132,7 +132,7 @@ describe('occurrenceNo 与 scaffold 判定', () => {
   });
 });
 
-describe('两遍拼写判分语义', () => {
+describe('三遍拼写判分语义', () => {
   it('scaffold 框本身不写 hintUsed、不 cap：pass1 答对 → 1 分', () => {
     const s = toFirstSpell(
       createSession('gen', { now: '2026-01-01T00:00:00.000Z' }, bundle),
@@ -269,17 +269,27 @@ describe('L3 靶向强化的两遍拼写', () => {
   });
 });
 
-describe('L1 队列的两遍结构', () => {
-  it('每词 spell 占 2 槽、mm 仅 1 槽，共 16 槽', () => {
+describe('L1 队列的三遍结构', () => {
+  it('每词 spell 占 3 槽、mm 仅 1 槽，共 21 槽；尾 5 槽是第三遍', () => {
     const g = buildGroup('gen', {}, bundle);
-    expect(g.l1Queue).toHaveLength(16);
+    expect(g.l1Queue).toHaveLength(21);
+    expect(g.l1TailStart).toBe(16);
     expect(g.l1Queue.filter((id) => id === g.mmId)).toHaveLength(1);
     for (const spellId of g.spellIds) {
-      expect(g.l1Queue.filter((id) => id === spellId)).toHaveLength(2);
+      expect(g.l1Queue.filter((id) => id === spellId)).toHaveLength(3);
+    }
+    const tail = g.l1Queue.slice(g.l1TailStart);
+    expect([...tail].sort()).toEqual([...g.spellIds].sort());
+    // 前两遍仍相邻
+    for (const spellId of g.spellIds) {
+      const idx = g.l1Queue
+        .map((id, i) => (id === spellId ? i : -1))
+        .filter((i) => i >= 0);
+      expect(idx[1]).toBe(idx[0] + 1);
     }
   });
 
-  it('同一词的两遍拼写被词级 grade 序列同时捕获（任一遍错即非 clean）', () => {
+  it('同一词的三遍拼写被词级 grade 序列同时捕获（任一遍错即非 clean）', () => {
     let s = toFirstSpell(
       createSession('gen', { now: '2026-01-01T00:00:00.000Z' }, bundle),
     );
