@@ -15,6 +15,7 @@
  *  - 幂等：已落盘的同名词来源自动自排除（重跑 --apply 后 git diff 为空）
  *  - 现有池从 manifest 聚合（不再写死 batch1）；时间一律取 pipeline-config
  */
+import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
@@ -275,6 +276,10 @@ async function runGroup(
 
   const draftSurfaces = group.drafts.flatMap((d) => d.words.map((w) => w.surface));
   const groupSurfaces = new Set(draftSurfaces.map((s) => s.toLowerCase()));
+  // 输入指纹（M4 陈旧检查）：组草稿文件 sha256；同文件任何改动 → 账本级联重建信号
+  const inputsHash = createHash('sha256')
+    .update(await readFile(resolveFromCwd(args.draftPath!), 'utf8'))
+    .digest('hex');
   const landed = await aggregateLanded(manifest, draftSurfaces);
 
   const out: GroupOutputs = { words: [], questions: [], clozeNotes: [], rootMemories: [] };
@@ -476,6 +481,7 @@ async function runGroup(
     clozeNotes: { module: `${GROUP_OUT_DIR}/${groupId}`, export: 'CLOZE_NOTES' },
     rootMemories: { module: `${GROUP_OUT_DIR}/${groupId}`, export: 'ROOT_MEMORIES' },
     reviewSample: reviewIds,
+    inputsHash,
     note: `D15 M2 试点组：${group.drafts.map((d) => d.rootId).join(' / ')}；草稿 ${args.draftPath}`,
   };
   manifest.sources = manifest.sources.some((s) => s.id === groupId)

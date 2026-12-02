@@ -56,8 +56,8 @@ function validFixture(): CandidateValidationInput {
       { rootId: 'root-b', spelling: 'br', order: 2, pool: poolB, matchedRowRefs: ['B#1'] },
     ],
     rootIds: ['root-a', 'root-b'],
-    wordIds: [],
-    rootsWithWords: [],
+    existingWords: [],
+    preExistingRoots: [],
     expectedRootCount: 2,
   };
 }
@@ -200,13 +200,17 @@ describe('validate-candidates：选词闸门', () => {
     expect(joined).toMatch(/缺字段 cefr/);
   });
 
-  it('无 ALL_WORDS id 冲突；目标必须是无词根', () => {
+  it('无已有词条 id 冲突（异根）；同根自身装配豁免；目标必须是无词根', () => {
     const fx = validFixture();
-    fx.wordIds = ['alpha'];
-    fx.rootsWithWords = ['root-b'];
+    fx.existingWords = [
+      { id: 'alpha', rootIds: ['root-b'] }, // 异根已有 → 冲突
+      { id: 'bravo', rootIds: ['root-b'] }, // 同根自身 → 豁免
+    ];
+    fx.preExistingRoots = ['root-b'];
     const report = validateCandidates(fx);
     const joined = report.errors.join('\n');
-    expect(joined).toMatch(/与已有词条 id 冲突/);
+    expect(joined).toMatch(/与别的根的已有词条 id 冲突/);
+    expect(joined).not.toMatch(/'bravo'/);
     expect(joined).toMatch(/目标必须是无词根/);
   });
 

@@ -109,3 +109,16 @@ npx tsx scripts/validate-drafts.ts --group=data/drafts/group-NN.draft.ts --roots
 assembly 阶段（`assemble-batch --draft=...group... --sign --apply`）会再跑
 `validateBatchShape` / `validateClozeNotes` / `validateRootMemory` / `validateQuestion`
 ——组闸门通过 ≠ 批次闸门通过，两道都要绿。
+
+## 7. M4 波次协议
+
+- **台账按波追加**：每波开工先由 ledger 代理把本波 30 根 × 5 词追加进
+  `data/candidates/selected.ts`（单写者、顺序执行），之后 6 个起草代理只读切片。
+  起草代理**逐字采用**台账 surface/pos/cefr。
+- **证据封锁名单（不得建词）**：`vern`——spring 义词（vernal/vernation/vernate/
+  vernalize/vernant/vernalization/prevernal）的 Wiktionary 英语词条全部无
+  English Pronunciation 段（7 词逐一审计 + 3 轮 API 穷举），英语读音证据不可得。
+  该根永久挂起，不占组槽位；终态 = 299 根 / 1495 词 / 59 组。任何代理不得为其选词。
+- **波内闸门序**：validate-candidates（--expect-roots 运行总数）→ validate-drafts ×N
+  → fetch（证据 25/25）→ assemble-all → sync-root-status → typecheck/test/validate → commit。
+- 缺证据换词时：改台账行 + resume 对应起草代理同步，两者必须一致后才可重抓。

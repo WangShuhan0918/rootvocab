@@ -45,10 +45,16 @@ export interface CandidateValidationInput {
   pools: RootWordPool[];
   /** 冻结根清单全部 id */
   rootIds: Iterable<string>;
-  /** 已有词条 id（ALL_WORDS.id）——surface 不得冲突 */
-  wordIds: Iterable<string>;
-  /** 已有词的根（ALL_WORDS.rootIds）——选词目标必须在集合外 */
-  rootsWithWords: Iterable<string>;
+  /**
+   * 已有词条（id + rootIds）：surface 不得与**别的根**的已有词条冲突；
+   * 同根命中 = 台账词已从本台账装配成卡（自身），豁免——否则波次重跑闸门自锁。
+   */
+  existingWords: Iterable<{ id: string; rootIds?: readonly string[] }>;
+  /**
+   * 预存在词条的根（**非本台账选出**的词）：选词目标必须在此集之外。
+   * 台账自建后形成的根（词面 ⊆ 本台账切片）不入此集——否则波次重跑闸门自锁。
+   */
+  preExistingRoots: Iterable<string>;
   /** 本里程碑目标根数 */
   expectedRootCount: number;
 }
@@ -68,8 +74,11 @@ export function validateCandidates(input: CandidateValidationInput): CandidateVa
   const warnings: string[] = [];
 
   const rootIdSet = new Set(input.rootIds);
-  const wordIdSet = new Set([...input.wordIds].map((x) => x.toLowerCase()));
-  const rootsWithWordsSet = new Set(input.rootsWithWords);
+  const preExistingRootSet = new Set(input.preExistingRoots);
+  const existingById = new Map<string, readonly string[]>();
+  for (const w of input.existingWords) {
+    existingById.set(w.id.toLowerCase(), w.rootIds ?? []);
+  }
   const poolByRoot = new Map(input.pools.map((p) => [p.rootId, p]));
 
   // ── FALLBACK_ROOTS 登记检查 ────────────────────────────────
@@ -98,8 +107,8 @@ export function validateCandidates(input: CandidateValidationInput): CandidateVa
 
     if (!isNonEmptyString(rec?.rootId)) return;
     if (!rootIdSet.has(rec.rootId)) errors.push(`${label}: rootId 不在冻结清单`);
-    if (rootsWithWordsSet.has(rec.rootId)) {
-      errors.push(`${label}: 目标必须是无词根（${rec.rootId} 已有词条）`);
+    if (preExistingRootSet.has(rec.rootId)) {
+      errors.push(`${label}: 目标必须是无词根（${rec.rootId} 有非本台账选出的已有词条）`);
     }
     if (!LEGAL_POS.includes(rec.pos)) errors.push(`${label}: pos 非法（${String(rec.pos)}）`);
     if (!LEGAL_CEFR.includes(rec.cefr)) errors.push(`${label}: cefr 非法（${String(rec.cefr)}）`);
@@ -121,8 +130,11 @@ export function validateCandidates(input: CandidateValidationInput): CandidateVa
     } else {
       firstSeen.set(key, i);
     }
-    if (wordIdSet.has(key)) {
-      errors.push(`selected[${i}]: '${rec.surface}' 与已有词条 id 冲突`);
+    const foreignRoots = existingById.get(key);
+    if (foreignRoots && !foreignRoots.includes(rec.rootId)) {
+      errors.push(
+        `selected[${i}]: '${rec.surface}' 与别的根的已有词条 id 冲突（${foreignRoots.join('/')}）`,
+      );
     }
   });
 
@@ -170,13 +182,41 @@ export function validateCandidates(input: CandidateValidationInput): CandidateVa
 
 const WORD_CANDIDATES_PATH = 'data/cache/word-candidates.json';
 
-export async function main(): Promise<void> {
+function expectRootCount(argv: string[]): number {
+  const flag = argv.find((a) => a.startsWith('--expect-roots='));
+  if (!flag) {
+    // 缺省 = 台账内去重根数（M4 起台账由波次累积，精确总数是目标断言，按波传入）
+    return new Set(SELECTED_CANDIDATES.map((c) => c.rootId)).size;
+  }
+  const n = Number(flag.slice('--expect-roots='.length));
+  if (!Number.isInteger(n) || n <= 0) throw new Error(`--expect-roots 非法：${flag}`);
+  return n;
+}
+
+export async function main(argv: string[] = process.argv.slice(2)): Promise<void> {
   const raw = JSON.parse(await readFile(WORD_CANDIDATES_PATH, 'utf8')) as {
     roots?: RootWordPool[];
   };
   if (!Array.isArray(raw.roots)) throw new Error(`${WORD_CANDIDATES_PATH} 缺 roots`);
 
-  const rootsWithWords = new Set(ALL_WORDS.flatMap((w) => w.rootIds));
+  // 预存在根 = ALL_WORDS 中「词面不在本台账切片」的词所挂的根（台账自建豁免）
+  const ledgerSurfacesByRoot = new Map<string, Set<string>>();
+  for (const c of SELECTED_CANDIDATES) {
+    let s = ledgerSurfacesByRoot.get(c.rootId);
+    if (!s) {
+      s = new Set();
+      ledgerSurfacesByRoot.set(c.rootId, s);
+    }
+    s.add(c.surface.toLowerCase());
+  }
+  const preExistingRoots = new Set<string>();
+  for (const w of ALL_WORDS) {
+    const key = w.surface.toLowerCase();
+    for (const rid of w.rootIds) {
+      const ledger = ledgerSurfacesByRoot.get(rid);
+      if (!ledger || !ledger.has(key)) preExistingRoots.add(rid);
+    }
+  }
   const distinctRoots = new Set(SELECTED_CANDIDATES.map((r) => r.rootId)).size;
 
   const report = validateCandidates({
@@ -184,9 +224,9 @@ export async function main(): Promise<void> {
     fallbackRoots: FALLBACK_ROOTS,
     pools: raw.roots,
     rootIds: ROOTS_SAMPLE.map((r) => r.id),
-    wordIds: ALL_WORDS.map((w) => w.id),
-    rootsWithWords,
-    expectedRootCount: EXPECTED_ROOT_COUNT_M1,
+    existingWords: ALL_WORDS.map((w) => ({ id: w.id, rootIds: w.rootIds })),
+    preExistingRoots,
+    expectedRootCount: expectRootCount(argv),
   });
 
   console.log(
