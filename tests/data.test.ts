@@ -1,4 +1,6 @@
+/// <reference types="vite/client" />
 import { describe, expect, it } from 'vitest';
+import manifestJson from '../data/batches/manifest.json';
 import { CLOZE_NOTES } from '../data/cloze.notes.gen-nat-cog';
 import { ROOT_MEMORIES } from '../data/roots.memory.gen-nat-cog';
 import { ROOTS_SAMPLE } from '../data/roots.sample';
@@ -16,13 +18,39 @@ import {
   validateRootMemory,
 } from '../src/lib/data';
 import { validateRoot } from '../src/types/schema';
+import type { BatchManifest } from '../scripts/batch-manifest';
+
+const MANIFEST = manifestJson as unknown as BatchManifest;
+const DATA_MODULES = import.meta.glob('../data/**/*.ts');
+
+/** 计数从 manifest 声明的来源模块推导（不再硬编码 20/64） */
+async function manifestCounts(): Promise<{ words: number; questions: number }> {
+  let words = 0;
+  let questions = 0;
+  for (const src of MANIFEST.sources) {
+    const wf = DATA_MODULES[`../${src.words.module}.ts`];
+    const qf = DATA_MODULES[`../${src.questions.module}.ts`];
+    if (!wf) throw new Error(`manifest words 模块不在 glob 内：${src.words.module}`);
+    if (!qf) throw new Error(`manifest questions 模块不在 glob 内：${src.questions.module}`);
+    const wm = (await wf()) as Record<string, { length: number }>;
+    const qm = (await qf()) as Record<string, { length: number }>;
+    const wa = wm[src.words.export];
+    const qa = qm[src.questions.export];
+    if (!Array.isArray(wa)) throw new Error(`导出不存在：${src.words.module}#${src.words.export}`);
+    if (!Array.isArray(qa)) throw new Error(`导出不存在：${src.questions.module}#${src.questions.export}`);
+    words += wa.length;
+    questions += qa.length;
+  }
+  return { words, questions };
+}
 
 describe('数据闸门报告', () => {
-  it('errors 为空（学习流可下发）', () => {
+  it('errors 为空（学习流可下发）', async () => {
     const report = validateBundleData();
     expect(report.errors).toEqual([]);
-    expect(report.counts.words).toBe(20);
-    expect(report.counts.questions).toBe(64);
+    const expected = await manifestCounts();
+    expect(report.counts.words).toBe(expected.words);
+    expect(report.counts.questions).toBe(expected.questions);
   });
 
   it('根核验账本：gen/nat/cog 祖传 verified 无 warning；spect 未核验有 warning', () => {
@@ -108,11 +136,11 @@ describe('数据闸门报告', () => {
     ]);
   });
 
-  it('getDataBundle 单例与索引可用', () => {
+  it('getDataBundle 单例与索引可用', async () => {
     const b1 = getDataBundle();
     const b2 = getDataBundle();
     expect(b1).toBe(b2);
-    expect(b1.words).toHaveLength(20);
+    expect(b1.words).toHaveLength((await manifestCounts()).words);
     expect(b1.wordById.get('congenital')?.surface).toBe('congenital');
     expect(b1.wordsByRoot.get('gen')).toHaveLength(5);
     expect(b1.wordsByRoot.get('spect')).toHaveLength(5);
@@ -134,7 +162,7 @@ describe('数据闸门报告', () => {
     expect(spectQuestions.filter((q) => q.type === 'morpheme-match')).toHaveLength(1);
   });
 
-  it('300 根清单健壮性：全部过 validateRoot，账本派生集为其子集', () => {
+  it('300 根清单健壮性：全部过 validateRoot，账本派生集为其子集', async () => {
     expect(ROOTS_SAMPLE).toHaveLength(300);
     for (const root of ROOTS_SAMPLE) {
       expect(validateRoot(root)).toEqual([]);
@@ -142,8 +170,23 @@ describe('数据闸门报告', () => {
     for (const rid of UNVERIFIED_ROOT_IDS) {
       expect(ROOTS_SAMPLE.some((r) => r.id === rid)).toBe(true);
     }
-    expect(ALL_WORDS).toHaveLength(20);
-    expect(ALL_QUESTIONS).toHaveLength(64);
+    const expected = await manifestCounts();
+    expect(ALL_WORDS).toHaveLength(expected.words);
+    expect(ALL_QUESTIONS).toHaveLength(expected.questions);
+  });
+
+  it('每根 5 词 + 1 morpheme-match + 5 cloze（全部有词的根）', () => {
+    const bundle = getDataBundle();
+    const rootsWithWords = [...new Set(ALL_WORDS.flatMap((w) => w.rootIds))];
+    expect(rootsWithWords.length).toBeGreaterThan(0);
+    for (const rid of rootsWithWords) {
+      expect(bundle.wordsByRoot.get(rid), `${rid} 词数`).toHaveLength(5);
+      const qs = bundle.questions.filter((q) => q.rootIds.includes(rid));
+      expect(qs.filter((q) => q.type === 'meaning-mcq'), `${rid} mcq`).toHaveLength(5);
+      expect(qs.filter((q) => q.type === 'spell'), `${rid} spell`).toHaveLength(5);
+      expect(qs.filter((q) => q.type === 'cloze'), `${rid} cloze`).toHaveLength(5);
+      expect(qs.filter((q) => q.type === 'morpheme-match'), `${rid} mm`).toHaveLength(1);
+    }
   });
 });
 

@@ -212,13 +212,31 @@ function parseArgs(argv: string[]): { wordsPath?: string; force: boolean } {
   return { wordsPath, force };
 }
 
-/** 载入待抓取词表：--words 指定模块（export {surface}[]），否则默认 WORDS */
+/** 载入待抓取词表：--words 指定模块（export {surface}[] 或 BATCH_GROUP），否则默认 WORDS */
 async function loadWords(wordsPath?: string): Promise<FetchWord[]> {
   if (!wordsPath) return WORDS;
   const mod = (await import(path.resolve(process.cwd(), wordsPath))) as Record<string, unknown>;
+
+  // D15 M2：BATCH_GROUP（DraftGroup）→ flatten drafts[].words
+  const group = mod.BATCH_GROUP as { drafts?: Array<{ words?: unknown }> } | undefined;
+  if (group && Array.isArray(group.drafts)) {
+    const flat: unknown[] = group.drafts.flatMap((d) =>
+      Array.isArray(d.words) ? d.words : [],
+    );
+    if (flat.length === 0) {
+      throw new Error(`--words 模块 BATCH_GROUP.drafts 无词条：${wordsPath}`);
+    }
+    for (const item of flat) {
+      if (!item || typeof item !== 'object' || typeof (item as FetchWord).surface !== 'string') {
+        throw new Error(`--words 模块的数组元素必须带 surface 字符串：${wordsPath}`);
+      }
+    }
+    return flat as FetchWord[];
+  }
+
   const exported = (mod.DRAFT_WORDS ?? mod.WORDS ?? mod.default) as unknown;
   if (!Array.isArray(exported)) {
-    throw new Error(`--words 模块未导出数组：${wordsPath}`);
+    throw new Error(`--words 模块未导出数组（也无 BATCH_GROUP）：${wordsPath}`);
   }
   for (const item of exported) {
     if (!item || typeof item !== 'object' || typeof (item as FetchWord).surface !== 'string') {

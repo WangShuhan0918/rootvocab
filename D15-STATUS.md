@@ -5,7 +5,7 @@
 2. 只读本状态 + `docs/d15/brief-<本里程碑>.md`，不读完整 plan
 3. 结束：跑本里程碑验收 → 只回汇总行 → commit → 更新下面四行
 
-- **已完成**: M1（2026-12-02）— 候选词采集 + 选词契约：10 无词根 × 5 词台账冻结；`validate-candidates` 0 error；typecheck + 140 测试全绿；harvest 二次运行逐字节一致
-- **数据态**: 词根 300 | 词 20 | 题 64 | 记忆 4 | 解析 20 | 选词台账 50（10 根 / harvest 32 / claude-fallback 18 / fallback 登记 4）| errors 0 | warnings 26 | harvest：零池 13 原始（可执行 12）· 浅池 22
-- **下一步**: 会话 C → 读 `docs/d15/brief-M2.md` → M2 起草（执行契约：`scripts/draft-rules.md`，开工前必读）
-- **偏差**: ① 上一会话 M0 未 commit，本会话已补留痕（9a9d871）；② brief 预估零池 ≈12 → 实测 13 原始 / 12 可执行（剔除已有词的 cog）✓，浅池 22 vs 约 15（口径：示例须含根拼写，机械可证）；③ `noc-know` / `ment-measure` 机械池语义错位（同形异义行占池），经 FALLBACK_ROOTS 证据级理由登记后以 claude-fallback 选词 —— **待维护者确认此 M1 裁决**
+- **已完成**: M2（2026-12-02）— 流水线泛化 + 2 组试点端到端：validate-drafts ×2（0 error / 0 warning）、证据 25/25 ×2、assemble --review-sample=5 --sign --apply ×2、双向幂等（重跑 0 diff）、typecheck + 152 测试、expo export web 全绿
+- **数据态**: 词根 300 | 词 70 | 题 224 | 记忆 14 | 解析 70 | manifest 4 来源（legacy-1 / legacy-2-spect / group-01 / group-02，组 reviewSample 各 5）| errors 0 | warnings 96
+- **下一步**: 会话 D → 读 `docs/d15/brief-M3.md`
+- **偏差**: ① 台账 M2 修订（brief「缺证据换下一候选」，全部在 selected.ts 头注留痕）：vern→**sco**（spring 义词 Wiktionary 英语词条均缺 Pronunciation 段）、orthosis→orthotic、nociception→innocence、incommensurate→mensuration——每个换入词均审计过「页面首个 Pronunciation ∈ English」；② `extractSection` 无英语作用域（取全页首个匹配）——本次以换词前审计规避，**建议 M4+ 修复并重核缓存**；③ 落盘顺序 g2 先于 g1（brief 图示 g1 先）——幂等等价，manifest 顺序为 cosmetic；④ assemble-batch 阶段化重构（阶段 A 全组词卡先入 wordById）修掉「已落盘组的 cloze 干扰项引用本组未处理根」导致的闸门误报；⑤ child-01 修订期间对 untracked 草稿做过失败的字节手术，已由 edit 工具整块修复并复核；⑥ **沿待维护者确认**：noc-know / ment-measure 机械池语义错位后以 claude-fallback 选词（M1 裁决，两组试点沿用）

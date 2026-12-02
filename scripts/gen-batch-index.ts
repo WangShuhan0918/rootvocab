@@ -7,7 +7,7 @@
  * 用法：npx tsx scripts/gen-batch-index.ts
  */
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join } from 'node:path';
 import {
   renderBatchIndex,
@@ -21,7 +21,7 @@ const ROOT = join(HERE, '..');
 const MANIFEST_PATH = join(ROOT, 'data', 'batches', 'manifest.json');
 const INDEX_PATH = join(ROOT, 'data', 'batches', 'index.ts');
 
-export async function main(): Promise<void> {
+export async function generateIndex(): Promise<void> {
   const raw = await readFile(MANIFEST_PATH, 'utf8');
   const manifest = JSON.parse(raw) as BatchManifest;
   const errors = validateManifest(manifest);
@@ -41,7 +41,12 @@ export async function main(): Promise<void> {
   console.log(`index.ts 已生成：${manifest.sources.length} 来源 → ${INDEX_PATH}`);
 }
 
-void main().catch((err: unknown) => {
-  console.error(err instanceof Error ? err.message : err);
-  process.exit(1);
-});
+// 仅当本文件是 CLI 入口时自启（被 assemble-batch import 时不得副作用执行）
+const isEntrypoint =
+  process.argv[1] !== undefined && import.meta.url === pathToFileURL(process.argv[1]).href;
+if (isEntrypoint && !process.env.VITEST) {
+  void generateIndex().catch((err: unknown) => {
+    console.error(err instanceof Error ? err.message : err);
+    process.exit(1);
+  });
+}

@@ -25,9 +25,12 @@ import type {
 import type {
   BatchDraft,
   DraftClozeNote,
+  DraftGroup,
   DraftRootMemory,
   DraftWord,
 } from './draft-types';
+import type { ClozeNote } from '../data/cloze.notes.gen-nat-cog';
+import type { RootMemoryEntry } from '../data/roots.memory.gen-nat-cog';
 // 纯类型模块：不引入 fetch 脚本的 node API 与其 void main()
 import type { EtymologyCacheEntry } from './etymology-types';
 
@@ -217,6 +220,7 @@ export function assembleWordCard(
     synonyms: draft.synonyms,
     ...(draft.antonyms ? { antonyms: draft.antonyms } : {}),
     cognates: draft.cognates,
+    ...(draft.irregularities ? { irregularities: [...draft.irregularities] } : {}),
     provenance,
     verification: {
       method: 'source-quote',
@@ -366,6 +370,11 @@ export interface ShapeContext {
   existingWordIds: ReadonlySet<string>;
   existingQuestionIds: ReadonlySet<string>;
   existingSurfaces: ReadonlySet<string>;
+  /**
+   * 本组全部 surface（D15 M2 组模式）：cognate 合法池扩展到「已落盘 + 本组」，
+   * 与 validateDraftGroupQuality 口径一致。缺省 = 仅自有批次 + 已落盘。
+   */
+  groupSurfaces?: ReadonlySet<string>;
 }
 
 interface Candidate extends McqCandidate, ClozeCandidate {}
@@ -455,13 +464,30 @@ export function validateBatchShape(
     }
   }
 
-  // cognates 必须落在「本批次 + 既有词条」内（悬空 = 下游 warning）
+  // CEFR 进阶门槛：≤B2 必须显式标注教学理由（schema validateWordCard 同款口径）
+  for (const word of draft.words) {
+    const key = word.surface.toLowerCase();
+    if (cefrRank(word.cefr) <= cefrRank('B2')) {
+      const marked = word.irregularities?.some((s) =>
+        s.startsWith('root-teaching-required'),
+      );
+      if (!marked) {
+        errors.push({
+          path: `word.${key}.cefr`,
+          message: `CEFR ${word.cefr} 词必须在 irregularities 首位标注 root-teaching-required：<教学理由>`,
+        });
+      }
+    }
+  }
+
+  // cognates 必须落在「本批次 + 既有词条 + 本组」内（悬空 = 下游 warning）
   for (const word of draft.words) {
     for (const c of word.cognates) {
-      if (!ctx.existingSurfaces.has(c) && !draftSurfaceSet.has(c.toLowerCase())) {
+      const inGroup = ctx.groupSurfaces?.has(c.toLowerCase()) ?? false;
+      if (!ctx.existingSurfaces.has(c) && !draftSurfaceSet.has(c.toLowerCase()) && !inGroup) {
         errors.push({
           path: `word.${word.surface}.cognates`,
-          message: `同根词 ${c} 不在本批次或既有词表内`,
+          message: `同根词 ${c} 不在本批次、既有词表或本组内`,
         });
       }
     }
@@ -541,6 +567,261 @@ export function validateBatchShape(
   }
 
   return errors;
+}
+
+// ─────────────────────── 解析/记忆装配 + 组质量闸门（D15 M2） ───────────────────────
+
+/** CEFR 等级序（数值越大越高级） */
+export function cefrRank(cefr: string): number {
+  const order = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+  const i = order.indexOf(cefr);
+  return i < 0 ? -1 : i;
+}
+
+export interface SemanticAssembleOptions {
+  generatedAt: string;
+  generatedBy: string;
+  sources: string[];
+}
+
+/**
+ * DraftClozeNote + rootId → ClozeNote（机械派生 questionId = cloze-<rootId>-<wordId>，
+ * 与 generateCloze 的 id 命名空间一致）。reviewStatus 恒为 'ai-draft'：
+ * 解析/记忆是 Claude 教学语义，不在证据+签署车道内（M2 预期 96 warnings 口径）。
+ */
+export function assembleClozeNote(
+  draft: DraftClozeNote,
+  rootId: string,
+  opts: SemanticAssembleOptions,
+): ClozeNote {
+  return {
+    questionId: `cloze-${rootId}-${draft.wordId.toLowerCase()}`,
+    translation: draft.translation,
+    explanation: draft.explanation,
+    reviewStatus: 'ai-draft',
+    provenance: {
+      generatedBy: opts.generatedBy,
+      generatedAt: opts.generatedAt,
+      sources: opts.sources,
+    },
+  };
+}
+
+/** DraftRootMemory + rootId → RootMemoryEntry（ai-draft，理由同上） */
+export function assembleRootMemory(
+  draft: DraftRootMemory,
+  rootId: string,
+  opts: SemanticAssembleOptions,
+): RootMemoryEntry {
+  return {
+    rootId,
+    senses: draft.senses.map((s) => ({
+      sense: s.sense,
+      gloss: s.gloss,
+      hook: s.hook,
+      ...(s.words ? { words: s.words.map((w) => w.toLowerCase()) } : {}),
+    })),
+    memoryHook: draft.memoryHook,
+    analogies: draft.analogies,
+    reviewStatus: 'ai-draft',
+    provenance: {
+      generatedBy: opts.generatedBy,
+      generatedAt: opts.generatedAt,
+      sources: opts.sources,
+    },
+  };
+}
+
+export interface DraftQualityContext {
+  /** M1 台账本组切片：每个目标根及其 5 个 surface（覆盖缺口的事实源） */
+  expectedRoots: ReadonlyArray<{ rootId: string; surfaces: readonly string[] }>;
+  /** 已落盘词表 surface（cognate 合法池下界） */
+  existingSurfaces: ReadonlySet<string>;
+}
+
+export interface DraftQualityReport {
+  errors: ValidationError[];
+  warnings: ValidationError[];
+}
+
+function hasWholeWord(haystack: string, needle: string): boolean {
+  return surfaceInSentence(haystack, needle);
+}
+
+/**
+ * 组草稿质量闸门（D15 M2，validate-drafts CLI 的纯核）。
+ *
+ * error（阻断）：覆盖缺口（根/词/cloze/解析/记忆）、拆解无 root 词素、
+ *   CEFR 违规（≤B2 无 root-teaching-required）、cognate 越池、重复 surface。
+ * warning（进审核队列）：例句搭配缺目标词、重复助记、词性单一、句长、解析过短。
+ */
+export function validateDraftGroupQuality(
+  group: DraftGroup,
+  ctx: DraftQualityContext,
+): DraftQualityReport {
+  const errors: ValidationError[] = [];
+  const warnings: ValidationError[] = [];
+  const err = (path: string, message: string): void => {
+    errors.push({ path, message });
+  };
+  const warn = (path: string, message: string): void => {
+    warnings.push({ path, message });
+  };
+
+  const expectedByRoot = new Map(ctx.expectedRoots.map((e) => [e.rootId, e]));
+  const groupRootIds = group.drafts.map((d) => d.rootId);
+  const seenRoots = new Set<string>();
+  for (const rid of groupRootIds) {
+    if (seenRoots.has(rid)) err(`group.${rid}`, '组内重复起草同一根');
+    seenRoots.add(rid);
+    if (!expectedByRoot.has(rid)) {
+      err(`group.${rid}`, '起草了非本组目标根（不在 expectedRoots）');
+    }
+  }
+  for (const rid of expectedByRoot.keys()) {
+    if (!seenRoots.has(rid)) err(`group.${rid}`, '覆盖缺口：目标根未起草');
+  }
+
+  const allGroupSurfaces = new Set<string>();
+  for (const draft of group.drafts) {
+    for (const w of draft.words) allGroupSurfaces.add(w.surface.toLowerCase());
+  }
+
+  for (const [ri, draft] of group.drafts.entries()) {
+    const base = `drafts[${ri}](${draft.rootId})`;
+    const expected = expectedByRoot.get(draft.rootId);
+
+    // surface 唯一（组级，大小写不敏感）
+    const seenLocal = new Set<string>();
+    for (const w of draft.words) {
+      const key = w.surface.toLowerCase();
+      if (seenLocal.has(key)) err(`${base}.words.${key}`, '重复 surface');
+      seenLocal.add(key);
+    }
+
+    // 覆盖缺口：与台账切片逐词比对
+    if (expected) {
+      const expectedSet = new Set(expected.surfaces.map((s) => s.toLowerCase()));
+      const draftedSet = new Set(draft.words.map((w) => w.surface.toLowerCase()));
+      for (const s of expectedSet) {
+        if (!draftedSet.has(s)) err(`${base}.words.${s}`, '覆盖缺口：台账词未起草');
+      }
+      for (const s of draftedSet) {
+        if (!expectedSet.has(s)) err(`${base}.words.${s}`, '覆盖溢出：起草了台账外的词');
+      }
+      if (draft.words.length !== expected.surfaces.length) {
+        err(`${base}.words`, `词条数 ${draft.words.length} ≠ 台账 ${expected.surfaces.length}`);
+      }
+    }
+
+    // 逐词：拆解 root 词素、CEFR、cognate 池、例句/搭配、助记
+    const mnemonics = new Map<string, string>();
+    for (const w of draft.words) {
+      const wpath = `${base}.words.${w.surface.toLowerCase()}`;
+
+      const rootMorphemes = w.decomposition.filter((m) => m.type === 'root');
+      if (rootMorphemes.length !== 1) {
+        err(`${wpath}.decomposition`, `必须恰好含 1 个 root 词素（实为 ${rootMorphemes.length}）`);
+      }
+
+      if (!['n', 'v', 'adj', 'adv'].includes(w.pos)) {
+        err(`${wpath}.pos`, `非法词性：${String(w.pos)}`);
+      }
+      const rank = cefrRank(w.cefr);
+      if (rank < 0) {
+        err(`${wpath}.cefr`, `非法 CEFR：${String(w.cefr)}`);
+      } else if (rank <= cefrRank('B2')) {
+        const marked = w.irregularities?.some((s) =>
+          s.startsWith('root-teaching-required'),
+        );
+        if (!marked) {
+          err(`${wpath}.cefr`, `CEFR ${w.cefr} 词必须标注 root-teaching-required：<教学理由>`);
+        }
+      }
+
+      for (const c of w.cognates) {
+        const key = c.toLowerCase();
+        if (!ctx.existingSurfaces.has(c) && !allGroupSurfaces.has(key)) {
+          err(`${wpath}.cognates`, `同根词 ${c} 越池（不在已落盘词表或本组）`);
+        }
+      }
+
+      const inExamples = w.examples.some((e) => hasWholeWord(e.en, w.surface));
+      const inCollocations = w.collocations.some((c) => hasWholeWord(c, w.surface));
+      if (!inExamples && !inCollocations) {
+        warn(`${wpath}.examples`, '例句与搭配均未出现目标词（整词）');
+      }
+
+      const mkey = w.mnemonic.trim().toLowerCase();
+      if (mnemonics.has(mkey)) {
+        warn(`${wpath}.mnemonic`, `助记与 ${mnemonics.get(mkey)} 重复`);
+      } else {
+        mnemonics.set(mkey, w.surface);
+      }
+    }
+
+    // 词性单一（组级仅在本根内报一次即可，汇总在末尾另报）
+
+    // cloze 覆盖：每词恰好 1 条；句长与答案泄露
+    const clozeByWord = new Map<string, number>();
+    for (const [ci, c] of draft.cloze.entries()) {
+      const key = c.wordId.toLowerCase();
+      clozeByWord.set(key, (clozeByWord.get(key) ?? 0) + 1);
+      if (!seenLocal.has(key)) {
+        err(`${base}.cloze[${ci}].wordId`, `wordId ${c.wordId} 不在本根词条中`);
+        continue;
+      }
+      if (!/_{4,}/.test(c.sentence)) {
+        err(`${base}.cloze[${ci}].sentence`, '语境句缺少 ____ 空位');
+      }
+      const word = draft.words.find((w) => w.surface.toLowerCase() === key)!;
+      if (surfaceInSentence(c.sentence, word.surface)) {
+        err(`${base}.cloze[${ci}].sentence`, `语境句含正确词 ${word.surface}（答案泄露）`);
+      }
+      const wc = c.sentence.trim().split(/\s+/).length;
+      if (wc > 35) warn(`${base}.cloze[${ci}].sentence`, `语境句过长（${wc} 词 > 35）`);
+    }
+    for (const w of draft.words) {
+      const key = w.surface.toLowerCase();
+      const n = clozeByWord.get(key) ?? 0;
+      if (n === 0) err(`${base}.cloze.${key}`, '覆盖缺口：词条无 cloze 考查');
+      else if (n > 1) err(`${base}.cloze.${key}`, `cloze 重复 ${n} 条（应恰好 1）`);
+    }
+
+    // 解析覆盖 + 过短
+    const notes = draft.clozeNotes ?? [];
+    const noteByWord = new Map<string, number>();
+    for (const [ni, n] of notes.entries()) {
+      const key = n.wordId.toLowerCase();
+      noteByWord.set(key, (noteByWord.get(key) ?? 0) + 1);
+      if (!seenLocal.has(key)) {
+        err(`${base}.clozeNotes[${ni}].wordId`, `wordId ${n.wordId} 不在本根词条中`);
+      }
+      if (n.explanation.trim().length < 60) {
+        warn(`${base}.clozeNotes[${ni}].explanation`,
+          `解析过短（${n.explanation.trim().length} 字 < 60）`);
+      }
+    }
+    for (const w of draft.words) {
+      const key = w.surface.toLowerCase();
+      const n = noteByWord.get(key) ?? 0;
+      if (n === 0) err(`${base}.clozeNotes.${key}`, '覆盖缺口：cloze 无对应解析');
+      else if (n > 1) err(`${base}.clozeNotes.${key}`, `解析重复 ${n} 条（应恰好 1）`);
+    }
+
+    // 根记忆必需
+    if (!draft.rootMemory || draft.rootMemory.senses.length === 0) {
+      err(`${base}.rootMemory`, '覆盖缺口：缺少根记忆草稿（senses 至少 1 条）');
+    }
+  }
+
+  // 组级：词性单一
+  const posSet = new Set(group.drafts.flatMap((d) => d.words.map((w) => w.pos)));
+  if (posSet.size === 1) {
+    warn('group.pos', `组内词性单一（全部 ${[...posSet][0]}）`);
+  }
+
+  return { errors, warnings };
 }
 
 // ─────────────────────── 组批次模块渲染（M0 · 确定性纯函数） ───────────────────────

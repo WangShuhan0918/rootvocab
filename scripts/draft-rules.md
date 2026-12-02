@@ -64,7 +64,7 @@ Claude 语义草稿（ai-draft）
 
 | 根 | coreImage | 机械池真相 | 起草纪律 |
 | --- | --- | --- | --- |
-| `vern` | 春天 | 池仅 vernal（1/5） | fallback 词（vernation 等）证据先行 |
+| `sco` | 观察 | 池 0/5（无候选行命中）；M2 顶替 vern | 5 词全部 Claude 依 originForm 补（scope/microscope/telescope/periscope/stethoscope），换入前已审计英语读音齐备 |
 | `noc-know` | 知道 | 池全是 noc-harm 行「伤害」词 | **只收 know 义词**（notice/notify/notion/noble/notorious），严禁回填池内 harm 词 |
 | `scind` | 劈开 | 池仅 rescind；scissors 被包含闸门滤出 | scissors 等 sciss 变体须按 `assimilationNotes` 回指 |
 | `ment-measure` | 测量 | 池全是 mens mind 行「心智」词 | **只收 metiri/mensus 义词**（dimension/immense/commensurate…），严禁回填池内 mind 词 |
@@ -82,3 +82,30 @@ npx tsx scripts/validate-candidates.ts   # 台账闸门（本里程碑）
 ```
 
 全绿 + 0 error 才可 commit；error 永远阻断，不放行、不降级为 warning。
+
+## 6. M2 组模式（DraftGroup）补充契约
+
+组草稿落盘为 `data/drafts/group-NN.draft.ts`，**必须导出 `BATCH_GROUP: DraftGroup`**
+（groupId / drafts[] / draftedBy / draftedAt），每个 `BatchDraft` 必须齐备：
+
+1. `words[5]`：surface 逐字等于台账切片；`pos` / `cefr` 沿用台账估计。
+2. **`irregularities`**：CEFR ≤ B2 的词必须含首位
+   `root-teaching-required：<为什么这个词是该根的教学锚点>`——否则组闸门、
+   批次形状闸门、schema 进阶门槛三处全报 error。
+3. `cloze[5]`：每词恰好 1 条（wordId = surface）；`clozeNotes[5]`：每词恰好 1 条
+   （wordId 与 cloze 配对）。缺任一条 = 覆盖缺口 error。
+4. `rootMemory`：`senses` 至少 1 条（sense/gloss/hook/words），`memoryHook`、
+   `analogies` 齐备。缺 = 覆盖缺口 error。
+5. `cognates`：仅限「已落盘 20 词 surface + 本组 25 词 surface」，越池 = error。
+6. `semanticProvenance`：`draftedBy: 'claude-draft@M2'`，`draftedAt: '2026-12-02'`
+   （字面常量，不写 `new Date()`）。
+
+自检命令（起草完成前必须 0 error）：
+
+```bash
+npx tsx scripts/validate-drafts.ts --group=data/drafts/group-NN.draft.ts --roots=<本组5根>
+```
+
+assembly 阶段（`assemble-batch --draft=...group... --sign --apply`）会再跑
+`validateBatchShape` / `validateClozeNotes` / `validateRootMemory` / `validateQuestion`
+——组闸门通过 ≠ 批次闸门通过，两道都要绿。

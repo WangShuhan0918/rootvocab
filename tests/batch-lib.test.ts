@@ -10,7 +10,10 @@ import { ROOTS_SAMPLE } from '../data/roots.sample';
 import { WORDS } from '../data/words.gen-nat-cog';
 import { ALL_WORDS } from '../src/lib/data';
 import type { Provenance } from '../src/types/schema';
+import type { DraftGroup, DraftWord } from '../scripts/draft-types';
 import {
+  assembleClozeNote,
+  assembleRootMemory,
   assembleWordCard,
   generateCloze,
   generateMeaningMcq,
@@ -18,9 +21,11 @@ import {
   generateSpell,
   pickClozeDistractors,
   pickMcqDistractors,
+  renderGroupModule,
   seededShuffle,
   surfaceInSentence,
   validateBatchShape,
+  validateDraftGroupQuality,
   type EtymologyCacheEntry,
   type QuestionMeta,
   type ShapeContext,
@@ -294,5 +299,305 @@ describe('batch-lib：组装与形状闸门', () => {
       shapeCtx({ existingPool: [] }),
     );
     expect(errors.some((e) => e.path === 'mcq.circumspect')).toBe(true);
+  });
+
+  it('validateBatchShape：CEFR ≤ B2 无 root-teaching-required → 拦截；有标注放行', () => {
+    const draft: BatchDraft = {
+      ...BATCH_DRAFT,
+      words: [{ ...DRAFT_WORDS[0], cefr: 'B2' }], // 无 irregularities
+      cloze: [circumspectCloze],
+    };
+    const missing = validateBatchShape(draft, fullEvidence(), shapeCtx());
+    expect(missing.some((e) => e.path === 'word.circumspect.cefr')).toBe(true);
+
+    const marked: BatchDraft = {
+      ...draft,
+      words: [
+        {
+          ...draft.words[0],
+          irregularities: ['root-teaching-required：circumspect 为 spect 教学锚词'],
+        },
+      ],
+    };
+    expect(
+      validateBatchShape(marked, fullEvidence(), shapeCtx()).filter((e) =>
+        e.path.endsWith('.cefr'),
+      ),
+    ).toEqual([]);
+  });
+});
+
+// ─────────────────────── D15 M2：解析/记忆装配 ───────────────────────
+
+const SEM_OPTS = {
+  generatedAt: '2026-12-02T00:00:00Z',
+  generatedBy: 'batch-lib-test',
+  sources: ['test-source'],
+};
+
+describe('batch-lib：解析/记忆装配（M2）', () => {
+  it('assembleClozeNote：机械派生 questionId，恒 ai-draft，provenance 透传', () => {
+    const note = assembleClozeNote(
+      { wordId: 'Circumspect', translation: '董事会行事谨慎。', explanation: '句法线索……词根抓手……' },
+      'spect',
+      SEM_OPTS,
+    );
+    expect(note.questionId).toBe('cloze-spect-circumspect');
+    expect(note.translation).toBe('董事会行事谨慎。');
+    expect(note.reviewStatus).toBe('ai-draft');
+    expect(note.provenance).toEqual(SEM_OPTS);
+  });
+
+  it('assembleRootMemory：senses/words 映射、words 小写化、恒 ai-draft', () => {
+    const memory = assembleRootMemory(
+      {
+        senses: [
+          { sense: '看', gloss: '用眼睛接收', hook: '四处看=谨慎', words: ['Circumspect', 'Prospect'] },
+        ],
+        memoryHook: 'spect 是一台摄像机',
+        analogies: ['与 gen 对比……'],
+      },
+      'spect',
+      SEM_OPTS,
+    );
+    expect(memory.rootId).toBe('spect');
+    expect(memory.senses[0].words).toEqual(['circumspect', 'prospect']);
+    expect(memory.memoryHook).toBe('spect 是一台摄像机');
+    expect(memory.reviewStatus).toBe('ai-draft');
+    expect(memory.provenance).toEqual(SEM_OPTS);
+  });
+});
+
+// ─────────────────────── D15 M2：组质量闸门 ───────────────────────
+
+function makeWord(
+  surface: string,
+  pos: DraftWord['pos'],
+  cefr: DraftWord['cefr'],
+  over: Partial<DraftWord> = {},
+): DraftWord {
+  const low = cefr <= 'B2';
+  return {
+    surface,
+    pos,
+    cefr,
+    gloss: `释义-${surface}`,
+    decomposition: [
+      { form: surface.slice(0, 3), lemma: 'testere', type: 'root', lang: 'latin', coreImage: '测试' },
+      {
+        form: surface.slice(3),
+        lemma: '-us',
+        type: 'suffix',
+        lang: 'latin',
+        coreImage: '名词后缀',
+      },
+    ],
+    morphemeGloss: `${surface}：测试拆解串讲`,
+    mnemonic: `场景钩子-${surface}`,
+    examples: [{ en: `The audit log flags ${surface} at once.`, zh: `审计日志立刻标出了${surface}。` }],
+    collocations: [`flag ${surface}`, `record ${surface}`, `note the ${surface}`],
+    synonyms: ['near-synonym'],
+    cognates: ['congenital'],
+    frequencyRank: 12000,
+    difficulty: 2,
+    ...(low ? { irregularities: ['root-teaching-required：测试教学锚点'] } : {}),
+    ...over,
+  };
+}
+
+function makeDraft(rootId: string, words: DraftWord[], over: Partial<BatchDraft> = {}): BatchDraft {
+  return {
+    rootId,
+    words,
+    cloze: words.map((w) => ({
+      wordId: w.surface,
+      sentence: `The reviewer recorded ____ during the ${rootId} trial run.`,
+    })),
+    clozeNotes: words.map((w) => ({
+      wordId: w.surface,
+      translation: `评审员在${rootId}试验运行中记录了${w.surface}。`,
+      explanation:
+        '空后是名词短语，句子需要形容词或名词修饰语境；结合后半句的语义指向可以先用词性排除一半选项，再用词义和词根抓手锁定答案，因此这里填入目标词是唯一通顺的解。'.repeat(1),
+    })),
+    rootMemory: {
+      senses: [
+        {
+          sense: '测试义项',
+          gloss: '测试释义',
+          hook: '测试记忆钩子',
+          words: words.map((w) => w.surface),
+        },
+      ],
+      memoryHook: '测试根记忆钩子',
+      analogies: ['测试类比一', '测试类比二'],
+    },
+    semanticProvenance: { draftedBy: 'batch-lib-test', draftedAt: '2026-12-02', note: 'test' },
+    ...over,
+  };
+}
+
+function validGroup(): DraftGroup {
+  return {
+    groupId: 'group-01',
+    drafts: [
+      makeDraft('orth', [
+        makeWord('orthodox', 'adj', 'B2'),
+        makeWord('orthodontist', 'n', 'C1'),
+        makeWord('orthopedic', 'adj', 'C1'),
+        makeWord('orthographic', 'adj', 'C1'),
+        makeWord('orthosis', 'n', 'C1'),
+      ]),
+      makeDraft('vern', [
+        makeWord('vernal', 'adj', 'B2'),
+        makeWord('vernation', 'n', 'C1'),
+        makeWord('vernate', 'v', 'C2'),
+        makeWord('vernalize', 'v', 'C1'),
+        makeWord('vernant', 'adj', 'C2'),
+      ]),
+    ],
+    draftedBy: 'batch-lib-test',
+    draftedAt: '2026-12-02',
+  };
+}
+
+function qualityCtx() {
+  return {
+    expectedRoots: [
+      { rootId: 'orth', surfaces: ['orthodox', 'orthodontist', 'orthopedic', 'orthographic', 'orthosis'] },
+      { rootId: 'vern', surfaces: ['vernal', 'vernation', 'vernate', 'vernalize', 'vernant'] },
+    ],
+    existingSurfaces: new Set(ALL_WORDS.map((w) => w.surface)),
+  };
+}
+
+describe('batch-lib：validateDraftGroupQuality（M2）', () => {
+  it('合法组：零 error', () => {
+    const report = validateDraftGroupQuality(validGroup(), qualityCtx());
+    expect(report.errors).toEqual([]);
+  });
+
+  it('覆盖缺口：台账词未起草 / 词条数不符', () => {
+    const group = validGroup();
+    group.drafts[0].words.pop();
+    group.drafts[0].cloze.pop();
+    group.drafts[0].clozeNotes?.pop();
+    const report = validateDraftGroupQuality(group, qualityCtx());
+    expect(report.errors.some((e) => e.message.includes('台账词未起草'))).toBe(true);
+    expect(report.errors.some((e) => e.message.includes('词条数 4'))).toBe(true);
+  });
+
+  it('拆解无 root 词素 → error', () => {
+    const group = validGroup();
+    group.drafts[0].words[0] = {
+      ...group.drafts[0].words[0],
+      decomposition: [
+        { form: 'x', lemma: '-us', type: 'suffix', lang: 'latin', coreImage: '后缀' },
+      ],
+    };
+    const report = validateDraftGroupQuality(group, qualityCtx());
+    expect(report.errors.some((e) => e.message.includes('恰好含 1 个 root 词素'))).toBe(true);
+  });
+
+  it('CEFR 违规：B2 无教学标注 → error', () => {
+    const group = validGroup();
+    group.drafts[0].words[0] = { ...group.drafts[0].words[0], irregularities: undefined };
+    const report = validateDraftGroupQuality(group, qualityCtx());
+    expect(report.errors.some((e) => e.path.endsWith('.cefr') && e.message.includes('root-teaching-required'))).toBe(true);
+  });
+
+  it('cognate 越池 → error', () => {
+    const group = validGroup();
+    group.drafts[0].words[0] = { ...group.drafts[0].words[0], cognates: ['ghostword'] };
+    const report = validateDraftGroupQuality(group, qualityCtx());
+    expect(report.errors.some((e) => e.message.includes('越池'))).toBe(true);
+  });
+
+  it('重复 surface → error', () => {
+    const group = validGroup();
+    group.drafts[0].words[1] = { ...group.drafts[0].words[1], surface: 'orthodox' };
+    const report = validateDraftGroupQuality(group, qualityCtx());
+    expect(report.errors.some((e) => e.message.includes('重复 surface'))).toBe(true);
+  });
+
+  it('warning：重复助记 / 词性单一 / 解析过短 / 句长 / 例句搭配缺目标词', () => {
+    // 重复助记
+    const dupMnemonic = validGroup();
+    dupMnemonic.drafts[0].words[1] = {
+      ...dupMnemonic.drafts[0].words[1],
+      mnemonic: dupMnemonic.drafts[0].words[0].mnemonic,
+    };
+    expect(
+      validateDraftGroupQuality(dupMnemonic, qualityCtx()).warnings.some((w) =>
+        w.message.includes('助记与'),
+      ),
+    ).toBe(true);
+
+    // 词性单一
+    const singlePos = validGroup();
+    for (const d of singlePos.drafts) {
+      d.words = d.words.map((w) => ({ ...w, pos: 'adj' as const }));
+    }
+    expect(
+      validateDraftGroupQuality(singlePos, qualityCtx()).warnings.some((w) =>
+        w.path === 'group.pos',
+      ),
+    ).toBe(true);
+
+    // 解析过短
+    const shortNote = validGroup();
+    shortNote.drafts[0].clozeNotes![0] = {
+      ...shortNote.drafts[0].clozeNotes![0],
+      explanation: '太短',
+    };
+    expect(
+      validateDraftGroupQuality(shortNote, qualityCtx()).warnings.some((w) =>
+        w.message.includes('解析过短'),
+      ),
+    ).toBe(true);
+
+    // 句长（含 ____ 且无目标词泄露）
+    const longSentence = validGroup();
+    longSentence.drafts[0].cloze[0] = {
+      ...longSentence.drafts[0].cloze[0],
+      sentence: `${'word '.repeat(40)}____`,
+    };
+    expect(
+      validateDraftGroupQuality(longSentence, qualityCtx()).warnings.some((w) =>
+        w.message.includes('语境句过长'),
+      ),
+    ).toBe(true);
+
+    // 例句与搭配均无目标词
+    const noTarget = validGroup();
+    noTarget.drafts[0].words[0] = {
+      ...noTarget.drafts[0].words[0],
+      examples: [{ en: 'Nothing relevant here.', zh: '无关句子。' }],
+      collocations: ['a generic phrase', 'another phrase', 'yet another'],
+    };
+    expect(
+      validateDraftGroupQuality(noTarget, qualityCtx()).warnings.some((w) =>
+        w.message.includes('均未出现目标词'),
+      ),
+    ).toBe(true);
+  });
+});
+
+describe('batch-lib：renderGroupModule（M2）', () => {
+  it('同输入两次 → 逐字节相同串', () => {
+    const input = {
+      groupId: 'group-01',
+      words: [],
+      questions: [],
+      clozeNotes: [],
+      rootMemories: [],
+      generatedBy: 'batch-lib-test',
+      generatedAt: '2026-12-02T00:00:00Z',
+    };
+    const a = renderGroupModule(input);
+    const b = renderGroupModule(input);
+    expect(a).toBe(b);
+    expect(a).toContain('export const WORDS');
+    expect(a).toContain('export const CLOZE_NOTES');
+    expect(a).toContain('export const ROOT_MEMORIES');
   });
 });

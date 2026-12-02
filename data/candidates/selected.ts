@@ -11,6 +11,15 @@
  *    FALLBACK_ROOTS 登记理由；不编造词、不编造词源结论；
  *  - 选词口径：优先 C1+ 进阶词、词根可见、词性可教；同形异义根（noc-*、ment-*）
  *    按 coreImage 分流，机械层同池、台账层分家。
+ *
+ * M2 修订（2026-12-02，执行 brief「缺证据 → 换 selected 下一候选重取」）：
+ *  - vern 整根顶替为 sco——spring 义词（vernation/vernate/vernalize/vernant）的
+ *    Wiktionary 英语词条均无 English Pronunciation 段，无法满足 5 词证据齐备；
+ *  - orthosis → orthotic、nociception → innocence、incommensurate → mensuration——
+ *    同因英语读音缺失，换池内下一候选（orthotic 而非 orthodoxy：后者为 orth+doxa
+ *    双词根复合，过不了单 root 词素闸门）。
+ *  每次换入词均经 Wiktionary 英语章节审计：页面首个 Pronunciation 须属 English
+ *  （extractSection 当前为全页首个匹配，无英语作用域——审计替代修复，见 STATUS 偏差）。
  */
 import type { Cefr, Pos } from '../../src/types/schema';
 
@@ -42,14 +51,8 @@ export const SELECTED_CANDIDATES: SelectedCandidate[] = [
   { rootId: 'orth', surface: 'orthodontist', pos: 'n', cefr: 'C1', origin: 'harvest' },
   { rootId: 'orth', surface: 'orthopedic', pos: 'adj', cefr: 'C1', origin: 'harvest' },
   { rootId: 'orth', surface: 'orthographic', pos: 'adj', cefr: 'C1', origin: 'harvest' },
-  { rootId: 'orth', surface: 'orthosis', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'orth', surface: 'orthotic', pos: 'adj', cefr: 'C1', origin: 'harvest' },
 
-  // ── vern（order 4，春天·新生）池 1（V#29 仅 vernal），fallback ×4 ──
-  { rootId: 'vern', surface: 'vernal', pos: 'adj', cefr: 'B2', origin: 'harvest' },
-  { rootId: 'vern', surface: 'vernation', pos: 'n', cefr: 'C1', origin: 'claude-fallback' },
-  { rootId: 'vern', surface: 'vernate', pos: 'v', cefr: 'C2', origin: 'claude-fallback' },
-  { rootId: 'vern', surface: 'vernalize', pos: 'v', cefr: 'C1', origin: 'claude-fallback' },
-  { rootId: 'vern', surface: 'vernant', pos: 'adj', cefr: 'C2', origin: 'claude-fallback' },
 
   // ── noc-know（order 6，知道）池被 noc-harm 行占满，fallback ×5 ────
   { rootId: 'noc-know', surface: 'notice', pos: 'n', cefr: 'B2', origin: 'claude-fallback' },
@@ -62,7 +65,7 @@ export const SELECTED_CANDIDATES: SelectedCandidate[] = [
   { rootId: 'noc-harm', surface: 'innocent', pos: 'adj', cefr: 'B2', origin: 'harvest' },
   { rootId: 'noc-harm', surface: 'innocuous', pos: 'adj', cefr: 'C1', origin: 'harvest' },
   { rootId: 'noc-harm', surface: 'nocebo', pos: 'n', cefr: 'C1', origin: 'harvest' },
-  { rootId: 'noc-harm', surface: 'nociception', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'noc-harm', surface: 'innocence', pos: 'n', cefr: 'B2', origin: 'harvest' },
   { rootId: 'noc-harm', surface: 'nocuous', pos: 'adj', cefr: 'C1', origin: 'harvest' },
 
   // ── nov（order 7，新）池 19，全部 harvest ──────────────────────
@@ -105,7 +108,7 @@ export const SELECTED_CANDIDATES: SelectedCandidate[] = [
   { rootId: 'ment-measure', surface: 'dimension', pos: 'n', cefr: 'B2', origin: 'claude-fallback' },
   { rootId: 'ment-measure', surface: 'immense', pos: 'adj', cefr: 'B2', origin: 'claude-fallback' },
   { rootId: 'ment-measure', surface: 'commensurate', pos: 'adj', cefr: 'C1', origin: 'claude-fallback' },
-  { rootId: 'ment-measure', surface: 'incommensurate', pos: 'adj', cefr: 'C2', origin: 'claude-fallback' },
+  { rootId: 'ment-measure', surface: 'mensuration', pos: 'n', cefr: 'C1', origin: 'claude-fallback' },
 
   // ── vid（order 10，看见）池 15，全部 harvest ───────────────────
   { rootId: 'vid', surface: 'evident', pos: 'adj', cefr: 'B2', origin: 'harvest' },
@@ -113,15 +116,17 @@ export const SELECTED_CANDIDATES: SelectedCandidate[] = [
   { rootId: 'vid', surface: 'invidious', pos: 'adj', cefr: 'C1', origin: 'harvest' },
   { rootId: 'vid', surface: 'improvident', pos: 'adj', cefr: 'C1', origin: 'harvest' },
   { rootId: 'vid', surface: 'videlicet', pos: 'adv', cefr: 'C2', origin: 'harvest' },
+
+  // ── sco（order 12，观察）池 0；M2 顶替 vern（spring 义词英语读音不可得），fallback ×5 ──
+  { rootId: 'sco', surface: 'scope', pos: 'n', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'sco', surface: 'microscope', pos: 'n', cefr: 'B2', origin: 'claude-fallback' },
+  { rootId: 'sco', surface: 'telescope', pos: 'n', cefr: 'B2', origin: 'claude-fallback' },
+  { rootId: 'sco', surface: 'periscope', pos: 'n', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'sco', surface: 'stethoscope', pos: 'n', cefr: 'C1', origin: 'claude-fallback' },
 ];
 
 /** Claude fallback 登记（根枯竭或同形异义语义错位，附证据级理由） */
 export const FALLBACK_ROOTS: FallbackRootEntry[] = [
-  {
-    rootId: 'vern',
-    reason:
-      '候选行 V#29（vern=spring）仅 1 例 vernal，池枯竭 1/5；缺口 4 词 Claude 依 originForm ver/verna/vernus 补（vernation/vernalize/vernant/vernate），M2 词源证据核验',
-  },
   {
     rootId: 'noc-know',
     reason:
@@ -136,5 +141,10 @@ export const FALLBACK_ROOTS: FallbackRootEntry[] = [
     rootId: 'ment-measure',
     reason:
       "拼写 'ment' 命中的 M#32 行为 mens（心智）义，测量义池被同形异义 mind 行占满；mensur（measure）行 M#31 拼写 'mensur' 与冻结 'ment' 不相交，机械层不可达 → 5 词全部 Claude 依 originForm metīri/mēnsus 补（与 M#31 同源），M2 词源证据核验",
+  },
+  {
+    rootId: 'sco',
+    reason:
+      "机械池 0/5（冻结拼写 'sco' 无候选行命中）；M2 顶替 vern（spring 义词 Wiktionary 英语词条均缺 English Pronunciation 段）→ 5 词全部 Claude 依 RootDefinition.originForm（观察）补：scope/microscope/telescope/periscope/stethoscope，换入前已审计英语读音齐备，M2 词源证据核验",
   },
 ];

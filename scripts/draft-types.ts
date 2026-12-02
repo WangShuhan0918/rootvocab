@@ -45,6 +45,13 @@ export interface DraftWord {
   antonyms?: string[];
   /** 同根词 surface；限定「已落盘词表 + 本组」内，避免悬空 warning */
   cognates: string[];
+  /**
+   * 不规则/特殊标注（装配时原样进 WordCard.irregularities）。
+   * 硬规则（schema 进阶门槛）：CEFR ≤ B2 的词必须在首位标注
+   * 'root-teaching-required：<教学理由>'，否则 validateBatchShape /
+   * validateDraftGroupQuality / schema 均报 error（D15 M2）。
+   */
+  irregularities?: string[];
   /** 词频秩（估填，无权威源——provenance 须诚实声明） */
   frequencyRank: number;
   difficulty: Difficulty;
