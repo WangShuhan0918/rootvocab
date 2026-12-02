@@ -7,7 +7,6 @@ import type {
 import { nextLevel } from '../types/schema';
 import { getDataBundle, type DataBundle } from './data';
 import {
-  collapseHasErrors,
   gradeQuestion,
   isFullyCorrect,
   type Grade,
@@ -416,147 +415,119 @@ function cloneBase(state: SessionState): SessionState {
 
 function advanceFromL1(state: SessionState, bundle: DataBundle): SessionState {
   const group = buildGroup(state.rootId, { includeL1b: state.includeL1b }, bundle);
-  const hasErrors = collapseHasErrors(state.currentGrades);
-  const next = nextLevel(state.assessment, hasErrors);
   const base = cloneBase(state);
   const l1ByWord = l1GradesByWord(state, group, bundle);
 
-  if (next === 2) {
-    const wordStatuses = { ...state.wordStatuses };
-    for (const w of group.words) {
-      const grades = l1ByWord[w.id] ?? [];
-      const allClean = grades.length > 0 && grades.every((g) => g === 1);
-      if (allClean && !group.clozeWordIds.includes(w.id)) {
-        wordStatuses[w.id] = 'skipped';
-      }
-    }
+  // 词级口径（D15 裁决）：某词的全部 L1 成绩 = 1 才算过关
+  const isL1Clean = (id: string): boolean => {
+    const grades = l1ByWord[id] ?? [];
+    return grades.length > 0 && grades.every((g) => g === 1);
+  };
+  const wrongWords = group.wordIds.filter((id) => !isL1Clean(id));
 
-    // 组级 0 cloze → 整层跳过（默认裁决 3）
-    if (group.l2Queue.length === 0) {
-      for (const w of group.words) wordStatuses[w.id] = 'skipped';
-      return finish({
-        ...base,
-        wordStatuses,
-        phase: 'l2',
-        levelQueue: [],
-        queueIndex: 0,
-        currentGrades: [],
-      });
-    }
+  // D1：mm 答错但无词级错误（mm 的 wordIds 为空，不进 l1ByWord）→ 组内首词代表根进 L3
+  const mmIndex = group.mmId ? state.levelQueue.indexOf(group.mmId) : -1;
+  const mmFailed = mmIndex >= 0 && (state.currentGrades[mmIndex] ?? 1) < 1;
+  if (mmFailed && wrongWords.length === 0 && group.wordIds.length > 0) {
+    wrongWords.push(group.wordIds[0]);
+  }
 
+  // 词级路由（D15 裁决）：L1 全对的词 → L2 语境；错词 → L3 强化。
+  // 不再组级耦合：一组内会的词照常做语境，错的词留给 L3。
+  const cleanClozeSet = new Set(
+    group.wordIds.filter((id) => isL1Clean(id) && group.clozeWordIds.includes(id)),
+  );
+  const l2Queue = group.l2Queue.filter((qid) => {
+    const q = bundle.questionById.get(qid);
+    return !!q && q.type === 'cloze' && cleanClozeSet.has(q.correctWordId);
+  });
+
+  const wordStatuses = { ...state.wordStatuses };
+  for (const w of group.words) {
+    if (wrongWords.includes(w.id)) wordStatuses[w.id] = 'pending';
+    else if (!group.clozeWordIds.includes(w.id)) wordStatuses[w.id] = 'skipped';
+    else wordStatuses[w.id] = 'pending'; // 进 L2，等语境裁决
+  }
+
+  if (l2Queue.length > 0) {
     return {
       ...base,
       assessment: { ...state.assessment, level: 2 },
       phase: 'l2',
-      levelQueue: group.l2Queue,
+      levelQueue: l2Queue,
       queueIndex: 0,
       currentGrades: [],
       wordStatuses,
+      wrongWords: [...wrongWords], // 持久化 L1 错词，L2 后并入 L3
+      l3Queue: [],
     };
   }
 
-  if (next === 3) {
-    const wrongWords = group.wordIds.filter(
-      (id) => (l1ByWord[id] ?? []).some((g) => g < 1),
-    );
-
-    // D1：morpheme-match 答错但词级 grades 全 1（mm 的 wordIds 为空，
-    // 不会进入 l1ByWord）→ 直接 finish 会漏掉根义错误的强化。
-    // fallback 送组内首词进 L3，其 status 随下方循环显式置 pending。
-    if (hasErrors && wrongWords.length === 0 && group.wordIds.length > 0) {
-      wrongWords.push(group.wordIds[0]);
-    }
-
-    const wordStatuses = { ...state.wordStatuses };
-    for (const w of group.words) {
-      if (wrongWords.includes(w.id)) {
-        wordStatuses[w.id] = 'pending';
-      } else if (!group.clozeWordIds.includes(w.id)) {
-        wordStatuses[w.id] = 'skipped';
-      } else {
-        // L2 被组级 L1 错误跳过；L1 全对的词直接记 clean
-        wordStatuses[w.id] = 'clean';
-      }
-    }
-
-    const l3Queue = [...wrongWords];
-    if (l3Queue.length === 0) {
-      return finish({
-        ...base,
-        wordStatuses,
-        phase: 'l3',
-        levelQueue: [],
-        queueIndex: 0,
-        currentGrades: [],
-      });
-    }
-
+  if (wrongWords.length > 0) {
     return startDrill(
       {
         ...base,
         assessment: { ...state.assessment, level: 3 },
         phase: 'l3',
         wrongWords,
-        l3Queue,
+        l3Queue: [...wrongWords],
         wordStatuses,
         levelQueue: [],
         queueIndex: 0,
         currentGrades: [],
       },
-      l3Queue[0],
-      group,
-    );
-  }
-
-  return finish(base);
-}
-
-function advanceFromL2(state: SessionState, bundle: DataBundle): SessionState {
-  const group = buildGroup(state.rootId, { includeL1b: state.includeL1b }, bundle);
-  const hasErrors = collapseHasErrors(state.currentGrades);
-  const next = nextLevel(state.assessment, hasErrors);
-  const base = cloneBase(state);
-  const l2ByWord = l2GradesByWord(state, bundle);
-  const wordStatuses = { ...state.wordStatuses };
-
-  for (const w of group.words) {
-    if (!group.clozeWordIds.includes(w.id)) {
-      wordStatuses[w.id] = 'skipped';
-      continue;
-    }
-    wordStatuses[w.id] = l2ByWord[w.id] === 1 ? 'clean' : 'pending';
-  }
-
-  if (next === 'done') {
-    return finish({ ...base, wordStatuses });
-  }
-
-  if (next === 3) {
-    const wrongWords = group.wordIds.filter(
-      (id) => group.clozeWordIds.includes(id) && (l2ByWord[id] ?? 1) < 1,
-    );
-    const l3Queue = [...wrongWords];
-    if (l3Queue.length === 0) {
-      return finish({ ...base, wordStatuses });
-    }
-    return startDrill(
-      {
-        ...base,
-        assessment: { ...state.assessment, level: 3 },
-        phase: 'l3',
-        wrongWords,
-        l3Queue,
-        wordStatuses,
-        levelQueue: [],
-        queueIndex: 0,
-        currentGrades: [],
-      },
-      l3Queue[0],
+      wrongWords[0],
       group,
     );
   }
 
   return finish({ ...base, wordStatuses });
+}
+
+function advanceFromL2(state: SessionState, bundle: DataBundle): SessionState {
+  const group = buildGroup(state.rootId, { includeL1b: state.includeL1b }, bundle);
+  const base = cloneBase(state);
+  const l2ByWord = l2GradesByWord(state, bundle);
+  const wordStatuses = { ...state.wordStatuses };
+
+  // 词级耦合（D15 裁决）：L1 错词 ∪ L2 错词 → L3；语境过关的词 clean。
+  const wrongSet = new Set(state.wrongWords.filter((id) => group.wordIds.includes(id)));
+  for (const w of group.words) {
+    if (!group.clozeWordIds.includes(w.id)) {
+      wordStatuses[w.id] = 'skipped';
+      continue;
+    }
+    if (l2ByWord[w.id] === 1) {
+      wordStatuses[w.id] = 'clean';
+    } else if (!Object.hasOwn(l2ByWord, w.id)) {
+      // D6：本 L2 队列未覆盖该词（旧在途短队列）→ 维持原状，不误判进 L3；
+      // L1 错词同样不在队列，但已在 wrongSet，会照常走 L3。
+    } else {
+      // 语境答错 → 进 L3
+      wordStatuses[w.id] = 'pending';
+      wrongSet.add(w.id);
+    }
+  }
+
+  const wrongWords = group.wordIds.filter((id) => wrongSet.has(id));
+  if (wrongWords.length === 0) {
+    return finish({ ...base, wordStatuses });
+  }
+  return startDrill(
+    {
+      ...base,
+      assessment: { ...state.assessment, level: 3 },
+      phase: 'l3',
+      wrongWords,
+      l3Queue: [...wrongWords],
+      wordStatuses,
+      levelQueue: [],
+      queueIndex: 0,
+      currentGrades: [],
+    },
+    wrongWords[0],
+    group,
+  );
 }
 
 function advanceFromL3(state: SessionState, bundle: DataBundle): SessionState {

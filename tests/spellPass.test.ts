@@ -68,6 +68,11 @@ function toL3Drill(state: SessionState): SessionState {
     state = answer(state, q.id !== group.mcqIds[0]).state;
     guard += 1;
   }
+  // 词级耦合（D15）：错词之外的过关词先完成 L2，再对错词开 L3
+  while (state.phase === 'l2' && guard < 60) {
+    state = answer(state, true).state;
+    guard += 1;
+  }
   if (state.phase !== 'l3') throw new Error('未进入 L3');
   return state;
 }
@@ -171,6 +176,11 @@ describe('三遍拼写判分语义', () => {
       s = answer(s, true).state;
       guard += 1;
     }
+    // 词级耦合（D15）：其余 4 词先完成 L2
+    while (s.phase === 'l2' && guard < 60) {
+      s = answer(s, true).state;
+      guard += 1;
+    }
     expect(s.phase).toBe('l3');
     expect(s.l3Queue).toEqual([missWord]);
   });
@@ -249,6 +259,11 @@ describe('L3 靶向强化的两遍拼写', () => {
       s = answer(s, q.id !== group.mmId).state;
       guard += 1;
     }
+    // 词级耦合（D15）：mm 错不连坐，5 词先完成 L2
+    while (s.phase === 'l2' && guard < 60) {
+      s = answer(s, true).state;
+      guard += 1;
+    }
     expect(s.phase).toBe('l3');
     const drillWord = s.currentDrillWordId!;
     expect(drillWord).toBe(group.wordIds[0]);
@@ -299,6 +314,11 @@ describe('L1 队列的三遍结构', () => {
 
     let guard = 0;
     while (s.phase === 'l1' && guard < 50) {
+      s = answer(s, true).state;
+      guard += 1;
+    }
+    // 词级耦合（D15）：其余词先完成 L2
+    while (s.phase === 'l2' && guard < 60) {
       s = answer(s, true).state;
       guard += 1;
     }

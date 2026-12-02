@@ -34,6 +34,7 @@
 | D12 | L1 拼写三遍（中译英）：前两遍同词相邻（第一遍看着拆词拼、第二遍盲拼），第三遍等 5 词两遍拼完后**打乱顺序**再来一遍（无脚手架、`?` 仍可用）；仅 L1，判分链路零改动，尾段打乱用 session id 作种子（同 id 可复现）；L3 仍是两遍不变 | `src/lib/session.ts` `l1TailStart`/`seededShuffleTail`（FNV-1a + mulberry32 + Fisher-Yates，只打乱 slice(l1TailStart)）；`app/quiz/[rootId].tsx` QuestionBody kicker/scaffoldBox/hintText + Feedback passLine |
 | D13 | 词条详情音标行插英美双发音：schema `ipa.{us,uk}` 已存在（冻结不动），meta 行只留「词性 · CEFR」，其下两枚蓝色 chip「英 /ipa.uk/」「美 /ipa.us/」，点按经 `expo-speech` 系统 TTS 播 `en-GB`/`en-US`（无音频素材、无持久化、无事件、无快捷键）；挂载时 `getAvailableVoicesAsync` 按名称优先级钉最佳可用 voice、排除 macOS 机械音黑名单，避免系统默认挑中 Fred/Ralph 这类音色；us/uk 非空为每词硬闸门（`ipa.*`，运行时 + CLI 双镜像，D10 同款）；仅词条详情页，根卡/root 详情/答题页不加 | `app/word/[id].tsx`（Speech + phonRow chips）、`src/lib/data.ts`、`scripts/validate-phase0.ts`、`tests/data.test.ts` |
 | D14 | **根核验账本 + 批次流水线**：核验状态唯一事实源 = `data/root-status.ts` 账本，缺省 ai-draft（fail-safe：不在台账即未核验），gen/nat/cog 祖传豁免 `verified`（lane=`grandfathered-phase0`）、spect 试点 ai-draft；`UNVERIFIED_ROOT_IDS` 由账本 × 冻结 300 根派生（297 = 300 − 3），三处写死 3 根全部移除或改派生；批次流水线按**草稿（AI 语义）→ 机械证据抽取（Wiktionary 词源+IPA）→ 确定性模板出题 → 形状闸门 → 签署**顺序执行，`--sign` 才落 verified；spect 5 词（circumspect/introspection/retrospect/suspect/prospect，全 C1）走完全流程，新增 16 题（5 mcq + 5 spell + 5 cloze + 1 morpheme-match），首页根卡随账本动态扩展；闸门只加不放（`ipa.*`、题 id/词 id 冲突、cloze 同词性候选破坏唯一解均硬拦） | `data/root-status.ts`、`data/drafts/`、`data/words.batch2-spect.ts`、`data/questions.batch2-spect.ts`、`scripts/fetch-etymology.ts`、`scripts/etymology-types.ts`、`scripts/batch-lib.ts`、`scripts/assemble-batch.ts`、`src/lib/data.ts`、`scripts/validate-phase0.ts`、`app/index.tsx` |
+| D15 | **L1/L2 → L3 词级耦合**（破组级连坐）：L1 后按**词**路由——某词全部 L1 成绩 = 1 才进 L2（队列按词过滤到其余过关词的 cloze），任一 grade < 1（答错/蒙对 0.5/显式提示 0.5）的词直接进 L3；L2 语境按词收分，错词并入 L3 名单，过关词 clean；L3 = (L1 错 ∪ L2 错)，顺序按词表序，mm 错仍走 D1 首词代表根。**schema.ts 零改动**（advanceFromL1/L2 不再调 nextLevel，L3 分支仍守「先写 drill.passed 再调 nextLevel」）；D6 语义保留（旧在途短队列未覆盖的词维持原状、不误判 L3）；`wrongWords` 进 L1→L2 状态随 SessionState 持久化 + normalize 恢复链已测 | `src/lib/session.ts`、`tests/session.test.ts`（33 测试，5 条裁决验收） |
 
 **方法边界（必须保留）**：联想记忆/能量模型、对比学习、自监督渐进遮蔽、模块化组合的依据来自《科学之路》（LeCun，2019 截面，split0081/0083/0091/0039-0041）。该书**不覆盖**遗忘曲线/间隔重复/记忆巩固——那是 Ebbinghaus/FSRS 一系（认知心理学），本项目 FSRS 仍后置。**L1→L2→L3、重试上限、直起层级（D11）、三遍拼写（D12）均为本项目工程裁决，不得归因于 LeCun。**D12 的「间隔」只是队列内与前两遍拉开距离，**不是时间间隔**。D13 的发音是系统 TTS 朗读，非记忆机制，与 LeCun/FSRS 均无关。**D14 的模板出题是确定性规则生成（同 seed 同输出、可单测），不是记忆机制；B 车道词根核验仍是人的语言学判断，脚本只负责抽取证据（词源/IPA/引文），不代替核验。**
 
@@ -43,6 +44,7 @@
 - **语义字段无权威源**：gloss/CEFR/examples/collocations/mnemonic 为 Claude 按词源草拟，无逐词人核；frequencyRank/difficulty 为估算值（无词频表来源）。模板题（mcq/spell/cloze/morpheme-match）为确定性规则生成、经形状闸门与单测，但内容语义仍待核验。
 - **IPA/locale 抽取启发式**：批次流水线的 IPA 从 Wiktionary 模板机械抽取（UK/US 模板优先、a=RP/GA 次之、block 去重兜底），偶发口径偏差需人工抽查；非发音学权威。
 - **cloze 覆盖**：已补齐 20/20 词（D10 + D14 批次2，每词 1 道）+ `coverage.*.cloze` 硬闸门；组级 0 cloze 仍整层跳过（无题可用时的兜底）。
+- **L2 是过关词的奖励轮（D15 词级耦合）**：L1 某词任一 grade < 1 即跳过 L2 直进 L3；L2 只含 L1 全对词的 cloze，语境答错同样并入 L3。**组级连坐已破**，但判分口径未放宽——蒙对（<800ms 得 0.5）与显式提示（0.5）仍使**该词**失去 L2。L2 未覆盖的旧在途短队列词维持原状（D6），不误判。
 - **morpheme-match**：每根仅 1 题；第二轮起 mm 移出 L3（D3），L1 也只考 1 次，错则按 D1 用首词拼写组强化。
 - **记忆扩展未核验**：`roots.memory.*`（4 条）、`discrimination.*`（1 条）、`cloze.notes.*`（20 条语境解析）全 ai-draft，UI 带 amber 声明；死数据（confusion 不是任何 mcq 选项、解析 questionId 不是 cloze 题）已由校验器硬阻断。
 - **辨析覆盖窄**：当前仅 congenital×innate 1 对；后续按错题频次补条目。
@@ -90,6 +92,7 @@ npx expo start
 - [x] **拼写第三遍（D12）**：L1 进度 21 槽，前两遍同词相邻，尾 5 槽为打乱盲拼（kicker「第三遍 · 打乱盲拼」、无脚手架、`?` 可用）；第三遍答错照样进 L3。
 - [x] **英美发音（D13）**：词条详情音标行为「英 /ipa.uk/」「美 /ipa.us/」双 chip；点「英」播 en-GB、点「美」播 en-US（Web 与 iPhone Expo Go 均有声，连点不叠音）；坏数据（ipa 为空）被 `ipa.*` 闸门拦死。
 - [x] **根核验账本 + 批次流水线（D14）**：首页 4 张根卡随账本动态派生，spect 卡带 amber 徽章；spect 训练流（L1 mcq 池来自 20 词、L2 cloze、拼写、morpheme-match）可跑，无辨析不渲染混淆框；`/root/spect` 记忆（3 义项）、`/word/circumspect` 词源/IPA/串讲可读；CLI 与运行时闸门同构：0 error / 26 warning（1 root.spect + 4 记忆 + 1 辨析 + 20 解析，全 ai-draft 类）；`UNVERIFIED_ROOT_IDS` = 297，三处写死 3 根已移除。
+- [x] **词级耦合（D15）**：L1 一词错 → L2 队列按词过滤为其余过关词的 cloze，错词留 L3；L2 语境错词并入 L3 名单、过关词 clean；L1 错 ∪ L2 错按词表序强化；schema.ts 零改动，33 session 测试（含 5 条裁决验收）全绿，旧在途短队列（D6）不误判。
 - [ ] Phase 3：FSRS 调度状态保持（后置，本 MVP 用断点恢复 SQLite 代替调度持久化）。
 - [ ] Phase 4：15 分钟专注模式 / 导出（后置）。
 - [ ] Phase 5：图谱混淆词对（后置）。

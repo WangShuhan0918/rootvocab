@@ -363,6 +363,10 @@ describe('拼写第三遍与尾段打乱（D12）', () => {
       s = answer(s, true);
       guard += 1;
     }
+    // 词级耦合（D15）：错词之外的 4 词先做 L2，再回 L3 强化错词
+    expect(s.phase).toBe('l2');
+    expect(s.levelQueue).toHaveLength(4);
+    while (s.phase === 'l2') s = answer(s, true);
     expect(s.phase).toBe('l3');
     expect(s.l3Queue).toEqual([missWord]);
   });
@@ -407,8 +411,12 @@ describe('L1 错误 → L3 强化', () => {
       s = next;
       answered += 1;
     }
+    // 词级耦合（D15）：错词之外的 4 词先完成 L2
+    expect(s.phase).toBe('l2');
+    expect(s.levelQueue).toHaveLength(4);
+    while (s.phase === 'l2') s = answer(s, true);
     expect(s.phase).toBe('l3');
-    expect(s.l3Queue).toHaveLength(1);
+    expect(s.l3Queue).toEqual([firstWord]);
     expect(s.wrongWords).toContain(firstWord);
 
     // L3 全对
@@ -437,6 +445,9 @@ describe('L3 连错 3 轮 → hard', () => {
       s = next;
       answered += 1;
     }
+    // 词级耦合（D15）：蒙对词之外的 4 词先完成 L2，再对错词开 L3
+    expect(s.phase).toBe('l2');
+    while (s.phase === 'l2') s = answer(s, true);
     expect(s.phase).toBe('l3');
 
     // L3 连续答错 3 轮
@@ -467,15 +478,20 @@ describe('D1：mm-only-error 也进 L3', () => {
       s = next;
     }
 
-    expect(s.phase).toBe('l3');
+    // 词级耦合（D15）：mm 错不连坐，5 词先完成 L2，再对首词开 L3
+    expect(s.phase).toBe('l2');
+    expect(s.levelQueue).toHaveLength(5);
+    while (s.phase === 'l2') s = answer(s, true);
+
     const fallbackWord = group.wordIds[0];
+    expect(s.phase).toBe('l3');
     expect(s.wrongWords).toEqual([fallbackWord]);
     expect(s.l3Queue).toEqual([fallbackWord]);
     expect(s.currentDrillWordId).toBe(fallbackWord);
     expect(s.wordStatuses[fallbackWord]).toBe('pending');
-    // 其余词按 clean/skipped，不被 fallback 误标
+    // 其余词 L2 全过 → clean，不被 fallback 误标
     for (const w of group.wordIds.slice(1)) {
-      expect(s.wordStatuses[w]).not.toBe('pending');
+      expect(s.wordStatuses[w]).toBe('clean');
     }
   });
 });
@@ -502,6 +518,10 @@ describe('D6：旧在途会话按旧队列收分', () => {
       s = next;
     }
 
+    // 词级耦合（D15）：错词之外的 4 词先完成 L2，再回 L3
+    expect(s.phase).toBe('l2');
+    expect(s.levelQueue).toHaveLength(4);
+    while (s.phase === 'l2') s = answer(s, true);
     expect(s.phase).toBe('l3');
     expect(s.l3Queue).toEqual([missWord]);
     expect(s.wordStatuses[missWord]).toBe('pending');
@@ -603,5 +623,104 @@ describe('JSON 恢复', () => {
   it('非法输入返回 null', () => {
     expect(normalizeSessionState(null)).toBeNull();
     expect(normalizeSessionState({ id: 'x' })).toBeNull();
+  });
+});
+
+describe('D15：L1/L2 → L3 词级耦合', () => {
+  it('L1 一词错：L2 只含其余 4 词的 cloze，错词不在队列', () => {
+    const g = buildGroup('gen', {}, bundle);
+    let s = createSession('gen', { now: NOW, id: 'wlc1' }, bundle);
+    const missWord = g.wordIds[0];
+    let answered = 0;
+    while (s.phase === 'l1') {
+      const q = getCurrentQuestion(s, bundle)!;
+      const ok = !(q.type === 'meaning-mcq' && q.wordIds[0] === missWord);
+      s = submitAnswer(s, q, inputFor(q, ok, bundle),
+        { responseTimeMs: 1200, hintUsed: false }, bundle).state;
+      answered += 1;
+    }
+    expect(s.phase).toBe('l2');
+    expect(s.levelQueue).toHaveLength(4);
+    const queuedWords = s.levelQueue.map(
+      (qid) => (bundle.questionById.get(qid) as { correctWordId: string }).correctWordId,
+    );
+    expect(queuedWords).not.toContain(missWord);
+    expect(s.wrongWords).toEqual([missWord]);
+  });
+
+  it('L2 语境答错一词 → 该词进 L3；L2 关过的词 clean', () => {
+    const g = buildGroup('gen', {}, bundle);
+    let s = createSession('gen', { now: NOW, id: 'wlc2' }, bundle);
+    while (s.phase === 'l1') s = answer(s, true); // L1 全对 → L2 5 词
+    expect(s.phase).toBe('l2');
+    const missWord = (bundle.questionById.get(s.levelQueue[0]) as { correctWordId: string }).correctWordId;
+    let first = true;
+    while (s.phase === 'l2') {
+      const q = getCurrentQuestion(s, bundle)!;
+      const ok = !(first && q.type === 'cloze'); // 首道语境题答错
+      s = submitAnswer(s, q, inputFor(q, ok, bundle),
+        { responseTimeMs: 1200, hintUsed: false }, bundle).state;
+      first = false;
+    }
+    expect(s.phase).toBe('l3');
+    expect(s.l3Queue).toEqual([missWord]);
+    expect(s.wordStatuses[missWord]).toBe('pending');
+    for (const w of g.wordIds.filter((id) => id !== missWord)) {
+      expect(s.wordStatuses[w]).toBe('clean');
+    }
+  });
+
+  it('L1 错词 + L2 新错词并集都进 L3，顺序按词表序', () => {
+    const g = buildGroup('gen', {}, bundle);
+    let s = createSession('gen', { now: NOW, id: 'wlc3' }, bundle);
+    const l1Miss = g.wordIds[0];
+    while (s.phase === 'l1') {
+      const q = getCurrentQuestion(s, bundle)!;
+      const ok = !(q.type === 'meaning-mcq' && q.wordIds[0] === l1Miss);
+      s = submitAnswer(s, q, inputFor(q, ok, bundle),
+        { responseTimeMs: 1200, hintUsed: false }, bundle).state;
+    }
+    expect(s.levelQueue).toHaveLength(4);
+    const l2Miss = (bundle.questionById.get(s.levelQueue[0]) as { correctWordId: string }).correctWordId;
+    let first = true;
+    while (s.phase === 'l2') {
+      const q = getCurrentQuestion(s, bundle)!;
+      const ok = !(first && q.type === 'cloze');
+      s = submitAnswer(s, q, inputFor(q, ok, bundle),
+        { responseTimeMs: 1200, hintUsed: false }, bundle).state;
+      first = false;
+    }
+    expect(s.phase).toBe('l3');
+    const expected = g.wordIds.filter((w) => w === l1Miss || w === l2Miss);
+    expect(s.wrongWords).toEqual(expected);
+    expect(s.l3Queue).toEqual(expected);
+  });
+
+  it('L2 全对且 L1 无错 → 直接 summary（不进 L3）', () => {
+    let s = createSession('gen', { now: NOW, id: 'wlc4' }, bundle);
+    while (s.phase === 'l1') s = answer(s, true);
+    expect(s.phase).toBe('l2');
+    while (s.phase === 'l2') s = answer(s, true);
+    expect(s.phase).toBe('summary');
+    for (const w of Object.values(s.wordStatuses)) expect(['clean', 'skipped']).toContain(w);
+  });
+
+  it('L2 中途 resume：wrongWords（L1 错词）经 normalize 保留，恢复后仍进 L3', () => {
+    const g = buildGroup('gen', {}, bundle);
+    let s = createSession('gen', { now: NOW, id: 'wlc5' }, bundle);
+    const l1Miss = g.wordIds[0];
+    while (s.phase === 'l1') {
+      const q = getCurrentQuestion(s, bundle)!;
+      const ok = !(q.type === 'meaning-mcq' && q.wordIds[0] === l1Miss);
+      s = submitAnswer(s, q, inputFor(q, ok, bundle),
+        { responseTimeMs: 1200, hintUsed: false }, bundle).state;
+    }
+    expect(s.phase).toBe('l2');
+    expect(s.wrongWords).toEqual([l1Miss]);
+    const back = normalizeSessionState(JSON.parse(JSON.stringify(s)));
+    expect(back).not.toBeNull();
+    expect(back!.wrongWords).toEqual([l1Miss]);
+    expect(back!.phase).toBe('l2');
+    expect(back!.levelQueue).toEqual(s.levelQueue);
   });
 });
