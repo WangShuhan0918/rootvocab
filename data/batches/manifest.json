@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "legacy-1",
+      "kind": "legacy",
+      "words": { "module": "data/words.gen-nat-cog", "export": "WORDS" },
+      "questions": { "module": "data/questions.gen-nat-cog", "export": "QUESTIONS" },
+      "clozeNotes": { "module": "data/cloze.notes.gen-nat-cog", "export": "CLOZE_NOTES" },
+      "rootMemories": { "module": "data/roots.memory.gen-nat-cog", "export": "ROOT_MEMORIES" },
+      "note": "祖传批次 1（gen/nat/cog）；语境解析与根记忆归此来源"
+    },
+    {
+      "id": "legacy-2-spect",
+      "kind": "legacy",
+      "words": { "module": "data/words.batch2-spect", "export": "WORDS_BATCH2" },
+      "questions": { "module": "data/questions.batch2-spect", "export": "QUESTIONS_BATCH2" },
+      "note": "祖传批次 2（spect）；解析与记忆已在 legacy-1 中"
+    }
+  ]
+}

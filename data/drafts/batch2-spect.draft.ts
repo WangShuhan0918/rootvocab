@@ -1,9 +1,12 @@
-import type {
-  Cefr,
-  Decomposition,
-  Difficulty,
-  Pos,
-} from '../../src/types/schema';
+import type { BatchDraft, DraftCloze, DraftWord } from '../../scripts/draft-types';
+
+/** 草稿层类型唯一事实源在 scripts/draft-types.ts（D15 M0 起）；此处 re-export 保持既有消费方不变 */
+export type {
+  BatchDraft,
+  DraftCloze,
+  DraftExample,
+  DraftWord,
+} from '../../scripts/draft-types';
 
 /**
  * 批次 #2 语义草稿：spect（看，order 11，sight-appearance）。
@@ -18,47 +21,6 @@ import type {
  * provenance 诚实标注：gloss / CEFR / 例句 / 搭配 / 助记为 Claude 起草；
  * frequencyRank / difficulty 按词频常识估填，**无权威源**。
  */
-
-export interface DraftExample {
-  en: string;
-  zh: string;
-}
-
-export interface DraftWord {
-  surface: string;
-  pos: Pos;
-  cefr: Cefr;
-  gloss: string;
-  decomposition: Decomposition;
-  morphemeGloss: string;
-  mnemonic: string;
-  examples: DraftExample[];
-  collocations: string[];
-  synonyms: string[];
-  antonyms?: string[];
-  /** 同根词 surface；限定「本批次 + 既有 15 词」内，避免悬空 warning */
-  cognates: string[];
-  frequencyRank: number;
-  difficulty: Difficulty;
-}
-
-export interface DraftCloze {
-  /** 正确词 surface（组装时映射为 wordId） */
-  wordId: string;
-  /** 语境句，含 ____ 空位；不复用该词 examples 的句子骨架 */
-  sentence: string;
-}
-
-export interface BatchDraft {
-  rootId: string;
-  words: DraftWord[];
-  cloze: DraftCloze[];
-  semanticProvenance: {
-    draftedBy: string;
-    draftedAt: string;
-    note: string;
-  };
-}
 
 const SPECT_COGNATES = ['circumspect', 'introspection', 'retrospect', 'suspect', 'prospect'];
 

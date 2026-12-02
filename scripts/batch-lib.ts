@@ -22,7 +22,12 @@ import type {
   ValidationError,
   WordCard,
 } from '../src/types/schema';
-import type { BatchDraft, DraftWord } from '../data/drafts/batch2-spect.draft';
+import type {
+  BatchDraft,
+  DraftClozeNote,
+  DraftRootMemory,
+  DraftWord,
+} from './draft-types';
 // 纯类型模块：不引入 fetch 脚本的 node API 与其 void main()
 import type { EtymologyCacheEntry } from './etymology-types';
 
@@ -536,4 +541,52 @@ export function validateBatchShape(
   }
 
   return errors;
+}
+
+// ─────────────────────── 组批次模块渲染（M0 · 确定性纯函数） ───────────────────────
+
+/** renderGroupModule 输入：单个 data/batches/group-NN.ts 的全部装配产物 */
+export interface GroupModuleInput {
+  groupId: string;
+  words: WordCard[];
+  questions: (import('../src/types/schema').Question)[];
+  clozeNotes: import('../data/cloze.notes.gen-nat-cog').ClozeNote[];
+  rootMemories: import('../data/roots.memory.gen-nat-cog').RootMemoryEntry[];
+  generatedBy: string;
+  generatedAt: string;
+}
+
+/**
+ * 渲染组批次模块源码（供 assemble-batch --apply 落盘）。
+ * 确定性：同输入同串；JSON 字段顺序 = 对象字面量顺序；无墙钟（时间来自入参）。
+ */
+export function renderGroupModule(input: GroupModuleInput): string {
+  const lines: string[] = [];
+  lines.push('/**');
+  lines.push(` * 组批次 ${input.groupId}（自动生成：${input.generatedBy} · ${input.generatedAt}）——禁止手改。`);
+  lines.push(
+    ` * 词条 ${input.words.length} · 题目 ${input.questions.length} · 语境解析 ${input.clozeNotes.length} · 根记忆 ${input.rootMemories.length}；` +
+      '草稿 → 证据 → 模板 → 闸门 → 签署后落盘。',
+  );
+  lines.push(' */');
+  lines.push("import type { Question, WordCard } from '../../src/types/schema';");
+  lines.push("import type { ClozeNote } from '../cloze.notes.gen-nat-cog';");
+  lines.push("import type { RootMemoryEntry } from '../roots.memory.gen-nat-cog';");
+  lines.push('');
+  const elemType: Record<string, string> = {
+    WORDS: 'WordCard',
+    QUESTIONS: 'Question',
+    CLOZE_NOTES: 'ClozeNote',
+    ROOT_MEMORIES: 'RootMemoryEntry',
+  };
+  const arr = (name: keyof typeof elemType, xs: unknown[]): string[] => [
+    `export const ${name}: ${elemType[name]}[] =`,
+    `  ${JSON.stringify(xs, null, 2)};`,
+    '',
+  ];
+  lines.push(...arr('WORDS', input.words));
+  lines.push(...arr('QUESTIONS', input.questions));
+  lines.push(...arr('CLOZE_NOTES', input.clozeNotes));
+  lines.push(...arr('ROOT_MEMORIES', input.rootMemories));
+  return lines.join('\n');
 }

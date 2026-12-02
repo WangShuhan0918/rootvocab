@@ -39,7 +39,8 @@
     "typecheck": "tsc --noEmit",
     "validate:data": "tsx scripts/validate-phase0.ts",
     "batch:fetch": "tsx scripts/fetch-etymology.ts",
-    "batch:assemble": "tsx scripts/assemble-batch.ts"
+    "batch:assemble": "tsx scripts/assemble-batch.ts",
+    "batch:index": "tsx scripts/gen-batch-index.ts"
   },
   "private": true
 }
