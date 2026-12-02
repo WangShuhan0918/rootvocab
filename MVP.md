@@ -65,7 +65,7 @@
 ```bash
 npm install
 npm run validate:data   # 数据闸门
-npm test                # 162 个单测
+npm test                # 167 个单测
 npx expo start --web
 ```
 

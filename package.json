@@ -42,7 +42,9 @@
     "batch:assemble": "tsx scripts/assemble-batch.ts",
     "batch:index": "tsx scripts/gen-batch-index.ts",
     "batch:audit": "tsx scripts/audit-root-evidence.ts",
-    "batch:sync-root-status": "tsx scripts/sync-root-status.ts"
+    "batch:sync-root-status": "tsx scripts/sync-root-status.ts",
+    "batch:assemble-all": "tsx scripts/assemble-all.ts",
+    "batch:evidence-input": "tsx scripts/gen-evidence-input.ts"
   },
   "private": true
 }
