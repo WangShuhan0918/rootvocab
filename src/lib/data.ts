@@ -13,6 +13,7 @@ import {
 import type { RootMemoryEntry } from '../../data/roots.memory.gen-nat-cog';
 import { ROOT_STATUSES } from '../../data/root-status';
 import { ROOTS_SAMPLE } from '../../data/roots.sample';
+import { auditCard } from '../../scripts/evidence-audit';
 import {
   assertClozeUnique,
   assertLearningReady,
@@ -379,6 +380,19 @@ export function validateBundleData(
   // 词条准入闸门：未 verified 不得下发
   for (const e of assertLearningReady(words)) {
     errors.push(e);
+  }
+
+  // 证据交集机械代理（D15 M3，warning 级，不升 error）：
+  // 词源引文 verification.quote ∩ root 词素 {form, lemma} 归一化求交；
+  // no-hit = 语义是否命中词根的复核信号，非语义裁决。
+  for (const word of words) {
+    const row = auditCard(word);
+    if (!row.hit) {
+      warnings.push({
+        path: `evidence.${word.id}`,
+        message: `词源引文与词根词素 ${row.rootForm}（${row.rootLemma}）无交集，语义是否命中词根待人工复核`,
+      });
+    }
   }
 
   // 题目准入闸门（schema 只对词条提供断言，题目手动补齐）

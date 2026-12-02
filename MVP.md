@@ -39,7 +39,7 @@
 
 ## 已知缺口
 
-- **根未核验（D14 账本口径）**：297 / 300 根缺省 ai-draft（`UNVERIFIED_ROOT_IDS`，fail-safe：不在 `data/root-status.ts` 账本即未核验）。gen/nat/cog 以 `lane: 'grandfathered-phase0'` 祖传豁免 `verified`（Phase 0 时无账本、手选小样本建闸，补登台账非重核），仅作教学骨架；spect 试点 ai-draft。B 车道（外包核验）尚未执行——徽章/警告 ≠ 核验完成。
+- **根未核验（D14 账本口径 → D15 M3 300 条全覆盖）**：账本已扩到 300 条（`verified` 只增不减，当前 verified={gen,nat,cog}、ai-draft=297），缺失根批量补 `lane: 'pending-B'`（296 条，fail-safe ai-draft）。gen/nat/cog 以 `lane: 'grandfathered-phase0'` 祖传豁免 `verified`（Phase 0 时无账本、手选小样本建闸，补登台账非重核），仅作教学骨架；spect 保留 ai-draft（lane=B-outsourced）。B 车道（外包核验）尚未执行——徽章/警告 ≠ 核验完成。
 - **语义字段无权威源**：gloss/CEFR/examples/collocations/mnemonic 为 Claude 按词源草拟，无逐词人核；frequencyRank/difficulty 为估算值（无词频表来源）。模板题（mcq/spell/cloze/morpheme-match）为确定性规则生成、经形状闸门与单测，但内容语义仍待核验。
 - **IPA/locale 抽取启发式**：批次流水线的 IPA 从 Wiktionary 模板机械抽取（UK/US 模板优先、a=RP/GA 次之、block 去重兜底），偶发口径偏差需人工抽查；非发音学权威。
 - **cloze 覆盖**：已补齐 20/20 词（D10 + D14 批次2，每词 1 道）+ `coverage.*.cloze` 硬闸门；组级 0 cloze 仍整层跳过（无题可用时的兜底）。
@@ -54,6 +54,7 @@
 - **系统 TTS 音色与静音（D13）**：英/美发音由设备系统 TTS 产出，音色/口音保真度依设备而异（iOS/Android 系统英语包），非真人录音；页面挂载时按 `VOICE_NAME_PRIORITY`（Google/Microsoft/Alex/Samantha…）钉最佳可用 voice、并排除 macOS 玩具/机械音黑名单，但可用 voice 集合仍取决于设备——本机未装 Alex 时美音会落到 Samantha（女声），想要美音男声须在 macOS「系统设置 → 辅助功能 → 朗读内容 → 系统嗓音 → 管理嗓音」安装 Alex；iOS 静音键开启时可能无声；无离线音源保证。若后续需真人发音，走音频素材目录（届时须重开「不做音频素材」裁决）。
 - **web 部署**：dev server 已配 COOP/COEP；静态部署需自行加同名响应头，否则 wa-sqlite worker 不可用（本地 SQLite 回退）。
 - **iOS 模拟器**：本机未装完整 Xcode，仅验证 web；iPhone 用 Expo Go 实测。
+- **证据交集机械代理（D15 M3）**：`verification.quote ∩ root 词素 {form,lemma}` 归一化求交（`scripts/evidence-audit.ts`），70 试点卡命中 **70/70，no-hit 率 0.0%**（报告：`data/cache/root-evidence-audit.md`）；warning 级、**不升 error**（日后单独决策）。该代理只证明词根表层形出现在词源引文里，**不区分同形异义义项**（noc-*、ment-* 等交集无语义判别力）；lemma 侧为粗词干 + e/i 交替召回，希腊字母原形不参与。warning 总量维持 **96**（M2 口径 26+10+10+50，M3 未新增）。
 
 ## 30 秒上手
 
@@ -62,11 +63,11 @@
 ```bash
 npm install
 npm run validate:data   # 数据闸门
-npm test                # 119 个单测
+npm test                # 162 个单测
 npx expo start --web
 ```
 
-打开 `http://localhost:8081`：根卡清单由核验账本 × 冻结 300 根动态派生（当前 4 张，spect 靠后带 amber 徽章），随词条落库自动扩展；每张根卡先选「起始层级」（L1 盲测 / L2 语境 / L3 全词，缺省 L1），再点「开始训练」。快捷键：`1-4` 选择 · `Enter/空格` 提交 · `?` 提示 · `Esc` 退出。
+打开 `http://localhost:8081`：根卡清单由核验账本 × 冻结 300 根动态派生（当前 14 张，新根带 amber 徽章），随词条落库自动扩展；每张根卡先选「起始层级」（L1 盲测 / L2 语境 / L3 全词，缺省 L1），再点「开始训练」。快捷键：`1-4` 选择 · `Enter/空格` 提交 · `?` 提示 · `Esc` 退出。
 
 ### iPhone（触控）
 

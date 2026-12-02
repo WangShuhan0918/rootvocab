@@ -40,7 +40,9 @@
     "validate:data": "tsx scripts/validate-phase0.ts",
     "batch:fetch": "tsx scripts/fetch-etymology.ts",
     "batch:assemble": "tsx scripts/assemble-batch.ts",
-    "batch:index": "tsx scripts/gen-batch-index.ts"
+    "batch:index": "tsx scripts/gen-batch-index.ts",
+    "batch:audit": "tsx scripts/audit-root-evidence.ts",
+    "batch:sync-root-status": "tsx scripts/sync-root-status.ts"
   },
   "private": true
 }
