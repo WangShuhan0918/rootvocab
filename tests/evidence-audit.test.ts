@@ -75,11 +75,17 @@ describe('evidence-audit：交集判定', () => {
 });
 
 describe('evidence-audit：70 试点卡', () => {
-  it('已知良好卡必须全部命中（误报率 0）', () => {
+  it('M2 试点 14 根（70 卡）必须全命中；全量 no-hit 率受控（<5%）', () => {
     const r = auditCards(ALL_WORDS);
-    expect(r.rows).toHaveLength(70);
-    expect(r.noHits).toBe(0);
-    expect(r.noHitRate).toBe(0);
+    expect(r.rows).toHaveLength(ALL_WORDS.length);
+    const pilotRoots = new Set([
+      'gen', 'nat', 'cog', 'spect', 'orth', 'noc-know', 'noc-harm', 'nov',
+      'sci', 'scind', 'ment', 'ment-measure', 'vid', 'sco',
+    ]);
+    const pilot = ALL_WORDS.filter((w) => w.rootIds.every((rid) => pilotRoots.has(rid)));
+    expect(pilot).toHaveLength(70);
+    for (const w of pilot) expect(auditCard(w).hit).toBe(true);
+    expect(r.noHitRate).toBeLessThan(0.05);
     for (const gen of ['congenital', 'nascent', 'cognition', 'circumspect']) {
       expect(auditCard(ALL_WORDS.find((w) => w.surface === gen)!).hit).toBe(true);
     }

@@ -61,7 +61,8 @@
         "mcq-invidious",
         "scissile"
       ],
-      "note": "D15 M2 试点组：sci / scind / ment / ment-measure / vid；草稿 data/drafts/group-02.draft.ts"
+      "note": "D15 M2 试点组：sci / scind / ment / ment-measure / vid；草稿 data/drafts/group-02.draft.ts",
+      "inputsHash": "4b2318e2b4ee36998ab7561219d152a92ba08592e16696c3f43b1ecd839be0f4"
     },
     {
       "id": "group-01",
@@ -89,7 +90,182 @@
         "scope",
         "spell-notify"
       ],
-      "note": "D15 M2 试点组：orth / noc-know / noc-harm / nov / sco；草稿 data/drafts/group-01.draft.ts"
+      "note": "D15 M2 试点组：orth / noc-know / noc-harm / nov / sco；草稿 data/drafts/group-01.draft.ts",
+      "inputsHash": "089191796e7a9fc6c51c6d36294db28e9c29cc3456800bc89345d5c85c3dab35"
+    },
+    {
+      "id": "group-03",
+      "kind": "group",
+      "words": {
+        "module": "data/batches/group-03",
+        "export": "WORDS"
+      },
+      "questions": {
+        "module": "data/batches/group-03",
+        "export": "QUESTIONS"
+      },
+      "clozeNotes": {
+        "module": "data/batches/group-03",
+        "export": "CLOZE_NOTES"
+      },
+      "rootMemories": {
+        "module": "data/batches/group-03",
+        "export": "ROOT_MEMORIES"
+      },
+      "reviewSample": [
+        "proverb",
+        "spell-verbal",
+        "phantom",
+        "verbose",
+        "cloze-log-logic"
+      ],
+      "inputsHash": "8ccba26f4a3200b59600be7ea24311b99f44313b278e5c7e0f2aa18c4c1ee41d",
+      "note": "D15 M2 试点组：phane / ver / dict / verb / log；草稿 data/drafts/group-03.draft.ts"
+    },
+    {
+      "id": "group-04",
+      "kind": "group",
+      "words": {
+        "module": "data/batches/group-04",
+        "export": "WORDS"
+      },
+      "questions": {
+        "module": "data/batches/group-04",
+        "export": "QUESTIONS"
+      },
+      "clozeNotes": {
+        "module": "data/batches/group-04",
+        "export": "CLOZE_NOTES"
+      },
+      "rootMemories": {
+        "module": "data/batches/group-04",
+        "export": "ROOT_MEMORIES"
+      },
+      "reviewSample": [
+        "spell-oracle",
+        "cloze-loq-elocution",
+        "spell-anomie",
+        "mcq-nominate",
+        "cloze-loq-loquacious"
+      ],
+      "inputsHash": "d0c0a09f09b56c07e60f0cef4fd807d6fa4cb215ddb1ad5af0e76f08e5216d67",
+      "note": "D15 M2 试点组：voc / nom / nom-law / ora / loq；草稿 data/drafts/group-04.draft.ts"
+    },
+    {
+      "id": "group-05",
+      "kind": "group",
+      "words": {
+        "module": "data/batches/group-05",
+        "export": "WORDS"
+      },
+      "questions": {
+        "module": "data/batches/group-05",
+        "export": "QUESTIONS"
+      },
+      "clozeNotes": {
+        "module": "data/batches/group-05",
+        "export": "CLOZE_NOTES"
+      },
+      "rootMemories": {
+        "module": "data/batches/group-05",
+        "export": "ROOT_MEMORIES"
+      },
+      "reviewSample": [
+        "mcq-sacrifice",
+        "permanent",
+        "spell-manifest",
+        "mcq-manufacture",
+        "spell-manufacture"
+      ],
+      "inputsHash": "db9f31aa83956d12baa1c09e20ed2d66c47eee285dbdb1a9c514d27ebda57b7b",
+      "note": "D15 M2 试点组：fac / fic / struct / man / man-stay；草稿 data/drafts/group-05.draft.ts"
+    },
+    {
+      "id": "group-06",
+      "kind": "group",
+      "words": {
+        "module": "data/batches/group-06",
+        "export": "WORDS"
+      },
+      "questions": {
+        "module": "data/batches/group-06",
+        "export": "QUESTIONS"
+      },
+      "clozeNotes": {
+        "module": "data/batches/group-06",
+        "export": "CLOZE_NOTES"
+      },
+      "rootMemories": {
+        "module": "data/batches/group-06",
+        "export": "ROOT_MEMORIES"
+      },
+      "reviewSample": [
+        "spell-append",
+        "mania",
+        "portal",
+        "kleptomania",
+        "cloze-porta-porch"
+      ],
+      "inputsHash": "0664dc2dfdb9d1b19d80bf3588e23f06321db458bb2da122fa65e08cd99d128c",
+      "note": "D15 M2 试点组：man-crazy / op / port / porta / pend；草稿 data/drafts/group-06.draft.ts"
+    },
+    {
+      "id": "group-07",
+      "kind": "group",
+      "words": {
+        "module": "data/batches/group-07",
+        "export": "WORDS"
+      },
+      "questions": {
+        "module": "data/batches/group-07",
+        "export": "QUESTIONS"
+      },
+      "clozeNotes": {
+        "module": "data/batches/group-07",
+        "export": "CLOZE_NOTES"
+      },
+      "rootMemories": {
+        "module": "data/batches/group-07",
+        "export": "ROOT_MEMORIES"
+      },
+      "reviewSample": [
+        "spell-contract",
+        "compel",
+        "cloze-gress-ingress",
+        "mm-pel",
+        "mcq-induction"
+      ],
+      "inputsHash": "95206e4b6d3c2edf573de542d794c10efe9b23e16f7e2f052793619be49ffecb",
+      "note": "D15 M2 试点组：duct / gress / tract / pel / mit；草稿 data/drafts/group-07.draft.ts"
+    },
+    {
+      "id": "group-08",
+      "kind": "group",
+      "words": {
+        "module": "data/batches/group-08",
+        "export": "WORDS"
+      },
+      "questions": {
+        "module": "data/batches/group-08",
+        "export": "QUESTIONS"
+      },
+      "clozeNotes": {
+        "module": "data/batches/group-08",
+        "export": "CLOZE_NOTES"
+      },
+      "rootMemories": {
+        "module": "data/batches/group-08",
+        "export": "ROOT_MEMORIES"
+      },
+      "reviewSample": [
+        "spell-mitotic",
+        "suppress",
+        "cloze-mit-thread-mitosis",
+        "mcq-formulate",
+        "formal"
+      ],
+      "inputsHash": "cafc489c75a6177f3d9c8ca977553c58758000a14df91d40363a5eb4a7540a32",
+      "note": "D15 M2 试点组：mit-thread / vers / rupt / form / press；草稿 data/drafts/group-08.draft.ts"
     }
   ]
 }

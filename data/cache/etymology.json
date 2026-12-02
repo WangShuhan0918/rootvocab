@@ -548,5 +548,1257 @@
       "uk": "/ˈstɛθəskəʊp/",
       "us": "/ˈstɛθəsˌkoʊp/"
     }
+  },
+  "phenomenon": {
+    "url": "https://en.wiktionary.org/wiki/phenomenon",
+    "etymology": "===Etymology===\n{{etymon|en|:der|la-lat:phaenomenon|tree=1}}\nFrom {{der|en|la-lat|phaenomenon|t=appearance}}, from {{der|en|grc|φαινόμενον|t=thing appearing to view}}, neuter present middle participle of {{m|grc|φαίνω|t=I show}}.",
+    "ipa": {
+      "uk": "/fɪˈnɒm.ɪ.nən/",
+      "us": "/fəˈnɑ.məˌnɑn/"
+    }
+  },
+  "epiphany": {
+    "url": "https://en.wiktionary.org/wiki/epiphany",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*bʰeh₂-|id=shine}}\nFrom {{inh|en|enm|epiphanie}}, from {{der|en|fro|epyphanie}}, from {{der|en|la-lat|epiphania}}, from {{der|en|grc|ἐπιφάνεια||manifestation, striking appearance}}, from {{m|grc|ἐπιφαίνω||I appear, display}}, from {{m|grc|ἐπι-||upon}} + {{m|grc|φαίνω||I shine, appear}}. English [[Epiphany]] (of [[Christ]]) since the 14th century, generic use since the 17th century.",
+    "ipa": {
+      "uk": "/ɪˈpɪfəni/",
+      "us": "/ɪˈpɪfəni/"
+    }
+  },
+  "phantom": {
+    "url": "https://en.wiktionary.org/wiki/phantom",
+    "etymology": "===Etymology===\n{{ety|en|:inh|enm:fantome|tree=1}}\n{{inh+|en|enm|fantome}}, {{m|enm|fanteme}}, from {{der|en|fro|fantosme}}, {{m|fro|fantasme}}, from {{der|en|la|phantasma||an apparition, specter; (in {{cog|la-lat|-}} also) appearance, image}}, from {{der|en|grc|φάντασμα||phantasm, an appearance, image, apparition, specter}}, from {{m|grc|φαντάζω||to make visible}}. {{doublet|en|phantasm}}.",
+    "ipa": {
+      "uk": "/ˈfæntəm/",
+      "us": "/ˈfæntəm/"
+    }
+  },
+  "diaphanous": {
+    "url": "https://en.wiktionary.org/wiki/diaphanous",
+    "etymology": "===Etymology===\nFrom {{bor|en|la-med|diaphanus}}, from {{der|en|grc|διαφανής}}, from {{m|grc|δια-|t=through}} + {{m|grc|φαίνω|t=to shine, appear}}.",
+    "ipa": {
+      "uk": "/daɪˈæf.ən.əs/",
+      "us": "/daɪˈæf.ən.əs/"
+    }
+  },
+  "theophany": {
+    "url": "https://en.wiktionary.org/wiki/theophany",
+    "etymology": "===Etymology===\nFrom {{der|en|la-lat|theophania}}, corresponding to {{af|en|theo-|-phany}}, from {{m|grc|θεός||God}} + {{m|grc|φαίνω||to shine, appear}}.",
+    "ipa": {
+      "uk": "/θiːˈɒfəni/",
+      "us": "/θiːˈɒfəni/"
+    }
+  },
+  "verify": {
+    "url": "https://en.wiktionary.org/wiki/verify",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*weh₁-|*dʰeh₁-}}\nFrom {{der|en|fro|verifier}} (French: {{m|fr|vérifier}}), from {{der|en|la-med|-}} {{m|la|vērificō|vērificāre|t=make true}}, from {{der|en|la|vērus||true}} + {{m|la|faciō||do, make}}; see [[-fy]].",
+    "ipa": {
+      "uk": "/ˈvɛɹɪfaɪ/",
+      "us": "/ˈvɛɹɪfaɪ/"
+    }
+  },
+  "veracious": {
+    "url": "https://en.wiktionary.org/wiki/veracious",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*weh₁-}}\nFrom {{der|en|la|vērāx||truthful}}{{suffix|en||acious}}, from {{m|la|vērus||true}}.",
+    "ipa": {
+      "uk": "/vəˈɹeɪ.ʃəs/",
+      "us": "/vəˈɹeɪ.ʃəs/"
+    }
+  },
+  "verity": {
+    "url": "https://en.wiktionary.org/wiki/verity",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*weh₁-}}\n{{ety|en|:inh|enm:verite<ety:bor<xno:verité<ety:inh<fro:verité<ety:inh<la:veritās>>>>>>|tree=1}}\nFrom {{inh|en|enm|verite}}, from {{der|en|xno|verité}} or {{der|en|frm|verité}}, from {{der|en|fro|verité}}, from {{der|en|la|vēritās}}, from the adjective {{m|la|vērus|t=true}}. {{doublet|en|veritas}}.",
+    "ipa": {
+      "uk": "/ˈvɛɹɪti/",
+      "us": "/ˈvɛɹɪti/"
+    }
+  },
+  "verisimilar": {
+    "url": "https://en.wiktionary.org/wiki/verisimilar",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*weh₁-}}\nFrom {{uder|en|la|vērisimilis}}, prop. {{m|la|vērī similis||having the appearance of truth}}, from {{af|la|vērī|pos1=genitive of {{m|la|vērus|t=true}}|similis|t2=like, similar|nocat=1}}; see [[very]] and [[similar]].",
+    "ipa": {
+      "uk": "/ˌvɛɹɪˈsɪmələ/",
+      "us": "/ˌvɛɹɪˈsɪməlɚ/"
+    }
+  },
+  "verisimilitude": {
+    "url": "https://en.wiktionary.org/wiki/verisimilitude",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*weh₁-|*sem-}}\nFrom {{uder|en|frm|vérisimilitude}}, from {{uder|en|la|vērīsimilitūdō||likeness to truth}}, more correctly written separately as {{m|la|vērī similitūdō||}}; from {{m|la|vērī||}}, genitive singular of {{m|la|vērus||true, real}}, + {{m|la|similitūdō||likeness, resemblance}}.",
+    "ipa": {
+      "uk": "/vɛɹɪsɪˈmɪlɪtjuːd/",
+      "us": "/vɛɹɪsɪˈmɪlɪtjuːd/"
+    }
+  },
+  "contradict": {
+    "url": "https://en.wiktionary.org/wiki/contradict",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*deyḱ-}}\nDerived from {{bor|en|la|contrādictus|t=contradicted}}, the past participle of {{m|la|contrādīcō|t=speak against}} (originally two words).",
+    "ipa": {
+      "uk": "/ˌkɒn.tɹəˈdɪkt/",
+      "us": "/ˌkɑn.tɹəˈdɪkt/"
+    }
+  },
+  "dictate": {
+    "url": "https://en.wiktionary.org/wiki/dictate",
+    "etymology": "===Etymology 1===\n{{root|en|ine-pro|*deyḱ-}}\n{{ety|en|:bor|la:dictātum|id=an order, a command|tree=1}}\n{{etydate|1581}}; {{bor+|en|la|dictātum|t=a thing said, something dictated|nocap=1}}, [[substantivize]]d from the {{glossary|nominative}} {{glossary|neuter}} {{glossary|singular}} of {{m|la|dictātus}}, the {{glossary|perfect}} {{glossary|passive}} {{glossary|participle}} of {{m|la|dictō||pronounce or declare repeatedly; dictate}}, {{glossary|frequentative}} of {{m|la|dīcō||say, speak}}.<ref>{{R:OED Online|pos=n|id=6675761461}}</ref><ref>{{R:Online Etymology Dictionary|pos=n}}</ref> {{doublet|en|diktat}}.\n\n====Pronunciation====\n* {{IPA|en|/ˈdɪkˌteɪt/}}\n* {{audio|en|LL-Q1860 (eng)-Vealhurl-dictate2.wav|a=Southern England}}\n\n====Noun====\n{{en-noun}}\n\n# An [[order]] or [[command]].\n#: {{ux|en|I must obey the '''dictates''' of my conscience.}}\n\n=====Translations=====\n{{trans-top-see|an order or command|order}}\n* Arabic: {{t|ar|إِمْلَاء|m}}\n* Bulgarian: {{t+|bg|за́повед|f}}, {{t+|bg|наре́ждане|n}}, {{t+|bg|дикта́т|m}}\n* Galician: {{t+|gl|orde|f}}\n* German: {{t+|de|Diktat|n}}, {{t+|de|Gebot|n}}\n* Hungarian: {{t+|hu|parancs}}, {{t+|hu|diktátum}}\n* Italian: {{t+|it|dettame}}\n* Marathi: {{t|mr|हुकुम|m}}\n* Polish: {{t+|pl|nakaz|m}}\n* Portuguese: {{t+|pt|ordem|f}}, {{t+|pt|comando|m}}\n* Russian: {{t+|ru|веле́ние|n}}, {{t+|ru|дикта́т|m}}\n* Spanish: {{t+|es|dictado|m}}\n* Turkish: {{t+|tr|buyruk}}, {{t+|tr|buyuru}}, {{t+|tr|dikta}}, {{t+|tr|emir}}, {{t+|tr|ferman}}\n{{trans-bottom}}",
+    "ipa": {
+      "uk": "/ˈdɪkˌteɪt/",
+      "us": "/ˈdɪkˌteɪt/"
+    }
+  },
+  "verdict": {
+    "url": "https://en.wiktionary.org/wiki/verdict",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*weh₁-|*deyḱ-}}\nFrom {{inh|en|enm|verdit}}, from {{der|en|xno|verdit}} (> {{cog|la-med|veredictum}}), from {{m|fro|veir|t=true}} + {{m|fro|dit|t=saying}}; possibly a calque of a {{der|en|gem|-}} term such as {{cog|ang|sōþword}}, {{m|ang|sōþsprǣċ}}, {{m|ang|sōþspell}}, {{m|ang|sōþsagu}}, or {{m|ang|sōþcwide}}, all meaning \"true story, statement of truth, account, history\". {{doublet|en|veredictum}}.",
+    "ipa": {
+      "uk": "/ˈvɜː.dɪkt/",
+      "us": "/ˈvɝ.dɪkt/"
+    }
+  },
+  "edict": {
+    "url": "https://en.wiktionary.org/wiki/edict",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*deyḱ-}}\nFrom {{inh|en|enm|edycte}}, borrowed from {{der|en|la|edictum}}; earlier form {{m|enm|edit}}, from {{der|en|fro|edit}}, from the same Latin word.",
+    "ipa": {
+      "uk": "/ˈiː.dɪkt/",
+      "us": "/ˈiː.dɪkt/"
+    }
+  },
+  "indictment": {
+    "url": "https://en.wiktionary.org/wiki/indictment",
+    "etymology": "===Etymology===\n18th-century Latinized respelling of {{inh|en|enm|endytement||action of accusing}}, from {{der|en|xno|enditement}}, from {{m|fro|enditer}}, from {{der|en|la-lat|indictō|indictāre}}, from {{der|en|la|indictus}}.",
+    "ipa": {
+      "uk": "/ɪnˈdaɪt.mənt/",
+      "us": "/ɪnˈdaɪt.mənt/"
+    }
+  },
+  "verbal": {
+    "url": "https://en.wiktionary.org/wiki/verbal",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*werh₁-}}\nFrom {{der|en|fro|verbal}}, from {{der|en|la-lat|verbālis|t=belonging to a [[word]]}}. Equivalent to {{suffix|en|verb|al}}.",
+    "ipa": {
+      "uk": "/ˈvɜː.bəl/",
+      "us": "/ˈvɝ.bəl/"
+    }
+  },
+  "verbatim": {
+    "url": "https://en.wiktionary.org/wiki/verbatim",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*werh₁-|*dʰeh₁-}}\nAttested in English since 1481<ref name=\"EOD-etymdateetc.\">''Online Etymology Dictionary'', © 2001 Douglas Harper</ref> (therefore considered a {{inh|en|enm|-}} derivation by some):<ref name=\"AHD-etym\">The <i>American Heritage<sup>®</sup> Dictionary of the English Language</i>, Fourth Edition</ref> from {{bor|en|la-med|verbātim|t=word for word}},<ref name=\"EOD-etymdateetc.\"/><ref name=\"AHD-etym\"/><ref name=\"COED-etym&RPpron\">The ''Concise Oxford English Dictionary'' [Eleventh Edition]</ref><ref name=\"D.C-etymsuf\">''Dictionary.com Unabridged'' (v 1·1)</ref> from {{der|en|la|-}} {{m|la|verbum|t=word}}<ref name=\"EOD-etymdateetc.\"/><ref name=\"AHD-etym\"/><ref name=\"COED-etym&RPpron\"/><ref name=\"D.C-etymsuf\"/> + {{m|la|-ātim|pos=adverbial suffix}}.<ref name=\"D.C-etymsuf\"/>",
+    "ipa": {
+      "uk": "/vɜːˈbeɪ.tɪm/",
+      "us": "/vəɹˈbeɪ.tɪm/"
+    }
+  },
+  "verbosity": {
+    "url": "https://en.wiktionary.org/wiki/verbosity",
+    "etymology": "===Etymology===\nFrom {{der|en|frm|verbosité}}, from {{der|en|la-lat|verbōsitās}}. {{surf|en|verbose|-ity}}.",
+    "ipa": {
+      "uk": "/vəˈbɒsəti/",
+      "us": "/vɚˈbɑsəti/"
+    }
+  },
+  "proverb": {
+    "url": "https://en.wiktionary.org/wiki/proverb",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*per-|id1=before|*werh₁-|*dʰeh₁-}}\nFrom {{uder|en|fro|proverbe}}, from {{uder|en|la|proverbium}}.",
+    "ipa": {
+      "uk": "/ˈpɹɒvɜːb/",
+      "us": "/ˈpɹɑˌvɝb/"
+    }
+  },
+  "verbose": {
+    "url": "https://en.wiktionary.org/wiki/verbose",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*werh₁-}}\nFrom {{der|en|la|verbōsus|t=prolix, wordy, verbose}}. {{m|la||Verbōsus}} is derived from {{m|la|verbum|t=word}} (ultimately from {{der|en|ine-pro|*werh₁-|t=to say, speak}}) + {{m|la|-ōsus|pos=suffix meaning ‘full of, overly, prone to’ forming {{glossary|adjective}}s from {{glossary|noun}}s}}.<ref>{{R:OED Online|pos=adj.'' and ''adv|id=222397|date=September 2018|nodot=1}}; {{R:Lexico|pos=adj}}</ref> Equivalent to {{af|en|verb<t:word>|-ose<id:-ful><t:-ful>|lit=full of words}}.",
+    "ipa": {
+      "uk": "/vəˈbəʊs/",
+      "us": "/vɚˈboʊs/"
+    }
+  },
+  "logic": {
+    "url": "https://en.wiktionary.org/wiki/logic",
+    "etymology": "===Etymology 1===\nFrom {{inh|en|enm|logike}}, from {{der|en|fro|-}} and {{der|en|la|logicus}}, from {{der|en|grc|λογῐκός}}. Displaced native {{noncog|ang|flitcræftlīċ}}.\n\n====Adjective====\n{{en-adj|?}}\n\n# [[logical|Logical]].",
+    "ipa": {
+      "uk": "/ˈlɒd͡ʒ.ɪk/",
+      "us": "/ˈlɑ.d͡ʒɪk/"
+    }
+  },
+  "etymology": {
+    "url": "https://en.wiktionary.org/wiki/etymology",
+    "etymology": "===Etymology===\n{{etymon|en|:inh|enm:ethymologie|tree=1}}\nFrom {{inh|en|enm|ethymologie}}, from {{der|en|fro|ethimologie}}, from {{der|en|la|etymologia}}, from {{der|en|grc|ἐτυμολογία}}, from {{m|grc|ἔτυμον||true sense}} and {{m|grc|-λογία||study or logic of}}, from {{m|grc|λόγος||word; explanation}}. {{surf|en|etymo-|-logy}}.",
+    "ipa": {
+      "uk": "/ˌɛtɪˈmɒləd͡ʒi/",
+      "us": "/ˌɛtɪˈmɔləd͡ʒɪj/"
+    }
+  },
+  "neologism": {
+    "url": "https://en.wiktionary.org/wiki/neologism",
+    "etymology": "===Etymology===\nFrom {{uder|en|fr|néologisme}}, from {{uder|en|grc|νέος||new}} + {{m|grc|λόγος||word}} {{suf|en||-ism}}.",
+    "ipa": {
+      "uk": "/niːˈɒləd͡ʒɪzəm/",
+      "us": "/niˈɑləˌd͡ʒɪzəm/"
+    }
+  },
+  "monologue": {
+    "url": "https://en.wiktionary.org/wiki/monologue",
+    "etymology": "===Etymology===\n{{ety|en|:bor|frm:monologue|:af<surf>|mono-|-logue<id:discourse>|etydate=c,1550|tree=1}}\n\n{{etydate|c|1550}}. Borrowed from {{bor|en|frm|monologue}}, modeled on {{m|frm|dialogue}}, ultimately from {{der|en|gkm|μονόλογος}}. {{surf|en|mono-|-logue<id:discourse>}}.",
+    "ipa": {
+      "uk": "/ˈmɒnəlɒɡ/",
+      "us": "/ˈmɑnəˌlɔɡ/"
+    }
+  },
+  "morphological": {
+    "url": "https://en.wiktionary.org/wiki/morphological",
+    "etymology": "===Etymology===\n{{ety|en|:af|morphology|-ical|text=+|tree=1}}",
+    "ipa": {
+      "uk": "/ˌmɔːfəˈlɒd͡ʒɪkl̩/",
+      "us": "/ˌmɔɹfəˈlɑd͡ʒɪkl̩/"
+    }
+  },
+  "advocate": {
+    "url": "https://en.wiktionary.org/wiki/advocate",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*wekʷ-}}\nFrom {{inh|en|enm|advocat}}, {{m|enm|advoket}}, from {{der|en|fro|advocat}}, from {{der|en|la|advocātus||an advocate}}, from the [[substantivization]] of the {{glossary|perfect}} {{glossary|passive}} {{glossary|participle}} of {{m|la|advoco|advocāre|to call for}} (see {{af|en|-ate|id1=substantive|pos1=noun-forming suffix}}), from a [[calque]] of {{noncog|grc|παράκλητος}} (whence {{cog|en|paraclete}}). \n\n{{doublet|en|advoke|avocat|avouch|avow}}. The [[verb]] derives from the [[noun]] on the basis of {{af|en|-ate|id1=verb|pos1=verb-forming suffix}}.",
+    "ipa": {
+      "uk": "/ˈæd.və.kət/",
+      "us": "/ˈæd.və.keɪt/"
+    }
+  },
+  "equivocal": {
+    "url": "https://en.wiktionary.org/wiki/equivocal",
+    "etymology": "===Etymology===\n{{etymon|en|:af|la-lat:aequivocus|-al<id:adjectival suffix>|tree=1}}\nFrom {{af|en|aequivocus|-al|lang1=la-lat}}, from {{compound|la|aequus|vocō|nocat=1}}. {{surf|en|equi-|vocal}}.",
+    "ipa": {
+      "uk": "/əˈkwɪvəkəl/",
+      "us": "/ɪˈkwɪvək(ə)l/"
+    }
+  },
+  "evocative": {
+    "url": "https://en.wiktionary.org/wiki/evocative",
+    "etymology": "===Etymology===\nFrom {{uder|en|la|evocativius|ēvocātīvus|pertaining to summoning}}. {{surf|en|evoke|-ative}}.",
+    "ipa": {
+      "uk": "/ɪˈvɒk.ə.tɪv/",
+      "us": "/ɪˈvɒk.ə.tɪv/"
+    }
+  },
+  "revocation": {
+    "url": "https://en.wiktionary.org/wiki/revocation",
+    "etymology": "===Etymology===\nFrom {{inh|en|enm|revocacioun}}, {{m|enm|revocation}}, from {{der|en|fro|revocacion}}, from {{der|en|la|revocationem}} (accusative of {{m|la|revocatio}}); equivalent to {{suffix|en|revoke|ation}}.",
+    "ipa": {
+      "uk": "/ˌɹɛvəˈkeɪʃən/",
+      "us": "/ˌɹɛvəˈkeɪʃən/"
+    }
+  },
+  "vociferous": {
+    "url": "https://en.wiktionary.org/wiki/vociferous",
+    "etymology": "===Etymology===\nFrom {{der|en|la|vōcifer}} + {{af|en|-ous}}.",
+    "ipa": {
+      "uk": "/vəʊˈsɪfəɹəs/",
+      "us": "/voʊˈsɪfəɹəs/"
+    }
+  },
+  "nominate": {
+    "url": "https://en.wiktionary.org/wiki/nominate",
+    "etymology": "===Etymology===\n{{PIE word|en|h₁nómn̥}}\nThe {{glossary|adjective}} is {{etydate|1450|nocap=1}}, in {{w|Middle English}}, the {{glossary|verb}} in 1545; partly from {{inh|en|enm|nominat|nominat(e)|t=named, designated}}, from {{der|en|la|nōminātus}}, {{glossary|perfect}} {{glossary|passive}} {{glossary|participle}} of {{m|la|nōminō||to name}} (see {{m|en|-ate|pos=etymology 1, 2 and 3}}), from {{m|la|nōmen||a name}}. Participial usage of the {{glossary|adjective}} up until {{w|Early Modern English}}.",
+    "ipa": {
+      "uk": "/ˈnɒm.ɪ.neɪt/",
+      "us": "/ˈnɑ.mɪ.neɪt/"
+    }
+  },
+  "nominal": {
+    "url": "https://en.wiktionary.org/wiki/nominal",
+    "etymology": "===Etymology===\n{{PIE word|en|h₁nómn̥}}\n{{etymon|en|:inh|enm:nominalle<ety:der<la:nōminālis>>|tree=1}}\nFrom the {{inh|en|enm|nominalle||of nouns}}, borrowed from {{der|en|la|nōminālis||of names}}, ultimately from oblique stem of {{der|en|la|nōmen|alt=nōmen, nōminis|t=name}} {{suf|en||-al}}.",
+    "ipa": {
+      "uk": "/ˈnɒm.ɪ.nl̩/",
+      "us": "/ˈnɑ.mɪ.nl̩/"
+    }
+  },
+  "nomenclature": {
+    "url": "https://en.wiktionary.org/wiki/nomenclature",
+    "etymology": "===Etymology===\n{{bor+|en|la|nōmenclātūra||a calling by name, list of names}}, from {{m|la|nōmen||name}} + {{m|la|calāre||call}}. {{doublet|en|nomenklatura}}.",
+    "ipa": {
+      "uk": "/nə(ʊ)ˈmɛŋ.klət͡ʃə/",
+      "us": "/ˈnoʊmənˌkleɪt͡ʃɚ/"
+    }
+  },
+  "ignominy": {
+    "url": "https://en.wiktionary.org/wiki/ignominy",
+    "etymology": "===Etymology===\n{{bor+|en|fr|ignominie}}, from {{der|en|la|ignōminia}}, from {{m|la|ig-||not}} + {{m|la|nomen||name}} (prefix assimilated form of {{m|la|in-}}).",
+    "ipa": {
+      "uk": "/ˈɪɡnəˌmɪni/",
+      "us": "/ˈɪɡnəˌmɪni/"
+    }
+  },
+  "misnomer": {
+    "url": "https://en.wiktionary.org/wiki/misnomer",
+    "etymology": "===Etymology===\n[[File:Prairie Dog Washington Zoo.JPG|thumb|Black-tailed prairie dog forages above ground for grasses and leaves. The name ''[[prairie dog]]'' is a misnomer ({{senseno|en|misname}}) as the animal is a [[squirrel#Noun|squirrel]], not a [[dog#Noun|dog]].]]\n\n{{root|en|ine-pro|*meyth₂-}}{{word|en|ine|h₁nómn̥}}\nThe {{lg|noun}} is derived from Late {{inh|en|enm|misnoumer|t=(''law'') mistaken identification of a person; plea based on such misidentification}},<ref>{{R:MED Online|entry=misnoumer|pos=n|id=MED28189}}</ref> from {{der|en|xno|mesnomer}}, a noun use of {{der|en|xno|mesnomer}}, {{m|xno|mesnommer}}, and {{der|en|fro|mesnomer}}, {{m|fro|mesnommer|t=to name incorrectly}}, from {{m|fro|mes-|pos={{lg|prefix}} meaning ‘badly, wrongly’}} + {{m|fro|nomer}}, {{m|fro|nommer|t=to name}} (from {{der|en|la|nōmināre}},<ref>{{R:OED Online|pos=n|id=5701610067|date=March 2024|nodot=1}}; {{R:Lexico|pos=n}}</ref> the {{lg|present}} {{lg|active}} {{lg|infinitive}} of {{m|la|nōminō|t=to name}}, from {{m|la|nōmen|t=name}} (from {{der|en|ine-pro|*h₁nómn̥|t=name}}) + {{m|la|-ō|pos={{lg|suffix}} forming regular first-{{lg|conjugation}} verbs}}).\n\nThe {{lg|verb}} is derived from the noun.<ref>{{R:OED Online|pos=v|id=6320834412|date=July 2023}}</ref>",
+    "ipa": {
+      "uk": "/(ˌ)mɪsˈnəʊmə/",
+      "us": "/ˌmɪsˈnoʊməɹ/"
+    }
+  },
+  "autonomy": {
+    "url": "https://en.wiktionary.org/wiki/autonomy",
+    "etymology": "===Etymology===\n{{etymon|en|:bor|grc:αὐτονομῐ́ᾱ|:af<surf>|auto-<id:self>|-nomy|tree=1}}\n{{bor+|en|grc|αὐτονομῐ́ᾱ||freedom to use its own laws, independence}}, from {{af|grc|αὐτόνομος|-ῐ́ᾱ|t1=living under one's own laws, independent|t2=-y, -ia|pos2=nominal suffix|nocat=1}}. {{surf|en|auto-|gloss1=self|id1=self|-nomy|gloss2=a system of rules or laws about a particular field}}.",
+    "ipa": {
+      "uk": "/ɔːˈtɒn.ə.mi/",
+      "us": "/ɔˈtɑ.nə.mi/"
+    }
+  },
+  "antinomy": {
+    "url": "https://en.wiktionary.org/wiki/antinomy",
+    "etymology": "===Etymology===\n{{etymon|en|:lbor|la:antinomia<ety:der<grc:ἀντῐνομίᾱ>>|tree=1}}\n{{lbor|en|la|antinomia}}{{cln|en|terms suffixed with -y (abstract noun)}}, from {{der|en|grc|ἀντινομία}}, from {{m|grc|ἀντι-|pos={{glossary|prefix}} meaning ‘against’}} (ultimately from {{der|en|ine-pro|*h₂ent-|t=face; forehead; front}}) + {{m|grc|νόμος|t=custom, usage; law, ordinance}}  + {{m|grc|-ῐ́ᾱ|pos=suffix forming {{glossary|feminine}} abstract nouns}}, with {{m|grc||νόμος}} derived from {{m|grc|νέμω|t=to deal out, dispense, distribute}} (from {{der|en|ine-pro|*nem-|t=to distribute; to give; to take}}) + {{m|grc|-ος|pos=suffix forming {{glossary|noun}}s indicating actions or their results}}.<ref>Compare {{R:OED Online|pos=n|id=8716|date=November 2010|nodot=1}}; {{R:Lexico|pos=n}}</ref> The English word may be analysed as {{confix|en|anti|pos1=prefix meaning ‘against; opposite of’|nomy|pos2=suffix indicating a system of laws, rules, or knowledge about a body of a particular field}}.",
+    "ipa": {
+      "uk": "/ænˈtɪn.ə.mi/",
+      "us": "/ænˈtɪn.ə.mi/"
+    }
+  },
+  "anomie": {
+    "url": "https://en.wiktionary.org/wiki/anomie",
+    "etymology": "===Etymology===\n{{ety|en|:bor|fr:anomie|tree=1}}\nFrom {{bor|en|fr|anomie}}, from {{der|en|grc|ἀνομία||lawlessness}}, from {{m|grc|ἄνομος||lawless}}, from {{m|grc|ἀ-||not}} + {{m|grc|νόμος||law}}. Popularized by French sociologist {{w|Émile Durkheim}} (1858–1917).",
+    "ipa": {
+      "uk": "/ˈæn.ə.mi/",
+      "us": "/a.noʊ̯ˈmi/"
+    }
+  },
+  "taxonomy": {
+    "url": "https://en.wiktionary.org/wiki/taxonomy",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*teh₂g-|id=order}}\nBorrowed from {{bor|en|fr|taxonomie}}. {{surf|+con|en|taxo|nomy}}.",
+    "ipa": {
+      "uk": "/tækˈsɒnəmi/",
+      "us": "/tækˈsɑnəmi/"
+    }
+  },
+  "nomothetic": {
+    "url": "https://en.wiktionary.org/wiki/nomothetic",
+    "etymology": "===Etymology===\n{{ety|en|:bor|grc:νομοθετικός|text=+|tree=1}}",
+    "ipa": {
+      "uk": "/ˌnɒməˈθɛtɪk/",
+      "us": "/ˌnɒməˈθɛtɪk/"
+    }
+  },
+  "oracle": {
+    "url": "https://en.wiktionary.org/wiki/oracle",
+    "etymology": "===Etymology===\nFrom {{inh|en|enm|oracle}}, from {{der|en|fro|oracle|g=m}}, from {{der|en|la|ōrāculum|g=n}}.",
+    "ipa": {
+      "uk": "/ˈɔɹəkəl/",
+      "us": "/ˈɒɹəkəl/"
+    }
+  },
+  "oration": {
+    "url": "https://en.wiktionary.org/wiki/oration",
+    "etymology": "===Etymology===\nBorrowed from {{bor|en|la|ōrātiō|ōrātiō, ōrātiōnem}}, from {{m|la|ōrō||to [[orate]]}} + {{m|la|-tiō||action (nominalizer)}}. Cognate with and doublet of {{doublet|en|notext=1|orison}}.",
+    "ipa": {
+      "uk": "/ɒˈɹeɪʃən/",
+      "us": "/ɔɹˈeɪʃən/"
+    }
+  },
+  "orator": {
+    "url": "https://en.wiktionary.org/wiki/orator",
+    "etymology": "===Etymology===\nFrom {{inh|en|enm|oratour}}, from {{der|en|xno|oratour}}, from {{der|en|la|ōrātor}}.",
+    "ipa": {
+      "uk": "/ˈɒ.ɹə.tə(ɹ)/",
+      "us": "/ˈɑɹ.ə.tɚ/"
+    }
+  },
+  "inexorable": {
+    "url": "https://en.wiktionary.org/wiki/inexorable",
+    "etymology": "===Etymology===\nFrom {{der|en|frm|inexorable}}, from {{der|en|la|inexōrābilis||relentless, inexorable}} (or directly from the Latin word), from {{m|la|in-|pos=prefix meaning ‘not’}} + {{m|la|exōrābilis||that may be moved or persuaded by entreaty; exorable}}.<ref>{{R:OED Online|pos=''adj.'' and ''n.''|noformat=yes|id=95088|date=1900}}</ref> {{m|la|exōrābilis|Exōrābilis}} is derived from {{m|la|exōrāre}}<ref>{{R:Lexico}}</ref> (from {{m|la|exōrō||to persuade, win over; to beg, entreat, plead}}, from {{m|la|ex-|pos=prefix meaning ‘out of’}} + {{m|la|ōrō||to beg, entreat, plead, pray; to deliver a speech, orate}}, from {{m|la|ōs||mouth}}, from {{der|en|ine-pro|*h₃éh₁os||mouth}}) + {{m|la|-bilis|pos=suffix forming adjectives indicating a capacity or worth of being acted upon}}. {{surf|en|in-|exorable}}.",
+    "ipa": {
+      "uk": "/ɪnˈɛksɔɹəbəl/",
+      "us": "/ɪnˈɛksɚəb(ə)l/"
+    }
+  },
+  "oratory": {
+    "url": "https://en.wiktionary.org/wiki/oratory",
+    "etymology": "===Etymology 1===\nFrom {{inh|en|enm|oratorie}}, from {{der|en|xno|oratorie}}, {{der|en|frm|oratoire}}, and their source, {{der|en|la-lat|ōrātōrium}}. {{doublet|en|oratorio}}. Displaced native {{noncog|ang|bēdhūs}}. [[File:The London Oratory, Brompton Road - geograph.org.uk - 746003.jpg|thumb|London '''Oratory''' (2 and 3).]]\n\n====Noun====\n{{en-noun}}\n\n# A [[private]] [[chapel]] or [[prayer]] [[room]]. {{defdate|from 14th c.}}\n#* {{quote-book|en|year=1764|author=w:Horace Walpole|title=The Castle of Otranto|chapter=chapter II|text=I will retire to my '''oratory''', and pray to the blessed Virgin to inspire you with her holy counsels {{...}}.}}\n# A [[Roman Catholic]] [[chapel]]; a building for [[public]] or [[private]] [[worship]] that is not a [[parish church]].\n#: {{cot|en|chantry#Noun}}\n#* {{quote-book|en|year=1876|author=Michael Comerford|title=The Book of Holy Indulgences {{...}}|page=29|pageurl=https://books.google.co.uk/books?id=KPUCAAAAQAAJ&pg=PA29|text=By public '''oratories''' are meant those attached to monasteries, convents, seminaries, etc., having a public entrance by which the faithful have access to them.}}\n# {{lb|en|specifically}} A Catholic church belonging to the {{w|Oratory of Saint Philip Neri}}.\n#* {{quote-book|en|year=2006|author=Judith F. Champ|title=William Bernard Ullathorne, 1806–1889: A Different Kind of Monk|isbn=0852446543|page=168|pageurl=https://books.google.co.uk/books?id=YNu3TY0l1GwC&pg=PA168|text=They had been given the old Oscott College premises as a temporary home, but were content there until '''Oratories''' could be established in the cities. St Philip Neri had specifically intended that the Oratory should be a city-based form of communal and missionary life.}}\n\n=====Alternative forms=====\n* {{s|church of the Oratory of St Philip Neri}} {{alt|en|Oratory}}\n\n=====Derived terms=====\n{{col|en|oratorical\n}}\n\n=====Translations=====\n{{trans-top|private chapel}}\n* Arabic: {{t|ar|مُصَلًّى|m}}\n* Azerbaijani: {{t|az|musalla}}, {{t|az|ibadətgah}}\n* Bashkir: {{t|ba|ғибәҙәтхана}}\n* Belarusian: {{t|be|мале́льня}}, {{t|be|каплі́ца|f}}\n* Bulgarian: {{t|bg|ста́я за моли́тва|f}}\n* Catalan: {{t+|ca|oratori|m}}\n* Chichewa: {{t|ny|kachipinda|12}}\n* Chinese:\n*: Mandarin: {{t-needed|cmn}}\n* Finnish: {{t+|fi|rukoushuone}}\n* French: {{t+|fr|oratoire|m}}\n* German: {{t+|de|Oratorium|n}}\n* Ingrian: {{t|izh|cäsönä}}\n* Irish: {{t|ga|aireagal|m}}, {{t|ga|séipéilín|m}}\n* Kazakh: {{t|kk|ғибадатхана}}\n* Kyrgyz: {{t|ky|ибадаткана}}\n* Latin: {{t|la|ōrātōrium|n}}\n* Middle English: {{t|enm|oratorie}}\n* Persian: {{t+|fa|مصلی|tr=mosallâ}}, {{t+|fa|نمازخانه|tr=namâzxâne}}, {{t|fa|نمازگاه|tr=namâzgâh}}\n* Russian: {{t+|ru|моле́льня|f}}, {{t+|ru|часо́вня|f}}, {{t+|ru|орато́рий|m}}\n* Spanish: {{t+|es|oratorio}}\n* Tajik: {{t|tg|мусалло}}, {{t|tg|намозхона}}, {{t|tg|намазгоҳ}}\n* Tatar: {{t+|tt|гыйбадәтханә}}\n* Turkmen: {{t|tk|ybadathana}}, {{t|tk|musalla}}\n* Ukrainian: {{t|uk|молито́вня|f}}, {{t+|uk|капли́ця|f}}\n* Uyghur: {{t|ug|ئىبادەتخانا}}\n* Uzbek: {{t+|uz|ibodatxona}}, {{t|uz|musallo}}\n{{trans-bottom}}",
+    "ipa": {
+      "uk": "/ˈɒɹət(ə)ɹi/",
+      "us": "/ˈɔ.ɹəˌtɔ.ɹi/"
+    }
+  },
+  "eloquent": {
+    "url": "https://en.wiktionary.org/wiki/eloquent",
+    "etymology": "===Etymology===\n{{ety|en|:der|fro:eloquent<ety:lbor<la:ēloquēns>>|tree=1}}\nFrom {{der|en|fro|eloquent}}, from {{der|en|la|eloquens||speaking, having the faculty of speech, eloquent}}, present participle of {{m|la|eloquor||to speak out}}, from {{m|la|e||out}} + {{m|la|loquor||to speak}}.",
+    "ipa": {
+      "uk": "/ˈɛl.əˌkwənt/",
+      "us": "/ˈɛl.əˌkwənt/"
+    }
+  },
+  "loquacious": {
+    "url": "https://en.wiktionary.org/wiki/loquacious",
+    "etymology": "===Etymology===\nFrom {{suf|en|loquāx|t1=talkative|ous|lang1=la|alt1=loquāx, loquācis}} or from {{suf|en|loquacity|-ous}}, ultimately from {{der|en|la|loquor|nocat=1}} {{suf|en||-acious}}.",
+    "ipa": {
+      "uk": "/ləʊˈkweɪʃəs/",
+      "us": "/loʊˈkweɪʃəs/"
+    }
+  },
+  "elocution": {
+    "url": "https://en.wiktionary.org/wiki/elocution",
+    "etymology": "===Etymology===\nFrom {{inh|en|enm|elocucioun}}, {{m|enm|ellocucioun}}, from {{der|en|la-lat|elocutio|ēlocutiōnem}}. {{doublet|en|elocutio}}.",
+    "ipa": {
+      "uk": "/ɛləˈkjuːʃən/",
+      "us": "/ɛləˈkjuːʃən/"
+    }
+  },
+  "circumlocution": {
+    "url": "https://en.wiktionary.org/wiki/circumlocution",
+    "etymology": "===Etymology===\nFrom {{uder|en|la|circumlocūtiō||the act of speaking around; circumlocution, periphrasis}}. {{surf|en|circum-|locution|t1=around|t2=talk}}, thus \"getting around (a problem) in speaking or writing\". Probably a calque of {{uder|en|grc|περίφρασις||[[periphrasis]]}}.",
+    "ipa": {
+      "uk": "/ˌsɜːkəmləˈkjuːʃən/",
+      "us": "/ˌsɝkəmləˈkjuʃən/"
+    }
+  },
+  "interlocutor": {
+    "url": "https://en.wiktionary.org/wiki/interlocutor",
+    "etymology": "===Etymology 1===\n{{lbor|en|la-med|interlocūtor}}, from the [[agent noun]] counterpart (''via'' the suffix {{m|la|-tor}}) of {{uder|en|la|interloqui|interloquor|speak between, issue an interlocutory decree}}, from {{m|la|inter-}} + {{m|la|loquor||speak}}.\n\n====Noun====\n{{en-noun}}\n\n# {{senseid|en|dialogue partner}}A person who takes part in [[dialogue]] or [[conversation]]: a [[locutive]] partner.\n#: {{syn|en|converser|conversant|conversationalist|partner|collocutor}}\n#: {{cot|en|asker|answerer|correspondent|interviewer|interviewee|penpal}}\n#* {{quote-journal|en|year=1894|author=Calvin Thomas|title=The Teacher's Outfit in German|journal=The School Review|volume=2|issue=7|page=406\n|passage=Explanations which continually remind one's '''interlocutor''' of one's ignorance are a great damper upon the easy flow of talk.}}\n#* {{RQ:en:Christian Science Monitor|author=Howard LaFranchi|title=In Biden-Trump handoff, a foreign policy shift for a changed world?|url=https://www.csmonitor.com/World/2025/0114/biden-trump-global-alliances-america-first|date=2025-01-14|passage=In the run-up to his return to the White House next Monday, Mr. Trump has rattled the world, and America’s neighborhood in particular, with a list of objectives – buying Greenland, seizing the Panama Canal, making Canada the 51st state – that treat friendly nations as weak '''interlocutors''' and impediments to be subdued.|archiveurl=https://web.archive.org/web/20260925070556/https://www.csmonitor.com/World/2025/0114/biden-trump-global-alliances-america-first|archivedate=25 September 2026}}\n# A man in the middle of the line in a [[minstrel show]] who questions the [[endmen]] and acts as [[leader]].\n#* {{quote-journal|en|year=1991|author=Maureen Costonis|title=Martha Graham's American Document: A Minstrel Show in Modern Dance Dress|journal=American Music|volume=9|issue=3|page=299\n|passage=The \"'''interlocutor'''\" greeted the audience and engaged in comical repartee with the \"end men,\" named Tambo and Bones.}}\n# {{lb|en|legal}} An [[interlocutory]] [[judgement]] or [[sentence]].\n\n=====Derived terms=====\n{{col|en|interlocutorship\n}}\n\n=====Related terms=====\n{{col|en\n|elocution\n|interlocution\n|interlocutive\n|interlocutorily\n|interlocutory\n|interlocutress\n|interlocutrice\n|interlocutrix\n|locution\n|locutional\n|locutionary\n|locutory\n|oblocutor\n}}\n\n=====Translations=====\n{{trans-top|a person who takes part in dialogue or conversation}}\n* Arabic: {{t|ar|مُحَاوِر}}, {{t|ar|مُتَحَاوِر}}\n* Armenian: {{t+|hy|զրուցակից}}, {{t+|hy|խոսակից}}\n* Azerbaijani: {{t|az|həmsöhbət}}\n* Belarusian: {{t|be|суразмо́ўца|m}}, {{t|be|размо́ўца|m}}, {{t|be|субясе́днік|m}}, {{t|be|субясе́дніца|f}}\n* Bulgarian: {{t+|bg|събесе́дник|m}}, {{t|bg|събесе́дничка|f}}, {{t|bg|събесе́дница|f}}\n* Catalan: {{t|ca|interlocutor|m}}, {{t|ca|interlocutora|f}}\n* Chinese:\n*: Mandarin: {{t|cmn|對話者|tr=duìhuàzhě}}, {{t|cmn|對談者|tr=duìtánzhě}}\n* Czech: {{t|cs|účastník rozmluvy}}, {{t|cs|účastník dialogu}}, {{t|cs|partner v dialogu}}\n* Danish: {{t|da|samtalepartner|c}}\n* Dutch: {{t+|nl|gesprekspartner|m}}\n* Faroese: {{t|fo|samtalufelagi|m}}\n* Finnish: {{t|fi|keskustelutoveri}}, {{t|fi|keskustelukumppani}}\n* French: {{t+|fr|interlocuteur|m}}, {{t+|fr|interlocutrice|f}}\n* Galician: {{t+|gl|interlocutor|m}}\n* Georgian: {{t|ka|თანამოსაუბრე}}, {{t|ka|მოსაუბრე}}\n* German: {{t+|de|Gesprächspartner|m}}, {{t+|de|Gesprächspartnerin|f}}\n* Greek: {{t+|el|συνομιλητής|m}}\n* Hebrew: {{t|he|בן־שיח|m}}, {{t|he|בת־שיח|f}}\n* Hindi: {{t|hi|सामनेवाला|m}}, {{t|hi|सामनेवाली|f}}, {{t|hi|बात करनेवाला|m}}, {{t|hi|बात करनेवाली|f}}\n* Hungarian: {{t+|hu|beszélgetőpartner}}, {{t+|hu|beszélgetőtárs}}\n* Icelandic: {{t|is|viðmælandi|m}}\n* Indonesian: {{t|id|lawan bicara}}\n* Italian: {{t+|it|interlocutore|m}}, {{t+|it|interlocutrice|f}}\n* Japanese: {{t+|ja|対話者|tr=たいわしゃ, taiwasha}}, {{t|ja|対談者|tr=たいだんしゃ, taidansha}}\n* Kazakh: {{t|kk|әңгімелесуші}}\n* Korean: {{t+|ko|대화자(對話者)}}\n* Macedonian: {{t|mk|соговорник|m}}, {{t|mk|соговорничка|f}}\n* Norwegian:\n*: Bokmål: {{t|nb|samtalepartner|m}}\n* Old English: {{t|ang|ġespreca|m}}\n* Persian: {{t|fa|طرف صحبت|tr=taraf-e sohbat}}\n* Polish: {{t+|pl|rozmówca|m-pr}}, {{t+|pl|rozmówczyni|f}}, {{t+|pl|interlokutor|m-pr}}, {{t+|pl|interlokutorka|f}}, {{t|pl|współrozmówca|m-pr}}, {{t|pl|współrozmówczyni|f}}\n* Portuguese: {{t+|pt|interlocutor|m}}, {{t|pt|interlocutora|f}}\n* Romanian: {{t+|ro|interlocutor|m}}, {{t+|ro|interlocutoare|f}}\n* Russian: {{t+|ru|собесе́дник|m}}, {{t+|ru|собесе́дница|f}}\n* Serbo-Croatian:\n*: Cyrillic: {{t|sh|саговорник|m}}, {{t|sh|суговорник|m}}, {{t|sh|саговорница|f}}, {{t|sh|суговорница}}\n*: Latin: {{t|sh|sagovornik|m}}, {{t+|sh|sugovornik|m}}, {{t|sh|sagovornica|f}}, {{t+|sh|sugovornica|f}}\n* Slovene: {{t|sl|sogovornik|m}}, {{t|sl|sogovornica|f}}\n* Spanish: {{t+|es|interlocutor|m}}, {{t+|es|interlocutora|f}}\n* Tajik: {{t|tg|ҳамсӯҳбат}}, {{t|tg|мусоҳиб}}\n* Turkish: {{t+|tr|muhatap}}\n*: Ottoman Turkish: {{t|ota|كلیم|tr=kelim}}\n* Ukrainian: {{t|uk|співрозмо́вник|m}}, {{t|uk|співрозмо́вниця|f}}, {{t|uk|співбесі́дник|m}}, {{t|uk|співбесі́дниця|f}}\n* Uzbek: {{t+|uz|suhbatdosh}}, {{t+|uz|hamsuhbat}}\n* Vietnamese: {{t|vi|[[người]] [[đối thoại]]}}, {{t|vi|[[người]] [[đàm đạo]]}}\n{{trans-bottom}}\n\n{{trans-top|a man in the middle of the line in a minstrel show}}\n* Polish: {{t|pl|[[konferansjer]] [[minstrel show]]|m-pr}}, {{t|pl|[[konferansjerka]] [[minstrel show]]|f}}\n{{trans-bottom}}",
+    "ipa": {
+      "uk": "/ˌɪn.təˈlɒk.jʊ.tə/",
+      "us": "/ˌɪn.tɚˈlɑk.jə.tɚ/"
+    }
+  },
+  "facilitate": {
+    "url": "https://en.wiktionary.org/wiki/facilitate",
+    "etymology": "===Etymology===\n[[anglicisation|Anglicisation]] of {{bor|en|fr|faciliter||facilitate}} through {{affix|en|-ate|id1=verb|pos1=verb-forming suffix}}, ultimately from {{der|en|la|facilis}}.",
+    "ipa": {
+      "uk": "/fəˈsɪlɪteɪt/",
+      "us": "/fəˈsɪləteɪt/"
+    }
+  },
+  "artifact": {
+    "url": "https://en.wiktionary.org/wiki/artifact",
+    "etymology": "===Etymology===\n{{etymon|en|:der|it:artefatto|tree=1}}\n{{root|en|ine-pro|*h₂er-}}\nAlteration of {{m|en|artefact}}, from {{der|en|it|artefatto}}, from {{der|en|la|arte||by skill}} ({{glossary|ablative}} of {{m|la|ars||art}}) + {{m|la|factum||thing made}} (from {{m|la|facio||to make, do}}).\n{{root|en|ine-pro|*dʰeh₁-}}",
+    "ipa": {
+      "uk": "/ˈɑːtɪfækt/",
+      "us": "/ˈɑɹtɪfækt/"
+    }
+  },
+  "facsimile": {
+    "url": "https://en.wiktionary.org/wiki/facsimile",
+    "etymology": "===Etymology===\n{{etymon|en|id=reproduction|:der|la:[[fac]] [[simile]]<ety:from<facio><similis>>}}\nFrom {{der|en|la||fac simile|make like}}, from {{m|la|fac||make}} (imperative of {{m|la|facere||make}}) + {{m|la|simile}} (neuter of {{m|la|similis||like, similar}}).",
+    "ipa": {
+      "uk": "/fækˈsɪm.ə.li/",
+      "us": "/fækˈsɪm.ə.li/"
+    }
+  },
+  "factitious": {
+    "url": "https://en.wiktionary.org/wiki/factitious",
+    "etymology": "===Etymology===\nBorrowed from {{bor|en|la|factītius||artificial}}, alternative form of {{m|la|factīcius}}, from {{m|la|faciō||to make, do}}. {{doublet|en|fetish}}.",
+    "ipa": {
+      "uk": "/fækˈtɪʃəs/",
+      "us": "/fækˈtɪʃəs/"
+    }
+  },
+  "benefactor": {
+    "url": "https://en.wiktionary.org/wiki/benefactor",
+    "etymology": "===Etymology===\nFrom {{inh|en|enm|benefactor}}, borrowed from {{der|en|la-med|benefactor||he who bestows a favor}}, from {{der|en|la|benefaciō||benefit someone}}, from {{m|la|bene||good}} + {{m|la|faciō||do, make}}.",
+    "ipa": {
+      "uk": "/ˈbɛnəˌfæktəː/",
+      "us": "/ˈbɛnəˌfæktɚ/"
+    }
+  },
+  "efficient": {
+    "url": "https://en.wiktionary.org/wiki/efficient",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*dʰeh₁-}}\n1398, “making,” from {{der|en|fro|-}}, from {{der|en|la|efficientem}}, nominative {{m|la|efficiēns}}, participle of {{m|la|efficere|t=work out, accomplish}} (see {{m|en|effect}}). Meaning “productive, skilled” is from 1787. ''[[efficiency|Efficiency]] apartment'' is first recorded [[wikipedia:1930|1930]], [[American English]]. <ref>{{R:Etymonline}}</ref>",
+    "ipa": {
+      "uk": "/ɪˈfɪʃənt/",
+      "us": "/ɪˈfɪʃənt/"
+    }
+  },
+  "proficient": {
+    "url": "https://en.wiktionary.org/wiki/proficient",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*per-|id1=before|*dʰeh₁-}}\nFrom {{uder|en|la|proficiens}}, present participle of {{m|la|proficere||to go forward, advance, make progress, succeed, be profitable or useful}}, from {{m|la|pro||forth, forward}} + {{m|la|facere||to make, do}}; see {{m|en|fact}}.",
+    "ipa": {
+      "uk": "/pɹəˈfɪʃ.ənt/",
+      "us": "/pɹoʊˈfɪʃ.ənt/"
+    }
+  },
+  "prolific": {
+    "url": "https://en.wiktionary.org/wiki/prolific",
+    "etymology": "===Etymology===\nFirst use appears c. 1635. From {{bor|en|fr|prolifique}} and its etymon {{bor|en|la|prōlificus}}, from {{m|la|prōlēs||offspring}} + {{m|la|-ficus||making}}.<ref>{{R:OED Online|pos=adj|id=1010967745}}</ref>",
+    "ipa": {
+      "uk": "/pɹəˈlɪf.ɪk/",
+      "us": "/pɹəˈlɪf.ɪk/"
+    }
+  },
+  "efficacy": {
+    "url": "https://en.wiktionary.org/wiki/efficacy",
+    "etymology": "===Etymology===\n{{etymon|en|:der|fro:efficace<ety:der<la-lat:efficācia>>|tree=1}}\nFrom {{der|en|fro|efficace}}, from {{der|en|la-lat|efficācia||efficacy}} (whence {{suf|en|-acy}}), from {{m|la|efficāx||efficacious}}; see {{m|en|efficacious}}.",
+    "ipa": {
+      "uk": "/ˈɛf.ɪ.kə.si/",
+      "us": "/ˈɛf.ɪ.kə.si/"
+    }
+  },
+  "sacrifice": {
+    "url": "https://en.wiktionary.org/wiki/sacrifice",
+    "etymology": "===Etymology 1===\n{{root|en|ine-pro|*seh₂k-|*dʰeh₁-}}\n{{etymon|en|id=offering|:inh|enm:sacrifice<id:offering>|tree=1}}\nFrom {{inh|en|enm|sacrifice|t=act of offering a life or object to a deity; the life or object so offered}},<ref>{{R:MED Online|entry=sacrifīce|pos=n|id=MED38220}}</ref> from {{der|en|xno|sacrefiz}}, and {{der|en|fro|sacrifice}}, {{m|fro|sacrifise}} (modern {{cog|fr|sacrifice}}), from {{der|en|la|sacrificium|t=something offered to a deity, sacrifice}}, from {{af|la|sacrum|faciō|-ium|t1=sacrifice, sacrificial rite|t2=to do, to make||pos3={{glossary|suffix}} forming {{glossary|abstract noun}}s|nocat=1}}. The noun {{m|la|sacrum}} is the nominalized neuter of the adjective {{m|la|sacer|t=devoted to a deity for sacrifice; holy, sacred}}, ultimately from {{der|en|ine-pro|*seh₂k-|t=ceremony, ritual; to make sacred}}, and the verb {{m|la|faciō}} is ultimately from {{der|en|ine-pro|*dʰeh₁-|t=to do; to place, put}}. Related Latin formations include {{m|la|sacrificus|t=of or pertaining to sacrifice, sacrificial}}<ref>Compare {{R:OED Online|pos=n|id=1376291913|date=March 2024|nodot=1}}; {{R:Lexico|pos=n}}</ref> and {{m|la|sacrificō|t=to make a sacrifice}}. Displaced native {{noncog|ang|blōt}}, ''{{l|ang|hūsl}}'', and ''{{l|ang|tifer||sacrifice, offering}}''.\n\n{{col-top|2|cog}}\n* {{cog|it|sagrifizio}}\n* {{cog|oc|sacrifici}}\n* {{cog|pt|sacrificio}}\n* {{cog|es|sacrificio}}\n{{col-bottom}}\n\n====Noun====\n{{en-noun|~}}\n\n# {{lb|en|religion}}\n## Originally, the [[killing#Noun|killing]] (and often [[burning#Noun|burning]]) of a [[human being]] or an [[animal]] as an [[offering#Noun|offering]] to a [[deity]]; later, also the offering of an [[object#Noun|object]] to a deity.\n##* {{RQ:T. Herbert Travaile|chapter=[Angola]|pages=9–10|pageref=10|passage=They firſt vvaſh the dead body, paint him, clothe him, and ſo conueigh him to his Dormitorie, vvhich is ſpacious and neat, vvherein they bury his Armolets, Bracelets, Shackles and ſuch Treaſure, concluding their Ceremonies vvith Mimmicke geſtures and eiaculations: vvhich, vvith the '''Sacrifice''' of a Goat, vpon his Graue, puts a period to their Burials.}}\n##* {{RQ:Hobbes Leviathan|chapter=Of the Kingdome of God by Nature|page=192|passage=[T]he Beaſts they offered in '''ſacrifice''', and the Gifts they offered, and their actions in VVorſhipping, vvere full of ſubmiſſion, and commemorative of benefits received, vvas according to reaſon, as proceeding from an intention to honour him {{quote-gloss|God}}.}}\n##* {{RQ:Milton Paradise Lost|book=I|lines=392–396|sig=&#91;B3&#93;|page=14|passage={{...}} ''{{w|Moloch}}'', horrid King beſmear'd with blood / Of human '''ſacrifice''', and parents tears, / Though for the noyſe of Drums and Timbrels loud / Their childrens cries unheard, that paſt through fire / To his grim Idol.}}\n##* {{RQ:Milton Samson|lines=435–439|page=32|passage=This day the ''Philiſtines'' a popular Feaſt / Here celebrate in ''Gaza''; and proclaim / Great Pomp, and '''Sacrifice''', and Praiſes loud / To ''{{w|Dagon}}'', as their God vvho hath deliver'd / Thee ''[[w:Samson|Samſon]]'' bound and blind into thir hands, {{...}}}}\n## A human being or an animal, or a [[physical#Adjective|physical]] object or [[immaterial#Adjective|immaterial]] [[thing]] ''(see {{senseno|en|immaterial}})'', offered to a deity.\n##* {{RQ:Marlowe Nashe Dido|sig=&#91;B4&#93;|verso=1|page=15|passage=O th'inchaunting vvords of that baſe ſlaue, / Made him to thinke ''[[w:Epeius of Phocis|Epeus]]'' pine-tree Horſe {{quote-gloss|''i.e.'', the {{w|Trojan Horse}}}} / A '''ſacrifize''' t'appeaſe ''[[w:Minerva|Mineruas]]'' vvrath: {{...}}}}\n##* {{RQ:Shakespeare Henry 8|act=II|scene=i|page=212|column=2|passage=Make of your Prayers one ſvveet '''Sacrifice''', / And lift my Soule to Heauen.}}\n##* {{RQ:Dryden All for Love|page=6|passage=Does the mute '''Sacrifice''' upbraid the Prieſt? / He knovvs him not his Executioner.}}\n## {{senseid|en|immaterial}}{{lb|en|figurative}} The offering of [[devotion]], [[penitence]], [[prayer]], [[thanksgiving]], etc., to a deity.\n##* {{RQ|en|Coverdale|HEB|13:15|passage=Let vs therfore by him {{quote-gloss|{{w|Jesus}}}} offre allwayes vnto God the '''ſacrifice''' of prayſe: that is to ſaye, the frute of thoſe lippes which confeſſe his name.|column=2|folio=ciiij}}\n##* {{RQ:Book of Common Prayer|chapter=The Supper of the Lorde, and the Holy Communion, Commonly Called the Masse|folio=cxxviii|verso=1|passage=[W]e thy humble ſeruauntes {{...}} entierely deſiryng thy fatherly goodnes, mercifully to accepte this our '''Sacrifice''' of praiſe and thankes geuing: {{...}}}}\n##* {{RQ|en|KJV|JER|17:26|passage=And they ſhall come {{...}} bringing '''ſacrifices''' of praiſe vnto the houſe of the {{smallcaps|Lord}}.|column=2|page=836}}\n## {{lb|en|Christianity|specifically}}\n### [[Jesus Christ]]'s [[voluntary#Adjective|voluntary]] offering of himself to [[God the Father]] to be [[crucify|crucified]] as [[atonement]] for the [[sin#Noun|sins]] of [[humankind]].\n### {{lb|en|by extension}} The [[rite#Noun|rite]] of [[Holy Communion]] or the [[Mass]], [[regard#Verb|regarded]] as {{lb|en|Protestantism}} an offering of thanksgiving to [[God]] for [[Christ]]'s [[crucifixion]], or {{lb|en|Roman Catholicism}} a [[perpetual#Adjective|perpetual]] [[re-presentation]] of Christ's [[sacrificial]] offering.\n###* {{RQ:Macaulay History of England|volume=II|chapter=VI|pages=109–110|pageref=110|passage=The pretensions of the holy see, the authority of tradition, purgatory, transubstantiation, the '''sacrifice''' of the mass, {{...}} were copiously discussed.}}\n# {{lb|en|figurative}}\n## The [[destruction]] or [[surrender#Noun|surrender]] of anything [[for the sake of]] something else regarded as more [[urgent]] or [[valuable#Adjective|valuable]]; also, the thing destroyed or surrendered for this [[purpose#Noun|purpose]].\n##: {{antonym|en|nonsacrifice}}\n##: {{ux|en|the '''sacrifice''' of one’s spare time in order to volunteer}}\n##* {{RQ:Shakespeare Romeo and Juliet Q1-2|act=V|scene=iii|sig=&#91;K4&#93;|page=80|passage=As rich ſhall {{w|R''omeo''}} by his Lady {{quote-gloss|{{w|Juliet}}}} lie, / Poore '''Sacrifices''' to our Enmitie.}}\n##* {{RQ:Hobbes Leviathan|chapter=Of Punishments, and Rewards|page=166|passage=The benefit vvhich a Soveraign beſtovveth on a Subject, {{...}} are rather '''Sacrifices''', vvhich the Soveraign (conſidered in his naturall perſon, and not in the perſon of the Common-vvealth) makes, for the appeaſing the diſcontent of him he thinks more potent than himſelfe; and encourage not to obedience, but on the contrary, to the continuance, and increaſing of further extortion.}}\n##* {{RQ:Gray Six Poems|page=12|passage=Ambition this ſhall tempt to riſe, / Then vvhirl the vvretch from high, / To bitter Scorn a '''ſacrifice''', / And grinning Infamy.}}\n##* {{RQ:Macaulay History of England|volume=II|chapter=X|page=647|passage=[[w:Henry Hyde, 2nd Earl of Clarendon|[Henry Hyde, 2nd Earl of] Clarendon]] saw that he was not likely to gain anything by the '''sacrifice''' of his principles, and determined to take them back again.}}\n##* {{quote-song|en|author=w:Elton John; w:Bernie Taupin|artist=Elton John|title=[[w:Sacrifice (Elton John song)|Sacrifice]]|album=w:Sleeping with the Past|location=London|publisher=w:The Rocket Record Company|date=29 August 1989|oclc=54448172|passage=And it's no '''sacrifice''' / Just a simple word / It's two hearts living / In two separate worlds / But it's no '''sacrifice''' / No '''sacrifice''' / It's no '''sacrifice''' at all}}\n## {{lb|en|baseball}} {{ellipsis of|en|sacrifice bunt,sacrifice hit|t=a play in which the batter intentionally hits the ball softly with a hands-spread batting stance at the cost of an out to advance one or more [[runner]]s}}.\n## {{lb|en|bridge}} ''In full'' '''sacrifice bid''': a [[bid#Noun|bid]] of a [[contract#Noun|contract]] which is [[unlikely#Adverb|unlikely]] to be [[fulfil]]led, that a [[player]] [[make#Verb|makes]] [[in the hope that]] they will [[incur]] fewer [[penalty]] [[point#Noun|points]] than the points likely to be [[gain#Verb|gained]] by [[opponent]]s in making their contract.\n##: {{synonyms|en|save}}\n## {{lb|en|business|slang|dated}} A [[monetary]] [[loss#Noun|loss]] incurred by [[sell#Verb|selling]] something at [[less#Adverb|less]] than its [[value#Noun|value]]; also, the thing thus sold.\n##* {{RQ:Dickens Chimes|pages=52–53|pageref=53|passage=The Old Year was already looked upon as dead; and its effects were selling cheap like some drowned mariner's aboardship. Its patterns were Last Year's and going at a '''sacrifice''', before its breath was gone. Its treasures were mere dirt, beside the riches of its unborn successor!}}\n##* {{RQ:Thackeray Pendennis|volume=II|chapter=Conversations|page=216|passage=[H]e bought a green shawl for Mrs. Bolton, and a yellow one for Fanny: the most brilliant \"'''sacrifices'''\" of a Regent-street haberdasher's window.}}\n## {{lb|en|chess}} An [[act#Noun|act]] of intentionally [[allow]]ing one's [[piece#Noun|piece]] to be [[capture#Verb|captured]] by the opponent in order to [[improve]] one's [[position#Noun|position]] in the [[game#Noun|game]].\n\n=====Derived terms=====\n{{col|en|presacrifice|pseudosacrifice|resacrifice|sacrificeless\n|human sacrifice\n|nonsacrifice\n|sac\n|sacrifice area\n|sacrifice bunt\n|sacrifice fly\n|sacrifice hit\n|sacrifice zone\n|salary sacrifice\n|self-sacrifice\n|supreme sacrifice\n|ultimate sacrifice\n}}\n\n=====Translations=====\n{{trans-top|killing (and often burning) of a human being or an animal as an offering to a deity; offering of an object to a deity}}\n* Albanian: {{t+|sq|flijim}}\n* Armenian: {{t-needed|hy}}\n* Belarusian: {{t|be|ахвярапрынашэ́нне|n}}, {{t|be|ахвярапрынашэ́ньне|n}}\n* Bengali: {{t|bn|কুরবানী}} {{qualifier|Islam}}, {{t+|bn|বলি}} {{qualifier|Hinduism}}\n* Bulgarian: {{t|bg|жертвоприноше́ние|n}}\n* Catalan: {{t+|ca|sacrifici|m}}, {{t+|ca|ofrena|f}}\n* Dutch: {{t+|nl|opoffering|f}}\n* Esperanto: {{t|eo|oferaĵo}}\n* Finnish: {{t+|fi|uhraaminen}}, {{t+|fi|uhraus}}\n* French: {{t+|fr|sacrifice|m}}, {{t+|fr|offrande|f}}\n* Gothic: {{t|got|𐍃𐌰𐌿𐌸𐍃|m}}, {{t|got|𐌷𐌿𐌽𐍃𐌻|n}}\n* Greek: {{t+|el|θυσία|f}}\n*: Ancient Greek: {{t|grc|θυσία|f}}\n* Hindi: {{t+|hi|बलि|m}}\n* Hungarian: {{t+|hu|áldozás}}\n* Italian: {{t+|it|sacrificio|m}}\n* Kashubian: {{t|csb|òfiara|f}}\n* Latin: {{t|la|sacrificium|n}}; {{qualifier|animal}} {{t|la|victima|f}}, {{t|la|hostia|f}}\n* Latvian: {{t+|lv|upuris|m}}\n* Macedonian: {{t-needed|mk}}\n* Malay: {{t+|ms|korban}}\n* Malayalam: {{t+|ml|ബലി}} {{qualifier| animal sacrifice}}\n* Maltese: {{t|mt|sagrifiċċju|m}}\n* Māori: {{t|mi|raukakai}} {{qualifier|refers to human sacrifice}}, {{t|mi|whakahere}}\n* Norwegian:\n*: Bokmål: {{t|nb|ofring|m|f}}\n*: Nynorsk: {{t|nn|ofring|f}}\n* Old Church Slavonic: {{t|cu|жрьтва|f}}\n* Old English: {{t|ang|offrung|f}}, {{t|ang|blōt|n}}\n* Plautdietsch: {{t|pdt|Opfa|n}}\n* Polish: {{t+|pl|ofiara|f}}, {{t+|pl|obiata|f}}\n* Romanian: {{t+|ro|jertfă|f}}\n* Russian: {{t+|ru|жертвоприноше́ние|n}}\n* Sindhi: {{t|sd|ٻَلِ|f|tr=ḇali}}\n* Swahili: {{t+|sw|dhabihu}}\n* Tocharian B: {{t|txb|telki}}\n* Ugaritic: {{t|uga|𐎄𐎁𐎈}}\n* Ukrainian: {{t|uk|жертвоприне́сення|n}}\n* Welsh: {{t|cy|aberth|m|f}}\n{{trans-bottom}}\n\n{{trans-top|human being or an animal, or a physical object or immaterial thing, offered to a deity}}\n* Albanian: {{t+check|sq|fli|f}}\n* Arabic: {{t|ar|تَضْحِيَة|f}}, {{t|ar|قُرْبَان|m}}, {{t|ar|ضَحِيَّة|f}}\n* Armenian: {{t+|hy|զոհ}}, {{t+|hy|զոհաբերություն}}\n* Asturian: {{t|ast|sacrificiu|m}}\n* Avar: {{t|av|къурбан}}\n* Azerbaijani: {{t+|az|qurban}}, {{t|az|qurbanlıq}}\n* Bashkir: {{t|ba|ҡорбан}}\n* Belarusian: {{t+|be|ахвя́ра|f}}\n* Bengali: {{t|bn|কুরবানী}}\n* Bulgarian: {{t+|bg|же́ртва|f}}\n* Catalan: {{t+|ca|sacrifici|m}}\n* Chinese:\n*: Mandarin: {{t+|cmn|犧牲}}\n* Comorian:\n*: Maore Comorian: {{t|swb|sadaka|c5|c6}}\n* Czech: {{t+|cs|oběť|f}}\n* Danish: {{t+|da|offer|n}}\n* Dutch: {{t+|nl|offer}}, {{t+|nl|opoffering|f}}\n* Esperanto: {{t+|eo|ofero}}\n* Estonian: {{t|et|ohverdus}}\n* Finnish: {{t+|fi|uhraus}}, {{t+|fi|uhri}}, {{t+|fi|uhrilahja}}\n* French: {{t+|fr|sacrifice|m}}\n*: Old French: {{t|fro|sacrifise}}\n* Galician: {{t+|gl|sacrificio|m}}\n* Georgian: {{t|ka|მსხვერპლი}}, {{t|ka|ზვარაკი}}\n* German: {{t+|de|Opfer|n}}\n* Greek: {{t+|el|θυσία|f}}\n*: Ancient Greek: {{t|grc|θυσία|f}}\n* Hebrew: {{t+|he|קורבן|m|tr=korbán|alt=קורבן / קׇרְבָּן}}\n* Hindi: {{t+|hi|त्याग|m}}, {{t+|hi|बलि|m}}\n* Hungarian: {{t+|hu|áldozat}}\n* Icelandic: {{t+|is|fórn|f}}\n* Ido: {{t+|io|sakrifikajo}}\n* Irish: {{t+|ga|íobairt|f}}\n* Italian: {{t+|it|sacrificio|m}}\n* Japanese: {{t+|ja|犠牲|tr=ぎせい, gisei}}, {{t+|ja|生贄|tr=いけにえ, ikenie}}\n* Kazakh: {{t|kk|құрбандық}}\n* Khmer: {{t+|km|យញ្ញ}}, {{t-check|km|ទេវតាពលី|tr=teevea’daapea’lii}}, {{t-check|km|បូជនកិច្ច|tr=boocea’nea’kəc}}, {{t-check|km|មហាយញ្ញ|tr=mea’haayaɲ}}\n* Korean: {{t+|ko|희생(犧牲)}}\n* Kurdish:\n*: Central Kurdish: {{t|ckb|قوربانی}}\n*: Northern Kurdish: {{t+|kmr|qurban}}\n* Kyrgyz: {{t+|ky|курмандык}}\n* Latin: {{t|la|sacrificium|n}}\n* Latvian: {{t+|lv|upuris|m}}\n* Lithuanian: {{t+|lt|auka|f}}\n* Macedonian: {{t|mk|жртва|f}}\n* Malayalam: {{t+|ml|ബലി}} {{qualifier|animal sacrifice}}\n* Maltese: {{t|mt|sagrifiċċju}}\n* Māori: {{t|mi|raupanga}}\n* Mongolian:\n*: Cyrillic: {{t+|mn|тахил}}\n* Norwegian:\n*: Bokmål: {{t+|nb|offer|n}}\n*: Nynorsk: {{t|nn|offer|n}}\n* Old English: [[blot|blōt, ġeblōt]], {{t|ang|lāc|n}}\n* Pashto: {{t+|ps|قرباني|f|tr=qorbāní}}\n* Persian:\n*: Iranian Persian: {{t|fa-ira|قُرْبانی}}, {{t|fa-ira|ضَحِیِه}}\n* Plautdietsch: {{t|pdt|Opfa|n}}\n* Polish: {{t+|pl|ofiara|f}}\n* Portuguese: {{t+|pt|sacrifício|m}}\n* Romanian: {{t+|ro|sacrificiu|n}}, {{t+|ro|jertfă|f}}\n* Russian: {{t+|ru|же́ртва|f}}, {{t+|ru|поже́ртвование|n}}\n* Scottish Gaelic: {{qualifier|religious}} {{t|gd|ìobairt|f}}\n* Serbo-Croatian:\n*: Cyrillic: {{t|sh|жр̏тва|f}}\n*: Latin: {{t+|sh|žȑtva|f}}\n* Slovak: {{t|sk|obeta|f}}\n* Slovene: {{t+|sl|žrtev|f}}\n* Spanish: {{t+|es|sacrificio|m}}\n* Swedish: {{t+|sv|offer|n}}\n* Tajik: {{t|tg|қурбонӣ}}\n* Tatar: {{t+|tt|корбан}}\n* Telugu: {{t+|te|త్యాగం}}\n* Thai: {{t+|th|ยัญ}}, {{t|th|เมธ}}\n* Turkish: {{t+|tr|kurban}}, {{t+|tr|kurbanlık}}\n* Turkmen: {{t|tk|gurbanlyk}}, {{t|tk|gurban}}\n* Ukrainian: {{t|uk|же́ртва|f}}, {{t|uk|офі́ра|f}}, {{t|uk|поже́ртвування|n}}\n* Urdu: {{t|ur|قُرْبانی|f}}\n* Uyghur: {{t|ug|قۇربانلىق}}, {{t|ug|قۇربان}}\n* Uzbek: {{t+|uz|qurbonlik}}, {{t+|uz|qurbon}}\n* Vietnamese: {{t+|vi|lễ vật}}\n* Welsh: {{t|cy|aberth|m|f}}\n* Zazaki: {{t|zza|guvur}}\n{{trans-bottom}}\n\n{{trans-top|offering of devotion, etc., to a deity}}\n* Finnish: {{t+|fi|uhri}}\n* Macedonian: {{t-needed|mk}}\n{{trans-bottom}}\n\n{{trans-top|Jesus Christ’s voluntary offering of himself to God the Father to be crucified as atonement for the sins of humankind}}\n* Finnish: {{t+|fi|uhri}}\n* Macedonian: {{t-needed|mk}}\n{{trans-bottom}}\n\n{{trans-see|the rite of Holy Communion or the Mass|Holy Communion|Mass}}\n\n{{trans-top|destruction or surrender of anything for the sake of something else regarded as more urgent or valuable; the thing destroyed or surrendered for this purpose}}\n* Bulgarian: {{t|bg|же́ртване|n}}\n* Finnish: {{t+|fi|uhri}}\n* Hindi: {{t+|hi|बलिदान|m}}\n* Macedonian: {{t-needed|mk}}\n* Malay: {{t+|ms|pengorbanan}}\n* Malayalam: {{t+|ml|ത്യാഗം}}\n* Norwegian:\n*: Bokmål: {{t+|nb|oppofrelse|m}}, {{t|nb|oppofring|m|f}}\n*: Nynorsk: {{t|nn|oppofring|f}}\n* Polish: {{t+|pl|ofiara|f}}, {{t+|pl|poświęcenie|n}}\n* Russian: {{t+|ru|поже́ртвование|n}}\n{{trans-bottom}}\n\n{{trans-see|''synonym of'' sacrifice bunt|sacrifice bunt}}\n\n{{trans-top|(''bridge'') bid of a contract which is unlikely to be fulfilled}}\n* Finnish: {{t+|fi|uhraus}}\n* Macedonian: {{t-needed|mk}}\n{{trans-bottom}}\n\n{{trans-top|(''business'') monetary loss incurred by selling something at less than its value; the thing thus sold}}\n* Finnish: {{t+|fi|tappio}}\n* Macedonian: {{t-needed|mk}}\n{{trans-bottom}}\n\n{{trans-top|(''chess'') act of intentionally allowing one’s piece to be captured by the opponent}}\n* Finnish: {{t+|fi|uhraus}}\n* Macedonian: {{t-needed|mk}}\n{{trans-bottom}}",
+    "ipa": {
+      "uk": "/ˈsæk.ɹɪ.faɪs/",
+      "us": "/ˈsæk.ɹɪˌfaɪs/"
+    }
+  },
+  "construct": {
+    "url": "https://en.wiktionary.org/wiki/construct",
+    "etymology": "===Etymology===\n{{etymon|en|:bor|la:cōnstrūctus}}\n{{root|en|ine-pro|*strew-}}\nBorrowed from {{bor|en|la|cōnstrūctus}}, from {{m|la|cōnstruō||to heap together}}, from {{m|la|com-||together}} + {{m|la|struō||to heap up, pile}}. {{doublet|en|construe}}.",
+    "ipa": {
+      "uk": "/ˈkɒn.stɹʌkt/",
+      "us": "/ˈkɑn.stɹʌkt/"
+    }
+  },
+  "construction": {
+    "url": "https://en.wiktionary.org/wiki/construction",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*strew-}}\nFrom {{inh|en|enm|construccioun}}, {{m|enm|construction}}, from {{der|en|fro|construction}}, from {{der|en|la|cōnstructiō}}, from {{m|la|cōnstruō|cōnstruere}}.\n\nMorphologically {{suffix|en|construct|-ion}}.",
+    "ipa": {
+      "uk": "/kənˈstɹʌkʃən/",
+      "us": "/kənˈstɹʌkʃən/"
+    }
+  },
+  "instruct": {
+    "url": "https://en.wiktionary.org/wiki/instruct",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*strew-}}\nFrom {{uder|en|la|īnstrūctus}}, perfect passive participle of {{m|la|īnstruō|gloss=I instruct; I arrange, furnish, or provide}}.",
+    "ipa": {
+      "uk": "/ɪnˈstɹʌkt/",
+      "us": "/ɪnˈstɹʌkt/"
+    }
+  },
+  "obstruct": {
+    "url": "https://en.wiktionary.org/wiki/obstruct",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*strew-}}\nFrom {{uder|en|la|-}} past participle stem {{m|la|obstructus|obstruct-|blocked up}}, from verb {{m|la|obstruere}}, from {{m|la|ob||against}} + {{m|la|struere||pile up, build}}.",
+    "ipa": {
+      "uk": "/əbˈstɹʌkt/",
+      "us": "/əbˈstɹʌkt/"
+    }
+  },
+  "structure": {
+    "url": "https://en.wiktionary.org/wiki/structure",
+    "etymology": "===Etymology===\nFrom {{der|en|frm|structure}}, from {{der|en|la|structūra||a fitting together, adjustment, building, erection, a building, edifice, structure}}, from {{m|la|struere}}, past participle {{m|la|structus||pile up, arrange, assemble, build}}. Compare {{m|en|construct}}, {{m|en|instruct}}, {{m|en|destroy}}, etc.",
+    "ipa": {
+      "uk": "/ˈstɹʌk(t)ʃə/",
+      "us": "/ˈstɹʌkt͡ʃɚ/"
+    }
+  },
+  "manuscript": {
+    "url": "https://en.wiktionary.org/wiki/manuscript",
+    "etymology": "===Etymology 1===\n1597, from {{bor|en|la-med|manūscrīptus}}, a {{calque|nocap=1|nocat=1|la|gem}} origin, equivalent to {{noncog|la|manū|pos=ablative of {{m|la|manus|t=hand}}}} + {{noncog|la|scrīptus|pos=past participle of {{m|la|scribere|t=to write}}}}. Not found in Classical Latin.\n\n====Adjective====\n{{en-adj|-}}\n\n# [[handwritten|Handwritten]], or by extension manually [[typewritten]], as opposed to being mechanically reproduced.\n\n=====Translations=====\n{{trans-top|handwritten, or by extension typewritten}}\n* Arabic: {{t|ar|مَخْطُوطَة|f}}\n* Azerbaijani: {{t+|az|əlyazma}}\n* Bashkir: {{t|ba|ҡулъяҙма}}, {{t|ba|ҡулдан}} {{t|ba|яҙылған}}\n* Bulgarian: {{t|bg|ръкопи́сен}}\n* Catalan: {{t+|ca|manuscrit|m}}\n* Chinese:\n*: Mandarin: {{t|cmn|[[手寫]][[的]]|tr=shǒuxiě de}}\n* Dutch: {{t+|nl|handgeschreven}}, {{t+|nl|geschreven}}\n* Finnish: {{t|fi|[[käsin]] [[kirjoitettu]]}}\n* French: {{t+|fr|manuscrit}}\n* Galician: {{t+|gl|manuscrito|m}}\n* Georgian: {{t+|ka|ხელნაწერი}}, {{t+|ka|მანუსკრიპტი}}\n* German: {{t+|de|Handschrift}}, {{t+|de|Manuskript}}\n* Greek: {{t+|el|χειρόγραφο|n}}\n* Hindi: {{t+|hi|हस्तलिपि|f}}\n* Italian: {{t+|it|manoscritto}}\n* Japanese: {{t+|ja|手書き|tr=てがきの, tegaki no|alt=手書きの}}\n* Khmer: {{t|km|អក្សរដៃ|tr=aksɑɑ day}}\n* Macedonian: {{t|mk|ракописен}}\n* Malay: {{t|ms|manuskrip}}\n* Persian: {{t+|fa|دست‌نوشته|tr=dast-nevešte}}, {{t|fa|دست‌نویس|tr=dast-nevis}}, {{t|fa|نسخه خطی|tr=nosxe xatti}}, {{t|fa|مخطوطه|tr=maxtute}}\n* Polish: {{t+|pl|odręczny}}, {{t+|pl|rękopis}}\n* Portuguese: {{t+|pt|manuscrito}}\n* Russian: {{t+|ru|рукопи́сный}}\n* Serbo-Croatian:\n*: Cyrillic: {{t|sh|рукописни}}, {{t|sh|руком писани}}\n*: Latin: {{t+|sh|rukopisni}}, {{t|sh|rukom pisani}}\n* Spanish: {{t+|es|manuscrito}}\n* Walloon: {{t|wa|[[scrît]] al [[mwin]]|m}}\n{{trans-bottom}}",
+    "ipa": {
+      "uk": "/ˈmæn.jəˌskɹɪpt/",
+      "us": "/ˈmæn.jəˌskɹɪpt/"
+    }
+  },
+  "emancipate": {
+    "url": "https://en.wiktionary.org/wiki/emancipate",
+    "etymology": "===Etymology===\n{{word|en|ine|h₁éǵʰs}}{{root|en|ine-pro|*(s)meh₂-|*kap-|id2=seize}}\n{{lbor|en|la|ēmancipātus|t=liberated, emancipated}} + [[w:English language|English]] {{affix|en|-ate|pos1={{lg|suffix}} forming {{lg|verb}}s, and {{lg|adjective}}s with the sense ‘characterized by the specified thing’|id1=adjective}}. {{m|la||Ēmancipātus}} is the {{lg|perfect}} {{lg|passive}} {{lg|participle}} of {{m|la|ēmancipō|t=to declare (someone) free and independent of another’s power, emancipate; to give (something) from one’s authority or power into that of another, to alienate, transfer; to cause (oneself or someone) to become another’s slave; to make (someone) subservient}}, from {{m|la|ē-}} (a variant of {{m|la|ex-|pos={{lg|prefix}} meaning ‘away; out’}}) + {{m|la|mancipō|t=to sell; to transfer}} (from {{m|la|manceps|t=owner, possessor; purchaser; etc.}} + {{m|la|-ō|pos=suffix forming {{lg|infinitive}}s of first-{{lg|conjugation}} verbs}}).<ref name=\"OED\">Compare {{R:OED Online|pos=v|id=2768195725|date=December 2024|nodot=1}}; {{R:Lexico|pos=v|us=1}}</ref><ref>{{R:OED Online|pos=adj|id=8615302187|date=December 2024}}</ref>\n\nThe verb ''emancipate'' has {{senseno|en|set free}} (“to set free”) and {{senseno|en|place under control}} (“(''obsolete'') to place under one’s control”) which are contradictory. The Latin word {{m|la|ēmancipō}} had the same senses, and the ''{{w|Oxford English Dictionary}}'' notes that according to the Latin grammarian Paulus Festus (''{{lg|fl.}}'' 8th century) this is because both actions were effected by the legal process of [[mancipation]].<ref name=\"OED\"/>",
+    "ipa": {
+      "uk": "/ɪˈmæn(t)sɪpeɪt/",
+      "us": "/əˈmæn(t)səˌpeɪt/"
+    }
+  },
+  "manufacture": {
+    "url": "https://en.wiktionary.org/wiki/manufacture",
+    "etymology": "===Etymology===\nFrom {{der|en|frm|manufacture}}, from {{der|en|fro|-}}, from {{der|en|la-med|manūfactūra||a making by hand}}, from {{m|la|manūfactus}}, a compound of {{m|la||manū factus}}, {{m|la|manū}} being ablative of {{m|la|manus||hand}}, and {{m|la|factus}} past participle of {{m|la|faciō||to do, make}}.\n\nCompare {{m|en|manual}}, {{m|en|facture}}.",
+    "ipa": {
+      "uk": "/ˌmanjʊˈfaktʃə/",
+      "us": "/ˌmænjuˈfækt͡ʃɚ/"
+    }
+  },
+  "manifest": {
+    "url": "https://en.wiktionary.org/wiki/manifest",
+    "etymology": "===Etymology===\n{{ety|en|:inh|enm:manifest<alt:manifest, manifeste><ety:der<la:manifestus>>}}\nFrom {{inh|en|enm|manifest}}, {{m|enm|manifeste}}, from {{der|en|la|manifestus}}, {{m|la|manufestus||palpable, manifest}}, from {{der|en|la|manus|t=hand}} + an uncertain second element. {{doublet|en|manifesto}}.",
+    "ipa": {
+      "uk": "/ˈmæn.ɪ.fɛst/",
+      "us": "/ˈmæn.ɪ.fɛst/"
+    }
+  },
+  "maneuver": {
+    "url": "https://en.wiktionary.org/wiki/maneuver",
+    "etymology": "===Etymology===\nFrom {{der|en|frm|manœuvre||manipulation, maneuver}} and {{m|frm|manouvrer||to maneuver}}, from {{der|en|fro|manovre||handwork, manual labor}}, from {{der|en|la-med|manopera}}, {{m|la|manuopera||work done by hand, handwork}}, from {{m|la|manu||by hand}} + {{m|la|operari||to work}}. First recorded in the Capitularies of Charlemagne (800 AD) to mean \"chore, manual task\", probably as a calque of the {{der|en|frk|*handuwerk||hand-work}}. Compare {{cog|ang|handweorc}}, {{cog|ang|handġeweorc}}, {{cog|de|Handwerk}}. The verb is a doublet of the verb {{doublet|en|manure|notext=1}}.",
+    "ipa": {
+      "uk": "/məˈnuːvə/",
+      "us": "/məˈnuvɚ/"
+    }
+  },
+  "permanent": {
+    "url": "https://en.wiktionary.org/wiki/permanent",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*men- (stay)}}\n{{etymon|en|id=without end|:bor|frm:permanent<id:without end>}}\nFrom {{inh|en|enm|permanent}}, {{m|enm|permanente}}, from {{der|en|frm|permanent}}, from {{der|en|la|permanēns}}, from {{m|la|permaneō||to stay through}}. {{etydate|15th century}}.",
+    "ipa": {
+      "uk": "/ˈpɜː.mə.nənt/",
+      "us": "/ˈpɝ.mə.nənt/"
+    }
+  },
+  "impermanent": {
+    "url": "https://en.wiktionary.org/wiki/impermanent",
+    "etymology": "===Etymology===\nFrom {{der|en|frm|impermanent}}, from {{af|en|in-|alt1=im-|permanent}}.",
+    "ipa": {},
+    "error": "no IPA extracted"
+  },
+  "impermanence": {
+    "url": "https://en.wiktionary.org/wiki/impermanence",
+    "etymology": "===Etymology===\nFrom {{der|en|frm|impermanence}}, equivalent to {{af|en|in-|alt1=im-|permanence}}.",
+    "ipa": {},
+    "error": "no IPA extracted"
+  },
+  "manor": {
+    "url": "https://en.wiktionary.org/wiki/manor",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*men- (stay)}}\nFrom {{inh|en|enm|maner}}, {{m|enm|manour}}; from {{der|en|fro|manoir}}, from earlier {{m|fro|maneir}}, from {{der|en|la|manēre}}. {{doublet|en|maenor}}.",
+    "ipa": {
+      "uk": "/ˈmænə/",
+      "us": "/ˈmænəɹ/"
+    }
+  },
+  "mansion": {
+    "url": "https://en.wiktionary.org/wiki/mansion",
+    "etymology": "===Etymology===\n{{inh+|en|enm|mansioun}}, borrowed from {{der|en|xno|mansion}}, {{m|fro|mansiun}}, from {{der|en|la|mānsiō||dwelling, stopping-place}}, from the past participle stem of {{m|la|manēre||stay}}. {{surf|en|manse|-ion}}.",
+    "ipa": {
+      "uk": "/ˈmæn.ʃən/",
+      "us": "/ˈmæn.t͡ʃən/"
+    }
+  },
+  "mania": {
+    "url": "https://en.wiktionary.org/wiki/mania",
+    "etymology": "===Etymology===\n{{etymon|en|:bor|la:mania|tree=1}}\n{{bor+|en|la|mania}}, from {{der|en|grc|μανία||madness}}.",
+    "ipa": {
+      "uk": "/ˈmeɪ.ni.ə/",
+      "us": "/ˈmeɪ.ni.ə/"
+    }
+  },
+  "maniac": {
+    "url": "https://en.wiktionary.org/wiki/maniac",
+    "etymology": "===Etymology===\n{{etymon|en|id=insane|:bor|fr:maniaque|tree=1}}\nFrom {{af|en|mania|-ac}}. {{bor+|en|fr|maniaque}}, from {{der|en|la-lat|maniacus}}, from {{der|en|grc|μανιακός}}, adjectival form of {{m|grc|μανία||madness}}. Compare {{m|en|manic}}.",
+    "ipa": {
+      "uk": "/ˈmeɪ.niˌæk/",
+      "us": "/ˈmeɪ.niˌæk/"
+    }
+  },
+  "manic": {
+    "url": "https://en.wiktionary.org/wiki/manic",
+    "etymology": "===Etymology===\n{{ety|en|:uder|grc:μανικός|:af<surf>|mania|-ic|tree=1}}\nFrom {{suffix|en|mania|ic}}; {{uder|en|grc|μανικός}}. Compare {{m|en|maniac}}.",
+    "ipa": {
+      "uk": "/ˈmænɪk/",
+      "us": "/ˈmeə̯nɪk/"
+    }
+  },
+  "megalomania": {
+    "url": "https://en.wiktionary.org/wiki/megalomania",
+    "etymology": "===Etymology===\n{{bor+|en|fr|mégalomanie}}; equivalent to {{con|en|megalo|mania}}.",
+    "ipa": {
+      "uk": "/ˌmɛɡəloʊˈmeɪniə/",
+      "us": "/ˌmɛɡəloʊˈmeɪnjə/"
+    }
+  },
+  "kleptomania": {
+    "url": "https://en.wiktionary.org/wiki/kleptomania",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*klep-}}\nFrom {{uder|en|grc|κλέπτω||to steal}} + {{m|en|-mania}}, analyzed as {{af|en|klepto-|-mania}}.",
+    "ipa": {
+      "uk": "/ˌklɛp.təˈmeɪ.ni.ə, -ˈmeɪn.jə/",
+      "us": "/ˌklɛp.təˈmeɪ.ni.ə, -ˈmeɪn.jə/"
+    }
+  },
+  "emanate": {
+    "url": "https://en.wiktionary.org/wiki/emanate",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*meh₂- (wet)}}\n{{ety|en|:bor|la:ēmānāre<ety:af<ē<id:preposition>><mānāre<ety:af<mānō><-āre<id:verb suffix>>>>>|tree=++}}\nFrom {{bor|en|la|ēmānāre||to flow out, spring out of, arise, proceed from}}, from {{m|la|ē||out}} + {{m|la|mānāre||to flow}}.",
+    "ipa": {
+      "uk": "/ˈɛm.əˌneɪt/",
+      "us": "/ˈɛm.əˌneɪt/"
+    }
+  },
+  "emanation": {
+    "url": "https://en.wiktionary.org/wiki/emanation",
+    "etymology": "===Etymology===\n{{ety|en|:af|emanate|-ion|text=+|tree=1}}",
+    "ipa": {
+      "uk": "/ˌɛməˈneɪʃən/",
+      "us": "/ˌɛməˈneɪʃən/"
+    }
+  },
+  "emanant": {
+    "url": "https://en.wiktionary.org/wiki/emanant",
+    "etymology": "===Etymology===\nUltimately from {{der|en|la|-}} present participle {{m|la|ēmānāns}}, {{m|la|ēmānantis}}, from verb {{m|la|ēmānō||to flow out, arise}}, from {{m|la|ex-||out of, from}} + {{m|la|mānō}}.",
+    "ipa": {},
+    "error": "no IPA extracted"
+  },
+  "immanation": {
+    "url": "https://en.wiktionary.org/wiki/immanation",
+    "etymology": "===Etymology===\nFrom {{affix|en|in-|alt1=im-|t1=in}} + {{der|en|la|manare|t=to flow}}. Compare {{m|en|mantio||a flowing}}.",
+    "ipa": {},
+    "error": "no IPA extracted"
+  },
+  "manation": {
+    "url": "https://en.wiktionary.org/wiki/manation",
+    "etymology": "===Etymology===\nFrom {{uder|en|la|manatio}}, from {{m|la|manare||to flow}}. Compare {{m|en|emanation}}.",
+    "ipa": {},
+    "error": "no IPA extracted"
+  },
+  "opera": {
+    "url": "https://en.wiktionary.org/wiki/opera",
+    "etymology": "===Etymology 1===\n{{root|en|ine-pro|*h₃ep-}}\n{{wp}}\n[[File:Palais Garnier.jpg|thumb|right|upright=1.36|Opéra Garnier in Paris]]\nBorrowed from {{bor|en|it|opera}}. {{doublet|en|oeuvre|opus|ure}}.\n\n====Noun====\n{{en-noun|~|s|opere}}\n\n# {{lb|en|music}} A [[theatrical]] [[work]], combining [[drama]], [[music]], [[song]] and sometimes [[dance]]; usually, one [[sung-through]], based on [[classical music]] and seen as more [[artistic]] and [[formalized]] than other forms of [[musical theater]].\n# {{lb|en|music}} The [[score]] for such a work.\n# {{lb|en|music}} The [[genre]] of such works, the [[art]] of composing operas.\n# {{senseid|en|Q153562}} A [[building]] designed for the [[performance]] of such works; an [[opera house]].\n#* {{RQ:Chambers Younger Set|VI|passage=“I don't mean all of your friends—only a small proportion—which, however, connects your circle with that deadly, idle, brainless bunch—the insolent chatterers at the '''opera''', the gorged dowagers,{{nb...}}, the jewelled animals whose moral code is the code of the barnyard—!\"}}\n# A [[company]] dedicated to performing such works.\n# {{lb|en|by extension}} Any [[showy]], [[melodramatic]] or [[unrealistic]] [[production]] resembling an opera.\n\n=====Derived terms=====\n{{col|en|antiopera|ballad opera|Cantonese opera|comic opera|CNN opera|fairy opera|grand opera|hip hopera|horse opera|lyric opera|nonopera|oat opera|oil opera|opera bouffe|opera buffa|opera cake|opera cloak|opéra comique|operafication|operafy|opera glasses|opera glove|operagoer|opera-goer|operagoing|opera hat|opera house|opera house trap|operalike|operameter|operaphile|operaphobe|opera seria|opera singer|opera slipper|opera window|operetta|Peking opera|popera|poperetta|rap opera|light opera|time opera|rock opera|Savoy opera|soap opera|space opera| Beijing opera|chamber opera|hoss opera|opera glass|Chinese opera}}\n\n=====Related terms=====\n{{col4|en|title=Terms etymologically related to \"opera\"|operable|operand|operant|operate|operatic|operation|operational|operatist|operative|operatize|operator|opus}}\n\n=====Descendants=====\n{{top2}}\n* {{desc|sq|operë|bor=1}}\n* {{desc|bn|অপেরা|bor=1}}\n* {{desc|my|အော်ပရာ|bor=1}}\n* {{desc|hi|ओपेरा|bor=1}}\n* {{desc|kn|ಅಪೆರಾ|bor=1}}\n* {{desc|ko|오페라|bor=1}}\n* {{desc|ja|オペラ|tr=opera|bor=1}}\n* {{desc|mr|ओपेरा|ऑपेरा|bor=1}}\n* {{desc|ps|اوپېرا|tr=opera|bor=1}}\n* {{desc|si|ඔපෙරා|bor=1}}\n* {{desc|sw|opera|bor=1}}\n* {{desc|ta|ஆப்பெரா|bor=1}}\n* {{desc|th|โอเปร่า|bor=1}}\n* {{desc|ur|اوپیرا|bor=1}}\n* {{desc|cy|opera|bor=1}}\n{{bottom}}\n\n=====Translations=====\n{{trans-top|theatrical work}}{{multitrans|data=\n* Afrikaans: {{tt|af|opera}}\n* Albanian: {{tt+|sq|operë|f}}\n* Altai:\n*: Southern Altai: {{t|alt|опера}}\n* Amharic: {{tt|am|ኦፔራ}}\n* Arabic: {{tt|ar|أُوبِرَا|f|tr=ʔōbirā}}, {{tt|ar|أُوبِرَا|f|tr=ʔōbirā}}, {{tt|ar|أُوبِرَا|f|tr=ʔōpirā}}, {{tt|ar|أُوبِرَا|f|tr=ʔōpirā}}, {{tt|ar|أُوپِرَا|f|tr=ʔōpirā}}, {{tt|ar|أُوپِرَا|f|tr=ʔōpirā}}\n* Armenian: {{tt+|hy|օպերա}}\n* Azerbaijani: {{tt+|az|opera}}\n* Belarusian: {{tt|be|о́пера|f}}, {{tt|be|о́пэра|f}} {{qualifier|Taraškievica}}\n* Bengali: {{tt+|bn|অপেরা}}, {{tt+|bn|গীতিনাট্য}}\n* Breton: {{tt+|br|c'hoarigan}}\n* Bulgarian: {{tt+|bg|о́пера|f}}\n* Burmese: {{tt+|my|အော်ပရာ}}\n* Buryat: {{tt|bua|дуури}}\n* Catalan: {{tt+|ca|òpera|f}}\n* Chinese:\n*: Cantonese: {{tt|yue|歌劇|tr=go1 kek6}} {{qualifier|Western style}}, {{tt|yue|戲曲|tr=hei3 kuk1}} {{qualifier|Chinese opera}}\n*: Hokkien: {{tt|nan-hbl|歌劇|tr=koa-kio̍k}} {{qualifier|Western style}}, {{tt+|nan-hbl|戲曲|tr=hì-khiok}} {{qualifier|Chinese opera}}\n*: Mandarin: {{tt+|cmn|歌劇|tr=gējù}} {{qualifier|Western opera}}, {{tt+|cmn|戲曲|tr=xìqǔ}} {{qualifier|Chinese opera}}\n* Cornish: {{tt|kw|gwari kan|m}}\n* Czech: {{tt+|cs|opera|f}}\n* Danish: {{tt+|da|opera|c}}\n* Dutch: {{tt+|nl|opera|m}}\n* Esperanto: {{tt|eo|opero}}\n* Estonian: {{tt|et|ooper}}\n* Finnish: {{tt+|fi|ooppera}}\n* French: {{tt+|fr|opéra|m}}\n* Galician: {{tt+|gl|ópera|f}}\n* Georgian: {{tt|ka|ოპერა}}\n* German: {{tt+|de|Oper|f}}\n* Greek: {{tt+|el|όπερα|f}}\n* Hebrew: {{tt+|he|אוֹפֵּרָה|f|tr=opera}}\n* Hindi: {{tt|hi|ओपेरा|m}}, {{t|hi|गीतिनाटक|m}}, {{t|hi|संगीत नाटक|m}}, {{t|hi|संगीत नाटिका|f}}\n* Hungarian: {{tt+|hu|opera}}\n* Icelandic: {{tt+|is|ópera|f}}\n* Indonesian: {{tt+|id|opera}}\n* Irish: {{tt|ga|ceoldráma|m}}\n* Italian: {{tt|it|opera lirica|f}}, {{t+|it|opera|f}}\n* Japanese: {{tt+|ja|歌劇|tr=かげき, kageki}}, {{tt+|ja|オペラ|tr=opera}}\n* Kannada: {{tt+|kn|ಗೀತನಾಟಕ}}, {{tt+|kn|ಗೀತರೂಪಕ}}, {{tt+|kn|ಗೇಯರೂಪಕ}}, {{tt+|kn|ಅಪೆರಾ}}\n* Kazakh: {{tt|kk|опера}}\n* Khmer: {{tt|km|សង្គីតនាដន៍}}, ({{m|km|ល្ខោន|tr=-}}~) {{tt|km|អូប៉េរ៉ា}}\n* Korean: {{tt+|ko|오페라}}, {{tt+|ko|가극(歌劇)}}\n* Kurdish:\n*: Northern Kurdish: {{tt+|kmr|opera}}\n* Kyrgyz: {{tt|ky|опера}}\n* Lao: {{tt+|lo|ໂອເປຣາ}}, {{tt|lo|ອຸບປະລາກອນ}}\n* Latvian: {{tt+|lv|opera|f}}\n* Lithuanian: {{tt|lt|opera|f}}\n* Macedonian: {{tt|mk|опера|f}}\n* Malay: {{tt+|ms|opera}}\n* Māori: {{tt|mi|puoro whakaari}}\n* Marathi: {{t|mr|ओपेरा|m}}, {{t|mr|ऑपेरा|m}}\n* Mongolian:\n*: Cyrillic: {{tt+|mn|дуурь}}, {{tt|mn|опер}}\n* Norwegian:\n*: Bokmål: {{tt+|nb|opera|m}}\n* Pashto: {{tt|ps|اوپېرا|f|tr=opera}}\n* Persian:\n*: Iranian Persian: {{tt|fa-ira|اُپِرا}}\n* Polish: {{tt+|pl|opera|f}}\n* Portuguese: {{tt+|pt|ópera|f}}\n* Romanian: {{tt+|ro|operă|f}}\n* Russian: {{tt+|ru|о́пера|f}}\n* Serbo-Croatian:\n*: Cyrillic: {{tt|sh|о̏пера|f}}\n*: Latin: {{tt+|sh|ȍpera|f}}\n* Sinhalese: {{tt|si|ඔපෙරා}}\n* Slovak: {{tt+|sk|opera|f}}\n* Slovene: {{tt+|sl|opera|f}}\n* Spanish: {{tt+|es|ópera|f}}\n* Swedish: {{tt+|sv|opera|c}}\n* Tagalog: {{tt|tl|opera}}\n* Tajik: {{tt|tg|опера}}\n* Tamil: {{tt|ta|ஆப்பெரா}}\n* Thai: {{tt|th|อุปรากร}}, {{tt|th|โอเปร่า}}, {{tt|th|ละครร้อง}}\n* Tibetan: {{tt|bo|གླུ་གར}}\n* Tigrinya: {{tt|ti|ኦፔራ}}\n* Turkish: {{tt+|tr|opera}}\n* Turkmen: {{tt|tk|opera}}\n* Ukrainian: {{tt|uk|о́пера|f}}\n* Urdu: {{tt|ur|اوپیرا|m}}\n* Uyghur: {{tt|ug|ئوپېرا}}\n* Uzbek: {{tt+|uz|opera}}\n* Vietnamese: {{tt+|vi|ca kịch}} ({{tt|vi|歌劇}}), {{tt+|vi|nhạc kịch}} ({{tt|vi|樂劇}})\n* Volapük: {{tt+|vo|lop}}\n* Welsh: {{tt|cy|opera|m}}\n* Yakut: {{tt|sah|опера}}\n* Yiddish: {{tt|yi|אָפּערע|f}}\n{{trans-bottom}}\n\n{{trans-top|score}}\n* Armenian: {{tt+|hy|օպերա}}\n* Esperanto: {{tt|eo|opero}}\n* Finnish: {{tt+|fi|ooppera}}\n* Galician: {{tt+|gl|ópera|f}}\n* German: {{tt+|de|Oper|f}}\n* Greek: {{tt+|el|όπερα|f}}\n* Hungarian: {{tt|hu|operapartitúra}}, {{tt|hu|operakotta}}\n* Kurdish:\n*: Northern Kurdish: {{t+|kmr|opera|f}}\n* Marathi: {{t|mr|ओपेरा|m}}, {{t|mr|ऑपेरा|m}}\n* Polish: {{tt+|pl|opera|f}}\n* Portuguese: {{tt+|pt|ópera|f}}\n* Russian: {{tt+|ru|о́пера|f}}\n* Serbo-Croatian:\n*: Cyrillic: {{tt|sh|о̏пера|f}}\n*: Latin: {{tt+|sh|ȍpera|f}}\n* Slovene: {{tt+|sl|opera|f}}\n{{trans-bottom}}\n\n{{trans-top|genre}}\n* French: {{tt+|fr|opéra|m}}\n* German: {{tt+|de|Oper|f}}\n* Irish: {{tt|ga|ceoldrámaíocht|f}}\n* Italian: {{t+|it|opera|f}}\n* Kurdish:\n*: Northern Kurdish: {{t+|kmr|opera|f}}\n* Swedish: {{t+|sv|opera|c}}\n{{trans-bottom}}\n\n{{trans-top-see|building|opera house|id=Q153562}}\n* Armenian: {{tt+|hy|օպերա}}\n* Breton: {{tt+|br|c'hoarigandi|m}}\n* Burmese: {{tt+|my|ဇာတ်ရုံ}}\n* Chinese:\n*: Mandarin: {{tt+|cmn|歌劇院|tr=gējùyuàn}}\n* Esperanto: {{tt|eo|operejo}}, {{tt|eo|opera domo}}\n* Finnish: {{tt+|fi|oopperatalo}}\n* German: {{tt+|de|Oper|f}}, {{tt+|de|Opernhaus|n}}\n* Greek: {{tt+|el|όπερα|f}}\n* Hungarian: {{tt+|hu|operaház}}, {{tt+|hu|opera}}\n* Irish: {{tt|ga|teach ceoldráma|m}}, {{tt|ga|áras ceoldrámaíochta|m}}\n* Italian: {{tt|it|teatro d'opera|m}}\n* Kurdish:\n*: Northern Kurdish: {{t+|kmr|opera|f}}\n* Latvian: {{tt+|lv|opera|f}}, {{tt|lv|operteātris|m}}\n* Marathi: {{t|mr|ओपेरा|m}}, {{t|mr|ऑपेरा|m}}\n* Polish: {{tt+|pl|opera|f}}\n* Portuguese: {{tt+|pt|ópera|f}}\n* Russian: {{tt+|ru|о́пера|f}}\n* Serbo-Croatian:\n*: Cyrillic: {{tt|sh|о̏пера|f}}\n*: Latin: {{tt+|sh|ȍpera|f}}\n* Slovene: {{tt+|sl|opera|f}}\n* Swedish: {{tt+|sv|opera|c}}, {{tt+|sv|operahus|n}}\n* Vietnamese: {{tt+|vi|nhà hát}}\n{{trans-bottom}}\n\n{{trans-top|company}}\n* Chinese:\n*: Mandarin: {{t-needed|cmn}}\n* German: {{tt+|de|Oper|f}}\n* Greek: {{tt+|el|όπερα|f}}\n* Hungarian: {{tt+|hu|operaház}}\n* Japanese: {{tt|ja|歌劇団|tr=かげきだん, kagekidan}}\n* Korean: {{t|ko|가극단(歌劇團)}}\n* Kurdish:\n*: Northern Kurdish: {{t+|kmr|opera|f}}\n* Portuguese: {{tt+|pt|ópera|f}}\n* Russian: {{tt+|ru|о́пера|f}}\n* Serbo-Croatian:\n*: Cyrillic: {{tt|sh|о̏пера|f}}\n*: Latin: {{tt+|sh|ȍpera|f}}\n* Slovene: {{tt+|sl|opera|f}}\n}}\n{{trans-bottom}}\n\n====See also====\n* {{l|en|aria}}\n* {{l|en|ballet}}\n* {{l|en|masque}}\n* {{l|en|melodrama}}\n* {{l|en|musical comedy}}\n* {{l|en|oratorio}}\n* {{l|en|recitative}}\n* {{l|en|singspiel}}\n* [[Appendix:Glossary of opera]]",
+    "ipa": {
+      "uk": "/ˈɒp(ə)ɹə/",
+      "us": "/ˈɑp(ə)ɹə/"
+    }
+  },
+  "cooperate": {
+    "url": "https://en.wiktionary.org/wiki/cooperate",
+    "etymology": "===Etymology===\nOriginated 1595–1605 from {{der|en|la-lat|cooperātus}}, {{glossary|perfect}} {{glossary|passive}} {{glossary|participle}} of {{m|la-lat|cooperor||to work with}}, see {{af|en|-ate|id1=verb|pos1=verb-forming suffix}} for more. Equivalent to {{af|en|co-|operate}}. Displaced native {{ncog|ang|efnwyrċan}}.",
+    "ipa": {
+      "uk": "/kəʊˈɒp.ə.ɹeɪt/",
+      "us": "/koʊˈɑ.pəˌɹeɪt/"
+    }
+  },
+  "cooperative": {
+    "url": "https://en.wiktionary.org/wiki/cooperative",
+    "etymology": "===Etymology===\n{{ety|en|id=willing to cooperate|:af|co-|operative|text=+|tree=1}}",
+    "ipa": {
+      "uk": "/kəʊˈɒpəɹətɪv/",
+      "us": "/koʊˈɑpəɹətɪv/"
+    }
+  },
+  "operator": {
+    "url": "https://en.wiktionary.org/wiki/operator",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*h₃ep-}}\nBorrowed from {{bor|en|la|operātor}}, from {{m|la|operor||work, labour}}. Equivalent to {{suffix|en|operate|-or}}.",
+    "ipa": {
+      "uk": "/ˈɒpəˌɹeɪtə/",
+      "us": "/ˈɑpəˌɹeɪtɚ/"
+    }
+  },
+  "operetta": {
+    "url": "https://en.wiktionary.org/wiki/operetta",
+    "etymology": "===Etymology===\n{{ety|en|:bor|it:operetta|text=+|tree=1}}",
+    "ipa": {
+      "uk": "/ɒpəˈɹɛtə/",
+      "us": "/ɒpəˈɹɛtə/"
+    }
+  },
+  "export": {
+    "url": "https://en.wiktionary.org/wiki/export",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*per- (fare)}}\nFrom {{der|en|la|exportare}}.",
+    "ipa": {
+      "uk": "/ˈɛks.pɔːt/",
+      "us": "/ˈɛks.pɔɹt/"
+    }
+  },
+  "import": {
+    "url": "https://en.wiktionary.org/wiki/import",
+    "etymology": "===Etymology 1===\nFrom {{inh|en|enm|importen}}, from {{der|en|fro|emporter}}, {{m|fro|importer}}, from {{der|en|la|importō|t=bring in from abroad, import|pos=verb}}, from {{m|la|in||in, at, on; into}} + {{m|la|portō||to carry, bear; convey}}.\n\n====Noun====\n{{wp}}\n{{en-noun|~}}\n\n# {{lb|en|countable}} Something brought in from an exterior source, especially for sale or trade.\n#* {{RQ:en:CNN|author=John Towfighi|title=Copper prices have surged to record highs — and they could jump higher. Here’s why|url=https://www.cnn.com/2025/07/17/investing/copper-prices-us-market-tariffs|date=2025-07-17|passage=Trump’s July 8 announcement of a 50% tariff on copper '''imports''' beginning August 1 sent prices surging 13% in one day, up to a record high of $5.69 per pound.|archiveurl=https://web.archive.org/web/20260430162554/https://www.cnn.com/2025/07/17/investing/copper-prices-us-market-tariffs|archivedate=30 April 2026}}\n# {{lb|en|uncountable}} The practice of importing.\n# {{lb|en|countable|Philippines}} A foreigner playing in a sports league.\n\n=====Synonyms=====\n* {{sense|the practice of importing}} {{l|en|importation}}\n* {{sense|significance}} {{l|en|importancy}}, {{l|en|importance}}, {{l|en|meaning}}, {{l|en|purport}}, {{l|en|significance}}, {{l|en|tenor}}, {{l|en|weight}}\n\n=====Antonyms=====\n* {{antsense|practice of importing}} {{l|en|export}}\n* {{antsense|something brought in from a foreign country}} {{l|en|export}}\n* {{l|en|insignificance}}\n\n=====Derived terms=====\n{{col3|en|invisible import|parallel import|reverse import|antiimport|importless|nonimport|reimport\n}}\n\n=====Translations=====\n{{trans-top|something brought in from a foreign country}}\n* Arabic: {{t|ar|وَارِدَات|p}}\n* Azerbaijani: {{t|az|idxal}}, {{t|az|import}}\n* Bulgarian: {{t+|bg|внос|m}}\n* Catalan: {{t+|ca|importació|f}}\n* Chinese:\n*: Mandarin: {{t|cmn|進口貨}}, {{t+|cmn|舶來品}}, {{t+|cmn|外國貨}}\n* Dutch: {{t+|nl|import}}, {{t+|nl|invoer}}\n* Finnish: {{t|fi|tuontitavara}}, {{t|fi|importti}} {{qualifier|slang}}\n* French: {{t-needed|fr}}\n* German: {{t+|de|Importware|f}}, {{t+|de|Importgut|n}}\n* Greek: {{t+|el|εισαγωγή|f}}\n* Gujarati: {{t|gu|આયાત|m}}\n* Hebrew: {{t|he|ייבוא|m|tr=y'ivu}}\n* Hindi: {{t+|hi|आयात|m}}\n* Hungarian: {{t+|hu|import}}\n* Irish: {{t|ga|iompórtáil}}, {{t|ga|allmhaire|f}}\n* Italian: {{t-needed|it}}\n* Japanese: {{t|ja|輸入品|tr=yunyūhin}}\n* Korean: {{t+|ko|수입품(輸入品)}}\n* Macedonian: {{t|mk|у́воз|m}}\n* Norwegian:\n*: Bokmål: {{t-needed|nb}}\n* Persian:\n*: Iranian Persian: {{t|fa-ira|وارِدات}}\n* Polish: {{t+|pl|import|m}}\n* Portuguese: {{t|pt|importados|m-p}}\n* Russian: {{t+|ru|и́мпорт|m}}\n* Serbo-Croatian:\n*: Cyrillic: {{t|sh|у́воз|m}}, {{t|sh|ѝмпорт|m}}\n*: Latin: {{t+|sh|úvoz|m}}, {{t+|sh|ìmport|m}}\n* Spanish: {{t+|es|importación|f}}\n* Swedish: {{t+|sv|import|c}}, {{t+|sv|införsel|c}}\n* Tajik: {{t|tg|воридот}}\n* Turkish: {{t+|tr|ithal}}\n* Ukrainian: {{t+|uk|і́мпорт|m}}\n* Urdu: {{t+|ur|آیات|m}}\n* Welsh: {{t|cy|mewnforyn|m}}\n{{trans-bottom}}\n\n{{trans-top|practice of importing}}\n* Albanian: {{t+|sq|import|m}}\n* Arabic: {{t|ar|اِسْتِيرَاد|m}}, {{t|ar|تَوْرِيد|m}}\n* Armenian: {{t+|hy|ներմուծում}}\n* Azerbaijani: {{t|az|idxal}}\n* Belarusian: {{t|be|і́мпарт|m}}, {{t|be|уво́з|m}}\n* Bengali: {{t+|bn|আমদানি}}\n* Bulgarian: {{t+|bg|внос|m}}, {{t+|bg|импо́рт|m}}\n* Burmese: {{t+|my|ဝင်ကုန်}}, {{t+|my|သွင်းကုန်}}\n* Catalan: {{t-needed|ca}}\n* Chinese:\n*: Cantonese: {{t|yue|進口}}, {{t|yue|輸入}}\n*: Mandarin: {{t+|cmn|進口}}, {{t+|cmn|輸入}}\n* Czech: {{t+|cs|dovoz|m}}, {{t+|cs|import|m}}\n* Danish: {{t+|da|import|c}}, {{t|da|indførsel|c}}\n* Dutch: {{t+|nl|import}}, {{t+|nl|invoer}}\n* Esperanto: {{t-needed|eo}}\n* Estonian: {{t+|et|import}}\n* Finnish: {{t+|fi|tuonti}}, {{t+|fi|maahantuonti}}\n* French: {{t+|fr|importation|f}}\n* Georgian: {{t|ka|იმპორტი}}\n* German: {{t+|de|Import|m}}, {{t+|de|Einfuhr|f}}\n* Greek: {{t+|el|εισαγωγή|f}}\n* Hebrew: {{t|he|יְבוּא|m|tr=yevú}}\n* Hindi: {{t+|hi|आयात|m}}\n* Hungarian: {{t+|hu|importálás}}, {{t+|hu|behozatal}}, {{t+|hu|import}}\n* Icelandic: {{t+|is|innflutningur|m}}\n* Indonesian: {{t+|id|impor}}\n* Irish: {{t|ga|allmhairiú|m}}, {{t|ga|iompórtáil|f}}\n* Italian: {{t+|it|importazione|f}}\n* Japanese: {{t+|ja|輸入|tr=yunyū}}\n* Kazakh: {{t|kk|импорт}}\n* Khmer: {{t+|km|អាហរ័ណ}}, {{t|km|ការនាំចូល}}\n* Korean: {{t+|ko|수입(輸入)}}\n* Kyrgyz: {{t+|ky|импорт}}\n* Lao: {{t|lo|ການນໍາເຂົ້າ}}\n* Latvian: {{t|lv|imports|m}}\n* Lithuanian: {{t+|lt|importas|m}}\n* Macedonian: {{t|mk|увезу́вање|n}}, {{t|mk|у́воз|m}}, {{t|mk|и́мпорт|m}}\n* Malay: {{t|ms|import}}\n* Mongolian:\n*: Cyrillic: {{t+|mn|импорт}}\n* Norwegian:\n*: Bokmål: {{t|nb|import|m}}\n* Pashto: {{t+|ps|توريد|m|tr=tawrīd}}\n* Persian:\n*: Iranian Persian: {{t|fa-ira|وارِدات}}\n* Polish: {{t+|pl|import|m}}, {{t+|pl|przywóz|m}}\n* Portuguese: {{t+|pt|importação|f}}\n* Romanian: {{t+|ro|import|n}}, {{t+|ro|importare|f}}\n* Russian: {{t+|ru|и́мпорт|m}}, {{t+|ru|ввоз|m}}\n* Serbo-Croatian:\n*: Cyrillic: {{t|sh|у́воз|m}}, {{t|sh|ѝмпорт|m}}\n*: Latin: {{t+|sh|úvoz|m}}, {{t+|sh|ìmport|m}}\n* Slovak: {{t+|sk|dovoz|m}}, {{t|sk|import|m}}\n* Slovene: {{t|sl|uvoz|m}}\n* Spanish: {{t+|es|importación|f}}\n* Swedish: {{t+|sv|import|c}}, {{t+|sv|införsel|c}}\n* Tagalog: {{t-needed|tl}}\n* Tajik: {{t|tg|воридот}}\n* Tatar: {{t|tt|импорт}}\n* Thai: {{t+|th|การนำเข้า}}\n* Turkish: {{t+|tr|ithalat}}\n* Turkmen: {{t|tk|import}}\n* Ukrainian: {{t+|uk|і́мпорт|m}}, {{t+|uk|ввіз|m}}, {{t+|uk|вве́зення|n}}, {{t|uk|імпортува́ння|n}}\n* Urdu: {{t|ur|اِمْپورْٹ}}, {{t|ur|دَر آمَد|f}}, {{t+|ur|آیات|m}}\n* Uyghur: {{t|ug|ئىمپورت}}\n* Uzbek: {{t+|uz|import}}\n* Vietnamese: {{t+|vi|nhập khẩu}}\n* Welsh: {{t+|cy|mewnforio|m}}\n{{trans-bottom}}\n\n{{trans-top|licence for import}}\n* Dutch: {{t+|nl|invoervergunning}}\n* Macedonian: {{t|mk|уво́зница|f}}\n* Serbo-Croatian:\n*: Cyrillic: {{t|sh|у́возница|f}}\n*: Latin: {{t+|sh|úvoznica|f}}\n{{trans-bottom}}\n\n{{trans-top|significance, importance}}\n* Bulgarian: {{t+|bg|сми́съл|m}}, {{t+|bg|значе́ние|n}}\n* Dutch: {{t+|nl|belang|n}}, {{t+|nl|gewicht|n}}\n* Finnish: {{t+|fi|tärkeys}}, {{t+|fi|merkityksellisyys}}\n* Macedonian: {{t|mk|сми́сла|f}}, {{t|mk|зна́чење|n}}\n* Portuguese: {{t+|pt|importância|f}}, {{t+|pt|significância|f}}\n* Russian: {{t+|ru|смысл|m}}, {{t+|ru|значе́ние|n}}\n* Scottish Gaelic: {{t|gd|susbaint|f}}\n* Spanish: {{t+|es|importancia|f}}, {{t+|es|significado|m}}\n* Swedish: {{t+|sv|vikt|c}}, {{t+|sv|betydelse|c}}\n* Ukrainian: {{t+|uk|зна́чення|n}}\n* Urdu: {{t|ur|اَہْمِیَت|f}}, {{t|ur|مَطْلَب|m}}\n* Welsh: {{t|cy|pwys|m}}\n{{trans-bottom}}\n\n====Verb====\n{{en-verb}}\n\n# {{lb|en|transitive}} To [[bring in|bring (something) in]] from a foreign country, especially for sale or trade.\n#: {{antonyms|en|export}}\n#: {{ux|en|Nauru '''imports''' foods from Australia because phosphate mining destroyed land for farming.}}\n# {{lb|en|transitive|computing}} To [[load]] a file into a software application from another version or system.\n#: {{antonyms|en|export}}\n#: {{ux|en|How can I '''import''' files from older versions of this application?}}\n\n=====Derived terms=====\n{{col|en|nonimported|unimported|nonimporting|unimporting|importability|importee|importin|importome|overimport|reimport\n|importable\n|important\n|importation\n|importer\n}}\n\n=====Translations=====\n{{trans-top|to bring in from a foreign country}}\n* Arabic: {{t|ar|اِسْتَوْرَدَ}}, {{t+|ar|وَرَّدَ}}\n* Armenian: {{t+|hy|ներմուծել}}, {{t+|hy|ներածել}}\n* Asturian: {{t|ast|importar}}\n* Azerbaijani: {{t|az|idxal etmək}}, {{t|az|gətizdirmək}}\n* Belarusian: {{t|be|імпартава́ць|impf|pf}}\n* Bulgarian: {{t+|bg|внасям}}\n* Burmese: {{t+|my|တင်သွင်း}}\n* Catalan: {{t+|ca|importar}}\n* Chinese:\n*: Mandarin: {{t+|cmn|進口|tr=jìnkǒu}}, {{t+|cmn|輸入|tr=shūrù}}\n* Czech: {{t|cs|dovézt}}\n* Danish: {{t+|da|importere}}, {{t|da|indføre}}\n* Dutch: {{t+|nl|invoeren}}, {{t+|nl|importeren}}\n* Esperanto: {{t+|eo|importi}}\n* Estonian: {{t|et|importima}}, ([[sisse]]) [[tooma]]\n* Finnish: {{t|fi|[[tuoda]] ([[maa|maahan]])}}\n* French: {{t+|fr|importer}}\n* Galician: {{t+|gl|importar}}\n* Georgian: {{t|ka|იმპორტირება}}, {{t|ka|აიმპორტირებს}}, {{t|ka|იმპორტირებას უწევს}}\n* German: {{t+|de|importieren}}, {{t+|de|einführen}}\n* Greek: {{t+|el|εισάγω}}\n* Hebrew: {{t|he|ייבא|tr=yibé}}\n* Hindi: {{t|hi|आयात करना}}\n* Hungarian: {{t+|hu|importál}}\n* Icelandic: {{t|is|flytja inn}}\n* Ido: {{t+|io|importacar}}\n* Indonesian: {{t+|id|mengimpor}}\n* Irish: {{t|ga|iompórtáil}}, {{t|ga|allmhairigh}}\n* Italian: {{t+|it|importare}}\n* Japanese: {{t|ja|輸入する|tr=ゆにゅうする, yunyū-suru}}\n* Kazakh: {{t|kk|импорттау}}\n* Khmer: {{t+|km|នាំចូល}}\n* Korean: {{t+|ko|수입하다}}\n* Lao: {{t|lo|ນໍາເຂົ້າ}}\n* Latin: {{t|la|advectō}}\n* Latvian: {{t|lv|importēt}}\n* Lithuanian: {{t|lt|importúoti}}, {{t|lt|įvèžti}}\n* Luxembourgish: {{t|lb|aféieren}}, {{t|lb|importéieren}}\n* Macedonian: {{t|mk|у́везе|pf}}, {{t|mk|уве́зува|impf}}, {{t|mk|вне́се|pf}}, {{t|mk|вне́сува|impf}}\n* Polish: {{t|pl|zapożyczać|impf}}, {{t+|pl|zapożyczyć|pf}}, {{t+|pl|importować|impf}}, {{t+|pl|zaimportować|pf}}\n* Portuguese: {{t+|pt|importar}}\n* Romanian: {{t+|ro|importa}}\n* Russian: {{t+|ru|импорти́ровать|impf|pf}}, {{t+|ru|ввози́ть|impf}}, {{t+|ru|ввезти́|pf}}\n* Serbo-Croatian:\n*: Cyrillic: {{t|sh|увести|pf}}, {{t|sh|увозити|impf}}\n*: Latin: {{t+|sh|ùvesti|pf}}, {{t+|sh|uvòziti|impf}}\n* Slovene: {{t|sl|uvoziti|pf}}, {{t|sl|uvažati|impf}}\n* Spanish: {{t+|es|importar}}\n* Swedish: {{t+|sv|importera}}, {{t+|sv|föra in}}\n* Thai: {{t+|th|นำเข้า}}\n* Ukrainian: {{t|uk|імпортува́ти}}; {{t|uk|уво́зити}}, {{t+|uk|вво́зити|impf}}, {{t|uk|увезти́}}, {{t|uk|ввезти́|pf}}\n* Vietnamese: {{t+|vi|nhập khẩu}} ({{t|vi|入口}}), {{t+|vi|nhập cảng}}\n* Welsh: {{t+|cy|mewnforio}}\n{{trans-bottom}}\n\n{{trans-top|to load files into a computer from another source}}\n* Bulgarian: {{t+|bg|зареждам}}\n* Esperanto: {{t+|eo|importi}}\n* French: {{t+|fr|importer}}\n* Icelandic: {{t|is|flytja inn}}\n* Macedonian: {{t|mk|импорти́ра}}, {{t|mk|вчи́тува}}\n* Māori: {{t|mi|kawe mai}}\n* Polish: {{t+|pl|importować|impf}}, {{t+|pl|zaimportować|pf}}\n* Russian: {{t+|ru|импортировать}}\n* Serbo-Croatian: {{t+|sh|uvoziti|impf}}, {{t+|sh|uvesti|pf}}\n{{trans-bottom}}",
+    "ipa": {
+      "uk": "/ˈɪm.pɔːt/",
+      "us": "/ˈɪm.pɔɹt/"
+    }
+  },
+  "transport": {
+    "url": "https://en.wiktionary.org/wiki/transport",
+    "etymology": "===Etymology===\n{{ety|en|tree=1|:inh|enm:transporten<ety:bor<fro:transporter>>|:af<surf>|trans-<id:across, beyond>|port<id:carry>}}\n{{inh+|en|enm|transporten}}, a borrowing from {{der|en|fro|transporter|t=carry or convey across}}, from {{der|en|la|trānsportō|trānsportāre|to carry over, take across, carry, convey, remove, transport}}, from {{af|la|trāns-<id:beyond><t:across, over, to the farther side of>|portō<id:carry><t:to bear, carry, convey, take>|nocat=1}}. {{surf|en|trans-<id:across, beyond><t:beyond, across, through>|port<id:carry><t:to carry, bear, or convey; to bring>}}.",
+    "ipa": {
+      "uk": "/tɹænsˈpɔːt/",
+      "us": "/tɹɑːnˈspɔːt/"
+    }
+  },
+  "portable": {
+    "url": "https://en.wiktionary.org/wiki/portable",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*per- (fare)}}\nFrom {{inh|en|enm|portable}}, from {{der|en|frm|portable}} and {{der|en|la|portābilis}}.<ref>{{R:OED Online|pos=''adj.'' and ''n.''|noformat=1|id=9466636771}}</ref> {{surf|en|port<id:carry><t:to carry>|-able}}.",
+    "ipa": {
+      "uk": "/ˈpɔː.(ɹ)tə.bəl/",
+      "us": "/ˈpɔɹ.tə.bəl/"
+    }
+  },
+  "purport": {
+    "url": "https://en.wiktionary.org/wiki/purport",
+    "etymology": "===Etymology===\nFrom {{inh|en|enm|purporten}}, from {{der|en|xno|purporter}} and {{cog|fro|porporter|t=convey, contain, carry}}, from {{m|fro|pur-|}}, from {{der|en|la|pro||forth}} + {{der|en|fro|porter||carry}}, from {{der|en|la|portō||carry}}.",
+    "ipa": {
+      "uk": "/pəˈpɔːt/",
+      "us": "/pɚˈpɔɹt/"
+    }
+  },
+  "portal": {
+    "url": "https://en.wiktionary.org/wiki/portal",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*per- (fare)}}\nFrom {{inh|en|enm|portal}}, {{m|enm|porttol}}, from {{der|en|fro|portal}} and {{der|en|la-med|portāle}}, from {{m|la|porta}}.",
+    "ipa": {
+      "uk": "/ˈpɔːtl̩/",
+      "us": "/ˈpɔɹtl̩/"
+    }
+  },
+  "porter": {
+    "url": "https://en.wiktionary.org/wiki/porter",
+    "etymology": "===Etymology 1===\n{{root|en|ine-pro|*per- (fare)}}\nFrom {{inh|en|enm|porter}}, {{m|enm|portere}}, {{m|enm|portier}}, borrowed from {{der|en|xno|portour}} and {{der|en|fro|porteor}}, from {{der|en|la-lat|portātor}}, from past participle of {{der|en|la|portō|portāre|t=to carry}}. {{surf|en|port<t:to carry>|-er<id:agent noun>}}.\n\n====Noun====\n{{en-noun}}\n\n# {{senseid|en|luggage-etc}} A person who carries [[luggage]] and related objects; {{lb|en|historically}} one who carried luggage or did [[manual labour]] in the [[transloading]] of [[cargo]].\n#: {{coi|en|goods '''porter'''}}\n#: {{ux|en|By the time I reached the train station I was exhausted, but fortunately there was a '''porter''' waiting.}}\n#* {{RQ:Shakespeare Troilus and Cressida|act=1|scene=2|passage=Achilles! a drayman, a '''porter''', a very camel.}}\n#* {{RQ:Dickens Pickwick Papers|passage=the unsmotherable delight of all the '''porters''' and by - standers}}\n#* {{quote-journal|en|year=1954|month=February|author=Trevor Holloway|title=Canada's Transcontinental Routes|journal=Railway Magazine|page=130|text=The man who carries your luggage at the station is a \"red cap\", not a '''porter'''. The Canadian '''porter''' is the man who makes up the beds in the sleeping cars.}}\n#* {{quote-journal|en|date=1958 February|author=Arthur F. Beckenham|title=A Journey in the Belgian Congo|journal=Railway Magazine|page=125|text=As soon as we had come to a stand in [[Kamina]] Station, a swarm of '''porters''' pushed their way into the compartment to get my luggage. I selected one, and ordered the others out, and then detrained.}}\n#* {{quote-journal|en|date=2022-12-14|author=David Turner|title=The Edwardian Christmas getaway...|journal=RAIL|issue=972|page=35|text=Tips were an important part of '''porters'''' income, and at Christmas passengers felt there was extra pressure to give them - despite some perceiving the level of service to be poor.}}\n# {{senseid|en|ant}}{{lb|en|entomology}} An [[ant]] having the [[specialized]] [[role]] of [[carry]]ing.\n# {{senseid|en|software}}{{lb|en|computing}} One who [[port]]s [[software]] {{gl|makes it usable on another platform}}.\n#* {{quote-book|en|year=1998|author=Michael McMillan|title=Perl from the Ground Up|page=45\n|passage={{...}} useful only if you are a Perl '''porter''' or implementor and you want to check the efficiency of the hashing algorithm.}}\n\n=====Hyponyms=====\n* {{sense|carrier of burdens}} {{l|en|jampani}} {{q|jampan-bearer}}; {{l|en|dandy-wallah}} {{q|dandy-bearer}}, {{l|en|skycap}}\n\n=====Derived terms=====\n{{col|en|Porterfield|porterless|porterlike|porterly|portress|symporter|teleporter|underporter|uniporter\n|rope porter}}\n\n=====Translations=====\n{{trans-top|person who carries luggage}}\n* Arabic: {{t|ar|حَمَّال|m}}\n* Armenian: {{t+|hy|բեռնակիր}}\n* Assamese: {{t|as|ভাৰী}}, {{t|as|কুলি}}, {{t|as|মটীয়া}}\n* Bulgarian: {{t+|bg|носач|m}}\n* Catalan: {{t+|ca|bastaix|m}}, {{t+|ca|mosso|m}}, {{t|ca|portador|m}}\n* Czech: {{t+|cs|nosič|m}}\n* Danish: {{t+|da|porter|c}}, {{t|da|bærer|c}}\n* Dutch: {{t+|nl|kruier|m}}\n* Egyptian: {{t-egy|ẖrj-qnj|h=Xr:r-q:n-i-V19-A1}}\n* Esperanto: {{t+|eo|portisto}}\n* Finnish: {{t+|fi|kantaja}}\n* French: {{t+|fr|porteur|m}}\n* Gallo: {{t|roa-gal|portou|m}}\n* German: {{t+|de|Gepäckträger|m}}\n* Greek: {{t+|el|αχθοφόρος|m}}\n*: Ancient Greek: {{t|grc|σκευόφορος|m}}\n* Hindi: {{t|hi|क़ुली|m}}, {{t+|hi|कुली|m}}, {{t+|hi|वाहक|m}}, {{t+|hi|बैरा|m}}, {{t+|hi|मोटिया|m}}\n* Hungarian: {{t+|hu|hordár}}\n* Irish: {{t|ga|póirtéir|m}}, {{t|ga|aistire|m}} {{qualifier|ecclesiastical}}\n* Italian: {{t+|it|facchino|m}}, {{t|it|bastagio|m}}\n* Korean: {{t|ko|짐꾼}}\n* Kurdish:\n*: Central Kurdish: {{t|ckb|باربەر}}, {{t|ckb|حەماڵ}}\n* Latin: {{t+|la|gerō|m}}, {{t|la|bāiulus|m}}\n* Macedonian: {{t|mk|но́сач|m}}\n* Māori: {{t|mi|kaiamo}}\n* Norman: {{t|nrf|portchi|m}} {{qualifier|Jersey}}, {{t|nrf|porteur|m}} {{qualifier|Jersey}}\n* Norwegian: {{t|no|bærer|m}}\n* Persian: {{t+|fa|بارکش|tr=bâr-keš}}, {{t+|fa|باربر|tr=bâr-bar}}, {{t+|fa|حمال|tr=hammâl}} {{qualifier|archaic}}, {{t|fa|کول‌بر|tr=kul-bar}} {{qualifier|for heavy objects carried on back}}\n* Polish: {{t|pl|numerowy|m-pr}}, {{t+|pl|bagażowy|m-pr}}, {{t+|pl|tragarz|m}}\n* Portuguese: {{t+|pt|carregador|m}}\n* Romanian: {{t+|ro|hamal}}\n* Russian: {{t+|ru|носи́льщик|m}}, {{t+|ru|гру́зчик|m}}\n* Sanskrit: {{t+|sa|वाहक|m}}\n* Serbo-Croatian:\n*: Cyrillic: {{t|sh|но̀са̄ч|m}}, {{t|sh|носа̀чица|f}}\n*: Latin: {{t+|sh|nòsāč|m}}, {{t+|sh|nosàčica|f}}\n* Spanish: {{t+|es|mozo|m}}, {{t+|es|cargador|m}}, {{t|es|changador|m}}, {{t+|es|changarín|m}}, {{t|es|faquín|m}}, {{t+|es|fardero|m}}, {{t|es|mecapal|m}}, {{t|es|porteador|m}}, {{t|es|soguilla|m}}\n* Swahili: {{t|sw|hamali}}, {{t|sw|hamali|cma}}\n* Swedish: {{t+|sv|bärare|c}}\n* Turkish: {{t+|tr|hamal}}\n*: Ottoman Turkish: {{t|ota|حمال|tr=hammal, hamal}}\n* Urdu: {{t|ur|قلی|m|tr=qulī}}\n* Venetan: {{t|vec|bastàzo|m}}\n* Yiddish: {{t|yi|טרעגער|m}}\n{{trans-bottom}}",
+    "ipa": {
+      "uk": "/ˈpɔːtə/",
+      "us": "/ˈpɔɹtɚ/"
+    }
+  },
+  "porch": {
+    "url": "https://en.wiktionary.org/wiki/porch",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*per- (fare)}}\nFrom {{inh|en|enm|porche}}, from {{der|en|fro|-}}, from {{der|en|la|porticus|t=portico}}. {{doublet|en|portego|portico|porticus}}.",
+    "ipa": {
+      "uk": "/pɔːtʃ/",
+      "us": "/pɔɹt͡ʃ/"
+    }
+  },
+  "portcullis": {
+    "url": "https://en.wiktionary.org/wiki/portcullis",
+    "etymology": "===Etymology===\nFrom {{inh|en|enm|portcolyse}}, from {{der|en|fro|porte colëice}}, from {{m|fro|porte||door}} + feminine of {{m|fro|colëiz||sliding}}, ultimately from {{der|en|la|colo|colāre}}.",
+    "ipa": {
+      "uk": "/pɔːtˈkʌl.ɪs/",
+      "us": "/pɔɹtˈkʌl.ɪs/"
+    }
+  },
+  "portico": {
+    "url": "https://en.wiktionary.org/wiki/portico",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*per- (fare)}}\nFrom {{bor|en|it|portico}}, from {{der|en|la|porticus||porch}}, from {{m|la|porta||gate}}. {{doublet|en|porch|portego|porticus}}.",
+    "ipa": {
+      "uk": "/ˈpɔːtɪkəʊ/",
+      "us": "/ˈpɔɹtɪkoʊ/"
+    }
+  },
+  "abduct": {
+    "url": "https://en.wiktionary.org/wiki/abduct",
+    "etymology": "===Etymology===\n{{etymon|en|:der|la:abductus|tree=1}}\nFrom {{der|en|la|abductus}}, perfect passive participle of {{m|la|abduco||to lead away}}, from {{m|la|ab||away}} + {{m|la|duco||to lead}}.<ref>{{R:CDOE|page=2}}</ref>\n* {{sense|physiology}} {{back-form|en|abduction}}.<ref>{{R:MW3 1976|page=3}}</ref>",
+    "ipa": {
+      "uk": "/æbˈdʌkt/",
+      "us": "/æbˈdʌkt/"
+    }
+  },
+  "adduct": {
+    "url": "https://en.wiktionary.org/wiki/adduct",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*dewk-}}\nBorrowed from {{bor|en|la|adductus}}, past participle of {{m|la|adduco}}. See [[adduce]].",
+    "ipa": {
+      "uk": "/əˈdʌkt/",
+      "us": "/ˈæ.dʌkt/"
+    }
+  },
+  "conduct": {
+    "url": "https://en.wiktionary.org/wiki/conduct",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*dewk-}}\nFrom {{der|en|la-lat|conductus|t=defense, escort}}, from {{der|en|la|conductus}}, perfect passive participle of {{m|la|condūcō|t=bring together}}; see also {{m|en|conduce}}. Displaced native {{noncog|ang|þēaw}}. {{doublet|en|conduit}}.",
+    "ipa": {
+      "uk": "/ˈkɒndʌkt/",
+      "us": "/ˈkɑndʌkt/"
+    }
+  },
+  "deduct": {
+    "url": "https://en.wiktionary.org/wiki/deduct",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*dewk-}}\nBorrowed from {{bor|en|la|deductus}}, perfect passive participle of verb {{m|la|deduco|deducere|lead from}}.",
+    "ipa": {
+      "uk": "/dɪˈdʌkt/",
+      "us": "/dɪˈdʌkt/"
+    }
+  },
+  "induction": {
+    "url": "https://en.wiktionary.org/wiki/induction",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*dewk-}}\n{{inh+|en|enm|induction}}, from {{der|en|fro|induction}}, from {{der|en|la|inductiō}}, from {{m|la|indūcō|t=to lead}}. {{surf|en|induct|-ion}} or {{af|en|induce|-tion}}.",
+    "ipa": {
+      "uk": "/ɪnˈdʌkʃən/",
+      "us": "/ɪnˈdʌkʃən/"
+    }
+  },
+  "progress": {
+    "url": "https://en.wiktionary.org/wiki/progress",
+    "etymology": "===Etymology 1===\n{{root|en|ine-pro|*per-|id1=before|*gʰredʰ-}}\nFrom {{inh|en|enm|progresse}}, from {{der|en|fro|progres||a going forward}}, from {{der|en|la|prōgressus||an advance}}, from the participle stem of {{m|la|prōgredī||to go forward, advance, develop}}, from {{prefix|la|pro-|t1=forth, before|gradior|alt2=gradi|t2=to walk, go|nocat=1}}. Displaced native {{ncog|ang|forþgang}}.\n\n====Pronunciation====\n* {{enPR|prō'grĕs|a=RP}}, {{IPA|en|/ˈpɹəʊ.ɡɹɛs/}}\n* {{audio|en|en-uk-progress.ogg|a=UK}}\n* {{enPR|prä'grĕs|a=GA}}, {{IPA|en|/ˈpɹɑ.ɡɹɛs/|/-ɹəs/}}\n* {{audio|en|en-us-progress-noun.ogg|a=US}}\n* {{IPA|en|/ˈpɹoʊ.ɡɹɛs/|[ˈp(ʰ)ɹoː.ɡɹɛs]|a=CA}}\n* {{IPA|en|/ˈpɹəʉ.ɡɹes/|[ˈpɹɐʉ.ɡɹes]|a=AU}}\n* {{IPA|en|/ˈpɹɐʉ.ɡɹes/|a=NZ}}\n* {{rhymes|en|əʊɡɹɛs|ɒɡɹɛs|s=2}}\n\n====Noun====\n{{en-noun|-|es}}\n\n# [[movement|Movement]] or [[advancement]] through a series of events, or points in time; development through time. {{defdate|from 15th c.}}\n#: {{ux|en|Testing for the new antidote is currently in '''progress'''.}}\n# Specifically, advancement to a [[higher]] or more developed state; [[development]], [[growth]]. {{defdate|from 15th c.}}\n#: {{ux|en|Science has made extraordinary '''progress''' in the last fifty years.}}\n#* {{RQ:Wolfe New Sun|4|XXVIII|239|You wish for '''progress'''? The Ascians have it. They are deafened by it, crazed by the death of Nature till they are ready to accept Erebus and the rest as gods.}}\n#* {{quote-journal\n|en\n|date=2012-01\n|author=Stephen Ledoux\n|title=Behaviorism at 100\n|volume=100\n|issue=1\n|page=60\n|magazine=w:American Scientist\n|url=http://www.americanscientist.org/issues/feature/2012/1/behaviorism-at-100\n|passage=Becoming more aware of the '''progress''' that scientists have made on behavioral fronts can reduce the risk that other natural scientists will resort to mystical agential accounts when they exceed the limits of their own disciplinary training.\n|accessdate=12 May 2013\n|archiveurl=https://web.archive.org/web/20131110010832/http://www.americanscientist.org/issues/feature/2012/1/behaviorism-at-100\n|archivedate=10 November 2013\n}}\n# An official [[journey]] made by a [[monarch]] or other high personage; a state journey, a [[circuit]]. {{defdate|from 15th c.}}\n#* {{RQ:Thackeray Vanity Fair|passage=... Queen Elizabeth in one of her '''progresses''', stopping at Crawley to breakfast, was so delighted with some remarkably fine Hampshire beer which was then presented to her by the Crawley of the day (a handsome gentleman with a trim beard and a good leg), that she forthwith erected Crawley into a borough to send two members to Parliament ...|7}}\n#* {{quote-book|en|year=2011|author=Thomas Penn|title=Winter King|page=124|publisher=Penguin|year_published=2012\n|passage=With the king about to go on '''progress''', the trials and executions were deliberately timed.}}\n# {{lb|en|now|_|rare}} A [[journey]] forward; [[travel]]. {{defdate|from 15th c.}}\n#* {{RQ:Hardy Woodlanders|text=Now Tim began to be struck with these loitering '''progresses''' along the garden boundaries in the gloaming, and wondered what they boded.}}\n# Movement [[onwards]], [[forwards]], or towards a specific objective or direction; [[advance]]. {{defdate|from 16th c.}}\n#: {{ux|en|The thick branches overhanging the path made '''progress''' difficult.}}\n\n=====Usage notes=====\n* To ''[[make]] progress'' is often used instead of the verb ''[[progress]]''. This allows complex modification of ''progress'' in ways that cannot be well approximated by adverbs modifying the verb. See '''[[:Appendix:Collocations of do, have, make, and take]]'''\n\n=====Derived terms=====\n{{col|en|antiprogress|nonprogress|progressist|progressless|progressophobe|progressor|unprogress|in progress|progress bar|royal progress|work in progress|anti-progress|cross-progress|practice makes progress|progress report|pilgrim's progress}}\n\n=====Translations=====\n{{trans-top|movement or advancement through a series of events, or points in time}}\n* Bulgarian: {{t+|bg|напре́дване|n}}\n* Danish: {{t|da|fremrykning|c}}\n* Dutch: {{t+|nl|voortgang|m}}\n* Esperanto: {{t+|eo|progreso}}\n* Finnish: {{t+|fi|eteneminen}}, {{t+|fi|edistyminen}}, {{t+|fi|edistys}}, {{t+|fi|kulku}}, {{t|fi|menossa}} {{q|in progress}}, {{t+|fi|kehitys}}, {{t|fi|kehityksessä}} {{q|in progress}}\n* Gothic: {{t|got|𐍆𐍂𐌰𐌼𐌲𐌰𐌷𐍄𐍃|f}}\n* Hindi: {{t+|hi|उन्नति|f}}, {{t+|hi|प्रगति|f}}, {{t+|hi|विकास|m}}\n* Hungarian: {{t+|hu|folyamat}}\n* Latin: {{t|la|prōgressus|m}}\n* Malayalam: {{t+|ml|പുരോഗതി}}\n* Polish: {{t+|pl|postęp|m}}\n* Russian: {{t+|ru|продвиже́ние|n}}\n* Swedish: {{t+|sv|framryckning|c}}\n{{trans-bottom}}\n\n{{trans-top|advancement to a more developed state}}\n* Albanian: {{t+|sq|progres|m}}\n* Arabic: {{t|ar|تَقَدُّم|m}}\n*: Egyptian Arabic: {{t|arz|تقدم|m|tr=taʔaddum}}\n* Armenian: {{t+|hy|առաջընթաց}}\n* Azerbaijani: {{t+|az|tərəqqi}}, {{t|az|proqress}}, {{t|az|irəliləmə}}, {{t|az|irəliləyiş}}\n* Belarusian: {{t+|be|прагрэ́с|m}}\n* Bengali: {{t+|bn|প্রগতি}}, {{t+|bn|উন্নতি|tr=unnôti}}<!--manual translit probably required-->, {{t+|bn|তরক্কী|tr=tôrôkkī}}\n* Bulgarian: {{t+|bg|прогре́с|m}}, {{t+|bg|напре́дък|m}}\n* Burmese: {{t|my|တိုးတက်ခြင်း}}\n* Catalan: {{t+|ca|avenç|m}}, {{t+|ca|progrés|m}}\n* Chinese:\n*: Cantonese: {{t|yue|進步}}\n*: Dungan: {{t|dng|җинбу}}\n*: Hokkien: {{t+|nan-hbl|進步|tr=chìn-pō͘}}\n*: Mandarin: {{t+|cmn|進步}}\n* Czech: {{t+|cs|pokrok|m}}\n* Danish: {{t|da|fremskridt|n}}\n* Dutch: {{t+|nl|vooruitgang|m}}\n* Estonian: {{t+|et|areng}}, {{t+|et|progress}}\n* Finnish: {{t+|fi|edistys}}\n* French: {{t+|fr|progrès|m}}\n* Georgian: {{t|ka|წინსვლა}}, {{t|ka|პროგრესი}}\n* German: {{t+|de|Fortschritt|m}}\n* Greek: {{t+|el|πρόοδος|f}}\n*: Ancient Greek: {{t|grc|προκοπή|f}}\n* Haitian Creole: {{t|ht|pwogrè}}\n* Hebrew: {{t|he|הִתקַדְמוּת|f|tr=hitkadmút}}\n* Hindi: {{t+|hi|प्रगति|f}}, {{t+|hi|उन्नति|f}}, {{t+|hi|विकास|m}}, {{t|hi|तरक़्क़ी|f}}\n* Hungarian: {{t+|hu|haladás}}, {{t+|hu|fejlődés}}\n* Icelandic: {{t|is|framför|f}}, {{t+|is|framsókn|f}}\n* Italian: {{t+|it|progresso|m}}\n* Japanese: {{t+|ja|進歩|tr=しんぽ, shinpo}}\n* Kazakh: {{t|kk|прогресс}}, {{t|kk|жақсарыс}}, {{t|kk|озықтық}}, {{t|kk|оңалыс}}, {{t|kk|ілгерілік}}\n* Khmer: {{t+|km|វឌ្ឍន}}\n* Korean: {{t+|ko|진보(進步)}}\n* Kurdish:\n*: Northern Kurdish: {{t+|kmr|pêşketin}}, {{t+|kmr|pêşveçûn}}\n* Kyrgyz: {{t|ky|прогресс}}\n* Lao: {{t|lo|ຄວາມກ້າວໜ້າ}}\n* Latin: {{t|la|prōgressus|m}}\n* Latvian: {{t|lv|progress|m}}\n* Lithuanian: {{t|lt|progresas|m}}, {{t|lt|pažangà|f}}\n* Luxembourgish: {{t|lb|Progrès|m}}, {{t|lb|Fortschrëtt|m}}\n* Macedonian: {{t+|mk|напредок|m}}, {{t|mk|прогрес|m}}\n* Malay: {{t+|ms|kemajuan}}\n* Malayalam: {{t+|ml|പുരോഗതി}}, {{t|ml|പുരോഗമനം}}\n* Mongolian:\n*: Cyrillic: {{t+|mn|дэвшил}}\n*: Mongolian script: {{t|mn|ᠳᠡᠪᠰᠢᠯ}}\n* Norwegian:\n*: Bokmål: {{t|nb|framgang|m}}\n* Old English: {{t|ang|forþgang|m}}\n* Pali: {{t|pi|vaḍḍhana|n}}\n* Pashto: {{t|ps|پرمختګ|m|tr=pərməxtag}}, {{t+|ps|ترقي|f|tr=taraqī}}\n* Persian:\n*: Dari: {{t|prs|پیشْرَفْت}}, {{t|prs|تَرَقِّی}}\n*: Iranian Persian: {{t|fa-ira|پیشْرَفْت}}, {{t|fa-ira|تَرَقّی}}, {{t|fa-ira|پِروگْرِس|tr=perogres}}\n* Polish: {{t+|pl|postęp|m}}\n* Portuguese: {{t+|pt|progresso|m}}\n* Romanian: {{t+|ro|progres|n}}\n* Russian: {{t+|ru|прогре́сс|m}}\n* Serbo-Croatian:\n*: Cyrillic: {{t|sh|на̀предак|m}}, {{t|sh|про̀грес|m}}\n*: Latin: {{t+|sh|nàpredak|m}}, {{t+|sh|prògres|m}}\n* Slovak: {{t|sk|pokrok|m}}\n* Slovene: {{t+|sl|napredek|m}}\n* Spanish: {{t+|es|progreso|m}}\n* Swedish: {{t+|sv|framsteg|n}}, {{t+|sv|framgång|c}}\n* Tagalog: {{t|tl|pagsulong}}, {{t|tl|sasulong}}\n* Tajik: {{t|tg|пешрафт}}, {{t|tg|прогресс}}, {{t|tg|тараққӣ}}, {{t|tg|тараққиёт}}\n* Thai: {{t+|th|การพัฒนา}}\n* Turkish: {{t+|tr|ilerleme}}, {{t|tr|terakkî etme}} {{qualifier|obsolescent}}, {{t+|tr|terakki}}, {{t|tr|terakkiyat}} {{qualifier|archaic}}\n*: Ottoman Turkish: {{t|ota|ترقی|tr=terakki}}\n* Turkmen: {{t|tk|progres}}, {{t|tk|ýetişik}}\n* Ukrainian: {{t|uk|прогре́с|m}}\n* Urdu: {{t|ur|تَرَقّی|f}}\n* Uyghur: {{t|ug|تەرەققىيات}}\n* Uzbek: {{t+|uz|progress}}, {{t+|uz|taraqqiyot}}\n* Vietnamese: {{t+|vi|tiến bộ}} ({{t|vi|進步}}), {{t+|vi|tiến bộ|alt=sự tiến bộ}}\n* Walloon: {{t+|wa|progrès|m}}\n{{trans-bottom}}\n\n{{trans-top|official journey}}\n* Finnish: {{t+|fi|vierailu}}, {{t+|fi|valtiovierailu}}\n{{trans-bottom}}\n\n{{trans-top|journey forward; travel}}\n* Bulgarian: {{t+|bg|ход|m}}\n* Finnish: {{t+|fi|kulkeminen}}, {{t+|fi|kulku}}, {{t+|fi|matka}}\n{{trans-bottom}}\n\n{{trans-top|movement onwards or forwards}}\n* Arabic: {{t|ar|تَقَدُّم|m}}\n* Armenian: {{t+|hy|առաջընթաց}}\n* Azerbaijani: {{t|az|irəliləyiş}}, {{t|az|irəliləmə}}\n* Bulgarian: {{t+|bg|напре́дък|m}}\n* Catalan: {{t+|ca|progrés|m}}\n* Chinese:\n*: Mandarin: {{t+|cmn|進步|tr=jìnbù}}, {{t+|cmn|進行|tr=jìnxíng}}\n* Czech: {{t+|cs|pokrok|m}}, {{t|cs|posun|m}}\n* Danish: {{t|da|fremskridt|n}}\n* Dutch: {{t+|nl|vordering|f}}, {{t+|nl|voortgang|m}}, {{t+|nl|vooruitgang|m}}\n* Esperanto: {{t+|eo|progreso}}\n* Estonian: {{t|et|kulg}}, {{t|et|edenemine}}\n* Finnish: {{t+|fi|eteneminen}}, {{t+|fi|kulku}}\n* French: {{t+|fr|progrès|m}}, {{t+|fr|amélioration|f}}\n* Galician: {{t+|gl|progreso|m}}\n* Georgian: {{t|ka|წინსვლა}}\n* German: {{t+|de|Fortschritt|m}}\n* Greek: {{t+|el|πρόοδος|f}}, {{t+|el|εξέλιξη|f}}\n* Haitian Creole: {{t|ht|pwogrè}}\n* Hebrew: {{t|he|הִתְקַדְּמוּת|f|tr=hitqadmut}}\n* Hindi: {{t+|hi|प्रगति|f}}, {{t+|hi|उन्नति|f}}\n* Hungarian: {{t+|hu|haladás}}, {{t+|hu|előrehaladás}}\n* Ido: {{t+|io|progreso}}\n* Irish: {{t|ga|forás|m}}\n* Italian: {{t+|it|progresso|m}}\n* Japanese: {{t+|ja|進歩|tr=しんぽ, shinpo}}, {{t+|ja|進行|tr=しんこう, shinkō}}\n* Korean: {{t+|ko|진보(進步)}}, {{t+|ko|진행(進行)}}, {{t+|ko|전진(前進)}}\n* Latvian: {{t|lv|progress|m}}\n* Luxembourgish: {{t|lb|Progrès|m}}, {{t|lb|Fortschrëtt|m}}\n* Macedonian: {{t+|mk|напредок|m}}, {{t|mk|прогрес|m}}\n* Malayalam: {{t|ml|പുരോഗമനം}}\n* Māori: {{t|mi|kaneke}}, {{t|mi|kauneke}}\n* Polish: {{t+|pl|postęp|m}}\n* Portuguese: {{t+|pt|progresso|m}}\n* Russian: {{t+|ru|прогре́сс|m}}, {{t+|ru|продвиже́ние|n}}\n* Scottish Gaelic: {{qualifier|abstract}} {{t|gd|piseach|m}}\n* Serbo-Croatian:\n*: Cyrillic: {{t|sh|на̀предак|m}}, {{t|sh|про̀грес|m}}\n*: Latin: {{t+|sh|nàpredak|m}}, {{t+|sh|prògres|m}}\n* Spanish: {{t+|es|progreso|m}}\n* Swedish: {{t+|sv|framsteg|n}} {{qualifier|improvement}}\n* Tagalog: {{t|tl|pagsulong}}, {{t|tl|sasulong}}\n* Turkish: {{t+|tr|ilerleme}}\n* Ukrainian: {{t|uk|прогре́с|m}}\n* Vietnamese: {{t+|vi|tiến bộ}} ({{t|vi|進步}})\n* Walloon: {{t+|wa|progrès|m}}\n{{trans-bottom}}",
+    "ipa": {
+      "uk": "/ˈpɹəʊ.ɡɹɛs/",
+      "us": "/ˈpɹɑ.ɡɹɛs/"
+    }
+  },
+  "aggression": {
+    "url": "https://en.wiktionary.org/wiki/aggression",
+    "etymology": "===Etymology===\n{{etymon|en|:bor|frm:aggression<ety:der<la:aggressiō>>|tree=1}}\nFrom {{bor|en|frm|aggression}}, from {{der|en|la|aggressio}}, from {{m|la|aggressus}}, past participle of {{m|la|aggredior||to approach, address, attack}}. {{surf|en|ag-|aggress|alt2=-gress|-ion}}.",
+    "ipa": {
+      "uk": "/əˈɡɹɛʃən/",
+      "us": "/əˈɡɹɛʃən/"
+    }
+  },
+  "transgress": {
+    "url": "https://en.wiktionary.org/wiki/transgress",
+    "etymology": "===Etymology===\nFrom {{inh|en|enm|transgressen}}, from {{der|en|fro|transgresser}} and {{der|en|la|transgressus}}, past participle of {{m|la|transgredior}}.",
+    "ipa": {
+      "uk": "/tɹænzˈɡɹɛs/",
+      "us": "/tɹænzˈɡɹɛs/"
+    }
+  },
+  "regress": {
+    "url": "https://en.wiktionary.org/wiki/regress",
+    "etymology": "===Etymology===\n(verb) From {{uder|en|la|regressus}}, past participle of {{m|la|regredior||to go back}}, from {{m|la|re-||back}} + {{m|la|gradior||to go}}. {{dbt|en|regressus}}.",
+    "ipa": {
+      "uk": "/ˈɹiːˌɡɹɛs/",
+      "us": "/ˈɹiːˌɡɹɛs/"
+    }
+  },
+  "ingress": {
+    "url": "https://en.wiktionary.org/wiki/ingress",
+    "etymology": "===Etymology===\n{{ety|en|:bor|la:ingressus|tree=1}}\nFrom {{der|en|la|ingressus}}, from the verb {{m|la|ingredior}}.",
+    "ipa": {
+      "uk": "/ˈɪŋɡɹɛs/",
+      "us": "/ɪŋˈɡɹɛs/"
+    }
+  },
+  "attract": {
+    "url": "https://en.wiktionary.org/wiki/attract",
+    "etymology": "===Etymology===\nFrom {{uder|en|la|attractus}}, past participle of {{m|la|attrahere||to draw to, attract}}, from {{m|la|ad||to}} + {{m|la|traho|trahere|to draw}}.",
+    "ipa": {
+      "uk": "/əˈtɹækt/",
+      "us": "/əˈtɹækt/"
+    }
+  },
+  "abstract": {
+    "url": "https://en.wiktionary.org/wiki/abstract",
+    "etymology": "===Etymology===\n{{etymon|en|:inh|enm:abstract}}\nFrom {{inh|en|enm|abstract}}, borrowed from {{der|en|la|abstractus}}, perfect passive participle of {{m|la|abstrahō||draw away}}, formed from {{m|la|abs-||away}} + {{m|la|trahō||to pull, draw}}. The verbal sense is first attested in 1542.",
+    "ipa": {
+      "uk": "/ˈæbˌstɹækt/",
+      "us": "/ˈæbˌstɹækt/"
+    }
+  },
+  "contract": {
+    "url": "https://en.wiktionary.org/wiki/contract",
+    "etymology": "===Etymology 1===\nFrom {{der|en|enm|-}}, from {{der|en|fro|contract}}, from {{der|en|la|contractus|pos=noun}}, from {{m|la|contraho|contrahere|to bring together, to bring about, to conclude a bargain}} [from {{m|la|con-||with, together}} + {{m|la|traho|trahere|to draw, to pull}}] {{suf|la|nocat=1||-tus<pos:suffix forming nouns from verbs>}}.\n\n====Pronunciation====\n* {{enPR|kŏn'trăkt}}\n* {{IPA|en|/ˈkɒntɹækt/|a=RP}}\n* {{IPA|en|/ˈkɔntɹakt/|a=SSB}}\n** {{audio|en|En-uk-contract.ogg|a=SSB}}\n** {{audio|en|en-uk-contract (noun).ogg|a=SSB}}\n* {{IPA|en|/ˈkɑntɹækt/|a=US}}\n** {{audio|en|en-us-contract-noun.ogg|a=US}}\n* {{IPA|en|/ˈkɔntɹækt/|a=AU}}\n* {{IPA|en|/ˈkɒntɹɛkt/|a=NZ}}\n* {{IPA|en|/ˈkɔntɾakt/|a=Scotland}}\n* {{IPA|en|/ˈkɒntɾakt/|a=Wales}}\n\n====Noun====\n{{en-noun}}\n\n# An [[agreement]] between two or more parties, to perform a specific [[job]] or [[work]] order, often [[temporary]] or of fixed [[duration]] and usually governed by a written agreement.\n#: {{syn|en|compact|pact}}\n#: {{coi|en|sign a '''contract'''}}\n#: {{coi|en|write up a '''contract'''}}\n#: {{coi|en|read a '''contract'''}}\n#: {{coi|en|countersign a '''contract'''}}\n#: {{coi|en|legally-binding '''contract'''}}\n#: {{coi|en|unwritten '''contract'''}}\n#: {{ux|en|Marriage is a '''contract'''.}}\n#: {{co|en|hired on a short-term '''contract'''}}\n#* {{RQ:Economist|date=2013-08-10|volume=408|issue=8848|author=Lexington\n|title=Keeping the mighty honest\n|url=http://www.economist.com/news/united-states/21583274-new-wave-press-barons-should-not-allow-newspapers-become-niche-products-keeping\n|passage=British journalists shun complete respectability, feeling a duty to be ready to savage the mighty, or rummage through their bins. Elsewhere in Europe, government '''contracts''' and subsidies ensure that press barons will only defy the mighty so far.}}\n## A period of work agreed to under a temporary contract.\n##: {{ux|en|He worked a six-month '''contract''' on an oil rig.}}\n# {{lb|en|legal}} An [[agreement]] which the [[law]] will [[enforce]] in some way. A [[legally]] [[binding]] contract must [[contain]] at least one [[promise]], i.e., a [[commitment]] or [[offer]], by an [[offeror]] to and [[accepted]] by an [[offeree]] to do something in the [[future]]. A contract is thus [[executory]] rather than [[executed]].\n# {{lb|en|legal}} The [[document]] containing such an agreement.\n# {{lb|en|legal}} A part of legal studies dealing with [[law]]s and [[jurisdiction]] related to contracts.\n# {{lb|en|informal}} An order, usually given to a hired [[assassin]], to kill someone.\n#: {{ux|en|The mafia boss put a '''contract''' out on the man who betrayed him.}}\n# {{lb|en|bridge}} The declarer's [[undertaking]] to win the number of [[tricks]] bid with a stated suit as trump.\n#* {{quote-book|en|year=1955|year_published=1959|author=w:Ian Fleming|title={{w|Moonraker (novel)|Moonraker}}|volume=|location=London|publisher=Pan Books|chapter=Cards With A Stranger|page=47|passage=On Meyer's deal they went one down in five diamonds, but on the next hand M. opened four spades and Bond's three small trumps and an outside king, queen were all M. needed for the '''contract'''.}}\n\n=====Synonyms=====\n* {{sense|part of legal studies}} [[contract law]]\n\n=====Hypernyms=====\n* {{sense|agreement that is legally binding}} {{l|en|agreement}}, {{l|en|indenture}}\n\n=====Hyponyms=====\n* {{sense|agreement that is legally binding}} {{l|en|bailment}}\n\n=====Derived terms=====\n{{col2|en|contract packing|permanent contract|contract of employment|contractual|fixed-term contract|adhesion contract|breach of contract|contract agent|contract awarding|contract bridge|contract cheating|contract curve|contract killer|contract of sale|contract out|contract programming|contract system|deposit contract|design by contract|e-contract|employment contract|forward contract|freedom of contract|future contract|futures contract|insurance contract|nominate contract|open-book contract|open-ended contract|pink contract|prime contract|programming by contract|quasi-contract|requirements contract|retirement annuity contract|smart contract|social contract|specific contract|sweetheart contract|unilateral contract|will contract|yellow dog contract|zero-hour contract|zero-hours contract|contract killing|contract period|contract time|contractarianism|contractee|contractless|contractocracy|contraktnik|hypercontract|noncontract|precontract|subcontract|supercontract|one-dollar contract|contractarian}}\n\n=====Translations=====\n{{trans-top|agreement that is legally binding}}\n* Afrikaans: {{t+|af|kontrak}}, {{t|af|ooreenkoms}}\n* Albanian: {{t+|sq|kontratë|f}}, {{t+|sq|marrëveshje|f}}, {{t+|sq|fejesë|f}}\n* Arabic: {{t+|ar|عَقْد|m}}, {{t+|ar|مُعَاهَدَة|f}}, {{t|ar|مُقَاوَلَة|f}}\n* Armenian: {{t+|hy|պայմանագիր}}\n* Azerbaijani: {{t+|az|müqavilə}}, {{t|az|kontrakt}}\n* Belarusian: {{t|be|кантра́кт|m}}, {{t+|be|дагаво́р|m}}, {{t|be|дамо́ва|f}}\n* Bengali: {{t+|bn|চুক্তি}}\n* Bulgarian: {{t+|bg|до́говор|m}}, {{t+|bg|контра́кт|m}}\n* Burmese: {{t+|my|ကန်ထရိုက်}}, {{t+|my|စာချုပ်}}\n* Catalan: {{t+|ca|contracte|m}}\n* Chinese:\n*: Cantonese: {{t|yue|合同}}, {{t|yue|合約}}, {{t|yue|契約}}\n*: Mandarin: {{t+|cmn|合同|tr=hétóng}}, {{t+|cmn|合約}}, {{t+|cmn|契約}}\n* Czech: {{t+|cs|smlouva|f}}, {{t+|cs|kontrakt|m}}, {{t+|cs|dohoda|f}}\n* Danish: {{t+|da|kontrakt|c}}, {{t|da|traktat|c}}\n* Dutch: {{t+|nl|contract|n}}, {{t+|nl|overeenkomst|f}}\n* Esperanto: {{t|eo|kontrakto}}\n* Estonian: {{t+|et|leping}}, {{t|et|kontraht}}\n* Faroese: {{t|fo|sáttmáli|m}}, {{t|fo|semja|f}}, {{t|fo|avtala|f}}\n* Finnish: {{t+|fi|sopimus}}\n* French: {{t+|fr|contrat|m}}\n* Georgian: {{t|ka|კონტრაქტი}}, {{t|ka|ხელშეკრულება}}\n* German: {{t+|de|Vertrag|m}}, {{t+|de|Kontrakt|m}}, {{t+|de|Übereinkommen|n}}, {{t+|de|Übereinkunft|f}}\n* Greek: {{t+|el|συμβόλαιο|n}}\n* Hawaiian: {{t|haw|ʻaelike}}, {{t|haw|palapala ʻaelike}}\n* Hebrew: {{t+|he|חוֹזֶה|m|tr=khozé}}\n* Hindi: {{t+|hi|संविदा|m}}, {{t+|hi|ठेका|m}}, {{t+|hi|अनुबंध|m}}\n* Hungarian: {{t+|hu|szerződés}}\n* Icelandic: {{t+|is|samningur|m}}\n* Indonesian: {{t+|id|kontrak}}\n* Irish: {{t|ga|conradh|m}}\n* Italian: {{t+|it|contratto|m}}\n* Japanese: {{t+|ja|契約|tr=けいやく, keiyaku}}\n* Kazakh: {{t|kk|келісім}}, {{t|kk|келісім-шарт}}, {{t|kk|шарт}}\n* Khmer: {{t+|km|សន្យា}}, {{t+|km|កតិកា}}\n* Korean: {{t+|ko|계약(契約)}}\n* Kurdish:\n*: Northern Kurdish: {{t+|kmr|peyman}}, {{t|kmr|mercname}}\n* Kyrgyz: {{t|ky|контракт}}, {{t+|ky|келишим}}\n* Lao: {{t+|lo|ສັນຍາ}}, {{t+|lo|ກະຕິກາ}}\n* Latin: {{t+|la|foedus|n}}, {{t+|la|contractus|m}}, {{t|la|sponsus|m}}\n* Latvian: {{t|lv|līgums|m}}, {{t|lv|kontrakts|m}}\n* Lithuanian: {{t|lt|sutartis|m}}, {{t|lt|kontraktas|m}}\n* Macedonian: {{t+|mk|до́говор|m}}, {{t|mk|контра́кт|m}}\n* Malay: {{t|ms|kontrak}}\n* Māori: {{t|mi|kānataraka}}\n* Marathi: {{t|mr|कंत्राट|n}}, {{t|mr|ठेका|m}}\n* Melanau:\n*: Central Melanau: {{t|mel|kontrek}}\n* Mongolian:\n*: Cyrillic: {{t+|mn|гэрээ}}, {{t+|mn|контракт}}\n* Navajo: {{t|nv|ahaʼdeetʼaah}}\n* Norman: {{t|nrf|contrat|m}}\n* Norwegian:\n*: Bokmål: {{t|nb|kontrakt|m}}, {{t|nb|traktat|m}}, {{t|nb|overenskomst|m}}\n* Old English: {{t|ang|wedd|n}}\n* Pashto: {{t+|ps|شرطنامه|f|tr=šartnāma}}, {{t|ps|عقد|m|tr='aqd}}, {{t|ps|عهدنامه|f|tr='ahdnāma}}, {{t|ps|مقاوله|f|tr=moqāwela}}\n* Persian:\n*: Iranian Persian: {{t|fa-ira|قَرارْداد}}, {{t|fa-ira|عَقْد}}, {{t|fa-ira|پِیْمان}}, {{t|fa-ira|مُعاهِدِه}}, {{t|fa-ira|کُنْتْرات}}, {{t|fa-ira|مُقاوِلِه}}, {{t|fa-ira|شَرْطْنامِه}}\n* Polish: {{t+|pl|umowa|f}}, {{t+|pl|kontrakt|m}}\n* Portuguese: {{t+|pt|contrato|m}}\n* Romanian: {{t+|ro|contract|n}}\n* Russian: {{t+|ru|контра́кт|m}}, {{t+|ru|догово́р|m}}, {{t+|ru|до́говор|m}}\n* Scots: {{t|sco|contract}}\n* Scottish Gaelic: {{t|gd|cùmhnant|m}}\n* Serbo-Croatian:\n*: Cyrillic: {{t|sh|у̏гово̄р|m}}, {{t|sh|ко̀нтракт|m}}\n*: Latin: {{t+|sh|ȕgovōr|m}}, {{t+|sh|kòntrakt|m}}\n* Slovak: {{t|sk|zmluva|f}}, {{t+|sk|dohoda|f}}, {{t|sk|kontrakt|m}}\n* Slovene: {{t+|sl|pogọ̑dba|f}}, {{t|sl|dogȏvor|m}}\n* Spanish: {{t+|es|contrato|m}}, {{t|es|contracto|m}} {{q|archaic}}\n* Swahili: {{t+|sw|kandarasi}}\n* Swedish: {{t+|sv|avtal|n}}, {{t+|sv|fördrag|c}}, {{t+|sv|kontrakt|n}}, {{t+|sv|överenskommelse|c}}\n* Tagalog: {{t|tl|kontrata}}, {{t|tl|kasunduan}}\n* Tahitian: {{t|ty|faʻaauraʻa}}\n* Tajik: {{t|tg|аҳд}}, {{t|tg|шартнома}}, {{t|tg|аҳднома}}, {{t|tg|контракт}}, {{t|tg|ақд}}\n* Tatar: {{t|tt|шартнамә}}, {{t|tt|контракт}}\n* Thai: {{t+|th|สัญญา}}, {{t+|th|กติกา}}\n* Turkish: {{t+|tr|sözleşme}}, {{t+|tr|kontrat}}\n* Turkmen: {{t|tk|şertnama}}, {{t|tk|kontrakt}}\n* Ukrainian: {{t|uk|контра́кт|m}}, {{t|uk|до́говір|m}}, {{t|uk|догові́р|m}}\n* Urdu: {{t|ur|مُعاہَدَہ|m}}\n* Uyghur: {{t|ug|شەرتنامە}}\n* Uzbek: {{t+|uz|shartnoma}}, {{t+|uz|bitim}}, {{t+|uz|kontrakt}}\n* Vietnamese: {{t+|vi|hợp đồng}}, {{t+|vi|khế ước}}\n* Yiddish: {{t|yi|קאָנטראַקט|m}}, {{t|yi|אָבמאַך|f}}\n{{trans-bottom}}\n\n{{trans-top|job governed by a specific agreement}}\n* Belarusian: {{t|be|кантра́кт|m}}\n* Dutch: {{t+|nl|contract|n}}\n* Finnish: {{t+|fi|urakka}}\n* Hindi: {{t+|hi|अनुबंध|m}}, {{t+|hi|संविदा|f}}\n* Japanese: {{t+|ja|契約|tr=けいやく, keiyaku}}\n* Korean: {{t+|ko|계약(契約)}}\n* Polish: {{t+|pl|kontrakt|m}}\n* Russian: {{t+|ru|контра́кт|m}}\n* Swahili: {{t+|sw|kandarasi}}\n* Swedish: {{t+|sv|ackord|n}}, {{t+|sv|beting|n}}, {{t+|sv|entreprenad|c}}, {{t+|sv|kontrakt|n}}\n* Ukrainian: {{t|uk|контра́кт|m}}\n{{trans-bottom}}\n\n{{trans-top|part of legal studies}}\n* Finnish: {{t+|fi|sopimusoikeus}}\n* Irish: {{t|ga|conradh|m}}\n* Japanese: {{t|ja|[[契約]][[法学]]|tr=けいやくほうがく, keiyaku hōgaku}}\n* Swahili: {{t+|sw|makandarasi}}\n{{trans-bottom}}\n\n{{trans-top|order}}\n* Finnish: {{t+|fi|toimeksianto}}\n{{trans-bottom}}\n\n{{trans-top|bridge: declarer's undertaking}}\n* Bulgarian: {{t+|bg|контра́кт|m}}\n* Finnish: {{t+|fi|sitoumus}}\n* Polish: {{t+|pl|kontrakt|m}}\n* Russian: {{t+|ru|контра́кт|m}}\n{{trans-bottom}}\n\n====Adjective====\n{{en-adj|-}}\n\n# {{lb|en|obsolete}} Contracted; affianced; betrothed.\n#* {{quote-book|en|year=1609|author=w:William Shakespeare|title=w:Sonnet 1|passage=But thou, '''contracted''' to thine own bright eyes, feed'st thy light's flame with self-substantial fuel}}\n# {{lb|en|obsolete}} Not abstract; [[concrete]].\n#* {{RQ:Recorde Whetstone|passage=But now in eche kinde of these, there are certaine nombers named ''Abſtracte'': and other called nombers '''''Contracte'''''.}}",
+    "ipa": {
+      "uk": "/ˈkɒntɹækt/",
+      "us": "/ˈkɑntɹækt/"
+    }
+  },
+  "retract": {
+    "url": "https://en.wiktionary.org/wiki/retract",
+    "etymology": "===Etymology 1===\n{{root|en|ine-pro|*dʰregʰ-}}\nFrom Late {{inh|en|enm|retracten}}, {{m|enm|retract|t=to absorb, draw in}},<ref>{{R:MED Online|entry=retracten|pos=v|id=MED37247}}</ref> from {{der|en|la|retractus|t=withdrawn}}, the {{glossary|perfect}} {{glossary|passive}} {{glossary|participle}} of {{der|en|la|retrahō|t=to draw or pull back, withdraw; to bring back; to compel to turn back; to recall; to get back, recover; to hold back, restrain, withhold; to remove, take away; to bring to light again; (Late Latin) to delay}}, from {{m|la|re-|pos={{glossary|prefix}} meaning ‘again’}} + {{m|la|trahō|t=to drag, pull; to extract, withdraw}}.<ref>{{R:OED Online|pos=''v.''{{sup|1}}|noformat=1|id=164370|date=September 2021}}</ref><ref name=\"Lexico\">{{R:Lexico|pos=v}}</ref> {{doublet|en|retreat}}.\n\n====Verb====\n{{en-verb}}\n\n# {{lb|en|transitive}}\n## To [[pull#Verb|pull]] (something) [[back#Adverb|back]] or back [[inside#Preposition|inside]].\n##: {{synonyms|en|pull back}}\n##: {{ux|en|An airplane '''retracts''' its wheels for flight.}}\n##* {{quote-journal|en|title=The Design of the S.R. Electro-diesels|journal=w:Modern Railways|location=Shepperton, Surrey|publisher=Ian Allen Publishing|month=June|year=1962|page=393|issn=0026-8356|oclc=884584817|passage=The collector shoes are automatically '''retracted''' when the electric handle is moved from \"service off\" to \"lock off\".}}\n### {{lb|en|specifically|zoology}} To [[draw#Verb|draw]] (an [[extended#Adjective|extended]] [[body part]]) back into the [[body]].\n###: {{antonyms|en|extend|protrude}}\n###: {{ux|en|A cat can '''retract''' its claws.}}\n## {{lb|en|rare}} To [[avert]] (one's [[eye#Noun|eyes]] or a [[gaze#Noun|gaze]]).\n## {{lb|en|phonetics}} To [[pronounce]] (a [[sound#Noun|sound]], especially a [[vowel]]) farther to the [[back#Noun|back]] of the [[vocal tract]].\n## {{lb|en|obsolete}} To [[hold back]] (something); to [[restrain]].\n# {{lb|en|intransitive}} To [[draw back]]; to [[draw up]]; to [[withdraw]].\n#: {{ux|en|The bus was stuck at the stop as its wheelchair ramp wouldn’t '''retract''' after use.}}\n#: {{ux|en|Muscles '''retract''' after amputation.}}\n\n=====Derived terms=====\n{{col|en|nonretracting|retracter|withtract\n|nonretractable\n|nonretractile\n|nonretracting\n|retractability,retractibility\n|retractable,retractible\n|retracted<pos:adjective>\n|retractile\n|retractility\n|[[retracting]] {{qualifier|adjective|noun}}\n|retractor\n|unretractable\n|unretracted\n|unretractile\n}}\n\n=====Related terms=====\n* {{l|en|nonretraction}}\n* {{l|en|retraction}}\n* {{l|en|retractive}}\n* {{l|en|retreat}}\n\n=====Translations=====\n{{trans-top|to pull (something) back or back inside}}\n* Bulgarian: {{t+|bg|прибирам}}\n* Chinese:\n*: Mandarin: {{t+|cmn|收起|tr=shōuqǐ}}, {{t+|cmn|收回}}\n* Czech: {{t|cs|vtáhnout}}, {{t+|cs|zatáhnout}}\n* Finnish: {{t|fi|[[vetää]] [[sisään]]}}\n* Greek: {{t+|el|συμπτύσσω}}\n* Hungarian: {{t+|hu|behúz}}, {{t+|hu|visszahúz}}\n* Māori: {{t|mi|whakakopa}}\n* Portuguese: {{t+|pt|retrair}}\n* Romanian: {{t+|ro|retracta}}, {{t+|ro|retrage}}\n* Russian: {{t+|ru|втягивать}}, {{t+|ru|вбира́ть}}\n* Spanish: {{t+|es|retraer}}\n{{trans-bottom}}\n\n{{trans-top|to draw (an extended body part) back into the body}}\n* Chinese:\n*: Mandarin: {{t+|cmn|縮|tr=suō}}\n{{trans-bottom}}\n\n{{trans-top|to avert (one's eyes or a gaze)}}\n{{trans-bottom}}\n\n{{trans-top|to pronounce (a sound, especially a vowel) farther to the back of the vocal tract}}\n* Chinese:\n*: Mandarin: {{t|cmn|後移|tr=hòuyí}}\n{{trans-bottom}}\n\n{{trans-top-also|to draw back; to draw up|withdraw}}\n* Bulgarian: {{t+|bg|отдръпвам}}, {{t|bg|отдръпвам се}}\n* Cornish: {{t|kw|denagha}}\n* French: {{t+|fr|rétracter}}\n* Hungarian: {{t+|hu|összehúzódik}}, {{t+|hu|visszahúzódik}}\n* Latin: {{t|la|retrahō}}\n* Portuguese: {{t+|pt|retrair}}\n* Spanish: {{t+|es|retraerse}}, {{t|es|remanir}}\n{{trans-bottom}}\n\n{{checktrans-top}}\n* Woiwurrung: {{t-check|wyi|twa-gorrak-ngooleen}}\n{{trans-bottom}}",
+    "ipa": {
+      "uk": "/ɹɪˈtɹækt/",
+      "us": "/ɹɪˈtɹækt/"
+    }
+  },
+  "detract": {
+    "url": "https://en.wiktionary.org/wiki/detract",
+    "etymology": "===Etymology===\nBorrowed from {{bor|en|frm|détracter}}, from {{der|en|la|detractum}}, past participle of {{m|la|detraho}}.",
+    "ipa": {
+      "uk": "/dɪˈtɹækt/",
+      "us": "/dɪˈtɹækt/"
+    }
+  },
+  "compel": {
+    "url": "https://en.wiktionary.org/wiki/compel",
+    "etymology": "===Etymology===\n{{etymon|en|:inh|enm:compellen|tree=1}}\nFrom {{inh|en|enm|compellen}}, borrowed from {{der|en|frm|compellir}}, from {{der|en|la|compello|compellere}}, itself from {{m|la|com-||together}} + {{m|la|pellere||to drive}}. Displaced native {{ncog|ang|nīedan}}.",
+    "ipa": {
+      "uk": "/kəmˈpɛl/",
+      "us": "/kəmˈpɛl/"
+    }
+  },
+  "expel": {
+    "url": "https://en.wiktionary.org/wiki/expel",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*pel-|id=drive}}\nLate Middle English: from {{der|en|la|expellere}}, from {{prefix|la|ex-|t1=out|pellere|t2=to drive|nocat=1}}.",
+    "ipa": {
+      "uk": "/ɪkˈspɛl/",
+      "us": "/ɪkˈspɛl/"
+    }
+  },
+  "propel": {
+    "url": "https://en.wiktionary.org/wiki/propel",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*per-|id1=before|*pel-|id2=drive}}\nFrom {{inh|en|enm|propellen|t=drive out, expel}}, from {{der|en|la|propellō}}, from {{m|la|pro-||forward}} and {{m|la|pellō||to push, to move}}.",
+    "ipa": {
+      "uk": "/pɹəˈpɛl/",
+      "us": "/pɹəˈpɛl/"
+    }
+  },
+  "repel": {
+    "url": "https://en.wiktionary.org/wiki/repel",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*pel-|id=drive}}\nFrom {{inh|en|enm|repellen}}, a borrowing from {{der|en|fro||*repeller}}, from {{der|en|la|repellere||to drive back}}, from {{m|la|re-||back}} + {{m|la|pellere||to drive}}.  {{doublet|en|repeal}}.",
+    "ipa": {
+      "uk": "/ɹɪˈpɛl/",
+      "us": "/ɹɪˈpɛl/"
+    }
+  },
+  "impulse": {
+    "url": "https://en.wiktionary.org/wiki/impulse",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*pel-|id=drive}}\nBorrowed from {{bor|en|frm|impulser}}, from {{der|en|la|impulsus}}.",
+    "ipa": {
+      "uk": "/ˈɪmpʌls/",
+      "us": "/ˈɪmpʌls/"
+    }
+  },
+  "transmit": {
+    "url": "https://en.wiktionary.org/wiki/transmit",
+    "etymology": "===Etymology===\nFrom {{inh|en|enm|transmitten}}, borrowed from {{der|en|la|trānsmittō||transmit|lit=across-send|pos=verb}}.",
+    "ipa": {
+      "uk": "/tɹænsˈmɪt/",
+      "us": "/tɹænzˈmɪt/"
+    }
+  },
+  "commit": {
+    "url": "https://en.wiktionary.org/wiki/commit",
+    "etymology": "===Etymology===\n{{etymon|en|:inh|enm:committen<id:commit>|id=dedicate}}\n{{inh+|en|enm|committen}}, itself borrowed from {{der|en|la|committō||to bring together, join, compare, commit (a wrong), incur, give in charge, etc.}}, from {{m|la|com-||together}} + {{m|la|mittō||to [[send]]}}. See {{m|en|mission}}.",
+    "ipa": {
+      "uk": "/kəˈmɪt/",
+      "us": "/kəˈmɪt/"
+    }
+  },
+  "admit": {
+    "url": "https://en.wiktionary.org/wiki/admit",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*mey- (change)}}\nFrom {{inh|en|enm|admitten}}, {{m|enm|amitten}}, borrowed from {{der|en|fro|admettre}}, {{m|fro|amettre||to admit}}, from {{der|en|la|admittō||to allow entrance, [[inlet]]|lit=to send to}}, from {{m|la|ad-}} + {{m|la|mittere||to send}}.",
+    "ipa": {
+      "uk": "/ədˈmɪt/",
+      "us": "/ədˈmɪt/"
+    }
+  },
+  "intermittent": {
+    "url": "https://en.wiktionary.org/wiki/intermittent",
+    "etymology": "===Etymology===\nFrom {{bor|en|frm|intermittent}}, from {{der|en|la|intermittens||sending between}}, from prefix {{m|la|inter-||among, on}} + {{m|la|mittens||sending}}, from {{m|la|mittere||to send}}.",
+    "ipa": {
+      "uk": "/ˌɪntəˈmɪtn̩t/",
+      "us": "/ˌɪntɚˈmɪtn̩t/"
+    }
+  },
+  "remit": {
+    "url": "https://en.wiktionary.org/wiki/remit",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*mey- (change)}}\nFrom {{inh|en|enm|remitten}}, from {{der|en|la|remittō|remittere|t=to send, send back}}. Compare {{cog|fro|remettre}}, {{m|fro|remetre}}, {{m|fro|remitter}}.",
+    "ipa": {
+      "uk": "/ɹɪˈmɪt/",
+      "us": "/ɹiˈmɪt/"
+    }
+  },
+  "mitosis": {
+    "url": "https://en.wiktionary.org/wiki/mitosis",
+    "etymology": "===Etymology===\nFrom {{bor|en|de|Mitose}}, from {{der|en|grc|μίτος||thread}} + {{af|en|-osis}}, probably in reference to the thread-like [[chromatin]] seen during mitosis.",
+    "ipa": {
+      "uk": "/maɪˈtəʊ.sɪs/",
+      "us": "/maɪˈtoʊ.sɪs/"
+    }
+  },
+  "mitochondrion": {
+    "url": "https://en.wiktionary.org/wiki/mitochondrion",
+    "etymology": "===Etymology===\nFrom {{der|en|de|Mitochondrium}}, coined by {{w|Carl Benda}} in 1898, from {{der|en|grc|μίτος||thread}} + {{m|grc|χονδρίον}}, diminutive of {{m|grc|χόνδρος||grain, morsel}}.",
+    "ipa": {
+      "uk": "/ˌmaɪtəˈkɒndɹiən/",
+      "us": "/ˌmaɪtəˈkɑndɹiən/"
+    }
+  },
+  "mitospore": {
+    "url": "https://en.wiktionary.org/wiki/mitospore",
+    "etymology": null,
+    "ipa": {},
+    "error": "no IPA extracted"
+  },
+  "mitotic": {
+    "url": "https://en.wiktionary.org/wiki/mitotic",
+    "etymology": "===Etymology===\n{{ety|ro|:bor|fr:mitotique|text=+|tree=1}}",
+    "ipa": {
+      "uk": "/maɪˈtɒtɪk/",
+      "us": "/maɪˈtɒtɪk/"
+    }
+  },
+  "mitochondrial": {
+    "url": "https://en.wiktionary.org/wiki/mitochondrial",
+    "etymology": "===Etymology===\n{{ety|en|:af|mitochondria|-al<id:adjectival suffix>|text=+|tree=1}}",
+    "ipa": {
+      "uk": "/ˌmaɪ.təˈkɒn.dɹi.əl/",
+      "us": "/ˌmaɪ.təˈkɑːn.dɹi.əl/"
+    }
+  },
+  "converse": {
+    "url": "https://en.wiktionary.org/wiki/converse",
+    "etymology": "===Etymology 1===\n{{wikidata lexeme|L72}}\nFrom {{der|en|fro|converser|}}, from {{der|en|la|conversor|conversor|t=live, have dealings with}}.\n\n====Pronunciation====\n* {{IPA|en|/kənˈvɜːs/|a=RP}}\n* {{enPR|kənvûrs'|a=US}}, {{IPA|en|/kənˈvɝs/}}\n* {{rhymes|en|ɜː(ɹ)s|s=2}}\n* {{audio|en|LL-Q1860 (eng)-Mélange a trois-converse.wav|a=UK}}\n\n====Verb====\n{{en-verb}}\n\n# {{lb|en|formal|intransitive}} To [[talk]]; to engage in [[conversation]].\n#: {{syn|en|conversate|q1=nonstandard|convo|q2=informal|discourse||q3=formal|Thesaurus:converse}}\n#* {{RQ:Shakespeare Merchant of Venice|act=III|scene=iv|passage=Companions{{...}} <br>That do '''converse''' and waste the time together.}}\n#* {{RQ:Du Fresnoy Dryden Painting|passage=We had '''conversed''' so often on that subject.}}\n# {{lb|en|followed by ''with''}} To [[keep company]]; to hold intimate intercourse; to [[commune]].\n#* {{RQ:Thomson Summer|year=1768|passage=To seek the distant hills, and there '''converse''' <br>With nature.}}\n#* {{RQ:Wordsworth The Excursion|passage=But to '''converse''' with heaven &mdash; This is not easy.}}\n#* {{RQ:Scott Ivanhoe|passage='''Conversing''' with the world, we use the world's fashions.}}\n# {{lb|en|obsolete}} To have [[knowledge]] of something, from long [[talk]] or [[study]].\n#* {{RQ:Locke Human Understanding|passage=according as the objects they '''converse''' with afford greater or less variety}}\n\n=====Derived terms=====\n{{col|en|conversable|conversancy|converseness|conversible\n|conversation}}\n\n=====Translations=====\n{{trans-top|to engage in conversation}}\n* Afrikaans: {{t|af|gesels}}, {{t|af|gesprek voer}}\n* Albanian: {{t+|sq|bisedoj}}\n* Arabic: {{t|ar|تَحَدَّثَ}}, {{t+|ar|تَكَلَّمَ}}\n* Armenian: {{t+|hy|զրուցել}}\n* Azerbaijani: {{t|az|söhbət etmək}}, {{t|az|qonuşmaq}}\n* Belarusian: {{t|be|размаўля́ць|impf}}, {{t|be|размо́віць|pf}}\n* Bulgarian: {{t+|bg|разгова́рям|impf}}, {{t+|bg|бесе́двам|impf}}\n* Chinese:\n*: Mandarin: {{t+|cmn|通話}}, {{t+|cmn|交談}}, {{t+|cmn|談話}}, {{t+|cmn|會話}}\n* Czech: {{t|cs|konverzovat|impf}}, {{t|cs|rozmlouvat|impf}}, {{t+|cs|hovořit|impf}}\n* Danish: {{t|da|konversere}}, {{t+|da|tale}}\n* Dutch: {{t+|nl|converseren}}, {{t+|nl|spreken}}\n* Esperanto: {{t|eo|interparoli}}, {{t|eo|konversacii}}\n* Estonian: {{t|et|suhtlema}}, {{t+|et|vestlema}}\n* Finnish: {{t+|fi|keskustella}}\n* French: {{t+|fr|converser}}, {{t+|fr|parler}}\n* Georgian: {{t+|ka|ბაასი}}, {{t|ka|საუბარი}}\n* German: {{t+|de|unterhalten|alt=sich unterhalten}}, {{t+|de|konversieren}} {{qualifier|formal}}, {{t+|de|sprechen}}, {{t+|de|reden}}\n* Greek: {{t+|el|συνομιλώ}}, {{t+|el|συνδιαλέγομαι}}\n*: Ancient Greek: {{t|grc|διαλέγομαι}} {{t|grc|[[ἔντευξις]] [[ποιέω|ποιῶ]]}} {{qualifier|+ dative}}\n* Hebrew: {{t+|he|שׂוֹחֵחַ|tr=sokhéakh}}\n* Hindi: {{t|hi|बात करना}}\n* Hungarian: {{t+|hu|társalog}}\n* Icelandic: {{t+|is|spjalla}}, {{t|is|tala saman}}\n* Irish: {{t|ga|[[déan]] [[comhrá]]}}\n* Italian: {{t+|it|conversare}}, {{t+|it|parlare}}\n* Japanese: {{t+|ja|会話|tr=かいわする, kaiwa suru|alt=会話する}}, {{t+|ja|談話|tr=だんわする, danwa suru|alt=談話する}}, {{t+|ja|話す|tr=はなす, hanasu}}\n* Kazakh: {{t|kk|әңгімелесу}}, {{t+|kk|сөйлесу}}\n* Khmer: {{t+|km|សន្ទនា}}\n* Kituba: {{t|ktu|solola}}, {{t|ktu|kusolola}}\n* Korean: {{t+|ko|대화하다}}, {{t+|ko|이야기하다}}\n* Kyrgyz: {{t+|ky|аңгемелешүү}}, {{t+|ky|сүйлөшүү}}\n* Lao: {{t|lo|ສົນທະນາ}}\n* Latin: {{t+|la|colloquor}}, {{t|la|fabulor}}, {{t|la|sermōcinor}}\n* Latvian: {{t|lv|sarunāties}}\n* Ligurian: {{t|lij|dialogâ}}\n* Lithuanian: {{t|lt|pasikalbėti}}\n* Macedonian: {{t+|mk|зборува|impf}}, {{t|mk|говори|impf}}\n* Māori: {{t|mi|kōwetewete}}, {{t|mi|kōrerorero}}\n* Mongolian:\n*: Cyrillic: {{t+|mn|ярилцах|tr=sohbet etmek}}, {{t+|mn|ярих}}\n* Naga:\n*: Khiamniungan Naga: {{t|kix|thìtìe}}\n* Norwegian:\n*: Bokmål: {{t+|nb|samtale}}, {{t+|nb|snakke}}\n* Persian:\n*: Iranian Persian: {{t+|fa-ira|صُحْبَت کَرْدَن}}\n* Polish: {{t+|pl|rozmawiać|impf}}, {{t+|pl|gwarzyć|impf}}, {{t|pl|konwersować|impf}} {{qualifier|rare}}\n* Portuguese: {{t+|pt|conversar}}, {{t+|pt|falar}}\n* Quechua: {{t|qu|rimachiy}}, {{t|qu|yawnay}}\n* Romanian: {{t+|ro|vorbi|alt=a vorbi}}, {{t+|ro|conversa|alt=a conversa}}\n* Russian: {{t+|ru|разгова́ривать|impf}}, {{t+|ru|бесе́довать|impf}}, {{t+|ru|обща́ться|impf}}\n* Serbo-Croatian:\n*: Cyrillic: {{t|sh|разгова́рати|impf}}\n*: Latin: {{t+|sh|razgovárati|impf}}\n* Shan: {{t+|shn|ဢုပ်ႇဢူဝ်း}}\n* Slovak: {{t+|sk|hovoriť|impf}}, {{t|sk|konverzovať|impf}}\n* Slovene: {{t|sl|pogovarjati|impf|alt=pogovarjati se}}\n* Sorbian:\n*: Lower Sorbian: {{t|dsb|[[rozgranjaś]] se|impf}}\n* Spanish: {{t+|es|conversar}}, {{t+|es|tertuliar}}, {{t+|es|prosear}}, {{t+|es|hablar}}\n* Swedish: {{t+|sv|konversera}}, {{t+|sv|tala}}\n* Tagalog: {{t|tl|makipag-usap}}\n* Tajik: {{t|tg|сухбат кардан}}\n* Tamil: {{t|ta|உரையாடு}}\n* Thai: {{t+|th|สนทนา}}\n* Turkish: {{t+|tr|konuşmak}}, {{t+|tr|söyleşmek}}, {{t+|tr|sohbet etmek}}, {{t+|tr|muhabbet etmek}}\n*: Ottoman Turkish: {{t|ota|صحبت ایتمك|tr=sohbet etmek}}, {{t|ota|قونشمق|tr=konışmak}}\n* Turkmen: {{t|tk|gürleşmek}}, {{t|tk|söhbet etmek}}\n* Ukrainian: {{t+|uk|розмовля́ти|impf}}, {{t|uk|розмо́вити|pf}}\n* Unami: {{t|unm|achimulsi}}\n* Urdu: {{t|ur|بات کَرْنا}}\n* Uyghur: {{t|ug|سۆھبەتلەشمەك}}\n* Uzbek: {{t+|uz|suhbatlashmoq}}\n* Vietnamese: {{t+|vi|đối thoại}}\n* Welsh: {{t+|cy|ymddiddan}}\n* Woiwurrung: {{t|wyi|toomcherring}}\n{{trans-bottom}}\n\n====Noun====\n{{wikidata lexeme|L30841}}\n{{en-noun|-}}\n\n# {{senseid|en|noun_discourse}}{{lb|en|now|_|literary}} Free verbal [[interchange]] of [[thoughts]] or [[views]]; [[conversation]]; [[chat]].\n#* {{RQ:Young Love of Fame|satire=V|passage=Twice ere the sun descends, with zeal inspir'd, / From the vain '''converse''' of the world retir'd, / She reads the psalms and chapters for the day {{...}}}}\n#* {{RQ:Walpole Castle of Otranto|page=93|passage=[R]eturn to thy maſter, and tell him, e'er vve liquidate our differences by the ſvvord, ''Manfred'' vvould hold ſome '''converſe''' vvith him.}}\n#* {{RQ:Landon Francesca Carrara|volume=I|page=177|passage=She had around her gay '''converse''', in which she had no share; and laughter, in which she was little tempted to join.}}\n#* {{RQ:Saki Toys|story=The Disappearance of Crispina Umerleigh|passage=In a first-class carriage of a train speeding Balkanward across the flat, green Hungarian plain, two Britons sat in friendly, fitful '''converse'''.}}\n#* {{RQ:Lindsay Redheap|page=26|passage=[S]uch was the aberration of mind attending '''converse''' with a successful draper.}}",
+    "ipa": {
+      "uk": "/kənˈvɜːs/",
+      "us": "/kənˈvɝs/"
+    }
+  },
+  "adverse": {
+    "url": "https://en.wiktionary.org/wiki/adverse",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*wert-}}\nFirst attested around 1374, from {{der|en|fro|avers}} (French {{m|fr|adverse}}), from {{der|en|la|adversus||turned against}}, past participle of {{m|la|advertere}}, from {{m|la|ad-||to}} + {{m|la|vertere||to turn}}. See also {{m|en|versus}}.",
+    "ipa": {
+      "uk": "/ˈæd.və(ɹ)s/",
+      "us": "/ədˈvɜ(ɹ)s/"
+    }
+  },
+  "controversy": {
+    "url": "https://en.wiktionary.org/wiki/controversy",
+    "etymology": "===Etymology===\n{{etymon|en|id=debate|:inh|enm:controversie<ety:bor<fro:controversie<ety:inh<la:contrōversia>>>>|tree=1}}\nFrom {{inh|en|enm|controversie}}, from {{der|en|fro|controversie}}, from {{der|en|la|contrōversia||debate, contention, controversy}}, from {{m|la|contrōversus||turned in an opposite direction}}.",
+    "ipa": {
+      "uk": "/kənˈtɹɒv.ə.si/",
+      "us": "/ˈkɑn.tɹəˌvɝ.si/"
+    }
+  },
+  "reverse": {
+    "url": "https://en.wiktionary.org/wiki/reverse",
+    "etymology": "===Etymology 1===\n{{root|en|ine-pro|*wert-}}\n{{ety|en|:inh|enm:revers|id=opposite|tree=1}}\nFrom {{inh|en|enm|revers}}, from {{der|en|xno|revers}}, {{der|en|frm|revers}}, and their source, {{der|en|la|reversus}}, perfect passive participle of {{m|la|reversō}}, from {{m|la|re-}} + {{m|la|versō}}. {{doublet|en|revers}}.\n\n====Adjective====\n{{en-adj|-}}\n\n# [[opposite|Opposite]], [[contrary]]; going in the opposite direction. {{defdate|from 14th c.}}\n#: {{ux|en|We ate the meal in '''reverse''' order, starting with dessert and ending with the starter.}}\n#: {{ux|en|The mirror showed us a '''reverse''' view of the scene.}}\n# Pertaining to [[engine]]s, [[vehicle]] movement etc. moving in a direction opposite to the usual direction. {{defdate|from 19th c.}}\n#: {{ux|en|He selected '''reverse''' gear.}}\n# {{lb|en|rail transport|of points}} To be in the non-default position; to be set for the lesser-used route.\n# Turned upside down; greatly disturbed.\n# {{lb|en|botany}} Reversed.\n#: {{ux|en|a '''reverse''' shell}}\n# {{lb|en|genetics}} In which cDNA synthetization is obtained from an RNA template.\n\n=====Antonyms=====\n* {{antsense|rail transport}} {{l|en|normal}}\n\n=====Derived terms=====\n{{col3|en|reverse split|reverse anorexia nervosa|reverse arms|reverse bigotry|reverse brain drain|reverse charge|reverse contrast|reverse cowgirl|reverse culture shock|reverse engineer|reverse engineering|reverse forecast|reverse graffiti|reverse hyper|reverse hyperextension|reverse import|reverse integration|reverse komi|reverse logistics|reverse Magnus effect|reverse one-drop rule|reverse palming off|reverse pedo|reverse pedophile|reverse rapist|reverse sexist|reverse shell|reverse trap|reverse-commute|reverse-dowry|reverse-pickpocket|reverse-sear|Uno reverse card|reverse bunny suit|reverse Midas touch|reverse painting|reverse Turing test\n|reverse 911 call|reverse cleavage\n|reverse boustrophedon\n|reverse cascade| reverse ratio spread|reverse-transmigratory neutrophil\n|reverse chops\n|reverse commute\n|reverse commuter|reverse causation\n|reverse confusion\n|reverse cowgirl position|reverse Advent calendar|reverse trial|reverse-charge\n|reverse course|reverse image search\n|reverse curve|reverse line feed\n|reverse cycler\n|reverse dictionary\n|reverse discrimination\n|reverse domestic violence\n|reverse dowry\n|reverse dunk\n|reverse electrodialysis\n|reverse fault\n|reverse ferret\n|reverse gangbang|reverse fly|reverse mathematics\n|reverse gear\n|reverse genetic\n|reverse genetics\n|reverse harem\n|reverse implied odds\n|reverse infringement\n|reverse intaglio|reverse solidus\n|reverse isekai\n|reverse jinx\n|reverse layup\n|reverse link\n|reverse merger\n|reverse mermaid\n|reverse mortgage\n|reverse osmosis\n|reverse panda\n|reverse pass\n|reverse pickpocket\n|reverse Polish notation\n|reverse proxy\n|reverse psychology\n|reverse question\n|reverse racism\n|reverse racist\n|reverse rape\n|reverse repo\n|reverse sexism\n|reverse shot\n|reverse spelling\n|reverse sweep\n|reverse swing\n|reverse takeover\n|reverse thrust\n|reverse transcriptase\n|reverse transcription\n|reverse vending machine\n|reverse video\n|reversely|nonreverse|reverseways|reversewise|reversgram|reverse exacta\n|reverse weeping angel|reverspective}}\n\n=====Translations=====\n{{trans-top-see|having the order of its constituents moved backwards|inverse|contrary|opposite|opposed|reversed}}\n* Bulgarian: {{t+|bg|обратен}}\n* Finnish: {{t+|fi|käänteinen}}, {{t+|fi|päinvastainen}}\n* French: {{t+|fr|inverse|m|f}}\n* German: {{t+|de|umgekehrt}}\n* Hindi: {{t+|hi|उल्टा}}, {{t+|hi|विलोमित}}, {{t+|hi|विपरीत}}\n* Hungarian: {{t+|hu|fordított}}, {{t+|hu|megfordított}}\n* Italian: {{t+|it|inverso|m}}, {{t+|it|invertito|m}}, {{t+|it|ribaltato|m}}, {{t+|it|opposto}}, {{t+|it|rovesciato}}, {{t+|it|al contrario}}\n* Japanese: {{t+|ja|逆|alt=逆の|tr=gyaku no}}, {{t+|ja|あべこべ|alt=あべこべの|tr=abekobe no}}\n* Persian: {{t+|fa|برعکس|tr=bar'aks}}\n* Polish: {{t|pl|odwrócony}}\n* Portuguese: {{t+|pt|reverso}}, {{t+|pt|inverso}}, {{t+|pt|invertido}}, {{t+|pt|contrário}}\n* Romanian: {{t+|ro|invers|m|n}}, {{t+|ro|răsturnat|m|n}}, {{t|ro|inversă|f}}\n* Russian: {{t+|ru|обра́тный}}\n* Spanish: ''adverbs'': {{t|es|[[de]] / [[al revés]]}}, {{t|es|[[en]] [[sentido]] [[contrario]]}}; {{t+|es|reverso}}\n* Turkish:\n*: Ottoman Turkish: {{t|ota|وارون|tr=varun}}\n* Vietnamese: {{t+|vi|ngược}}\n{{trans-bottom}}\n\n{{trans-top|causing movement in the opposite direction}}\n* Azerbaijani: {{t+|az|tərs}}\n* Catalan: {{t|ca|retrògrad}}\n* Finnish: {{t|fi|[[peruutus]]-}}\n* Galician: {{t|gl|marcha atrás}}\n* German: {{t+|de|umgekehrt}}\n* Italian: {{t+|it|invertito|m}}, {{t+|it|retromarcia}}, {{t+|it|inverso}}\n* Japanese: {{t+|ja|逆進|alt=逆進する|tr=gyakushin suru}}\n* Norwegian: {{t+|no|rygge}}\n* Portuguese: {{t+|pt|reverso}}, {{t+|pt|ré}}, {{t|pt|marcha-atrás}}, {{t+|pt|marcha à ré}}, {{t|pt|marcha à retaguarda}}\n* Russian: {{t+|ru|противополо́жный}}, {{t+|ru|обра́тный}}\n* Swedish: {{t+|sv|backa}}\n* Turkish: {{t+|tr|aksi}}\n{{trans-bottom}}\n\n{{trans-top|of points: to be in the non-default position}}\n* Italian: {{t+|it|invertito|m}}\n{{trans-bottom}}\n\n====Adverb====\n{{en-adv|-}}\n\n# {{lb|en|now|_|rare}} In a [[#Adjective|reverse]] [[way]] or [[direction]]; [[in reverse]]; [[upside-down]]. {{defdate|from 16<sup>th</sup>c. (from the 14<sup>th</sup>c. in Middle English)}}\n#* {{quote-book|en|year=1963|author=Donal Serrell Thomas|title=Points of Contact\n|passage=The man was killed to feed his image fat / Within this pictured world that ran '''reverse''', / Where miracles alone were ever plain.}}\n\n=====Synonyms=====\n* See also [[Thesaurus:vice versa]] or [[Thesaurus:upside down]]\n\n====Noun====\n{{en-noun}}\n\n# The [[opposite]] of something. {{defdate|from 14th c.}}\n#: {{uxi|en|Division is the '''reverse''' of multiplication.}}\n#: {{uxi|en|The Sun doesn't orbit the Earth—quite the '''reverse''', in fact.}}\n# The act of going [[backwards]]; a [[reversal]]. {{defdate|from 15th c.}}\n#* {{quote-book|en|year=1808|author=w:Charles Lamb|title=Specimens of the English Dramatic Poets Who Lived About the Time of Shakespeare\n|passage=By a '''reverse''' of fortune, Stephen becomes rich.}}\n# A piece of misfortune; a [[setback]]. {{defdate|from 16th c.}}\n#* {{RQ:Shelley Poetical Works|I|The Revolt of Islam|192|And the cold truth such sad '''reverse''' did seem<br>As to awake in grief from some delightful dream.}}\n#* {{quote-book|en|year=1936|author=Rollo Ahmed|title=The Black Art|publisher=Long|location=London|page=156|passage=Simon Forman was notorious in his day, and was a many of many '''reverses'''.}}\n#* {{quote-book|en|year=1990|author=w:Peter Hopkirk|title=The Great Game|page=309|publisher=Folio Society|year_published=2010\n|passage=In fact, though the Russians did not yet know it, the British had met with a '''reverse'''.}}\n# {{lb|en|numismatics|nocat=y}} The ''[[tails]]'' side of a coin, or the side of a medal or badge that is opposite the [[obverse]]. {{defdate|from 17th c.}}\n# The side of something facing away from a viewer, or from what is considered the front; the other side. {{defdate|from 18th c.}}\n# {{senseid|en|Q2203464}} The [[gear#English:_Q116925316|gear]] setting of an [[automobile]] that makes it travel backwards. {{n-g|(Denoted with symbol ''[[R]]'' on a shifter's labeling.)}} {{defdate|from 19th c.}}\n#: {{syn|en|reverse gear<id:Q2203464>}}\n#: {{hyper|en|gear<id:Q116925316>}}\n#: {{ux|en|I shifted into '''reverse''' and was just about to back up when our silly cat walked behind the car! Honk honk, kitty! Get out of there!}}\n# A [[thrust]] in [[fencing]] made with a backward turn of the hand; a backhanded stroke.\n#* {{RQ:Shakespeare Merry Wives|2|3|passage=but first , master see thee pass thy punto , thy stock , thy '''reverse''' , thy guest}}\n# {{lb|en|surgery}} A turn or fold made in bandaging, by which the direction of the bandage is changed.\n# {{lb|en|graph theory}} {{syn of|en|transpose}}.\n\n=====Antonyms=====\n* {{l|en|obverse}}\n\n=====Derived terms=====\n{{col2|en\n|reverseful\n|in reverse\n|bootlegger reverse\n|autoreverse\n|reverseless\n|reverse of trade}}\n\n=====Translations=====\n{{trans-top-also|opposite of something|opposite}}\n* Bulgarian: {{t+|bg|противоположност|f}}\n* Czech: {{t+|cs|opak|m}}\n* Finnish: {{t+|fi|vastakohta}}, {{t+|fi|käänteinen}}\n* French: {{t+|fr|contraire|m}}\n* German: {{t+|de|Gegenteil|n}}\n* Greek: {{t|el|αντίστροφο|n}}\n* Hindi: {{t+|hi|विलोमित}}, {{t+|hi|विपरीत}}\n* Hungarian: {{t+|hu|fordított}}, {{t+|hu|ellentét}}, {{t+|hu|ellenkező}}\n* Italian: {{t+|it|contrario|m}}, {{t+|it|opposto|m}}, {{t+|it|al contrario}}\n* Portuguese: {{t+|pt|contrário|m}}\n{{trans-bottom}}\n\n{{trans-top|reversal}}\n* Bulgarian: {{t+|bg|обръщане|n}}\n* Finnish: {{t+|fi|kääntyminen}}, {{t+|fi|täyskäännös}}\n* French: {{t+|fr|recul|m}}\n* Hungarian: {{t+|hu|megfordulás}}, {{t+|hu|visszafordulás}}\n* Italian: {{t|it|a marcia indietro}}, {{t|it|in retromarcia}}, {{t+|it|retromarcia}}\n* Portuguese: {{t+|pt|reversão|f}}\n{{trans-bottom}}\n\n{{trans-top|setback, misfortune}}\n* Bulgarian: {{t+|bg|неуспех}}\n* Finnish: {{t+|fi|takaisku}}\n* French: {{t+|fr|revers|m}}\n* Hungarian: {{t+|hu|vereség}}, {{t+|hu|kudarc}}, {{t+|hu|bukás}}, {{t+|hu|balszerencse}}\n* Italian: {{t+|it|rovescio|m}}, {{t+|it|disgrazia|f}}, {{t+|it|sfortuna|f}}\n* Portuguese: {{t+|pt|revés|m}}\n{{trans-bottom}}\n\n{{trans-top|side of a medal, badge, or coin opposite the obverse}}\n* Bulgarian: {{t+|bg|тура}}\n* Dutch: {{t+|nl|keerzijde|f}}\n* Finnish: {{t+|fi|kääntöpuoli}}, {{t+|fi|klaava}}\n* French: {{t|fr|[[côté]] [[pile]]|m}} (of a coin)\n* German: {{t+|de|Kehrseite|f}}, {{t+|de|Rückseite|f}}, {{t+|de|Hinterseite|f}}\n* Hungarian: {{t|hu|„[[írás]]” [[oldal]]}}\n* Italian: {{t+|it|rovescio|m}}, {{t+|it|tergo|m}}, {{t+|it|testa|f}}\n* Norwegian:\n*: Bokmål: {{t|nb|revers|m}}\n*: Nynorsk: {{t|nn|revers|m}}\n* Polish: {{t+|pl|rewers|m}}, {{t+|pl|reszka|f}}\n* Portuguese: {{t+|pt|coroa|f}}\n* Tagalog: {{t|tl|kabaligtaran}}\n{{trans-bottom}}\n\n{{trans-top|side of something facing away; opposite of front}}\n* Bulgarian: {{t+|bg|опако|n}}\n* Czech: {{t+|cs|rub|m}}\n* Finnish: {{t|fi|[[toinen]] [[puoli]]}}, {{t+|fi|kääntöpuoli}}\n* French: {{t+|fr|envers|m}}, {{t+|fr|revers|m}}\n* Hungarian: {{t+|hu|hátoldal}}, {{t+|hu|hátlap}}, {{t+|hu|vissza}}\n* Italian: {{t+|it|inversione}}\n* Japanese: {{t+|ja|裏|tr=ura}}\n* Portuguese: {{t+|pt|verso|m}}\n* Romanian: {{t+|ro|spate}}, {{t+|ro|revers|n}}, {{t+|ro|dos|n}}, {{t+|ro|verso|n}}, {{t+|ro|contrariu|n}}\n{{trans-bottom}}\n\n{{trans-top|gear}}\n* Bulgarian: {{t|bg|задна скорост|f}}\n* Dutch: {{t+|nl|achteruit}}\n* Finnish: {{t+|fi|peruutusvaihde}}\n* French: {{t+|fr|marche arrière}}\n* Galician: {{t|gl|marcha atrás|f}}\n* German: {{t+|de|Rückwärtsgang|m}}\n* Greek: {{t+|el|όπισθεν}}\n* Hungarian: {{t+|hu|hátramenet}}, {{t+|hu|rükverc}}\n* Italian: {{t+|it|retromarcia|f}}\n* Norwegian:\n*: Bokmål: {{t|nb|revers|m}}\n*: Nynorsk: {{t|nn|revers|m}}\n* Portuguese: {{t+|pt|marcha à ré|f}} {{qualifier|Brazil}}, {{t|pt|marcha a ré|f}} {{qualifier|Brazil}}, {{t+|pt|ré|f}} {{qualifier|Brazil}}, {{t|pt|marcha-atrás|f}} {{qualifier|Portugal}}\n* Spanish: {{t+|es|marcha atrás|f}}, {{t+|es|retroceso|m}} {{qualifier|Venezuela}}, {{t+|es|reversa|f}} {{qualifier|Central America|Colombia|Ecuador|Mexico}}, {{t|es|riversa|f}} {{qualifier|Dominican Republic|Puerto Rico}}, {{t|es|revosh|m}} {{qualifier|Panama}}, {{t+|es|reverso|m}}, {{t|es|reversada|f}}\n* Swedish: {{t+|sv|back|c}}\n* Vietnamese: {{t|vi|số de}}\n{{trans-bottom}}\n\n{{trans-top|thrust in fencing}}\n* Italian: {{t+|it|stoccata|f}}\n{{trans-bottom}}\n\n{{trans-top|turn or fold made in bandaging}}\n{{trans-bottom}}",
+    "ipa": {
+      "uk": "/ɹɪˈvɜːs/",
+      "us": "/ɹɪˈvɝs/"
+    }
+  },
+  "versatile": {
+    "url": "https://en.wiktionary.org/wiki/versatile",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*wert-}}\nFrom {{uder|en|la|versātilis||turning easily}}, from {{m|la|versātus}}, past participle of {{m|la|versō||to turn, change}}, frequentative of {{m|la|vertō||to turn}}.",
+    "ipa": {
+      "uk": "/ˈvɜː.səˌtaɪl/",
+      "us": "/ˈvɝ.sə.təl/"
+    }
+  },
+  "corrupt": {
+    "url": "https://en.wiktionary.org/wiki/corrupt",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*Hrewp-}}\nFrom {{inh|en|enm|corrupten}}, derived from {{der|en|la|corruptus}}, past participle of {{m|la|corrumpō|t=to destroy, ruin, injure, spoil, corrupt, bribe}}, from {{m|la|com-||together}} + {{m|la|rumpō||to break in pieces}}.",
+    "ipa": {
+      "uk": "/kəˈɹʌpt/",
+      "us": "/kəˈɹʌpt/"
+    }
+  },
+  "interrupt": {
+    "url": "https://en.wiktionary.org/wiki/interrupt",
+    "etymology": "===Etymology===\n{{ety|en|:inh|enm:interrupten<ety:der<la:interruptus>>|tree=1}}\nFrom {{inh|en|enm|interrupten}}, derived from {{der|en|la|interruptus}}, past participle of {{m|la|interrumpo|interrumpere|to break apart/off, interrupt}}, from {{m|la|inter||between}} + {{m|la|rumpo|rumpere|to break}}.",
+    "ipa": {
+      "uk": "/ˌɪntəˈɹʌpt/",
+      "us": "/ˌɪntəˈɹʌpt/"
+    }
+  },
+  "abrupt": {
+    "url": "https://en.wiktionary.org/wiki/abrupt",
+    "etymology": "===Etymology===\n{{etymon|en|:bor|la:abruptus}}\n{{root|en|ine-pro|*Hrewp-}}\nFirst attested in 1583. Borrowed from {{bor|en|la|abruptus||broken off}}, perfect passive participle of {{m|la|abrumpō||break off}}, formed from {{m|la|ab||from, away from}} + {{m|la|rumpō||to break}}.<ref name=SOED>{{R:SOED5|page=8}}</ref><ref>{{R:MW3 1976|page=6}}</ref>",
+    "ipa": {
+      "uk": "/əˈbɹʌpt/",
+      "us": "/əˈbɹʌpt/"
+    }
+  },
+  "disrupt": {
+    "url": "https://en.wiktionary.org/wiki/disrupt",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*Hrewp-}}\n{{bor+|en|la|disruptus}}, from {{m|la|disrumpo}}, commonly {{m|la|dirumpo||to break or burst asunder}}, from {{m|la|dis-}}, {{m|la|di-||apart, asunder}} + {{m|la|rumpo||to break}}.",
+    "ipa": {
+      "uk": "/dɪsˈɹʌpt/",
+      "us": "/dɪsˈɹʌpt/"
+    }
+  },
+  "rupture": {
+    "url": "https://en.wiktionary.org/wiki/rupture",
+    "etymology": "===Etymology===\n{{etymon|en|:bor|frm:rupture<ety:der<la:ruptūra>>|la:ruptūra|tree=1}}\n{{bor+|en|frm|rupture}}, or its source, {{bor|en|la|ruptūra||a breaking, rupture (of a limb or vein)}} and {{der|en|la-med|ruptūra||a road, a field, a form of feudal tenure, a tax, etc.}}, from the participle stem of {{m|la|rumpo|rumpere|to break, burst}}. {{doublet|en|roture}}.",
+    "ipa": {
+      "uk": "/ˈɹʌpt͡ʃə/",
+      "us": "/ˈɹʌpt͡ʃɚ/"
+    }
+  },
+  "formal": {
+    "url": "https://en.wiktionary.org/wiki/formal",
+    "etymology": "===Etymology 1===\nFrom {{inh|en|enm|formel}}, borrowed from {{der|en|fro|formel}}, from {{der|en|la|fōrmālis}}, from {{m|la|fōrma||[[form]]}}; equivalent to {{suf|en|form|al}}.\n\n====Pronunciation====\n* {{IPA|en|/ˈfɔː.məl/|a=RP}}\n* {{IPA|en|/ˈfɔɹ.məl/|a=GA}}\n* {{audio|en|en-us-formal.ogg|a=US}}\n* {{hyph|en|for|mal}}\n* {{rhymes|en|ɔː(ɹ)məl|s=2}}\n\n====Adjective====\n{{en-adj}}\n\n# In accordance with established [[forms]].\n#: {{ux|en|She spoke '''formal''' English, without any dialect.}}\n# [[official|Official]].\n#: {{ux|en|I'd like to make a '''formal''' complaint.}}\n# Relating to the [[form]] or [[structure]] of something.\n#: {{ux|en|'''Formal''' linguistics ignores the vocabulary of languages and focuses solely on their grammar.}}\n#* {{quote-book|en|author=Heikki Seppä|title=Form Emphasis for Metalsmiths|location=[Kent, Oh.]|publisher=[[w:Kent State University#University Press|Kent State University Press]]|year=1978|page=1|isbn=978-0-87338-212-0|passage=THE THREE DOMINANT FORMS IN METALSMITHING {{...}} At present, there are but three basic volumetric forms dominating the work of metalsmiths, the ''spherical'' (usually in its most practical form, the ''domical''), the ''cylindrical'', and the ''cubical''. {{...}} The possibilities for further variations on them are all but exhausted, there being little chance to express new and unusual ideas within the framework of such limited choices. As a result, much of twentieth-century metalsmithing has relied on surface enrichment rather than '''formal''' development for its originality.}}\n# Relating to [[formation]].\n#: {{ux|en|The '''formal''' stage is a critical part of any child's development.}}\n# [[ceremonial|Ceremonial]] or [[traditional]].\n#: {{ux|en|'''Formal''' wear ''must'' be worn at my wedding!}}\n# [[proper|Proper]], according to strict [[etiquette]]; not [[casual]].\n#: {{ux|en|He's always very '''formal''', and I wish he'd relax a bit.}}\n# [[organized|Organized]]; [[well]]-[[structured]] and [[planned]].\n#: {{ux|en|When they became a '''formal''' club the rowers built a small boathouse.}}\n# {{lb|en|especially|sciences|mathematics|linguistics}} In accordance with a [[methodological]] framework with well-defined [[rule]]s or [[law]]s; [[rigorous]].\n#: {{ux|en|Despite efforts by limnologists and freshwater biologists to create a '''formal''' definition of “pond”, there is still no universal distinction between a “pond” and a “lake”.}}\n#: {{ux|en|Only '''formal''' proofs, which derive theorems logically from their given axioms, are considered satisfactory in modern mathematics.}}\n#: {{ux|en|A set of words can be '''formal''' cognates only if they can be derived from a common ancestor by regular sound laws.}}\n# {{lb|en|mathematics|philosophy}} Relating to mere manipulation and construction of strings of [[symbol]]s, without regard to their meaning.\n#: {{ux|en|'''Formal''' series are defined without any reference to convergence.}}\n\n=====Antonyms=====\n* {{l|en|informal}}\n\n=====Derived terms=====\n{{col3|en|formalise|formal education|formal fallacy|formal heresy|formal logic|formal ontology|formal power series|formal science|formal semantics|essive-formal|formal validity|formal sum|formal wear\n|formal cause|formal charge|formal equivalence|formal sociology\n|formal grammar|business formal\n|formalism\n|formalist\n|formality|non-formal learning\n|formalize\n|formal language\n|formal linguistics\n|formal mathematics\n|formally\n|formal series|formalese|formalesque|formalish|formalization|formalness|formalwear|hyperformal|microformal|nonformal|omniformal|overformal|postformal|pseudoformal|semiformal|superformal|ultraformal|unformal\n|formal system\n}}\n\n=====Related terms=====\n* {{l|en|form}}\n\n=====Translations=====\n{{trans-top|being in accord with established forms}}\n* Afrikaans: {{t|af|formeel}}\n* Albanian: {{t+|sq|formal}}\n* Arabic: {{t+|ar|رَسْمِيّ}}, {{t|ar|صُورِيّ}}\n* Armenian: {{t+|hy|պաշտոնական}}\n* Azerbaijani: {{t+|az|rəsmi}}\n* Belarusian: {{t|be|фарма́льны}}\n* Bulgarian: {{t+|bg|форма́лен}}\n* Catalan: {{t+|ca|formal}}\n* Chinese:\n*: Mandarin: {{t+|cmn|正式|tr=zhèngshì}}\n* Crimean Tatar: {{t|crh|resmiy}}\n* Czech: {{t+|cs|formální}}\n* Danish: {{t|da|formel}}\n* Dhivehi: {{t+|dv|ރަސްމީ}}\n* Dutch: {{t+|nl|formeel}}\n* Estonian: {{t+|et|ametlik}}\n* Finnish: {{t+|fi|kaavamainen}}, {{t+|fi|formaali}}\n* French: {{t+|fr|formel}}, {{t+|fr|soutenu}}\n* Galician: {{t+|gl|formal}}\n* Georgian: {{t|ka|ფორმალური}}\n* German: {{t+|de|formal}}, {{t+|de|formell}}\n* Greek: {{t+|el|επίσημος}}\n* Hebrew: {{t|he|פוֹרְמָלִי|tr=formalí}}, {{t+|he|רִשְׁמִי|tr=rishmí}}\n* Hindi: {{t+|hi|औपचारिक}}\n* Icelandic: {{t+|is|formlegur}}\n* Italian: {{t+|it|formale}}\n* Japanese: {{t+|ja|正式|tr=せいしき, seishiki}}, {{t+|ja|公式|tr=こうしき, kōshiki}}\n* Macedonian: {{t|mk|форма́лен}}\n* Malay: {{t|ms|formal}}\n* Māori: {{t|mi|ōkawa}}\n* Norwegian:\n*: Bokmål: {{t+|nb|formell}}\n* Persian:\n*: Iranian Persian: {{t+|fa-ira|صوری}}, {{t|fa-ira|رَسْمی}}\n* Polish: {{t+|pl|formalny}}\n* Portuguese: {{t+|pt|formal}}\n* Romanian: {{t+|ro|formal|m|n}}\n* Russian: {{t+|ru|форма́льный}}\n* Serbo-Croatian:\n*: Cyrillic: {{t|sh|фо̀рма̄лан}}\n*: Latin: {{t+|sh|fòrmālan}}\n* Slovak: {{t+|sk|formálny}}\n* Slovene: {{t|sl|formalen}}\n* Spanish: {{t+|es|formal}}\n* Swedish: {{t+|sv|formell}}\n* Tagalog: {{t|tl|maanyo}}\n* Tajik: {{t|tg|сурӣ}}, {{t+|tg|расмӣ}}\n* Turkish: {{t+|tr|resmi}}\n* Ukrainian: {{t+|uk|форма́льний}}\n* Uzbek: {{t+|uz|rasmiy}}\n{{trans-bottom}}\n\n{{trans-top|official}}\n* Afrikaans: {{t|af|formeel}}, {{t+|af|amptelik}}\n* Arabic: {{t+|ar|رَسْمِيّ}}\n* Armenian: {{t+|hy|պաշտոնական}}\n* Azerbaijani: {{t+|az|rəsmi}}\n* Bashkir: {{t|ba|рәсми}}\n* Belarusian: {{t+|be|афіцы́йны}}, {{t|be|офіцыя́льны}}, {{t|be|фарма́льны}}\n* Bulgarian: {{t+|bg|официа́лен}}, {{t+|bg|форма́лен}}\n* Chinese:\n*: Mandarin: {{t+|cmn|正式|tr=zhèngshì}}\n* Czech: {{t+|cs|oficiální}}\n* Dutch: {{t+|nl|formeel}}\n* Finnish: {{t+|fi|virallinen}}, {{t+|fi|formaali}}\n* French: {{t+|fr|officiel}}\n* Galician: {{t+|gl|oficial|m|f}}\n* Georgian: {{t|ka|ოფიციალური}}, {{t|ka|ფორმალური}}\n* German: {{t+|de|förmlich}}, {{t+|de|formell}}, {{t+|de|offiziell}}\n* Greek: {{t+|el|επίσημος|m}}\n* Hindi: {{t|hi|आधिकारिक}}, {{t+|hi|औपचारिक}}\n* Hungarian: {{t+|hu|hivatalos}}, {{t+|hu|formális}}\n* Icelandic: {{t+|is|formlegur}}\n* Japanese: {{t+|ja|正式|tr=せいしきな, seishiki na|alt=正式な}}, {{t+|ja|形式的|tr=けいしきてきな, keishikiteki na|alt=形式的な}}\n* Kazakh: {{t|kk|ресми}}\n* Korean: {{t+|ko|형식적(形式的)}}\n* Kyrgyz: {{t|ky|ырасмый}}, {{t+|ky|расмий}}\n* Macedonian: {{t|mk|официјален|m}}, {{t|mk|формален}}\n* Malay: {{t|ms|formal}}, {{t|ms|rasmi}}\n* Pashto: {{t+|ps|رسمي|tr=rasmí}}\n* Persian:\n*: Iranian Persian: {{t|fa-ira|رَسْمی}}\n* Polish: {{t+|pl|oficjalny}}, {{t+|pl|formalny}}\n* Portuguese: {{t+|pt|formal}}\n* Romanian: {{t+|ro|oficial|m|n}}, {{t+|ro|formal|m|n}}\n* Russian: {{t+|ru|официа́льный}}, {{t+|ru|форма́льный}}\n* Serbo-Croatian:\n*: Latin: {{t+|sh|fòrmālan}}, {{t+|sh|slȕžben}}\n* Slovak: {{t|sk|oficiálny}}, {{t+|sk|úradný}}\n* Slovene: {{t|sl|formalen}}, {{t+|sl|uraden}}\n* Tagalog: {{t|tl|maanyo}}\n* Tajik: {{t+|tg|расмӣ}}\n* Tatar: {{t|tt|рәсми}}\n* Turkish: {{t+|tr|formel}}, {{t+|tr|resmî}}\n* Turkmen: {{t|tk|resmi}}\n* Ukrainian: {{t|uk|офіці́йний}}, {{t|uk|офіціа́льний}}, {{t+|uk|форма́льний}}\n* Urdu: {{t|ur|رَسْمی}}\n* Uyghur: {{t|ug|رەسمىي}}\n* Uzbek: {{t+|uz|rasmiy}}\n{{trans-bottom}}\n\n{{trans-top|relating to the form or structure of something}}\n* Afrikaans: {{t|af|formeel}}\n* Bulgarian: {{t+|bg|фо́рмен}}\n* Catalan: {{t+|ca|formal}}\n* Finnish: {{t+|fi|muodollinen}}, {{t+|fi|formaali}}\n* French: {{t+|fr|formel}}\n* Galician: {{t+|gl|formal}}\n* German: {{t+|de|Form|alt=Form-}}\n* Greek: {{t+|el|μορφολογικός}}\n* Hindi: {{t+|hi|औपचारिक}}, {{t|hi|आधिकारिक}}\n* Hungarian: {{t+|hu|formai}}\n* Italian: {{t+|it|formale}}\n* Kurdish:\n*: Central Kurdish: {{t|ckb|پەتی}}\n* Macedonian: {{t|mk|форма́лен}}\n* Portuguese: {{t+|pt|formal}}\n* Serbo-Croatian:\n*: Latin: {{t+|sh|fòrmālan}}\n* Spanish: {{t+|es|formal}}\n* Turkish: {{t+|tr|biçimsel}}, {{t+|tr|formel}}, {{t+|tr|şeklî}}\n{{trans-bottom}}\n\n{{trans-top|ceremonial}}\n* Bulgarian: {{t+|bg|церемониа́лен}}\n* Catalan: {{t+|ca|solemne}}, {{t+|ca|convencional}}\n* Finnish: {{t+|fi|juhlallinen}}, {{t+|fi|formaali}}\n* German: {{t+|de|formell}}, {{t+|de|förmlich}}\n* Greek: {{t+|el|τυπικός|m}}\n* Japanese: {{t+|ja|正式|alt=正式の|tr=せいしきの, seishiki no}}\n* Macedonian: {{t|mk|церемонија́лен}}\n* Malay: {{t|ms|formal}}\n* Norwegian:\n*: Bokmål: {{t+|nb|høytidelig}}\n* Portuguese: {{t+|pt|formal}}\n* Russian: {{t+|ru|церемониа́льный}}\n* Serbo-Croatian:\n*: Latin: {{t+|sh|cȅremonijālan}}\n* Spanish: {{t|es|protocolario}}\n{{trans-bottom}}\n\n{{trans-top|mathematics, logic: relating to mere manipulations of symbols}}\n* Bulgarian: {{t+|bg|форма́лен}}\n* Dhivehi: {{t+|dv|ރަސްމީ}}\n* German: {{t+|de|formal}}\n* Hungarian: {{t+|hu|formális}}\n* Portuguese: {{t+|pt|formal}}\n* Russian: {{t+|ru|форма́льный}}\n{{trans-bottom}}\n\n{{checktrans-top}}\n* Esperanto: {{t-check|eo|formala}}\n* Ido: {{t+check|io|formala}}\n{{trans-bottom}}\n\n====Noun====\n{{en-noun|~}}\n\n# {{lb|en|clothing}} An evening [[gown]].\n#* {{quote-song|en|year=1965|author=w:Shadow Morton|title=Sophisticated Boom Boom|artist=The Shangri-Las|passage=Well, I open up the door / And much to my surprise / The girls were wearin' '''formals''' / And the boys were wearin' ties}}\n# An event with a formal [[dress code]].\n#: {{ux|en|Jenny took Sam to her Year 12 '''formal'''.}}\n#* {{quote-av|en|title=Atypical|text=I mean, the Winter '''Formal''' is something that our kids have looked forward to their entire high school career.|year=2017|author=Mike Oppenhuizen, Jen Regan|actor=Nakia Burrise|role=April|time=17:40|network=Netflix|season=1|number=6|episode=The D-Train to Bone Town|director=Michael Patrick Jann}}\n#* {{quote-journal|en-US|author=Vivian Yee|title=‘I Love Being a Girl’: Inside the Life of a Sorority Influencer|work=The New York Times|date=2026-11-15|url=https://www.nytimes.com/2026/11/15/us/haley-dekreek-sorority-influencer-college.html|issn=0362-4331|author2=Gabriella Angotti-Jones|passage=Perpetually suffused with floral perfume, it overflows with packages, many of them hers: boxes with dresses for '''formals''' or matching yoga sets, boxes of makeup, hair products and skin care. }}\n# {{lb|en|programming}} A [[formal parameter]].\n# {{lb|en|Oxbridge slang}} {{ellipsis of|en|formal hall}}.\n\n=====Derived terms=====\n* {{l|en|formal swap}}",
+    "ipa": {
+      "uk": "/ˈfɔː.məl/",
+      "us": "/ˈfɔɹ.məl/"
+    }
+  },
+  "formation": {
+    "url": "https://en.wiktionary.org/wiki/formation",
+    "etymology": "===Etymology===\nFrom {{inh|en|enm|formacioun}}, {{m|enm|formation}}, borrowed from {{der|en|fro|formacion}}, from {{der|en|la|fōrmātiō}}, from {{m|la|fōrmō|t=form|pos=v}}; see [[form]] as verb. Morphologically {{suffix|en|form|ation}}.",
+    "ipa": {
+      "uk": "/fɔːˈmeɪʃ(ə)n/",
+      "us": "/fɔɹˈmeɪʃ(ə)n/"
+    }
+  },
+  "formula": {
+    "url": "https://en.wiktionary.org/wiki/formula",
+    "etymology": "===Etymology===\n{{lbor|en|la|formula|alt=fōrmula||a small pattern or mold, form, rule, principle, method, formula}}, diminutive of {{m|la|forma||a form}}. See {{m|en|form}}.",
+    "ipa": {
+      "uk": "/ˈfɔː.mjʊ.lə/",
+      "us": "/ˈfɔɹ.mjə.lə/"
+    }
+  },
+  "formulate": {
+    "url": "https://en.wiktionary.org/wiki/formulate",
+    "etymology": "===Etymology===\n{{ety|en|:af|formula|-ate<id:verb>|text=+|tree=1}}",
+    "ipa": {
+      "uk": "/ˈfɔː(ɹ)mjʊleɪt/",
+      "us": "/ˈfɔː(ɹ)mjʊleɪt/"
+    }
+  },
+  "conform": {
+    "url": "https://en.wiktionary.org/wiki/conform",
+    "etymology": "===Etymology===\nFrom {{inh|en|enm|conformen}}, borrowed from {{der|en|frm|-}} and {{der|en|xno|conformer}}, from {{der|en|la|conformāre||to mould, to shape after}}.",
+    "ipa": {
+      "uk": "/kənˈfɔːm/",
+      "us": "/kənˈfɔɹm/"
+    }
+  },
+  "express": {
+    "url": "https://en.wiktionary.org/wiki/express",
+    "etymology": "===Etymology 1===\nFrom {{bor|en|fr|exprès}}, from {{der|en|la|expressus}}, past participle of {{m|la|exprimere}} (see [[#Etymology 2|Etymology 2]], below).\n\n====Adjective====\n{{en-adj}}\n\n# {{lb|en|not comparable}} Moving or operating quickly, as a train not making local stops.\n#: {{syn|en|fast|crack}}\n# {{lb|en|comparable}} [[specific|Specific]] or [[precise]]; directly and distinctly stated; not merely [[implied]].\n#: {{syn|en|explicit|plain|Thesaurus:explicit}}\n#: {{ant|en|implied}}\n#: {{ux|en|I gave him '''express''' instructions not to begin until I arrived, but he ignored me.}}\n#: {{ux|en|This book cannot be copied without the '''express''' permission of the publisher.}}\n#* {{quote-journal|en|year=1949|month=November and December|title=Return to Monthly Publication|journal=Railway Magazine|page=351|text=Beginning with the next issue, which will be the January, 1950, issue, this magazine will be published on the first of every month. This step has been taken at the '''express''' wish of readers despite the present paper and production difficulties.}}\n# Truly depicted; exactly resembling.\n#: {{ux|en|In my eyes it bore a livelier image of the spirit, it seemed more '''express''' and single, than the imperfect and divided countenance.}}\n#* {{quote-book|en|year=1634|author=w:John Milton|editor=w:Homer Sprague|title=The Mask of Comus|location=New York|publisher=J. W. Schermerhorn & Co.|year_published=1876|page=253|pageurl=https://books.google.com/books?id=9XtAAAAAYAAJ&pg=PA253|passage=Soon as the potion works, their human countenance, / The '''express''' resemblance of the gods, is changed / Into some brutish form, of wolf, or bear, / Or ounce, or tiger, hog, or bearded goat, / All other parts remaining as they were{{...}}}}\n#* {{quote-book|en|year=1805|title=The Works of Robert Leighton|author=Robert Leighton|publisher= M. Ogle|isbn=|page=169\n|url=https://archive.org/details/leightonsworks02leiguoft/page/n175/mode/2up?q=express+nature|passage=\nThe '''express''' nature of the end, that they might ''live to God in the Spirit'': But first observe, ''it was to them that are dead.'' By which, I conceive, he intends such as had heard and believed the gospel, when it came to them, and now were dead.}}\n#* {{quote-book|en|year=1897|title=Phyllis |author=Duchess|publisher=Belford, Clarke|isbn= |page=111|url= https://archive.org/details/phyllisduchess00duchiala/phyllisduchess00duchiala/page/110/mode/2up?q=express+nature|passage=Not to his wife alone, however, is he reserved ; all the rest of the world he treats in a similar manner, and I come to the conclusion he abhors talking, and is a man with no settled taste or pursuits. Hearing, indeed, that his one passion is hunting, I broach the subject cautiously, and, feeling certain of making a score, express myself desirous of being informed as to the '''express''' nature of the \"bullfinch.\"}}\n# {{lb|en|postpositive|retail}} Providing a more limited but presumably faster service than a full or complete dealer of the same kind or type.\n#: {{ux|en|Tesco '''Express'''}}\n#: {{ux|en|McDonald's '''Express'''}}\n\n=====Usage notes=====\n* {{U:Philippine commuter jargon|en}}\n\n=====Derived terms=====\n{{col|en|FedEx|express road|express officer|express elevator|express kidnapping|express lane|express train}}\n\n=====Translations=====\n{{trans-top|moving or operating quickly}}\n* Albanian: {{t+|sq|rrufeshëm}}\n* Bulgarian: {{t+|bg|бърз}}, {{t|bg|експрѐсен}}\n* Danish: {{t+|da|hurtig}}\n* Dutch: {{t+|nl|snel}}\n* Finnish: {{t+|fi|pika-}}\n* Galician: {{t+|gl|expreso|m}}\n* Hungarian: {{t+|hu|expressz}}, {{t+|hu|gyors}}, {{t+|hu|sürgős}}\n* Icelandic: {{t|is|hrað-}}\n* Japanese: {{t+|ja|快速|tr=kaisoku}} {{qualifier|adnominal}}\n* Macedonian: {{t|mk|брз}}, {{t|mk|е́кспре́сен}}\n* Malay: {{t|ms|ligas}} {{q|of vehicles}}, {{t+|ms|pantas}}, {{t+|ms|laju}}, {{t+|ms|ekspres}}\n* Māori: {{t|mi|tīpoka}}\n* Portuguese: {{t+|pt|expresso}}\n* Russian: {{t+|ru|ско́рый}}, {{t+|ru|скоростно́й}}, {{t+|ru|сро́чный}}, {{t+|ru|высокоскоростно́й}}\n* Spanish: {{t+|es|expreso}}\n* Swedish: {{t+|sv|express}}\n{{trans-bottom}}\n\n{{trans-top|specific or precise}}\n* Albanian: {{t+|sq|përpiktë}}\n* Bulgarian: {{t+|bg|изрѝчен}}\n* Czech: {{t|cs|výslovný|m}}\n* Danish: {{t|da|udtrykkelig}}\n* Dutch: {{t+|nl|gedetailleerd}}\n* Finnish: {{t+|fi|yksikäsitteinen}}, {{t|fi|nimenomainen}}\n* German: {{t+|de|ausdrücklich}}\n* Hungarian: {{t+|hu|kifejezett}}, {{t+|hu|világos}}, {{t+|hu|nyílt}}\n* Japanese: {{t+|ja|特別|tr=tokubetsu}}\n* Macedonian: {{t|mk|и́зречен}}, {{t|mk|ја́сен}}\n* Portuguese: {{t+|pt|expresso}}\n* Spanish: {{t+|es|expreso}}\n* Swedish: {{t+|sv|uttrycklig}}\n{{trans-bottom}}\n\n{{trans-top|truly depicted, exactly resembling}}\n* Bulgarian: {{t+|bg|то̀чен}}\n* Finnish: {{t+|fi|ilmeinen}}\n* Hungarian: {{t+|hu|pontos}}, {{t+|hu|hű}}\n* Japanese: {{t+|ja|明確|tr=meikaku}}, {{t+|ja|明白|tr=meihaku}}\n* Macedonian: {{t|mk|то́чен}}\n{{trans-bottom}}\n\n{{trans-top|providing limited, fast service}}\n* Finnish: {{t+|fi|pika-}}\n{{trans-bottom}}\n\n{{checktrans-top}}\n* Lithuanian: {{t-check|lt|greitasis}}\n* Romanian: {{t+check|ro|rapid}}, {{t+check|ro|precis}}\n* Telugu: {{t+check|te|చకచకా}} (1), {{t+check|te|ఖచ్చితమైన}} (2)\n{{trans-bottom}}\n\n====Noun====\n{{en-noun}}\n\n# A mode of transportation, often a [[train]], that travels quickly or directly, either on a regular [[schedule#Noun|schedule]] or as a [[special#Noun|special]] or [[excursion#Noun|excursion]]. Express trains often pass through stations along the way without stopping at them.\n#: {{ant|en|local|stopper}}\n#: {{ux|en|I took the '''express''' into town.}}\n#: {{ux|en|Your attention please. Train 4715 is now boarding on track 3, section B. This train is an '''express'''. This train does not stop at Foo, Bar, or Fubar stations.}}\n#* {{quote-book|en|year=1931|author=[[w:John Palmer (author)|Francis Beeding]]|title=Death Walks in Eastrepps|chapter=1/1|url=http://openlibrary.org/works/OL6342782W|passage=The train was moving less fast through the summer night. The swift '''express''' had changed into something almost a parliamentary, had stopped three times since Norwich, and now, at long last, was approaching Banton.}}\n#* {{quote-journal|en|year=1961|month=October|title=The winter timetables of British Railways: Western Region|journal=Trains Illustrated|page=590|text=Except for the mid-winter period, when the 11.30 a.m. from Paddington and its opposite number will be withdrawn - Torquay now has seven daily '''expresses''' to and from Paddington as compared with five down and six up previously.}}\n#* {{quote-journal|en|date=2023 November 1|author=Philip Haigh|title=TPE must choose the right route to a brighter future|journal=RAIL|issue=995|page=56|text=This is also a TransPennine '''Express''' service which makes a mockery of the word ''''express''''.}}\n## {{lbl|en|Philippines|chiefly|Metro Manila}} a [[public utility vehicle]], typically a [[jeepney]], that traverses through an [[expressway]]\n# A service that allows [[mail]] or [[money]] to be sent rapidly from one destination to another.\n# An [[express rifle]].\n#* {{RQ:Haggard King Solomon's Mines|passage=\"Give me my '''express''',\" I said, laying down the Winchester, and he handed it to me cocked.}}\n# {{lb|en|obsolete}} A clear image or representation; an expression; a plain declaration.\n#* {{RQ:Taylor Clerus Domini|paragraph=5|page=30|passage=And this [holy communion] being the great myſtery of Chriſtianity, and the onely remanent '''expreſſe''' of Chriſts ſacrifice on earth, it is moſt conſonant to the Analogy of the myſtery, that this commemorative ſacrifice be preſented by perſons as ſeparate, and diſtinct in our miniſtery, {{...}}}}\n# A [[messenger]] sent on a special errand; a [[courier]].\n#* {{quote-book|en|year=1792|author={{w|Charlotte Smith (writer)|Charlotte Smith}}|title=Desmond|publisher=Broadview|year_published=2001|page=381\n|passage=I learned, to my inexpressible terror, that at two o'clock, the day before, an '''express''' had been sent to Geraldine by Mr Bergasse, with a letter, which he had received from the Hotel de Romagnecourt.}}\n# An [[express office]].\n#* {{quote-book|en|year=1873|author=w:Edward Everett Hale|title=Christmas Eve and Christmas Day\n|passage=She charged him {{...}} to ask at the '''express''' if anything came up from town.}}\n# That which is sent by an express messenger or message.\n#* {{quote-book|en|author=attributed to {{w|Charles I of England}}|title=[[w:Eikon Basilike|Εἰκὼν Βασιλική [Eikōn Basilikē = Royal Portrait]. The Pourtraicture of His Sacred Maiestie, in His Solitvdes and Svfferings]]|year=1648|passage=popular captations, which some men use in their Speeches, and '''Expresses'''}}\n#* {{RQ:Swift Gulliver|part=I|passage=“5th, If an '''express''' requires extraordinary despatch, the man-mountain shall be obliged to carry, in his pocket, the messenger and horse a six days journey, once in every moon, and return the said messenger back (if so required) safe to our imperial presence.}}\n#* {{RQ:Landon Lady Anne Granard|page=132|volume=III|passage=So much was Sir Edward delighted that he sent an '''express''' to inform Lord Meersbrook of this great act of friendship, in order that he might be the more easy on their account;...}}\n\n=====Derived terms=====\n{{col|en|ankle express}}\n\n=====Translations=====\n{{trans-top-see|quick mode of transportation|express train}}\n* Bulgarian: {{t|bg|експре́с|m}}\n* Chinese:\n*: Mandarin: {{t|cmn|急行列車|tr=jíháng lièchē}}, {{t+|cmn|快車|tr=kuàichē}}\n* Danish: {{t|da|ekspres|c}}\n* Esperanto: {{t+|eo|eksprestrajno}}, {{t|eo|ekspreso}}\n* Finnish: {{t+|fi|pikavuoro}} {{q|bus}}, {{t+|fi|pikajuna}} {{q|train}}\n* French: {{t+|fr|express|m}}\n* German: {{t+|de|Express|m}}, {{t+|de|Schnellzug|m}}\n* Hungarian: {{t+|hu|expressz}}\n* Italian: {{t+|it|espresso|m}}\n* Japanese: {{t+|ja|急行列車|tr=きゅうこうれっしゃ, kyūkō ressha}}\n* Korean: {{t+|ko|급행열차}}\n* Macedonian: {{t|mk|е́кспре́с|m}}\n* Norwegian:\n*: Bokmål: {{t|nb|ekspress|m}}\n*: Nynorsk: {{t|nn|ekspress|m}}\n* Portuguese: {{t+|pt|expresso|m}}\n* Romanian: {{t+|ro|expres|n}}\n* Russian: {{t+|ru|экспре́сс|m}}, {{t+|ru|ско́рый по́езд|m}}\n* Spanish: {{t+|es|expreso|m}}, {{t+|es|exprés|m}}\n* Swedish: {{t+|sv|express|c}}\n* Thai: {{t|th|รถด่วน}}\n* Ukrainian: {{t|uk|експре́с|m}}\n{{trans-bottom}}\n\n====Adverb====\n{{en-adv|?}}\n\n# Moving or operating quickly, as a train not making local stops.\n#: {{ux|en|The train runs '''express''' to [[w:96th Street station (IRT Broadway–Seventh Avenue Line)|96 St]].}}",
+    "ipa": {
+      "uk": "/ɪkˈspɹɛs/",
+      "us": "/ɛkˈspɹɛs/"
+    }
+  },
+  "impression": {
+    "url": "https://en.wiktionary.org/wiki/impression",
+    "etymology": "===Etymology===\n{{etymon|en|:der|fro:impression<ety:der<la:impressiō>>|tree=1}}\nFrom {{der|en|fro|impression}}, from {{der|en|la|impressio}}. Equivalent to {{suf|en|impress|ion}}.",
+    "ipa": {
+      "uk": "/ɪmˈpɹɛʃn̩/",
+      "us": "/ɪmˈpɹɛʃn̩/"
+    }
+  },
+  "impressive": {
+    "url": "https://en.wiktionary.org/wiki/impressive",
+    "etymology": "===Etymology===\n{{etymon|en|:af|impress|-ive|tree=1|text=+}}",
+    "ipa": {
+      "uk": "/ɪmˈpɹɛsɪv/",
+      "us": "/ɪmˈpɹɛsɪv/"
+    }
+  },
+  "suppress": {
+    "url": "https://en.wiktionary.org/wiki/suppress",
+    "etymology": "===Etymology===\nFrom {{der|en|la|suppressus}}, perfect passive participle of {{m|la|supprimō||press down or under}}, from {{m|la|sub||under}} + {{m|la|premō||press}}.",
+    "ipa": {
+      "uk": "/səˈpɹɛs/",
+      "us": "/səˈpɹɛs/"
+    }
+  },
+  "oppress": {
+    "url": "https://en.wiktionary.org/wiki/oppress",
+    "etymology": "===Etymology===\nFrom {{inh|en|enm|oppressen}}, from {{der|en|fro|oppresser}}, from {{der|en|la-med|oppressare||to press against, oppress}}, frequentative of {{der|en|la|opprimere}}, past participle {{m|la|oppressus||to press against, press together, oppress}}, from {{m|la|ob||against}} + {{m|la|premere}}, past participle {{m|la|pressus||to press}}; see {{m|en|press}}.",
+    "ipa": {
+      "uk": "/əˈpɹɛs/",
+      "us": "/əˈpɹɛs/"
+    }
+  },
+  "immanent": {
+    "url": "https://en.wiktionary.org/wiki/immanent",
+    "etymology": "===Etymology===\nEntered English around 1530, via {{bor|en|fr|-}}, from {{der|en|la-lat|immanēns}}, present participle of {{der|en|la|immanēre}}, from {{m|la|im-||in}} + {{m|la|manēre||to dwell, remain, stay}}. Cognate with {{m|en|remain}} and {{m|en|manor}}.",
+    "ipa": {
+      "uk": "/ˈɪm.ə.nənt/",
+      "us": "/ˈɪm.ə.nənt/"
+    }
+  },
+  "permanence": {
+    "url": "https://en.wiktionary.org/wiki/permanence",
+    "etymology": "===Etymology===\nFrom {{inh|en|enm|permanence}}, {{m|enm|permanens}}, from {{der|en|frm|permanence}}, from {{der|en|la-med|permanentia}}, from {{der|en|la|permaneō||to remain; last}}.",
+    "ipa": {
+      "uk": "/ˈpɜmənəns/",
+      "us": "/ˈpɜɹmənəns/"
+    }
+  },
+  "mitosome": {
+    "url": "https://en.wiktionary.org/wiki/mitosome",
+    "etymology": "===Etymology===\n{{ety|en|:af|mito-|-some<id:body>|text=+|tree=1}}",
+    "ipa": {
+      "uk": "/ˈmaɪtəˌsoʊm/",
+      "us": "/ˈmaɪtəˌsoʊm/"
+    }
+  },
+  "append": {
+    "url": "https://en.wiktionary.org/wiki/append",
+    "etymology": "===Etymology===\n{{etymon|en|:inh|enm:appenden|tree=1}}\n{{root|en|ine-pro|*(s)pend-}}\nFrom {{uder|en|la|appendere||to hang up, suspend on, pay out}}, via {{cog|fro|apendre}}, {{m|fr|appendre}}, via {{inh|en|enm|appenden}}; from {{m|la|ad||on, upon, against}} + {{m|la|pendere||to suspend, hang}}, equivalent to {{prefix|en|ad|pend}}. Compare with {{cog|ang|appenden}}, {{m|ang|apenden||to belong}}. See also {{l|en|pendant}}.",
+    "ipa": {
+      "uk": "/əˈpɛnd/",
+      "us": "/ʌˈpɛnd/"
+    }
+  },
+  "pendant": {
+    "url": "https://en.wiktionary.org/wiki/pendant",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*(s)pend-}}\nFrom {{der|en|xno|pendaunt}},<ref>{{R:Etymonline}}</ref> {{der|en|frm|-}} {{m|fr|pendant}}, noun use of adjective.",
+    "ipa": {
+      "uk": "/ˈpɛnd(ə)nt/",
+      "us": "/ˈpɪ̟nd(ə)nt/"
+    }
+  },
+  "pending": {
+    "url": "https://en.wiktionary.org/wiki/pending",
+    "etymology": "===Etymology===\nFrom {{bor|id|min|panding}}.",
+    "ipa": {
+      "uk": "/ˈpɛndɪŋ/",
+      "us": "/ˈpɛndɪŋ/"
+    }
+  },
+  "pendulum": {
+    "url": "https://en.wiktionary.org/wiki/pendulum",
+    "etymology": "===Etymology===\nBorrowed from the [[neuter]] of {{bor|en|la|pendulus||hanging}}.",
+    "ipa": {
+      "uk": "/ˈpɛnd͡ʒʊləm/",
+      "us": "/ˈpɛnd͡ʒələm/"
+    }
+  },
+  "suspend": {
+    "url": "https://en.wiktionary.org/wiki/suspend",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*(s)pend-}}\nFrom {{uder|en|fro|sospendre}}, from {{uder|en|la|suspendo|suspendere}}.",
+    "ipa": {
+      "uk": "/səsˈpɛnd/",
+      "us": "/səsˈpɛnd/"
+    }
   }
 }

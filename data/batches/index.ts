@@ -21,6 +21,30 @@ import { WORDS as WORDS_group_01 } from './group-01';
 import { QUESTIONS as QUESTIONS_group_01 } from './group-01';
 import { CLOZE_NOTES as CLOZE_NOTES_group_01 } from './group-01';
 import { ROOT_MEMORIES as ROOT_MEMORIES_group_01 } from './group-01';
+import { WORDS as WORDS_group_03 } from './group-03';
+import { QUESTIONS as QUESTIONS_group_03 } from './group-03';
+import { CLOZE_NOTES as CLOZE_NOTES_group_03 } from './group-03';
+import { ROOT_MEMORIES as ROOT_MEMORIES_group_03 } from './group-03';
+import { WORDS as WORDS_group_04 } from './group-04';
+import { QUESTIONS as QUESTIONS_group_04 } from './group-04';
+import { CLOZE_NOTES as CLOZE_NOTES_group_04 } from './group-04';
+import { ROOT_MEMORIES as ROOT_MEMORIES_group_04 } from './group-04';
+import { WORDS as WORDS_group_05 } from './group-05';
+import { QUESTIONS as QUESTIONS_group_05 } from './group-05';
+import { CLOZE_NOTES as CLOZE_NOTES_group_05 } from './group-05';
+import { ROOT_MEMORIES as ROOT_MEMORIES_group_05 } from './group-05';
+import { WORDS as WORDS_group_06 } from './group-06';
+import { QUESTIONS as QUESTIONS_group_06 } from './group-06';
+import { CLOZE_NOTES as CLOZE_NOTES_group_06 } from './group-06';
+import { ROOT_MEMORIES as ROOT_MEMORIES_group_06 } from './group-06';
+import { WORDS as WORDS_group_07 } from './group-07';
+import { QUESTIONS as QUESTIONS_group_07 } from './group-07';
+import { CLOZE_NOTES as CLOZE_NOTES_group_07 } from './group-07';
+import { ROOT_MEMORIES as ROOT_MEMORIES_group_07 } from './group-07';
+import { WORDS as WORDS_group_08 } from './group-08';
+import { QUESTIONS as QUESTIONS_group_08 } from './group-08';
+import { CLOZE_NOTES as CLOZE_NOTES_group_08 } from './group-08';
+import { ROOT_MEMORIES as ROOT_MEMORIES_group_08 } from './group-08';
 
 const EMPTY_WORDS: WordCard[] = [];
 const EMPTY_QUESTIONS: Question[] = [];
@@ -28,10 +52,10 @@ const EMPTY_CLOZE_NOTES: ClozeNote[] = [];
 const EMPTY_ROOT_MEMORIES: RootMemoryEntry[] = [];
 
 export const ALL_WORDS: WordCard[] =
-  [...WORDS_legacy_1, ...WORDS_BATCH2_legacy_2_spect, ...WORDS_group_02, ...WORDS_group_01];
+  [...WORDS_legacy_1, ...WORDS_BATCH2_legacy_2_spect, ...WORDS_group_02, ...WORDS_group_01, ...WORDS_group_03, ...WORDS_group_04, ...WORDS_group_05, ...WORDS_group_06, ...WORDS_group_07, ...WORDS_group_08];
 export const ALL_QUESTIONS: Question[] =
-  [...QUESTIONS_legacy_1, ...QUESTIONS_BATCH2_legacy_2_spect, ...QUESTIONS_group_02, ...QUESTIONS_group_01];
+  [...QUESTIONS_legacy_1, ...QUESTIONS_BATCH2_legacy_2_spect, ...QUESTIONS_group_02, ...QUESTIONS_group_01, ...QUESTIONS_group_03, ...QUESTIONS_group_04, ...QUESTIONS_group_05, ...QUESTIONS_group_06, ...QUESTIONS_group_07, ...QUESTIONS_group_08];
 export const ALL_CLOZE_NOTES: ClozeNote[] =
-  [...CLOZE_NOTES_legacy_1, ...CLOZE_NOTES_group_02, ...CLOZE_NOTES_group_01];
+  [...CLOZE_NOTES_legacy_1, ...CLOZE_NOTES_group_02, ...CLOZE_NOTES_group_01, ...CLOZE_NOTES_group_03, ...CLOZE_NOTES_group_04, ...CLOZE_NOTES_group_05, ...CLOZE_NOTES_group_06, ...CLOZE_NOTES_group_07, ...CLOZE_NOTES_group_08];
 export const ALL_ROOT_MEMORIES: RootMemoryEntry[] =
-  [...ROOT_MEMORIES_legacy_1, ...ROOT_MEMORIES_group_02, ...ROOT_MEMORIES_group_01];
+  [...ROOT_MEMORIES_legacy_1, ...ROOT_MEMORIES_group_02, ...ROOT_MEMORIES_group_01, ...ROOT_MEMORIES_group_03, ...ROOT_MEMORIES_group_04, ...ROOT_MEMORIES_group_05, ...ROOT_MEMORIES_group_06, ...ROOT_MEMORIES_group_07, ...ROOT_MEMORIES_group_08];

@@ -56,7 +56,7 @@
 - **系统 TTS 音色与静音（D13）**：英/美发音由设备系统 TTS 产出，音色/口音保真度依设备而异（iOS/Android 系统英语包），非真人录音；页面挂载时按 `VOICE_NAME_PRIORITY`（Google/Microsoft/Alex/Samantha…）钉最佳可用 voice、并排除 macOS 玩具/机械音黑名单，但可用 voice 集合仍取决于设备——本机未装 Alex 时美音会落到 Samantha（女声），想要美音男声须在 macOS「系统设置 → 辅助功能 → 朗读内容 → 系统嗓音 → 管理嗓音」安装 Alex；iOS 静音键开启时可能无声；无离线音源保证。若后续需真人发音，走音频素材目录（届时须重开「不做音频素材」裁决）。
 - **web 部署**：dev server 已配 COOP/COEP；静态部署需自行加同名响应头，否则 wa-sqlite worker 不可用（本地 SQLite 回退）。
 - **iOS 模拟器**：本机未装完整 Xcode，仅验证 web；iPhone 用 Expo Go 实测。
-- **证据交集机械代理（D15 M3）**：`verification.quote ∩ root 词素 {form,lemma}` 归一化求交（`scripts/evidence-audit.ts`），70 试点卡命中 **70/70，no-hit 率 0.0%**（报告：`data/cache/root-evidence-audit.md`）；warning 级、**不升 error**（日后单独决策）。该代理只证明词根表层形出现在词源引文里，**不区分同形异义义项**（noc-*、ment-* 等交集无语义判别力）；lemma 侧为粗词干 + e/i 交替召回，希腊字母原形不参与。warning 总量维持 **96**（M2 口径 26+10+10+50，M3 未新增）。
+- **证据交集机械代理（D15 M3）**：`verification.quote ∩ root 词素 {form,lemma}` 归一化求交（`scripts/evidence-audit.ts`），70 试点卡命中 **70/70，no-hit 率 0.0%**（报告：`data/cache/root-evidence-audit.md`）；warning 级、**不升 error**（日后单独决策）。该代理只证明词根表层形出现在词源引文里，**不区分同形异义义项**（noc-*、ment-* 等交集无语义判别力）；lemma 侧为粗词干 + e/i 交替召回，希腊字母原形不参与。**M4 wave-1 实测：220 卡命中 214 / no-hit 6（2.7%，该代理首现真实告警）**——phenomenon/nomothetic（希腊转写不可达）、oracle/oration/orator（`or` 形<3、`ōrāre` 词干 `orar` 与 `oraculum/orationem` 形态不交）、pending（音变），全部 warning 进人工队列，无一误伤 M2 试点 70 卡。warning 总量 **312**（96 基线 + 30 根 + 30 记忆 + 150 解析 + 6 证据交集）。
 
 ## 30 秒上手
 

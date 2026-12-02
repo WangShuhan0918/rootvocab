@@ -5,7 +5,7 @@
 2. 只读本状态 + `docs/d15/brief-<本里程碑>.md`，不读完整 plan
 3. 结束：跑本里程碑验收 → 只回汇总行 → commit → 更新下面四行
 
-- **已完成**: M3（2026-12-02）— 证据交集审计 + 300 条根账本：`intersectQuote` 试点 **70/70 命中（no-hit 0.0%）**；审计报告 `data/cache/root-evidence-audit.md`；`sync-root-status --apply` 300 条（verified={gen,nat,cog}、ai-draft=297、pending-B×296，verified 只增不减）；交集 warning 入双闸门（validateBundleData 同源）；typecheck + 162 测试 + validate:data 全绿；`UNVERIFIED_ROOT_IDS` 仍 297、badge/UI 零改动
-- **数据态**: 词根 300 | 词 70 | 题 224 | 记忆 14 | 解析 70 | 根账本 300 条（verified 3 / ai-draft 297）| errors 0 | warnings 96（M2 口径 26+10+10+50，M3 无新增）
-- **下一步**: 会话 E → 读 `docs/d15/brief-M4.md`
-- **偏差**: ① 试点 no-hit 率 0.0% 优于预期，交集代理与全部已知良好卡一致——但同形异义义项判别力仍为 0（方法边界已写进审计报告 + MVP.md）；② spect 条目 lane 保留旧值 'B-outsourced'（未改动既有数据）；③ MVP.md 顺手修正过期数字（119 测试→162、4 根卡→14）
+- **已完成**: M4 wave-1（2026-12-02）— group-03~08（30 根 / 150 词）端到端：台账 40 根/200 词 0 error → validate-drafts ×6（0/0）→ 证据 150/150 → assemble-all --sign --apply ×6 → 幂等复跑 0 目标 / 0 陈旧；终态 300 根｜**220 词｜704 题｜44 记忆｜220 解析｜warnings 312**；typecheck + 167 测试全绿；账本 300 条（pending-B 不变）；evidence 交集代理首现 6 条真实告警（6/220=2.7%，0 误伤试点 70 卡）
+- **数据态**: 词根 300 | 词 220 | 题 704 | 记忆 44 | 解析 220 | manifest 10 来源（2 legacy + 8 组，组全带 inputsHash + reviewSample 5）| errors 0 | warnings 312（root 41 / 记忆 44 / 解析 220 / 辨析 1 / 证据交集 6）
+- **下一步**: wave-2 → 重算 fillable 榜取下 30 根（**先发 ledger 代理，沿用「禁止调研立即写入」模式**）→ 6 起草代理（**组号从 09 起**）→ …；9 波后 brief-M5
+- **偏差**: ① **组编号碰撞事故（已修复）**：wave-1 首轮误用 group-01~06 覆盖 M2 草稿——已从 git（ca5c2a0）恢复、波 1 重编号 group-03~08、为 M2 组补录 inputsHash；批次产物与 manifest 全程未受损；② **证据换词 6 处 + 整根替换 1 个**：man-flow→pend（manāre 族英语词条几乎全部无 Pronunciation，继 vern 后第 2 个证据封锁根）、impermanent→immanent、impermanence→permanence、mitospore→mitosome——均执行 brief「缺证据换下一候选」条款，8 换入词 8/8 证据齐，台账头注留痕；③ **子代理教训**：台账代理两次超时死于「调研过度不落笔」，第三次以硬指令 resume（禁读、单 edit 一次写完、≤2 轮修错）5 分钟成功——后续波次默认该模式；④ 组内同形异义分流由子代理逐行取证（其 man-flow fallback 理由已预判缺证据须换词，事后验证预判正确）
