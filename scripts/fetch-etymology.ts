@@ -3,6 +3,7 @@
  *   npx tsx scripts/fetch-etymology.ts                          # 默认批次（WORDS）
  *   npx tsx scripts/fetch-etymology.ts --words=data/drafts/xxx.ts # 任意导出 {surface} 数组的模块
  *   npx tsx scripts/fetch-etymology.ts --force                   # 忽略微跑已有证据
+ *   npx tsx scripts/fetch-etymology.ts --delay-ms=6000           # 请求间隔（默认 2000；≥100 词大批量建议 6000，否则必撞 429）
  * 输出 data/cache/etymology.json —— 核验引文的证据库，也是比对步骤的输入。
  *
  * 设计约束：
@@ -201,15 +202,21 @@ export function extractIpa(wikitext: string, pos?: IpaPos): IpaEvidence {
   return out;
 }
 
-/** 解析 CLI：--words=<modulePath>、--force */
-function parseArgs(argv: string[]): { wordsPath?: string; force: boolean } {
+/** 解析 CLI：--words=<modulePath>、--force、--delay-ms=<n> */
+function parseArgs(argv: string[]): { wordsPath?: string; force: boolean; delayMs: number } {
   let wordsPath: string | undefined;
   let force = false;
+  let delayMs = 2000;
   for (const arg of argv) {
     if (arg === '--force') force = true;
     else if (arg.startsWith('--words=')) wordsPath = arg.slice('--words='.length);
+    else if (arg.startsWith('--delay-ms=')) {
+      const n = Number(arg.slice('--delay-ms='.length));
+      if (!Number.isInteger(n) || n < 0) throw new Error(`--delay-ms 非法：${arg}`);
+      delayMs = n;
+    }
   }
-  return { wordsPath, force };
+  return { wordsPath, force, delayMs };
 }
 
 /** 载入待抓取词表：--words 指定模块（export {surface}[] 或 BATCH_GROUP），否则默认 WORDS */
@@ -249,7 +256,7 @@ async function loadWords(wordsPath?: string): Promise<FetchWord[]> {
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 export async function main(argv: string[] = process.argv.slice(2)): Promise<void> {
-  const { wordsPath, force } = parseArgs(argv);
+  const { wordsPath, force, delayMs } = parseArgs(argv);
   const words = await loadWords(wordsPath);
 
   // 断点续跑：已有词源原文 + 完整 IPA 的词跳过，只补失败/缺 IPA 项
@@ -297,7 +304,7 @@ export async function main(argv: string[] = process.argv.slice(2)): Promise<void
     } catch (err) {
       out[key] = { url, etymology: null, ipa: {}, error: String(err) };
     }
-    await sleep(2000);
+    await sleep(delayMs);
   }
 
   await mkdir(path.dirname(OUT), { recursive: true });

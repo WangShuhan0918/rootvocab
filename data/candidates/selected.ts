@@ -1,4 +1,5 @@
 /**
+ * M4 wave-3（2026-12-03）追加 30 根 / 150 词（ledger 单写者）。
  * M4 wave-2（2026-12-02）追加 30 根 / 150 词（ledger 单写者）。
  * M4 wave-1（2026-12-02）追加 30 根 / 150 词（ledger 单写者）。
  * 候选词选词台账（D15 M1）：Claude 人工选词结果 —— 10 个无词根 × 5 词。
@@ -37,6 +38,14 @@
  * vir-green viridian→verdure、viridity→virescent，blast blastema→blastoderm——
  * 17 个换入词（含 cresc 5 词）batch:fetch 词源+IPA 齐，且逐一审计页面首个
  * Pronunciation 属 English、首个 Etymology 属 English（审计 PASS 17/17）。
+ * M4 wave-3（2026-12-03）追加 30 根 / 150 词；证据前置审计完成：150 词
+ * batch:fetch（首趟 429×80 → 新增 --delay-ms=6000 重跑全清），21 词真缺
+ * English /.../ IPA → 换词 19 处 + ger→plan-wander 整根顶替（第 4 个证据封锁
+ * 根：γέρων/γῆρας 全家族 Wiktionary 英语词条仅 geriatric/gerontocracy/progeria
+ * 3 词可读，与 vern/man-flow/heb 同处置）；24 换入词证据全齐，逐一审计首个
+ * Pronunciation + 首个 Etymology 属 English：候选 chroma 因 Etymology 属
+ * Translingual 弃用改 chromium，最终 PASS 24/24；已顶替不再回流 fillable：
+ * vern→sco、man-flow→pend、heb→cresc、ger→plan-wander；fallback 8 根。
  */
 import type { Cefr, Pos } from '../../src/types/schema';
 
@@ -572,6 +581,218 @@ export const SELECTED_CANDIDATES: SelectedCandidate[] = [
   { rootId: 'ov', surface: 'oviduct', pos: 'n', cefr: 'C1', origin: 'harvest' },
   { rootId: 'ov', surface: 'ovulation', pos: 'n', cefr: 'C1', origin: 'harvest' },
   { rootId: 'ov', surface: 'ovum', pos: 'n', cefr: 'C1', origin: 'harvest' },
+
+  // ── M4 wave-3（2026-12-03）追加 30 根 / 150 词 ──
+
+  // ── plan-wander（order 90，漂泊·迷途（Ancient Greek πλάνος/πλανάομαι））M4 顶替 ger（第 4 个证据封锁根）；池 37 漂泊义可用 2 词，2 harvest + 3 fallback ──
+  { rootId: 'plan-wander', surface: 'planet', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'plan-wander', surface: 'exoplanet', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'plan-wander', surface: 'planetary', pos: 'adj', cefr: 'B2', origin: 'claude-fallback' },
+  { rootId: 'plan-wander', surface: 'planetarium', pos: 'n', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'plan-wander', surface: 'interplanetary', pos: 'adj', cefr: 'C1', origin: 'claude-fallback' },
+
+  // ── ger-bear（order 66，承担·携带（Latin gero/gestus））池 16 为 geront- 老年义，错位，5 fallback ──
+  { rootId: 'ger-bear', surface: 'suggest', pos: 'v', cefr: 'B2', origin: 'claude-fallback' },
+  { rootId: 'ger-bear', surface: 'digest', pos: 'v', cefr: 'B2', origin: 'claude-fallback' },
+  { rootId: 'ger-bear', surface: 'congestion', pos: 'n', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'ger-bear', surface: 'gesture', pos: 'n', cefr: 'B2', origin: 'claude-fallback' },
+  { rootId: 'ger-bear', surface: 'belligerent', pos: 'adj', cefr: 'C1', origin: 'claude-fallback' },
+
+  // ── leg（order 67，拣选·阅读（Latin legere））共享池 57 按 coreImage 分流，5 harvest ──
+  { rootId: 'leg', surface: 'college', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'leg', surface: 'collegial', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'leg', surface: 'legible', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'leg', surface: 'legend', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'leg', surface: 'legion', pos: 'n', cefr: 'B2', origin: 'harvest' },
+
+  // ── leg-law（order 67，法律·规则（Latin lex/legis））共享池 57 按 coreImage 分流，5 harvest ──
+  { rootId: 'leg-law', surface: 'legislation', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'leg-law', surface: 'legislator', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'leg-law', surface: 'legislative', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'leg-law', surface: 'legitimate', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'leg-law', surface: 'legality', pos: 'n', cefr: 'C1', origin: 'harvest' },
+
+  // ── leg-say（order 67，言说·陈述（Ancient Greek λέγω/λέγεσθαι/λεκτός））共享池 57 按 coreImage 分流，1 harvest + 4 fallback（M4 换词 legomenon→lexicon）──
+  { rootId: 'leg-say', surface: 'lexicon', pos: 'n', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'leg-say', surface: 'prolegomenon', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'leg-say', surface: 'dialect', pos: 'n', cefr: 'B2', origin: 'claude-fallback' },
+  { rootId: 'leg-say', surface: 'prologue', pos: 'n', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'leg-say', surface: 'lexical', pos: 'adj', cefr: 'C1', origin: 'claude-fallback' },
+
+  // ── leg-send（order 67，遣使·委派（Latin lego/legis））共享池 57 按 coreImage 分流，5 harvest ──
+  { rootId: 'leg-send', surface: 'delegation', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'leg-send', surface: 'delegate', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'leg-send', surface: 'relegate', pos: 'v', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'leg-send', surface: 'allegation', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'leg-send', surface: 'legate', pos: 'n', cefr: 'C2', origin: 'harvest' },
+
+  // ── cur（order 68，挂念·照料（Latin cūra/curare））池 33，5 harvest ──
+  { rootId: 'cur', surface: 'curator', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'cur', surface: 'curative', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'cur', surface: 'curate', pos: 'v', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'cur', surface: 'procure', pos: 'v', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'cur', surface: 'sinecure', pos: 'n', cefr: 'C2', origin: 'harvest' },
+
+  // ── quer（order 69，追问·搜寻（Latin quaero/quaesītus））池 3，2 harvest + 3 fallback（M4 换词 reconquer→question）──
+  { rootId: 'quer', surface: 'query', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'quer', surface: 'conquer', pos: 'v', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'quer', surface: 'question', pos: 'n', cefr: 'B2', origin: 'claude-fallback' },
+  { rootId: 'quer', surface: 'inquisition', pos: 'n', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'quer', surface: 'requisition', pos: 'n', cefr: 'C2', origin: 'claude-fallback' },
+
+  // ── meter（order 70，度量·标尺（Ancient Greek μέτρον））池 18，5 harvest ──
+  { rootId: 'meter', surface: 'diameter', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'meter', surface: 'perimeter', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'meter', surface: 'parameter', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'meter', surface: 'chronometer', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'meter', surface: 'hexameter', pos: 'n', cefr: 'C2', origin: 'harvest' },
+
+  // ── numer（order 71，数目·计数（Latin numerus））池 27，5 harvest ──
+  { rootId: 'numer', surface: 'enumerate', pos: 'v', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'numer', surface: 'innumerable', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'numer', surface: 'innumerate', pos: 'adj', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'numer', surface: 'supernumerary', pos: 'adj', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'numer', surface: 'numeracy', pos: 'n', cefr: 'C1', origin: 'harvest' },
+
+  // ── quadr（order 72，四·四角（Latin quattuor））池 26，5 harvest ──
+  { rootId: 'quadr', surface: 'quadrilateral', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'quadr', surface: 'quadrangle', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'quadr', surface: 'quadrillion', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'quadr', surface: 'quadrennial', pos: 'adj', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'quadr', surface: 'quadruped', pos: 'n', cefr: 'C2', origin: 'harvest' },
+
+  // ── crit（order 73，甄别·分辨（Ancient Greek κρίνω/κρίσις/κρίμα））池 11，5 harvest ──
+  { rootId: 'crit', surface: 'criterion', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'crit', surface: 'critique', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'crit', surface: 'criticism', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'crit', surface: 'diacritic', pos: 'adj', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'crit', surface: 'critic', pos: 'n', cefr: 'B2', origin: 'harvest' },
+
+  // ── un（order 74，单一·合一（Latin ūnus/unius））池 32，仅取 unus 义，5 harvest ──
+  { rootId: 'un', surface: 'unanimous', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'un', surface: 'unique', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'un', surface: 'unification', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'un', surface: 'uniformity', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'un', surface: 'triune', pos: 'adj', cefr: 'C2', origin: 'harvest' },
+
+  // ── norm（order 75，曲尺·规范（Latin norma））池 19，5 harvest ──
+  { rootId: 'norm', surface: 'normative', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'norm', surface: 'abnormal', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'norm', surface: 'abnormality', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'norm', surface: 'normality', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'norm', surface: 'enormous', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+
+  // ── prim（order 76，首先·初始（Latin primus））池 22，5 harvest ──
+  { rootId: 'prim', surface: 'primary', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'prim', surface: 'primacy', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'prim', surface: 'primitive', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'prim', surface: 'primordial', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'prim', surface: 'primogeniture', pos: 'n', cefr: 'C2', origin: 'harvest' },
+
+  // ── simil（order 77，相似·相像（Latin simulo/similis））池 8，5 harvest ──
+  { rootId: 'simil', surface: 'assimilate', pos: 'v', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'simil', surface: 'simile', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'simil', surface: 'similitude', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'simil', surface: 'dissimilate', pos: 'v', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'simil', surface: 'similarity', pos: 'n', cefr: 'B2', origin: 'harvest' },
+
+  // ── oneir（order 78，梦境·幻象（Ancient Greek ὄνειρος/ὀνειρώσσω/ὀνείρωμα））池 16，5 harvest ──
+  { rootId: 'oneir', surface: 'oneiric', pos: 'adj', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'oneir', surface: 'oneiromancy', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'oneir', surface: 'oneironaut', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'oneir', surface: 'oneirism', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'oneir', surface: 'oneirocritic', pos: 'n', cefr: 'C2', origin: 'harvest' },
+
+  // ── psych（order 79，心魂·精神（Ancient Greek ψύχω/ψυχή/ψυχικός））池 17，5 harvest ──
+  { rootId: 'psych', surface: 'psyche', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'psych', surface: 'psychosis', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'psych', surface: 'psychopathy', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'psych', surface: 'psychedelic', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'psych', surface: 'panpsychism', pos: 'n', cefr: 'C2', origin: 'harvest' },
+
+  // ── vol（order 80，意志·心愿（Latin voluntas/volo））共享池 23 按 coreImage 分流，5 harvest ──
+  { rootId: 'vol', surface: 'volition', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'vol', surface: 'volitional', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'vol', surface: 'benevolent', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'vol', surface: 'malevolent', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'vol', surface: 'voluntary', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+
+  // ── vol-fly（order 80，飞翔·滑翔（Latin volo volare））共享池 23 按 coreImage 分流，3 harvest + 2 fallback（M4 换词 3 处）──
+  { rootId: 'vol-fly', surface: 'volatile', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'vol-fly', surface: 'volitation', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'vol-fly', surface: 'volant', pos: 'adj', cefr: 'C2', origin: 'claude-fallback' },
+  { rootId: 'vol-fly', surface: 'volplane', pos: 'v', cefr: 'C2', origin: 'claude-fallback' },
+  { rootId: 'vol-fly', surface: 'volatility', pos: 'n', cefr: 'C1', origin: 'harvest' },
+
+  // ── dipl（order 81，双倍·对折（Ancient Greek διπλόος/δίπλωμα））池 15，5 harvest ──
+  { rootId: 'dipl', surface: 'diploma', pos: 'n', cefr: 'A2', origin: 'harvest' },
+  { rootId: 'dipl', surface: 'diplomacy', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'dipl', surface: 'diplomatic', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'dipl', surface: 'diploid', pos: 'adj', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'dipl', surface: 'diplopia', pos: 'n', cefr: 'C1', origin: 'harvest' },
+
+  // ── phren（order 82，心·心智（Ancient Greek φρήν））池 7，4 harvest + 1 fallback（M4 换词 phrenetic→schizophrenic）──
+  { rootId: 'phren', surface: 'phrenic', pos: 'adj', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'phren', surface: 'phrenology', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'phren', surface: 'phrenitis', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'phren', surface: 'schizophrenia', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'phren', surface: 'schizophrenic', pos: 'adj', cefr: 'C1', origin: 'claude-fallback' },
+
+  // ── soph（order 83，智慧·巧智（Ancient Greek σοφός/σοφία/σόφισμα））池 15，5 harvest ──
+  { rootId: 'soph', surface: 'sophism', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'soph', surface: 'sophistry', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'soph', surface: 'sophist', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'soph', surface: 'sophisticate', pos: 'v', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'soph', surface: 'sophomore', pos: 'n', cefr: 'B2', origin: 'harvest' },
+
+  // ── gno（order 84，认识·知晓（Ancient Greek γιγνώσκω/γνῶναι））池 17，5 harvest ──
+  { rootId: 'gno', surface: 'agnostic', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'gno', surface: 'diagnosis', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'gno', surface: 'prognosis', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'gno', surface: 'physiognomy', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'gno', surface: 'anagnorisis', pos: 'n', cefr: 'C2', origin: 'harvest' },
+
+  // ── hept（order 85，七·七重（Ancient Greek ἑπτά））池 13，4 harvest + 1 fallback（M4 换词 3 处）──
+  { rootId: 'hept', surface: 'heptagon', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'hept', surface: 'heptathlon', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'hept', surface: 'heptathlete', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'hept', surface: 'heptode', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'hept', surface: 'heptane', pos: 'n', cefr: 'C2', origin: 'claude-fallback' },
+
+  // ── ali（order 86，其他·异己（Latin alius/alter））池 3，3 harvest + 2 fallback ──
+  { rootId: 'ali', surface: 'alias', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'ali', surface: 'alibi', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'ali', surface: 'alien', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'ali', surface: 'adulterate', pos: 'v', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'ali', surface: 'alternate', pos: 'v', cefr: 'B2', origin: 'claude-fallback' },
+
+  // ── morph（order 87，塑形·模样（Ancient Greek μορφή））池 64，5 harvest ──
+  { rootId: 'morph', surface: 'amorphous', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'morph', surface: 'metamorphosis', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'morph', surface: 'morphology', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'morph', surface: 'morpheme', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'morph', surface: 'anthropomorphism', pos: 'n', cefr: 'C2', origin: 'harvest' },
+
+  // ── chro（order 88，颜色·染（Ancient Greek χρῶμα））池 35，5 harvest ──
+  { rootId: 'chro', surface: 'chromatic', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'chro', surface: 'monochrome', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'chro', surface: 'chrome', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'chro', surface: 'chromium', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'chro', surface: 'achromatic', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+
+  // ── cycl（order 89，圆环·循环（Ancient Greek κύκλος/κυκλικός））池 31，5 harvest ──
+  { rootId: 'cycl', surface: 'cyclic', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'cycl', surface: 'cycle', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'cycl', surface: 'epicycle', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'cycl', surface: 'cycloid', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'cycl', surface: 'cyclone', pos: 'n', cefr: 'C1', origin: 'harvest' },
+
+  // ── plan（order 90，平坦·平面（Latin plānus））池 37，仅取 planus 平坦义，5 harvest ──
+  { rootId: 'plan', surface: 'plane', pos: 'n', cefr: 'A2', origin: 'harvest' },
+  { rootId: 'plan', surface: 'esplanade', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'plan', surface: 'planar', pos: 'adj', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'plan', surface: 'coplanar', pos: 'adj', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'plan', surface: 'deplane', pos: 'v', cefr: 'C2', origin: 'harvest' },
 ];
 
 /** Claude fallback 登记（根枯竭或同形异义语义错位，附证据级理由） */
@@ -692,5 +913,47 @@ export const FALLBACK_ROOTS: FallbackRootEntry[] = [
     rootId: 'pater',
     reason:
       '机械池 5/5 全被 wave-2 台账占用；M4 证据审计换出 paterfamilias/compaternity（Wiktionary 英语词条无 English Pronunciation 段），缺口 2 词池内无候选，Claude 依 originForm pater 补 patrimony/patriarch（英语读音已审计齐备）',
+  },
+
+  // ── M4 wave-3（2026-12-03）追加 8 根 ─────────────────────────────────────
+  {
+    rootId: 'ger-bear',
+    reason:
+      '拼写 ger 命中的 16 词池全为希腊 geront- 老年义，与 Latin gero/gestus「承担·携带」coreImage 错位 → 5 词全部 Claude 依 originForm 补 suggest/digest/congestion/gesture/belligerent（gestus 家族），英语读音父线程 batch:fetch 后审计',
+  },
+  {
+    rootId: 'leg-say',
+    reason:
+      '共享 leg 池 57 按 coreImage 分流：λέγω「言说」义可用仅 prolegomenon 1 词（legomenon 缺英语读音已换出），缺口 4 词 Claude 补 dialect/prologue/lexical/lexicon（希腊 leg-/lex 言说家族），英语读音 + 英文 Etymology 已审计齐备',
+  },
+  {
+    rootId: 'quer',
+    reason:
+      '池 3（conquer/query；reconquer 缺英语读音已换出），缺口 3 词 Claude 依 quaerere 补 question/inquisition/requisition（quaestio/inquīrere/requīsītum 家族），英语读音 + 英文 Etymology 已审计齐备',
+  },
+  {
+    rootId: 'ali',
+    reason:
+      '池 3（alias/alibi/alien），缺口 2 词 Claude 依 alter「其他」补 adulterate/alternate（adulterō/alternō 家族），英语读音父线程 batch:fetch 后审计',
+  },
+  {
+    rootId: 'plan-wander',
+    reason:
+      'M4 顶替 ger（第 4 个证据封锁根）；plan-wander 池 37 中漂泊义可用仅 planet/exoplanet，缺口 3 词 Claude 补 planetary/planetarium/interplanetary（πλαν- 漂泊家族），英语读音 + 英文 Etymology 已审计齐备',
+  },
+  {
+    rootId: 'vol-fly',
+    reason:
+      '共享池 23 飞义仅 6 词，volatile/volitation 已占用且 avolation/volitant/circumvolant 无 English Pronunciation，池内飞义枯竭；缺口 2 词 Claude 补 volant/volplane（volāre 飞家族，英语读音 + 英文 Etymology 已审计齐备），另换入池内 volatility',
+  },
+  {
+    rootId: 'hept',
+    reason:
+      '池 13 中 heptagram/heptachord/heptahedron 及 heptamer/heptameric/heptameter/heptatonic/heptavalent/heptadic 均无 English Pronunciation，可用 heptagon/heptathlon/heptathlete/heptode；缺口 1 词 Claude 补 heptane（ἑπτά 七家族，英语读音 + 英文 Etymology 已审计齐备）',
+  },
+  {
+    rootId: 'phren',
+    reason:
+      '池 7 中 phrenetic 无 English Pronunciation，可用 phrenic/phrenology/phrenitis/schizophrenia 4 词；缺口 1 词 Claude 补 schizophrenic（φρήν 心智家族，英语读音 + 英文 Etymology 已审计齐备）',
   },
 ];
