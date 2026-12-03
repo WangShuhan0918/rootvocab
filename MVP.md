@@ -93,7 +93,7 @@ npx expo start
 - [x] **英美发音（D13）**：词条详情音标行为「英 /ipa.uk/」「美 /ipa.us/」双 chip；点「英」播 en-GB、点「美」播 en-US（Web 与 iPhone Expo Go 均有声，连点不叠音）；坏数据（ipa 为空）被 `ipa.*` 闸门拦死。
 - [x] **根核验账本 + 批次流水线（D14）**：首页 4 张根卡随账本动态派生，spect 卡带 amber 徽章；spect 训练流（L1 mcq 池来自 20 词、L2 cloze、拼写、morpheme-match）可跑，无辨析不渲染混淆框；`/root/spect` 记忆（3 义项）、`/word/circumspect` 词源/IPA/串讲可读；CLI 与运行时闸门同构：0 error / 26 warning（1 root.spect + 4 记忆 + 1 辨析 + 20 解析，全 ai-draft 类）；`UNVERIFIED_ROOT_IDS` = 297，三处写死 3 根已移除。
 - [x] **词级耦合（D15）**：L1 一词错 → L2 队列按词过滤为其余过关词的 cloze，错词留 L3；L2 语境错词并入 L3 名单、过关词 clean；L1 错 ∪ L2 错按词表序强化；schema.ts 零改动，33 session 测试（含 5 条裁决验收）全绿，旧在途短队列（D6）不误判。
-- [x] **已学习/未学习分区（D16，用户 2026-12-03 指定）**：根的整轮训练到达总结页即登记已学习（`meta.completed_roots` = { rootId: 最近完成时间 }，挂在 `saveSessionTx` 唯一收口；abort 改 status 不带 summary 态，天然不计，再次完成覆盖时间戳）；首页两段分类列出 —— 未学习在前（保持 root.order 原序）· 已学习沉底（按完成时间升序，**最近完成的排最底**），已学习卡带绿色徽章与 M/D 完成日期；`useFocusEffect` 聚焦即重分区，完成返回首页无需手动刷新；分区为纯函数 `src/lib/progress.ts`（6 条单测，含忽略幽灵完成记录/空时间/稳定排序边界），schema.ts 零改动，173 tests + typecheck 绿。
+- [x] **已学习/未学习分区（D16，用户 2026-12-03 指定）**：根的整轮训练到达总结页即登记已学习（`meta.completed_roots` = { rootId: 最近完成时间 }，挂在 `saveSessionTx` 唯一收口；abort 改 status 不带 summary 态，天然不计，再次完成覆盖时间戳）；首页两段分类列出 —— 未学习在前（保持 root.order 原序）· 已学习沉底（按完成时间升序，**最近完成的排最底**），已学习卡带绿色徽章与 M/D 完成日期；**最上方三枚分类选择键「全部 / 未学习 / 已学习」（带实时计数、选中即过滤、空态给引导文案）**；`useFocusEffect` 聚焦即重分区，完成返回首页无需手动刷新；分区为纯函数 `src/lib/progress.ts`（6 条单测，含忽略幽灵完成记录/空时间/稳定排序边界），schema.ts 零改动，173 tests + typecheck 绿。
 - [ ] Phase 3：FSRS 调度状态保持（后置，本 MVP 用断点恢复 SQLite 代替调度持久化）。
 - [ ] Phase 4：15 分钟专注模式 / 导出（后置）。
 - [ ] Phase 5：图谱混淆词对（后置）。

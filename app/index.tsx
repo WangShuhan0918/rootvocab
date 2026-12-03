@@ -35,6 +35,14 @@ function formatShortDate(iso: string | undefined): string | null {
   return `${d.getMonth() + 1}/${d.getDate()}`;
 }
 
+/** D16 顶部分类选择键：全部（默认）/ 未学习 / 已学习 */
+type Category = 'all' | 'unlearned' | 'learned';
+const CATEGORIES: Array<{ key: Category; label: string }> = [
+  { key: 'all', label: '全部' },
+  { key: 'unlearned', label: '未学习' },
+  { key: 'learned', label: '已学习' },
+];
+
 export default function HomeScreen() {
   const router = useRouter();
   const [bundle, setBundle] = useState<DataBundle | null>(null);
@@ -44,6 +52,8 @@ export default function HomeScreen() {
   const [startLevels, setStartLevels] = useState<Record<string, StartLevel>>({});
   // D15：已完成训练的词根 → 最近完成时间（首页已学习/未学习分区）
   const [completedAtByRoot, setCompletedAtByRoot] = useState<Record<string, string>>({});
+  // D16 顶部分类筛选：全部（默认，两段分区同显）/ 仅未学习 / 仅已学习
+  const [category, setCategory] = useState<Category>('all');
 
   useEffect(() => {
     try {
@@ -119,12 +129,19 @@ export default function HomeScreen() {
     allRoots,
     completedAtByRoot,
   );
-  const sections: Array<{ title: string; roots: RootDefinition[] }> = [
-    { title: `未学习 · ${unlearnedRoots.length} 个词根`, roots: unlearnedRoots },
+  const sections: Array<{ key: 'unlearned' | 'learned'; title: string; roots: RootDefinition[] }> = [
+    { key: 'unlearned', title: `未学习 · ${unlearnedRoots.length} 个词根`, roots: unlearnedRoots },
     ...(learnedRoots.length > 0
-      ? [{ title: `已学习 · ${learnedRoots.length} 个词根`, roots: learnedRoots }]
+      ? [{ key: 'learned' as const, title: `已学习 · ${learnedRoots.length} 个词根`, roots: learnedRoots }]
       : []),
   ];
+  const categoryCounts: Record<Category, number> = {
+    all: allRoots.length,
+    unlearned: unlearnedRoots.length,
+    learned: learnedRoots.length,
+  };
+  const visibleSections =
+    category === 'all' ? sections : sections.filter((section) => section.key === category);
   const warnings = bundle.report.warnings;
 
   return (
@@ -136,7 +153,36 @@ export default function HomeScreen() {
 
       <WarningBanner warnings={warnings} onPress={() => router.push('/debug')} />
 
-      {sections.map((section) => (
+      {/* D16 顶部分类选择键（用户 2026-12-03 指定）：全部 / 未学习 / 已学习，带实时计数 */}
+      <View style={styles.categoryPicker}>
+        {CATEGORIES.map(({ key, label }) => {
+          const selected = category === key;
+          return (
+            <Pressable
+              key={key}
+              accessibilityRole="button"
+              accessibilityState={{ selected }}
+              style={({ pressed }) => [
+                styles.categoryChip,
+                selected ? styles.categoryChipSelected : null,
+                pressed ? styles.pressed : null,
+              ]}
+              onPress={() => setCategory(key)}
+            >
+              <Text
+                style={[
+                  styles.categoryChipText,
+                  selected ? styles.categoryChipTextSelected : null,
+                ]}
+              >
+                {label} {categoryCounts[key]}
+              </Text>
+            </Pressable>
+          );
+        })}
+      </View>
+
+      {visibleSections.map((section) => (
         <View key={section.title}>
           <View style={styles.sectionHeader}>
             <Text style={styles.sectionTitle}>{section.title}</Text>
@@ -268,6 +314,14 @@ export default function HomeScreen() {
         </View>
       ))}
 
+      {visibleSections.length === 0 && (
+        <Text style={styles.emptyState}>
+          {category === 'learned'
+            ? '还没有已学习的词根 —— 完成任意一轮训练后会归到这里'
+            : '所有词根都已学习，去「已学习」温故，或切「全部」查看'}
+        </Text>
+      )}
+
       <Link href="/debug" asChild>
         <Pressable style={styles.debugLink}>
           <Text style={styles.debugText}>调试 · 事件表 / 闸门报告 →</Text>
@@ -304,6 +358,27 @@ const styles = StyleSheet.create({
     fontSize: 11,
     fontWeight: '700',
     color: '#15803D',
+  },
+  categoryPicker: { flexDirection: 'row', gap: 8, marginTop: 14 },
+  categoryChip: {
+    flex: 1,
+    borderWidth: 1.5,
+    borderColor: '#D1D5DB',
+    borderRadius: 10,
+    paddingVertical: 10,
+    alignItems: 'center',
+    backgroundColor: '#FFFFFF',
+  },
+  categoryChipSelected: { backgroundColor: '#EFF6FF', borderColor: '#BFDBFE' },
+  categoryChipText: { fontSize: 14, fontWeight: '600', color: '#374151' },
+  categoryChipTextSelected: { color: '#1D4ED8' },
+  emptyState: {
+    marginTop: 26,
+    textAlign: 'center',
+    fontSize: 13,
+    color: '#9CA3AF',
+    lineHeight: 20,
+    paddingHorizontal: 24,
   },
   rootImage: { fontSize: 14, fontWeight: '600', color: '#2563EB' },
   rootOrigin: { marginTop: 2, fontSize: 12, color: '#9CA3AF' },
