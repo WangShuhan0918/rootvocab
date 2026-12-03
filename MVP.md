@@ -94,6 +94,8 @@ npx expo start
 - [x] **根核验账本 + 批次流水线（D14）**：首页 4 张根卡随账本动态派生，spect 卡带 amber 徽章；spect 训练流（L1 mcq 池来自 20 词、L2 cloze、拼写、morpheme-match）可跑，无辨析不渲染混淆框；`/root/spect` 记忆（3 义项）、`/word/circumspect` 词源/IPA/串讲可读；CLI 与运行时闸门同构：0 error / 26 warning（1 root.spect + 4 记忆 + 1 辨析 + 20 解析，全 ai-draft 类）；`UNVERIFIED_ROOT_IDS` = 297，三处写死 3 根已移除。
 - [x] **词级耦合（D15）**：L1 一词错 → L2 队列按词过滤为其余过关词的 cloze，错词留 L3；L2 语境错词并入 L3 名单、过关词 clean；L1 错 ∪ L2 错按词表序强化；schema.ts 零改动，33 session 测试（含 5 条裁决验收）全绿，旧在途短队列（D6）不误判。
 - [x] **已学习/未学习分区（D16，用户 2026-12-03 指定）**：根的整轮训练到达总结页即登记已学习（`meta.completed_roots` = { rootId: 最近完成时间 }，挂在 `saveSessionTx` 唯一收口；abort 改 status 不带 summary 态，天然不计，再次完成覆盖时间戳）；首页两段分类列出 —— 未学习在前（保持 root.order 原序）· 已学习沉底（按完成时间升序，**最近完成的排最底**），已学习卡带绿色徽章与 M/D 完成日期；**最上方三枚分类选择键「全部 / 未学习 / 已学习」（带实时计数、选中即过滤、空态给引导文案）**；`useFocusEffect` 聚焦即重分区，完成返回首页无需手动刷新；分区为纯函数 `src/lib/progress.ts`（6 条单测，含忽略幽灵完成记录/空时间/稳定排序边界），schema.ts 零改动，173 tests + typecheck 绿。
+- [x] **盲测未过词的语境补练（D18，用户 2026-12-03 指定）**：L1 盲测未过的词在完成 L3 强化后必须补一轮 L2 语境——`advanceFromL1` 把 L1 错词写入新可选字段 `SessionState.pendingContextWordIds`，L3 队列收口时按词表序取这些词的 cloze 重入 `phase='l2'`（`assessment.level=2` → 事件记 `mode='context'`），补练队列一建成即清空 pending（exactly-once，断点恢复不会二次触发），`normalizeSessionState` 对旧会话缺失/畸形一律默认 `[]`；
+  补练**单轮**：队尾直接 summary，cloze 答错也不回 L3（错分仍进 response_events，下次会话接手），无 cloze 的词跳过、全跳过则正常结束；正常 L2 仍只含 L1 过关词、L2 错词并入 L3（D15 不变），L2/L3 直起 pending 恒空、行为不变；`schema.ts` 零改动，`tests/session.test.ts` 新增 6 条 D18 用例（L3→补练→summary / 全对无补练 / 单轮不回 L3 / 直起无补练 / 在途 round-trip / 无 cloze 跳过）+ normalize 默认值，`tests/spellPass.test.ts` hard 收口同步补练断言。
 - [ ] Phase 3：FSRS 调度状态保持（后置，本 MVP 用断点恢复 SQLite 代替调度持久化）。
 - [ ] Phase 4：15 分钟专注模式 / 导出（后置）。
 - [ ] Phase 5：图谱混淆词对（后置）。

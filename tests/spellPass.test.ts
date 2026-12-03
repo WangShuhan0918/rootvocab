@@ -235,20 +235,24 @@ describe('L3 靶向强化的两遍拼写', () => {
     expect(isScaffoldPass(s, replay)).toBe(true);
   });
 
-  it('attemptCount 到 3 → hard 并结束', () => {
+  it('attemptCount 到 3 → hard；随后 L1 未过词补一轮语境（D18）', () => {
     let s = toL3Drill(
       createSession('gen', { now: '2026-01-01T00:00:00.000Z' }, bundle),
     );
     const drillWord = s.currentDrillWordId!;
 
     let guard = 0;
-    while (s.phase !== 'summary' && guard < 30) {
+    while (s.phase === 'l3' && guard < 20) {
       s = answer(s, false).state; // 每题都错 → 每轮必失败
       guard += 1;
     }
-    expect(s.phase).toBe('summary');
+    expect(s.phase).toBe('l2'); // L1 未过词的语境补练（单轮）
+    expect(s.remedialL2).toBe(true);
     expect(s.drills[drillWord].attemptCount).toBe(3);
     expect(s.wordStatuses[drillWord]).toBe('hard');
+
+    s = answer(s, false).state; // 补练答错也直接结束，不再回 L3
+    expect(s.phase).toBe('summary');
   });
 
   it('D1：mm-only-error 的 drill 首题也走 [mcq, spell, spell]', () => {

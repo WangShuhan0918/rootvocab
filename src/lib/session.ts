@@ -36,6 +36,10 @@ export interface SessionState {
   wrongWords: string[];
   l3Queue: string[];
   currentDrillWordId?: string;
+  /** D18：L1 未过、待 L3 结束后补一轮语境训练的词；补练队列建成时清空（exactly-once） */
+  pendingContextWordIds?: string[];
+  /** D18：当前 phase=l2 是否为语境补练（单轮：队尾直接 finish，错 cloze 也不回 L3） */
+  remedialL2?: boolean;
   drills: Record<string, DrillProgress>;
   startedAt: string;
   finishedAt?: string;
@@ -245,6 +249,9 @@ export function createSession(
     rootId,
     includeL1b,
     startedAt: now,
+    // 直起 L2/L3 无 L1 失败 → 补练集合恒空（D18）
+    pendingContextWordIds: [] as string[],
+    remedialL2: false,
     assessment: {
       id,
       rootIds: [rootId],
@@ -460,6 +467,7 @@ function advanceFromL1(state: SessionState, bundle: DataBundle): SessionState {
       wordStatuses,
       wrongWords: [...wrongWords], // 持久化 L1 错词，L2 后并入 L3
       l3Queue: [],
+      pendingContextWordIds: [...wrongWords], // D18：L1 错词等 L3 结束后补语境
     };
   }
 
@@ -471,6 +479,7 @@ function advanceFromL1(state: SessionState, bundle: DataBundle): SessionState {
         phase: 'l3',
         wrongWords,
         l3Queue: [...wrongWords],
+        pendingContextWordIds: [...wrongWords], // D18：L1 错词等 L3 结束后补语境
         wordStatuses,
         levelQueue: [],
         queueIndex: 0,
@@ -485,6 +494,10 @@ function advanceFromL1(state: SessionState, bundle: DataBundle): SessionState {
 }
 
 function advanceFromL2(state: SessionState, bundle: DataBundle): SessionState {
+  // D18 单轮补练：语境队列尾直接结束——错 cloze 也已写入 response_events，
+  // 由下次会话接手，不并入 L3 名单、不再开 drill。
+  if (state.remedialL2) return finish(state);
+
   const group = buildGroup(state.rootId, { includeL1b: state.includeL1b }, bundle);
   const base = cloneBase(state);
   const l2ByWord = l2GradesByWord(state, bundle);
@@ -570,7 +583,7 @@ function advanceFromL3(state: SessionState, bundle: DataBundle): SessionState {
     // hasErrors=false + drill.passed=true → 'done'；若还有词则继续 L3
     nextLevel(assessment, false);
     if (remainingQueue.length === 0) {
-      return finish({ ...base, l3Queue: [] });
+      return finishOrEnterRemedialL2({ ...base, l3Queue: [] }, group, bundle);
     }
     return startDrill({ ...base, l3Queue: remainingQueue }, remainingQueue[0], group);
   }
@@ -581,7 +594,7 @@ function advanceFromL3(state: SessionState, bundle: DataBundle): SessionState {
   if (attemptCount >= 3) {
     wordStatuses[wordId] = 'hard';
     if (remainingQueue.length === 0) {
-      return finish({ ...base, l3Queue: [] });
+      return finishOrEnterRemedialL2({ ...base, l3Queue: [] }, group, bundle);
     }
     return startDrill({ ...base, l3Queue: remainingQueue }, remainingQueue[0], group);
   }
@@ -590,6 +603,42 @@ function advanceFromL3(state: SessionState, bundle: DataBundle): SessionState {
   wordStatuses[wordId] = 'pending';
   const retryQueue = [wordId, ...remainingQueue];
   return startDrill({ ...base, l3Queue: retryQueue }, wordId, group);
+}
+
+/**
+ * L3 阶段收口（D18）：L1 未过且有 cloze 的词补一轮 L2 语境。
+ * 队列按 group.l2Queue（词表序铺 cloze）过滤 → stable ledger order；
+ * 建队即清空 pendingContextWordIds → exactly-once，恢复中的补练会话不会二次触发；
+ * 无补练词（pending 空 / 全无 cloze）则照常直接 summary。
+ */
+function finishOrEnterRemedialL2(
+  state: SessionState,
+  group: GroupDefinition,
+  bundle: DataBundle,
+): SessionState {
+  const pendingSet = new Set(
+    (state.pendingContextWordIds ?? []).filter((id) => group.wordIds.includes(id)),
+  );
+  if (pendingSet.size === 0) return finish(state);
+
+  const levelQueue = group.l2Queue.filter((qid) => {
+    const q = bundle.questionById.get(qid);
+    return !!q && q.type === 'cloze' && pendingSet.has(q.correctWordId);
+  });
+  if (levelQueue.length === 0) return finish(state);
+
+  return {
+    ...state,
+    assessment: { ...state.assessment, level: 2 },
+    phase: 'l2',
+    levelQueue,
+    queueIndex: 0,
+    currentGrades: [],
+    currentDrillWordId: undefined,
+    l3Queue: [],
+    pendingContextWordIds: [],
+    remedialL2: true,
+  };
 }
 
 function startDrill(
@@ -636,6 +685,8 @@ function finish(state: SessionState, now = new Date().toISOString()): SessionSta
     queueIndex: 0,
     currentGrades: [],
     currentDrillWordId: undefined,
+    pendingContextWordIds: [],
+    remedialL2: false,
   };
 }
 
@@ -748,6 +799,10 @@ export function normalizeSessionState(raw: unknown): SessionState | null {
       : [],
     currentDrillWordId:
       typeof raw.currentDrillWordId === 'string' ? raw.currentDrillWordId : undefined,
+    pendingContextWordIds: Array.isArray(raw.pendingContextWordIds)
+      ? raw.pendingContextWordIds.filter((x): x is string => typeof x === 'string')
+      : [],
+    remedialL2: raw.remedialL2 === true,
     drills,
     startedAt: typeof raw.startedAt === 'string' ? raw.startedAt : new Date().toISOString(),
     finishedAt: typeof raw.finishedAt === 'string' ? raw.finishedAt : undefined,

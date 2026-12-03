@@ -391,7 +391,7 @@ describe('拼写第三遍与尾段打乱（D12）', () => {
 });
 
 describe('L1 错误 → L3 强化', () => {
-  it('错 1 个词后进 L3，全部通过 → drilled', () => {
+  it('错 1 个词后进 L3，强化通过 → 补一轮语境 → drilled（D18）', () => {
     let s = createSession('gen', { now: NOW }, bundle);
 
     // 手动走完 L1：第一题答错
@@ -419,9 +419,19 @@ describe('L1 错误 → L3 强化', () => {
     expect(s.l3Queue).toEqual([firstWord]);
     expect(s.wrongWords).toContain(firstWord);
 
-    // L3 全对
+    // L3 全对 → D18：L1 未过词补一轮该词的 L2 语境，再进 summary
     const before = s.currentDrillWordId!;
-    s = advanceAll(s, true, bundle);
+    while (s.phase === 'l3') s = answer(s, true);
+    expect(s.phase).toBe('l2');
+    expect(s.remedialL2).toBe(true);
+    expect(s.assessment.level).toBe(2);
+    expect(s.levelQueue).toHaveLength(1);
+    const clozeWord = (bundle.questionById.get(s.levelQueue[0]) as { correctWordId: string })
+      .correctWordId;
+    expect(clozeWord).toBe(before);
+    expect(s.pendingContextWordIds).toEqual([]); // 建队即消费，exactly-once
+
+    s = answer(s, true); // 补练单轮
     expect(s.phase).toBe('summary');
     expect(s.wordStatuses[before]).toBe('drilled');
   });
@@ -450,13 +460,22 @@ describe('L3 连错 3 轮 → hard', () => {
     while (s.phase === 'l2') s = answer(s, true);
     expect(s.phase).toBe('l3');
 
-    // L3 连续答错 3 轮
-    s = advanceAll(s, false, bundle);
-    expect(s.phase).toBe('summary');
+    // L3 连续答错 3 轮 → hard；随后 L1 未过词补一轮语境（D18）
+    let guard = 0;
+    while (s.phase === 'l3' && guard < 20) {
+      s = answer(s, false);
+      guard += 1;
+    }
+    expect(s.phase).toBe('l2');
+    expect(s.remedialL2).toBe(true);
     const drillWord = s.wrongWords[0];
     expect(drillWord).toBeTruthy();
     expect(s.drills[drillWord!].attemptCount).toBe(3);
     expect(s.wordStatuses[drillWord!]).toBe('hard');
+
+    // 补练 cloze 答错也不回 L3（单轮）
+    s = answer(s, false);
+    expect(s.phase).toBe('summary');
   });
 });
 
@@ -624,6 +643,27 @@ describe('JSON 恢复', () => {
     expect(normalizeSessionState(null)).toBeNull();
     expect(normalizeSessionState({ id: 'x' })).toBeNull();
   });
+
+  it('旧会话缺失/畸形 pending 字段 → 默认空（D18）', () => {
+    const s = createSession('gen', { now: NOW, id: 'r-nod18' }, bundle);
+    const raw = JSON.parse(JSON.stringify(s)) as Record<string, unknown>;
+    delete raw.pendingContextWordIds;
+    delete raw.remedialL2;
+
+    const back = normalizeSessionState(raw);
+    expect(back).not.toBeNull();
+    expect(back!.pendingContextWordIds).toEqual([]);
+    expect(back!.remedialL2).toBe(false);
+
+    const malformed = normalizeSessionState({
+      ...raw,
+      pendingContextWordIds: 'nope',
+      remedialL2: 'yes',
+    });
+    expect(malformed).not.toBeNull();
+    expect(malformed!.pendingContextWordIds).toEqual([]);
+    expect(malformed!.remedialL2).toBe(false);
+  });
 });
 
 describe('D15：L1/L2 → L3 词级耦合', () => {
@@ -722,5 +762,202 @@ describe('D15：L1/L2 → L3 词级耦合', () => {
     expect(back!.wrongWords).toEqual([l1Miss]);
     expect(back!.phase).toBe('l2');
     expect(back!.levelQueue).toEqual(s.levelQueue);
+  });
+});
+
+describe('D18：L1 未过词的语境补练', () => {
+  const g = buildGroup('gen', {}, bundle);
+
+  /** L1 中让 missWord 的 mcq 答错、其余全对；返回 L1 收口后的状态 */
+  function l1WithMiss(missWord: string, id: string): SessionState {
+    let s = createSession('gen', { now: NOW, id }, bundle);
+    while (s.phase === 'l1') {
+      const q = getCurrentQuestion(s, bundle)!;
+      const ok = !(q.type === 'meaning-mcq' && q.wordIds[0] === missWord);
+      s = submitAnswer(
+        s,
+        q,
+        inputFor(q, ok, bundle),
+        { responseTimeMs: 1200, hintUsed: false },
+        bundle,
+      ).state;
+    }
+    return s;
+  }
+
+  /** 正常 L2 全对 → L3 drill 全对；返回 L3 收口后的状态（补练态或 summary） */
+  function l3Done(s: SessionState): SessionState {
+    while (s.phase === 'l2') s = answer(s, true);
+    while (s.phase === 'l3') s = answer(s, true);
+    return s;
+  }
+
+  it('L1 一词错 → 该词 L3 drill → 补一轮该词的 L2 语境 cloze → summary', () => {
+    const missWord = g.wordIds[0];
+    let s = l1WithMiss(missWord, 'd18-flow');
+    expect(s.phase).toBe('l2');
+    expect(s.pendingContextWordIds).toEqual([missWord]);
+
+    s = l3Done(s);
+    expect(s.phase).toBe('l2'); // L3 收口后的补练相
+    expect(s.remedialL2).toBe(true);
+    expect(s.assessment.level).toBe(2);
+    expect(s.pendingContextWordIds).toEqual([]); // 建队即消费，exactly-once
+    expect(s.levelQueue).toHaveLength(1);
+    const cloze = bundle.questionById.get(s.levelQueue[0]);
+    expect(cloze?.type).toBe('cloze');
+    expect((cloze as { correctWordId: string }).correctWordId).toBe(missWord);
+
+    s = answer(s, true);
+    expect(s.phase).toBe('summary');
+    expect(s.finishedAt).toBeTruthy();
+  });
+
+  it('L1 全对 → 正常 L2 → summary，无补练相', () => {
+    let s = createSession('gen', { now: NOW, id: 'd18-allclean' }, bundle);
+    while (s.phase === 'l1') s = answer(s, true);
+    expect(s.phase).toBe('l2');
+    expect(s.levelQueue).toHaveLength(5); // 正常语境 = 全词 cloze
+    expect(s.pendingContextWordIds).toEqual([]);
+    expect(s.remedialL2).toBe(false);
+    expect(s.wrongWords).toEqual([]);
+
+    while (s.phase === 'l2') s = answer(s, true);
+    // 正常 L2 全对 → 直接 summary，全程无 L3、无补练
+    expect(s.phase).toBe('summary');
+    expect(s.drills).toEqual({});
+    expect(s.remedialL2).toBe(false);
+    expect(s.wrongWords).toEqual([]);
+  });
+
+  it('补练 cloze 答错也直接 summary，不再回 L3（单轮）', () => {
+    const missWord = g.wordIds[0];
+    let s = l3Done(l1WithMiss(missWord, 'd18-single'));
+    expect(s.phase).toBe('l2');
+    expect(s.remedialL2).toBe(true);
+
+    const drillSnapshot = { ...s.drills[missWord] };
+    const drillCount = Object.keys(s.drills).length;
+    s = answer(s, false); // 补练答错
+    expect(s.phase).toBe('summary');
+    expect(Object.keys(s.drills)).toHaveLength(drillCount); // 无第二轮 drill
+    expect(s.drills[missWord]).toEqual(drillSnapshot); // L3 结果不被改写
+    expect(s.l3Queue).toEqual([]);
+  });
+
+  it('直起 L2 / 直起 L3 均无补练：pending 恒空', () => {
+    // 直起 L2：cloze 答错 → L3 drill → 收口仍直接 summary（pending 空 → 无补练）
+    let s2 = createSession('gen', { startLevel: 2, now: NOW, id: 'd18-s2' }, bundle);
+    expect(s2.pendingContextWordIds).toEqual([]);
+    let first = true;
+    let guard = 0;
+    while (s2.phase !== 'summary' && guard < 50) {
+      const q = getCurrentQuestion(s2, bundle)!;
+      const ok = !(first && q.type === 'cloze'); // 首道语境答错
+      s2 = submitAnswer(
+        s2,
+        q,
+        inputFor(q, ok, bundle),
+        { responseTimeMs: 1200, hintUsed: false },
+        bundle,
+      ).state;
+      first = false;
+      guard += 1;
+    }
+    expect(s2.phase).toBe('summary');
+    expect(s2.wrongWords).toHaveLength(1); // 仅 cloze 错词，drill 全对
+    expect(s2.remedialL2).toBe(false);
+    expect(s2.pendingContextWordIds).toEqual([]);
+
+    // 直起 L3：全词 drill 全对 → summary，全程无 l2
+    let s3 = createSession('gen', { startLevel: 3, now: NOW, id: 'd18-s3' }, bundle);
+    expect(s3.pendingContextWordIds).toEqual([]);
+    let sawL2 = false;
+    guard = 0;
+    while (s3.phase !== 'summary' && guard < 100) {
+      if (s3.phase === 'l2') sawL2 = true;
+      s3 = answer(s3, true);
+      guard += 1;
+    }
+    expect(s3.phase).toBe('summary');
+    expect(sawL2).toBe(false);
+    expect(s3.remedialL2).toBe(false);
+    expect(s3.pendingContextWordIds).toEqual([]);
+  });
+
+  it('L2 在途 round-trip 保留 pending 补练集合，恢复后 L3 收口仍触发补练', () => {
+    const missWord = g.wordIds[0];
+    let s = l1WithMiss(missWord, 'd18-rt');
+    expect(s.phase).toBe('l2');
+    expect(s.pendingContextWordIds).toEqual([missWord]);
+
+    s = answer(s, true); // 正常 L2 中途存档
+    const resumed = normalizeSessionState(JSON.parse(JSON.stringify(s)));
+    expect(resumed).not.toBeNull();
+    expect(resumed!.phase).toBe('l2');
+    expect(resumed!.pendingContextWordIds).toEqual([missWord]);
+    expect(resumed!.remedialL2).toBe(false);
+    expect(resumed!.levelQueue).toEqual(s.levelQueue);
+    expect(resumed!.queueIndex).toBe(s.queueIndex);
+
+    s = resumed!;
+    while (s.phase === 'l2') s = answer(s, true);
+    expect(s.phase).toBe('l3');
+    expect(s.pendingContextWordIds).toEqual([missWord]); // 在途 L3 仍带 pending
+    while (s.phase === 'l3') s = answer(s, true);
+    expect(s.phase).toBe('l2'); // pending 跨 round-trip 后仍触发补练
+    expect(s.remedialL2).toBe(true);
+    const cloze = bundle.questionById.get(s.levelQueue[0]);
+    expect((cloze as { correctWordId: string }).correctWordId).toBe(missWord);
+
+    s = answer(s, true);
+    expect(s.phase).toBe('summary');
+  });
+
+  it('补练词无 cloze → 跳过该词，无剩余补练则正常 summary', () => {
+    const missWord = g.wordIds[0];
+    const clozeByWord = new Map(bundle.clozeByWord);
+    clozeByWord.delete(missWord);
+    const v: DataBundle = { ...bundle, clozeByWord };
+    const vGroup = buildGroup('gen', {}, v);
+    expect(vGroup.clozeWordIds).not.toContain(missWord);
+    expect(vGroup.l2Queue).toHaveLength(4);
+
+    const vAnswer = (cur: SessionState, correct: boolean): SessionState => {
+      const q = getCurrentQuestion(cur, v);
+      if (!q) throw new Error('当前无题可答');
+      return submitAnswer(
+        cur,
+        q,
+        inputFor(q, correct, v),
+        { responseTimeMs: 1200, hintUsed: false },
+        v,
+      ).state;
+    };
+
+    let s = createSession('gen', { now: NOW, id: 'd18-nocloze' }, v);
+    while (s.phase === 'l1') {
+      const q = getCurrentQuestion(s, v)!;
+      const ok = !(q.type === 'meaning-mcq' && q.wordIds[0] === missWord);
+      s = submitAnswer(
+        s,
+        q,
+        inputFor(q, ok, v),
+        { responseTimeMs: 1200, hintUsed: false },
+        v,
+      ).state;
+    }
+    expect(s.phase).toBe('l2'); // 过关词 1-4 的 cloze
+    expect(s.levelQueue).toHaveLength(4);
+    expect(s.pendingContextWordIds).toEqual([missWord]);
+
+    while (s.phase === 'l2') s = vAnswer(s, true);
+    expect(s.phase).toBe('l3');
+    expect(s.l3Queue).toEqual([missWord]);
+    while (s.phase === 'l3') s = vAnswer(s, true);
+
+    // missWord 无 cloze → 无补练词 → 直接 summary
+    expect(s.phase).toBe('summary');
+    expect(s.remedialL2).toBe(false);
   });
 });
