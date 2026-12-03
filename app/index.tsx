@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Link, useRouter } from 'expo-router';
+import { Link, useRouter, useFocusEffect } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { RootStatusBadge } from '@/components/RootStatusBadge';
 import { WarningBanner } from '@/components/WarningBanner';
@@ -9,7 +9,8 @@ import {
   type DataBundle,
 } from '@/lib/data';
 import type { StartLevel } from '@/lib/session';
-import { finishActiveSessions, getAnyActiveSession, initStorage } from '@/lib/storage';
+import { partitionRootsByLearned } from '@/lib/progress';
+import { finishActiveSessions, getAnyActiveSession, getCompletedRoots, initStorage } from '@/lib/storage';
 import type { RootDefinition } from '@/types/schema';
 
 const POS_LABEL: Record<string, string> = {
@@ -26,6 +27,14 @@ const START_LEVELS: Array<{ level: StartLevel; label: string }> = [
   { level: 3, label: 'L3 全词' },
 ];
 
+/** 完成时间 → M/D 短签；缺省或不可解析返回 null */
+function formatShortDate(iso: string | undefined): string | null {
+  if (!iso) return null;
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return null;
+  return `${d.getMonth() + 1}/${d.getDate()}`;
+}
+
 export default function HomeScreen() {
   const router = useRouter();
   const [bundle, setBundle] = useState<DataBundle | null>(null);
@@ -33,6 +42,8 @@ export default function HomeScreen() {
   const [activeRootId, setActiveRootId] = useState<string | null>(null);
   // 每张根卡独立的起始层级选择（D11）；缺省 1
   const [startLevels, setStartLevels] = useState<Record<string, StartLevel>>({});
+  // D15：已完成训练的词根 → 最近完成时间（首页已学习/未学习分区）
+  const [completedAtByRoot, setCompletedAtByRoot] = useState<Record<string, string>>({});
 
   useEffect(() => {
     try {
@@ -43,21 +54,29 @@ export default function HomeScreen() {
     }
   }, []);
 
-  useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      try {
-        await initStorage();
-        const active = await getAnyActiveSession();
-        if (!cancelled && active) setActiveRootId(active.rootId);
-      } catch {
-        // SQLite 不可用时首页仍可浏览（答题页会再报错）
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  // 聚焦时刷新（非仅挂载）：训练完成返回首页立即重新分区，无需手动刷新（D15）
+  useFocusEffect(
+    useCallback(() => {
+      let cancelled = false;
+      (async () => {
+        try {
+          await initStorage();
+          const [active, completed] = await Promise.all([
+            getAnyActiveSession(),
+            getCompletedRoots(),
+          ]);
+          if (cancelled) return;
+          setActiveRootId(active?.rootId ?? null);
+          setCompletedAtByRoot(completed);
+        } catch {
+          // SQLite 不可用时首页仍可浏览（答题页会再报错）
+        }
+      })();
+      return () => {
+        cancelled = true;
+      };
+    }, []),
+  );
 
   const startRoot = useCallback(
     async (rootId: string, restart: boolean, level: StartLevel) => {
@@ -91,10 +110,21 @@ export default function HomeScreen() {
   if (!bundle) return null;
 
   // 有词条的根按 root.order 升序（spect 有词后自动出现，无需改入口）
-  const roots = [...bundle.wordsByRoot.keys()]
+  const allRoots = [...bundle.wordsByRoot.keys()]
     .map((id) => bundle.rootById.get(id))
     .filter((r): r is RootDefinition => !!r)
     .sort((a, b) => a.order - b.order);
+  // D15（用户 2026-12-03 指定）：未学习在前（原序），已学习沉底（最近完成的排最底）
+  const { unlearned: unlearnedRoots, learned: learnedRoots } = partitionRootsByLearned(
+    allRoots,
+    completedAtByRoot,
+  );
+  const sections: Array<{ title: string; roots: RootDefinition[] }> = [
+    { title: `未学习 · ${unlearnedRoots.length} 个词根`, roots: unlearnedRoots },
+    ...(learnedRoots.length > 0
+      ? [{ title: `已学习 · ${learnedRoots.length} 个词根`, roots: learnedRoots }]
+      : []),
+  ];
   const warnings = bundle.report.warnings;
 
   return (
@@ -106,10 +136,16 @@ export default function HomeScreen() {
 
       <WarningBanner warnings={warnings} onPress={() => router.push('/debug')} />
 
-      {roots.map((root) => {
-        if (!root) return null;
-        const words = bundle.wordsByRoot.get(root.id) ?? [];
-        const isActive = activeRootId === root.id;
+      {sections.map((section) => (
+        <View key={section.title}>
+          <View style={styles.sectionHeader}>
+            <Text style={styles.sectionTitle}>{section.title}</Text>
+          </View>
+          {section.roots.map((root) => {
+            const words = bundle.wordsByRoot.get(root.id) ?? [];
+            const isActive = activeRootId === root.id;
+            const learnedAt = completedAtByRoot[root.id];
+            const learnedDate = formatShortDate(learnedAt);
         return (
           <View key={root.id} style={styles.card}>
             <View style={styles.cardHeader}>
@@ -120,6 +156,11 @@ export default function HomeScreen() {
                   </Pressable>
                 </Link>
                 <RootStatusBadge rootId={root.id} />
+                {learnedAt ? (
+                  <Text style={styles.learnedBadge}>
+                    已学习{learnedDate ? ` ${learnedDate}` : ''}
+                  </Text>
+                ) : null}
               </View>
               <Text style={styles.rootImage}>{root.coreImage}</Text>
             </View>
@@ -223,7 +264,9 @@ export default function HomeScreen() {
             </View>
           </View>
         );
-      })}
+          })}
+        </View>
+      ))}
 
       <Link href="/debug" asChild>
         <Pressable style={styles.debugLink}>
@@ -251,6 +294,17 @@ const styles = StyleSheet.create({
   cardHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   rootTitleRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   rootLemma: { fontSize: 22, fontWeight: '800', color: '#111827' },
+  sectionHeader: { marginTop: 22, marginBottom: 4 },
+  sectionTitle: { fontSize: 15, fontWeight: '800', color: '#374151' },
+  learnedBadge: {
+    backgroundColor: '#DCFCE7',
+    borderRadius: 6,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    fontSize: 11,
+    fontWeight: '700',
+    color: '#15803D',
+  },
   rootImage: { fontSize: 14, fontWeight: '600', color: '#2563EB' },
   rootOrigin: { marginTop: 2, fontSize: 12, color: '#9CA3AF' },
   memoryPreview: {

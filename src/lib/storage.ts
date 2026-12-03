@@ -68,6 +68,43 @@ function isFinished(state: SessionState): boolean {
   return state.phase === 'summary' && !!state.finishedAt;
 }
 
+/** 已学习词根登记键（meta 表）：JSON { rootId: 最近完成时间 }（D15） */
+const COMPLETED_ROOTS_KEY = 'completed_roots';
+
+/** 事务内读已学习表；meta 缺失/损坏一律返回空表（下次写入重建，不阻断落库） */
+async function readCompletedRootsTx(db: SQLiteDatabase): Promise<Record<string, string>> {
+  const row = await db.getFirstAsync<{ value: string }>(
+    `SELECT value FROM meta WHERE key = ?`,
+    COMPLETED_ROOTS_KEY,
+  );
+  if (!row) return {};
+  try {
+    const parsed: unknown = JSON.parse(row.value);
+    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+      return parsed as Record<string, string>;
+    }
+  } catch {
+    // 损坏即按空表处理
+  }
+  return {};
+}
+
+/** 事务内登记根已完成（幂等；再次完成覆盖为更新的时间戳） */
+async function recordRootCompletedTx(
+  db: SQLiteDatabase,
+  rootId: string,
+  completedAt: string,
+): Promise<void> {
+  const all = await readCompletedRootsTx(db);
+  all[rootId] = completedAt;
+  await db.runAsync(
+    `INSERT INTO meta (key, value) VALUES (?, ?)
+     ON CONFLICT(key) DO UPDATE SET value = excluded.value`,
+    COMPLETED_ROOTS_KEY,
+    JSON.stringify(all),
+  );
+}
+
 async function saveSessionTx(db: SQLiteDatabase, state: SessionState): Promise<void> {
   await db.runAsync(
     `INSERT INTO sessions
@@ -90,6 +127,13 @@ async function saveSessionTx(db: SQLiteDatabase, state: SessionState): Promise<v
     state.finishedAt ?? null,
     new Date().toISOString(),
   );
+  // D15：到达总结页 = 该词根已学习（用户 2026-12-03 指定「完成的词根放最后」）。
+  // 挂在会话整存的唯一收口处：正常完成（recordResponse/saveSession）与
+  // 总结页重存都会登记；abort 路径（finishActiveSessions 直改 status、
+  // 不带 phase=summary/finishedAt）天然不会被算作完成。
+  if (isFinished(state) && state.finishedAt) {
+    await recordRootCompletedTx(db, state.rootId, state.finishedAt);
+  }
 }
 
 /** 整存会话（每答一题 upsert 一次，state < 5KB） */
@@ -156,6 +200,16 @@ export async function getAnyActiveSession(): Promise<SessionState | null> {
   } catch {
     return null;
   }
+}
+
+/**
+ * 已学习词根表：rootId → 最近完成时间（D15 首页已学习/未学习分区用）。
+ * 无完成记录返回空表；初始化失败向上抛（由调用方决定是否降级浏览）。
+ */
+export async function getCompletedRoots(): Promise<Record<string, string>> {
+  await initStorage();
+  const db = await getDb();
+  return readCompletedRootsTx(db);
 }
 
 export interface RecentEvent {
@@ -234,6 +288,7 @@ export async function clearAllData(): Promise<void> {
   await db.withTransactionAsync(async () => {
     await db.runAsync('DELETE FROM response_events');
     await db.runAsync('DELETE FROM sessions');
+    await db.runAsync('DELETE FROM meta WHERE key = ?', COMPLETED_ROOTS_KEY);
   });
 }
 
