@@ -1,4 +1,5 @@
 /**
+ * M4 wave-2（2026-12-02）追加 30 根 / 150 词（ledger 单写者）。
  * M4 wave-1（2026-12-02）追加 30 根 / 150 词（ledger 单写者）。
  * 候选词选词台账（D15 M1）：Claude 人工选词结果 —— 10 个无词根 × 5 词。
  *
@@ -25,6 +26,17 @@
  * （manāre 族英语词条几乎全部无 Pronunciation 段，整根顶替，与 vern 同处置）、
  * impermanent→immanent、impermanence→permanence、mitospore→mitosome——
  * 8 个换入词 batch:fetch 8/8 词源+IPA 齐。
+ * M4 wave-2 证据审计换词（2026-12-03，brief「缺证据换下一候选」）：heb→cresc
+ * （青春·少年义 Wiktionary 英语词条 14 词池 + ephebe/Hebe 等全域穷举，仅
+ * ephebe/hebetic/hebephrenia 3 词有 English Pronunciation，不足 5，整根顶替，
+ * 与 vern/man-flow 同处置）；换词 12 处：card endocardium→pericardium、
+ * myocardium→tachycardia，nas nasolabial→nasalis，
+ * pater paterfamilias→patrimony、compaternity→patriarch（池枯竭转 fallback），
+ * speir spermatogenesis→spermatic，gyn gynophobia→gynoid，
+ * andr polyandrous→andrology，vir-venom retrovirus→rotavirus，
+ * vir-green viridian→verdure、viridity→virescent，blast blastema→blastoderm——
+ * 17 个换入词（含 cresc 5 词）batch:fetch 词源+IPA 齐，且逐一审计页面首个
+ * Pronunciation 属 English、首个 Etymology 属 English（审计 PASS 17/17）。
  */
 import type { Cefr, Pos } from '../../src/types/schema';
 
@@ -348,6 +360,218 @@ export const SELECTED_CANDIDATES: SelectedCandidate[] = [
   { rootId: 'pend', surface: 'pending', pos: 'adj', cefr: 'B2', origin: 'harvest' },
   { rootId: 'pend', surface: 'pendulum', pos: 'n', cefr: 'C1', origin: 'harvest' },
   { rootId: 'pend', surface: 'suspend', pos: 'v', cefr: 'B2', origin: 'harvest' },
+
+  // ── M4 wave-2（2026-12-02）：30 根 × 5 词 ─────────────────────────────────────
+
+  // ── cess（order 38，行走·退让）池 2，fallback ×3 ────────────────────────────
+  { rootId: 'cess', surface: 'procession', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'cess', surface: 'success', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'cess', surface: 'access', pos: 'n', cefr: 'B2', origin: 'claude-fallback' },
+  { rootId: 'cess', surface: 'succession', pos: 'n', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'cess', surface: 'concession', pos: 'n', cefr: 'C1', origin: 'claude-fallback' },
+
+  // ── scrib（order 39，书写）池 6，取 5 harvest ───────────────────────────────
+  { rootId: 'scrib', surface: 'describe', pos: 'v', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'scrib', surface: 'scribe', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'scrib', surface: 'prescribe', pos: 'v', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'scrib', surface: 'subscribe', pos: 'v', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'scrib', surface: 'scribble', pos: 'v', cefr: 'B2', origin: 'harvest' },
+
+  // ── spir（order 40，呼吸）池 6，取 5 harvest ────────────────────────────────
+  { rootId: 'spir', surface: 'aspire', pos: 'v', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'spir', surface: 'inspire', pos: 'v', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'spir', surface: 'conspire', pos: 'v', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'spir', surface: 'respiration', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'spir', surface: 'spirit', pos: 'n', cefr: 'B2', origin: 'harvest' },
+
+  // ── pend-body（order 41，称量·支出）共享 pend 池全为悬挂义，fallback ×5 ─────
+  { rootId: 'pend-body', surface: 'spend', pos: 'v', cefr: 'B2', origin: 'claude-fallback' },
+  { rootId: 'pend-body', surface: 'expense', pos: 'n', cefr: 'B2', origin: 'claude-fallback' },
+  { rootId: 'pend-body', surface: 'expend', pos: 'v', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'pend-body', surface: 'compensate', pos: 'v', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'pend-body', surface: 'dispense', pos: 'v', cefr: 'C1', origin: 'claude-fallback' },
+
+  // ── card（order 42，心脏）池 0，fallback ×5 ─────────────────────────────────
+  { rootId: 'card', surface: 'cardiac', pos: 'adj', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'card', surface: 'cardiology', pos: 'n', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'card', surface: 'electrocardiogram', pos: 'n', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'card', surface: 'pericardium', pos: 'n', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'card', surface: 'tachycardia', pos: 'n', cefr: 'C1', origin: 'claude-fallback' },
+
+  // ── corp（order 43，躯体）池 0，fallback ×5 ─────────────────────────────────
+  { rootId: 'corp', surface: 'corporate', pos: 'adj', cefr: 'B2', origin: 'claude-fallback' },
+  { rootId: 'corp', surface: 'corporation', pos: 'n', cefr: 'B2', origin: 'claude-fallback' },
+  { rootId: 'corp', surface: 'corpus', pos: 'n', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'corp', surface: 'corporal', pos: 'adj', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'corp', surface: 'corporeal', pos: 'adj', cefr: 'C1', origin: 'claude-fallback' },
+
+  // ── nas（order 44，鼻子）池 7，取 5 harvest ─────────────────────────────────
+  { rootId: 'nas', surface: 'nasal', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'nas', surface: 'intranasal', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'nas', surface: 'nasality', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'nas', surface: 'nasalis', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'nas', surface: 'nasalance', pos: 'n', cefr: 'C2', origin: 'harvest' },
+
+  // ── aqu（order 45，水）池 14，取 5 harvest ──────────────────────────────────
+  { rootId: 'aqu', surface: 'aquatic', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'aqu', surface: 'aquarium', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'aqu', surface: 'aquaculture', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'aqu', surface: 'aqueduct', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'aqu', surface: 'aquifer', pos: 'n', cefr: 'C1', origin: 'harvest' },
+
+  // ── terr（order 46，土地）共享池，取 5 土地义 harvest ────────────────────────
+  { rootId: 'terr', surface: 'terrain', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'terr', surface: 'terrestrial', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'terr', surface: 'territory', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'terr', surface: 'subterranean', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'terr', surface: 'terrace', pos: 'n', cefr: 'B2', origin: 'harvest' },
+
+  // ── terre（order 46，恐吓）共享池全为土地义，fallback ×5 ─────────────────────
+  { rootId: 'terre', surface: 'terror', pos: 'n', cefr: 'B2', origin: 'claude-fallback' },
+  { rootId: 'terre', surface: 'terrible', pos: 'adj', cefr: 'B2', origin: 'claude-fallback' },
+  { rootId: 'terre', surface: 'terrific', pos: 'adj', cefr: 'B2', origin: 'claude-fallback' },
+  { rootId: 'terre', surface: 'terrify', pos: 'v', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'terre', surface: 'deter', pos: 'v', cefr: 'C1', origin: 'claude-fallback' },
+
+  // ── phon（order 47，声音）池 54，取 5 harvest ───────────────────────────────
+  { rootId: 'phon', surface: 'phone', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'phon', surface: 'phonetic', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'phon', surface: 'phonetics', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'phon', surface: 'phonology', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'phon', surface: 'symphony', pos: 'n', cefr: 'B2', origin: 'harvest' },
+
+  // ── chron（order 48，时间）池 24，取 5 harvest ──────────────────────────────
+  { rootId: 'chron', surface: 'chronic', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'chron', surface: 'chronology', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'chron', surface: 'chronicle', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'chron', surface: 'synchronize', pos: 'v', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'chron', surface: 'asynchronous', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+
+  // ── path（order 49，感受·受苦）池 24，取 5 harvest ───────────────────────────
+  { rootId: 'path', surface: 'empathy', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'path', surface: 'sympathy', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'path', surface: 'antipathy', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'path', surface: 'apathetic', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'path', surface: 'pathology', pos: 'n', cefr: 'C1', origin: 'harvest' },
+
+  // ── luc（order 50，光）池 24，取 5 harvest ──────────────────────────────────
+  { rootId: 'luc', surface: 'lucid', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'luc', surface: 'translucent', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'luc', surface: 'elucidate', pos: 'v', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'luc', surface: 'pellucid', pos: 'adj', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'luc', surface: 'lucidity', pos: 'n', cefr: 'C1', origin: 'harvest' },
+
+  // ── bio（order 51，生命·活物）池 54，取 5 harvest ───────────────────────────
+  { rootId: 'bio', surface: 'biology', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'bio', surface: 'biography', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'bio', surface: 'antibiotic', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'bio', surface: 'microbiology', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'bio', surface: 'symbiotic', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+
+  // ── pater（order 52，父亲·祖先）池 5 全占用；M4 换词 2 处转 fallback ─────────
+  { rootId: 'pater', surface: 'paternal', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'pater', surface: 'paternity', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'pater', surface: 'patrimony', pos: 'n', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'pater', surface: 'patriarch', pos: 'n', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'pater', surface: 'paternoster', pos: 'n', cefr: 'C2', origin: 'harvest' },
+
+  // ── gam（order 53，婚配·结合）池 39，取 5 harvest ───────────────────────────
+  { rootId: 'gam', surface: 'monogamy', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'gam', surface: 'polygamy', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'gam', surface: 'gamete', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'gam', surface: 'exogamy', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'gam', surface: 'monogamous', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+
+  // ── speir（order 54，播种·撒种）池 0，fallback ×5 ───────────────────────────
+  { rootId: 'speir', surface: 'sperm', pos: 'n', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'speir', surface: 'spore', pos: 'n', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'speir', surface: 'sporadic', pos: 'adj', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'speir', surface: 'spermatozoon', pos: 'n', cefr: 'C2', origin: 'claude-fallback' },
+  { rootId: 'speir', surface: 'spermatic', pos: 'adj', cefr: 'C1', origin: 'claude-fallback' },
+
+  // ── treph（order 55，哺育·生长）池 0，fallback ×5 ───────────────────────────
+  { rootId: 'treph', surface: 'atrophy', pos: 'n', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'treph', surface: 'trophic', pos: 'adj', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'treph', surface: 'autotroph', pos: 'n', cefr: 'C2', origin: 'claude-fallback' },
+  { rootId: 'treph', surface: 'heterotroph', pos: 'n', cefr: 'C2', origin: 'claude-fallback' },
+  { rootId: 'treph', surface: 'trophoblast', pos: 'n', cefr: 'C2', origin: 'claude-fallback' },
+
+  // ── gyn（order 56，女性·母体）池 27，取 5 harvest ───────────────────────────
+  { rootId: 'gyn', surface: 'gynecology', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'gyn', surface: 'misogynist', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'gyn', surface: 'gynoid', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'gyn', surface: 'gynecomastia', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'gyn', surface: 'androgynous', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+
+  // ── andr（order 57，雄性·男子）池 20，取 5 harvest ──────────────────────────
+  { rootId: 'andr', surface: 'android', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'andr', surface: 'androgen', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'andr', surface: 'androphobia', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'andr', surface: 'misandry', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'andr', surface: 'andrology', pos: 'n', cefr: 'C1', origin: 'harvest' },
+
+  // ── vir（order 58，丈夫·勇士）共享池，取 5 男义 harvest ─────────────────────
+  { rootId: 'vir', surface: 'virile', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'vir', surface: 'virility', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'vir', surface: 'virago', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'vir', surface: 'triumvir', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'vir', surface: 'decemvir', pos: 'n', cefr: 'C2', origin: 'harvest' },
+
+  // ── vir-venom（order 58，毒液·毒害）共享池，取 5 毒义 harvest ───────────────
+  { rootId: 'vir-venom', surface: 'virus', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'vir-venom', surface: 'viral', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'vir-venom', surface: 'virulence', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'vir-venom', surface: 'virulent', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'vir-venom', surface: 'rotavirus', pos: 'n', cefr: 'C1', origin: 'harvest' },
+
+  // ── vir-green（order 58，青绿·草色）共享池 4 词仅 2 可用，fallback ×3 ────────
+  { rootId: 'vir-green', surface: 'virid', pos: 'adj', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'vir-green', surface: 'viridescent', pos: 'adj', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'vir-green', surface: 'virescent', pos: 'adj', cefr: 'C2', origin: 'claude-fallback' },
+  { rootId: 'vir-green', surface: 'verdure', pos: 'n', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'vir-green', surface: 'verdant', pos: 'adj', cefr: 'C1', origin: 'claude-fallback' },
+
+  // ── blast（order 59，胚芽·萌发）池 16，取 5 harvest ─────────────────────────
+  { rootId: 'blast', surface: 'blastocyst', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'blast', surface: 'blastoma', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'blast', surface: 'blastula', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'blast', surface: 'blastoderm', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'blast', surface: 'fibroblast', pos: 'n', cefr: 'C1', origin: 'harvest' },
+
+  // ── homin（order 60，人类·众人）池 2，fallback ×3 ───────────────────────────
+  { rootId: 'homin', surface: 'ad hominem', pos: 'adv', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'homin', surface: 'hominid', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'homin', surface: 'humanity', pos: 'n', cefr: 'B2', origin: 'claude-fallback' },
+  { rootId: 'homin', surface: 'humane', pos: 'adj', cefr: 'B2', origin: 'claude-fallback' },
+  { rootId: 'homin', surface: 'homicide', pos: 'n', cefr: 'B2', origin: 'claude-fallback' },
+
+  // ── oo（order 61，卵·蛋）池 23，取 5 harvest ────────────────────────────────
+  { rootId: 'oo', surface: 'oocyte', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'oo', surface: 'oogenesis', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'oo', surface: 'oocyst', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'oo', surface: 'oology', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'oo', surface: 'ootheca', pos: 'n', cefr: 'C2', origin: 'harvest' },
+
+  // ── cresc（order 65，生长·壮大）池 5；M4 顶替 heb（英语读音不可得），全部 harvest ─
+  { rootId: 'cresc', surface: 'accresce', pos: 'v', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'cresc', surface: 'accrescence', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'cresc', surface: 'accrescent', pos: 'adj', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'cresc', surface: 'crescendo', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'cresc', surface: 'crescent', pos: 'n', cefr: 'C1', origin: 'harvest' },
+
+  // ── nutri（order 63，养育·滋养）池 8，取 5 harvest ──────────────────────────
+  { rootId: 'nutri', surface: 'nutrition', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'nutri', surface: 'nutritious', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'nutri', surface: 'nutrient', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'nutri', surface: 'nutritional', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'nutri', surface: 'malnutrition', pos: 'n', cefr: 'B2', origin: 'harvest' },
+
+  // ── ov（order 64，鸟卵·蛋）池 21，取 5 harvest ──────────────────────────────
+  { rootId: 'ov', surface: 'oval', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'ov', surface: 'ovary', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'ov', surface: 'oviduct', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'ov', surface: 'ovulation', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'ov', surface: 'ovum', pos: 'n', cefr: 'C1', origin: 'harvest' },
 ];
 
 /** Claude fallback 登记（根枯竭或同形异义语义错位，附证据级理由） */
@@ -417,5 +641,56 @@ export const FALLBACK_ROOTS: FallbackRootEntry[] = [
     rootId: 'mit-thread',
     reason:
       '机械池 42/5（M4 wave-1 批量登记）；丝线义池内可收 mitosis/mitochondrion/mitospore 3 词，但 mitospore 的 Wiktionary 英语词条无 Pronunciation 段已换出（M4 证据审计）；缺口 3 词 Claude 补：mitotic/mitochondrial（同 mitos 丝线家族）+ mitosome（换入，英语读音齐）',
+  },
+  // ── M4 wave-2（2026-12-02）追加 10 根 ────────────────────────────────────────
+  {
+    rootId: 'cess',
+    reason:
+      '机械池 2/5（M4 wave-2 批量登记）；缺口 3 词 Claude 依 originForm 补，词源证据待 batch:fetch 核验',
+  },
+  {
+    rootId: 'pend-body',
+    reason:
+      '机械池 5/5（M4 wave-2 批量登记）；缺口 5 词 Claude 依 originForm 补，词源证据待 batch:fetch 核验；池由共享行占满，称量·支出义词机械层不可达',
+  },
+  {
+    rootId: 'card',
+    reason:
+      '机械池 0/5（M4 wave-2 批量登记）；缺口 5 词 Claude 依 originForm 补，词源证据待 batch:fetch 核验；M4 证据审计换出 endocardium/myocardium（Wiktionary 英语词条无 IPA），换入 pericardium/tachycardia（英语读音已审计齐备）',
+  },
+  {
+    rootId: 'corp',
+    reason:
+      '机械池 0/5（M4 wave-2 批量登记）；缺口 5 词 Claude 依 originForm 补，词源证据待 batch:fetch 核验',
+  },
+  {
+    rootId: 'terre',
+    reason:
+      '机械池 7/5（M4 wave-2 批量登记）；缺口 5 词 Claude 依 originForm 补，词源证据待 batch:fetch 核验；池由共享行占满，恐吓义词机械层不可达',
+  },
+  {
+    rootId: 'speir',
+    reason:
+      '机械池 0/5（M4 wave-2 批量登记）；缺口 5 词 Claude 依 originForm 补，词源证据待 batch:fetch 核验；M4 证据审计换出 spermatogenesis（Wiktionary 英语词条仅 audio 无 IPA），换入 spermatic（英语读音已审计齐备）',
+  },
+  {
+    rootId: 'treph',
+    reason:
+      '机械池 0/5（M4 wave-2 批量登记）；缺口 5 词 Claude 依 originForm 补，词源证据待 batch:fetch 核验',
+  },
+  {
+    rootId: 'vir-green',
+    reason:
+      '机械池 38/5（M4 wave-2 批量登记）；共享池青绿义仅 virid/viridescent/viridian/viridity 4 词，M4 证据审计换出 viridian/viridity（Wiktionary 英语词条无 IPA），换入 fallback verdure/virescent（均 vireo/viridis 家族，英语读音已审计齐备），青绿·草色义词机械层不可达',
+  },
+  {
+    rootId: 'homin',
+    reason:
+      '机械池 2/5（M4 wave-2 批量登记）；缺口 3 词 Claude 依 originForm 补，词源证据待 batch:fetch 核验',
+  },
+  {
+    rootId: 'pater',
+    reason:
+      '机械池 5/5 全被 wave-2 台账占用；M4 证据审计换出 paterfamilias/compaternity（Wiktionary 英语词条无 English Pronunciation 段），缺口 2 词池内无候选，Claude 依 originForm pater 补 patrimony/patriarch（英语读音已审计齐备）',
   },
 ];

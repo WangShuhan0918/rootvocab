@@ -5,8 +5,8 @@
 
 ## 摘要
 
-- 词条 **70** · 命中 **70** · no-hit **0** · no-hit 率 **0.0%**
-- 命中来源：form 69 · lemma 1
+- 词条 **370** · 命中 **355** · no-hit **15** · no-hit 率 **4.1%**
+- 命中来源：form 348 · lemma 7
 
 ## 按根统计
 
@@ -26,10 +26,86 @@
 | noc-harm | 5 | 0 |
 | nov | 5 | 0 |
 | sco | 5 | 0 |
+| phane | 4 | 1 |
+| ver | 5 | 0 |
+| dict | 5 | 0 |
+| verb | 5 | 0 |
+| log | 5 | 0 |
+| voc | 5 | 0 |
+| nom | 5 | 0 |
+| nom-law | 4 | 1 |
+| ora | 2 | 3 |
+| loq | 5 | 0 |
+| fac | 5 | 0 |
+| fic | 5 | 0 |
+| struct | 5 | 0 |
+| man | 5 | 0 |
+| man-stay | 5 | 0 |
+| man-crazy | 5 | 0 |
+| op | 5 | 0 |
+| port | 5 | 0 |
+| porta | 5 | 0 |
+| pend | 4 | 1 |
+| duct | 5 | 0 |
+| gress | 5 | 0 |
+| tract | 5 | 0 |
+| pel | 5 | 0 |
+| mit | 5 | 0 |
+| mit-thread | 5 | 0 |
+| vers | 5 | 0 |
+| rupt | 5 | 0 |
+| form | 5 | 0 |
+| press | 5 | 0 |
+| cess | 5 | 0 |
+| scrib | 5 | 0 |
+| spir | 5 | 0 |
+| pend-body | 5 | 0 |
+| card | 4 | 1 |
+| corp | 5 | 0 |
+| nas | 5 | 0 |
+| aqu | 5 | 0 |
+| terr | 5 | 0 |
+| terre | 5 | 0 |
+| phon | 5 | 0 |
+| chron | 5 | 0 |
+| path | 5 | 0 |
+| luc | 5 | 0 |
+| bio | 5 | 0 |
+| pater | 5 | 0 |
+| gam | 4 | 1 |
+| speir | 5 | 0 |
+| treph | 4 | 1 |
+| gyn | 5 | 0 |
+| andr | 5 | 0 |
+| vir | 5 | 0 |
+| vir-venom | 5 | 0 |
+| vir-green | 5 | 0 |
+| blast | 5 | 0 |
+| homin | 5 | 0 |
+| oo | 0 | 5 |
+| cresc | 5 | 0 |
+| nutri | 5 | 0 |
+| ov | 4 | 1 |
 
-## no-hit 清单
+## no-hit 清单（进人工审核队列）
 
-无——当前全部词条在交集口径下命中。
+| surface | rootId | form | lemma | 判定 | quote 预览 |
+| --- | --- | --- | --- | --- | --- |
+| phenomenon | phane | phen | phainein（使显现） | ❌ no-hit | ===Etymology=== {{etymon\|en\|:der\|la-lat:phaenomenon\|tree=1}} From {{der\|en\|la-lat\|phaenomenon\|t=appearance}}, from {{der\|en\|grc\|φαινόμενον\|t=thing appearing to  |
+| nomothetic | nom-law | nom | νόμος（nomos） | ❌ no-hit | ===Etymology=== {{ety\|en\|:bor\|grc:νομοθετικός\|text=+\|tree=1}} |
+| oracle | ora | or | ōrāre | ❌ no-hit | ===Etymology=== From {{inh\|en\|enm\|oracle}}, from {{der\|en\|fro\|oracle\|g=m}}, from {{der\|en\|la\|ōrāculum\|g=n}}. |
+| oration | ora | or | ōrāre | ❌ no-hit | ===Etymology=== Borrowed from {{bor\|en\|la\|ōrātiō\|ōrātiō, ōrātiōnem}}, from {{m\|la\|ōrō\|\|to [[orate]]}} + {{m\|la\|-tiō\|\|action (nominalizer)}}. Cognate with and do |
+| orator | ora | or | ōrāre | ❌ no-hit | ===Etymology=== From {{inh\|en\|enm\|oratour}}, from {{der\|en\|xno\|oratour}}, from {{der\|en\|la\|ōrātor}}. |
+| pending | pend | pend | pendēre | ❌ no-hit | ===Etymology=== From {{bor\|id\|min\|panding}}. |
+| pericardium | card | cardi | kardia（心脏） | ❌ no-hit | ===Etymology=== {{ety\|en\|:lbor\|grc:περικάρδιον\|text=+\|tree=1}} |
+| gamete | gam | gam | γαμέτης（配偶） | ❌ no-hit | ===Etymology=== From {{uder\|en\|grc\|γαμετή\|\|wife}}, {{m\|grc\|γαμέτης\|\|husband}}, ultimately from {{m\|grc\|γάμος\|\|marriage}}. |
+| trophic | treph | troph | τρέφω（哺育·生长） | ❌ no-hit | ===Etymology=== From {{bor\|en\|grc\|τροφικός\|\|pertaining to food or nourishment}}, from {{m\|grc\|τροφή\|\|food}}. |
+| oocyte | oo | oo | ᾠόν（卵） | ❌ no-hit | ===Etymology=== {{ety\|en\|:af\|oo-\|-cyte\|tree=1}} From {{confix\|en\|oo\|cyte}}. |
+| oogenesis | oo | oo | ᾠόν（卵） | ❌ no-hit | ===Etymology=== {{ety\|en\|:af\|oo-\|-genesis\|text=+\|tree=1}} |
+| oocyst | oo | oo | ᾠόν（卵） | ❌ no-hit | ===Etymology=== From {{prefix\|en\|oo\|cyst}}. |
+| oology | oo | oo | ᾠόν（卵） | ❌ no-hit | ===Etymology=== [[File:Shorebird Eggs in a Nest (935a12f0-1dd8-b71c-0754-7f4ee248e1bb).jpg\|thumb\|A [[nest#Noun\|nest]] of [[egg#Noun\|eggs]] [[lay#Verb\|laid]] by  |
+| ootheca | oo | oo | ᾠόν（卵） | ❌ no-hit | ===Etymology=== {{ety\|en\|:af\|oo-<t:egg->\|theca<t:sheath>\|text=+\|tree=1}} |
+| ovulation | ov | ov | ovum（卵） | ❌ no-hit | ===Etymology=== {{ety\|en\|:af\|ovulate\|-ion\|text=+\|tree=1}} |
 
 ## 方法边界（必须保留）
 
@@ -111,3 +187,303 @@
 | telescope | sco | scop | skopein（看、观察） | ✅ form `scop` | ===Etymology=== From {{confix\|en\|tele-\|-scope}}. From {{der\|en\|la\|tēlescopium}}, from {{der\|en\|grc\|τηλεσκόπος\|\|far-seeing}}, from {{m\|grc\|τῆλε\|\|afar}} + {{m\|grc |
 | periscope | sco | scop | skopein（看、观察） | ✅ form `scop` | ===Etymology=== Formed in English from {{confix\|en\|peri\|scope}}. |
 | stethoscope | sco | scop | skopein（看、观察） | ✅ form `scop` | ===Etymology=== Borrowed from {{bor\|en\|fr\|stéthoscope}}, a word coined by its inventor, physician [[w:René Laennec\|René Laennec]], equivalent to {{confix\|en\|ste |
+| phenomenon | phane | phen | phainein（使显现） | ❌ no-hit | ===Etymology=== {{etymon\|en\|:der\|la-lat:phaenomenon\|tree=1}} From {{der\|en\|la-lat\|phaenomenon\|t=appearance}}, from {{der\|en\|grc\|φαινόμενον\|t=thing appearing to  |
+| epiphany | phane | phan | phainein（使显现） | ✅ form `phan` | ===Etymology=== {{root\|en\|ine-pro\|*bʰeh₂-\|id=shine}} From {{inh\|en\|enm\|epiphanie}}, from {{der\|en\|fro\|epyphanie}}, from {{der\|en\|la-lat\|epiphania}}, from {{der\| |
+| phantom | phane | phant | phainein（使显现） | ✅ form `phant` | ===Etymology=== {{ety\|en\|:inh\|enm:fantome\|tree=1}} {{inh+\|en\|enm\|fantome}}, {{m\|enm\|fanteme}}, from {{der\|en\|fro\|fantosme}}, {{m\|fro\|fantasme}}, from {{der\|en\|l |
+| diaphanous | phane | phan | phainein（使显现） | ✅ form `phan` | ===Etymology=== From {{bor\|en\|la-med\|diaphanus}}, from {{der\|en\|grc\|διαφανής}}, from {{m\|grc\|δια-\|t=through}} + {{m\|grc\|φαίνω\|t=to shine, appear}}. |
+| theophany | phane | phan | phainein（使显现） | ✅ form `phan` | ===Etymology=== From {{der\|en\|la-lat\|theophania}}, corresponding to {{af\|en\|theo-\|-phany}}, from {{m\|grc\|θεός\|\|God}} + {{m\|grc\|φαίνω\|\|to shine, appear}}. |
+| verify | ver | ver | vērus（真实的） | ✅ form `ver` | ===Etymology=== {{root\|en\|ine-pro\|*weh₁-\|*dʰeh₁-}} From {{der\|en\|fro\|verifier}} (French: {{m\|fr\|vérifier}}), from {{der\|en\|la-med\|-}} {{m\|la\|vērificō\|vērificāre |
+| veracious | ver | ver | vērus（真实的） | ✅ form `ver` | ===Etymology=== {{root\|en\|ine-pro\|*weh₁-}} From {{der\|en\|la\|vērāx\|\|truthful}}{{suffix\|en\|\|acious}}, from {{m\|la\|vērus\|\|true}}. |
+| verity | ver | ver | vērus（真实的） | ✅ form `ver` | ===Etymology=== {{root\|en\|ine-pro\|*weh₁-}} {{ety\|en\|:inh\|enm:verite<ety:bor<xno:verité<ety:inh<fro:verité<ety:inh<la:veritās>>>>>>\|tree=1}} From {{inh\|en\|enm\|ve |
+| verisimilar | ver | veri | vērus（真实的） | ✅ form `veri` | ===Etymology=== {{root\|en\|ine-pro\|*weh₁-}} From {{uder\|en\|la\|vērisimilis}}, prop. {{m\|la\|vērī similis\|\|having the appearance of truth}}, from {{af\|la\|vērī\|pos1= |
+| verisimilitude | ver | veri | vērus（真实的） | ✅ form `veri` | ===Etymology=== {{root\|en\|ine-pro\|*weh₁-\|*sem-}} From {{uder\|en\|frm\|vérisimilitude}}, from {{uder\|en\|la\|vērīsimilitūdō\|\|likeness to truth}}, more correctly writ |
+| contradict | dict | dict | dicere（说） | ✅ form `dict` | ===Etymology=== {{root\|en\|ine-pro\|*deyḱ-}} Derived from {{bor\|en\|la\|contrādictus\|t=contradicted}}, the past participle of {{m\|la\|contrādīcō\|t=speak against}} (o |
+| dictate | dict | dict | dicere（说） | ✅ form `dict` | ===Etymology 1=== {{root\|en\|ine-pro\|*deyḱ-}} {{ety\|en\|:bor\|la:dictātum\|id=an order, a command\|tree=1}} {{etydate\|1581}}; {{bor+\|en\|la\|dictātum\|t=a thing said, s |
+| verdict | dict | dict | dicere（说） | ✅ form `dict` | ===Etymology=== {{root\|en\|ine-pro\|*weh₁-\|*deyḱ-}} From {{inh\|en\|enm\|verdit}}, from {{der\|en\|xno\|verdit}} (> {{cog\|la-med\|veredictum}}), from {{m\|fro\|veir\|t=true |
+| edict | dict | dict | dicere（说） | ✅ form `dict` | ===Etymology=== {{root\|en\|ine-pro\|*deyḱ-}} From {{inh\|en\|enm\|edycte}}, borrowed from {{der\|en\|la\|edictum}}; earlier form {{m\|enm\|edit}}, from {{der\|en\|fro\|edit} |
+| indictment | dict | dict | dicere（说） | ✅ form `dict` | ===Etymology=== 18th-century Latinized respelling of {{inh\|en\|enm\|endytement\|\|action of accusing}}, from {{der\|en\|xno\|enditement}}, from {{m\|fro\|enditer}}, from |
+| verbal | verb | verb | verbum（词、话语） | ✅ form `verb` | ===Etymology=== {{root\|en\|ine-pro\|*werh₁-}} From {{der\|en\|fro\|verbal}}, from {{der\|en\|la-lat\|verbālis\|t=belonging to a [[word]]}}. Equivalent to {{suffix\|en\|ver |
+| verbatim | verb | verb | verbum（词、话语） | ✅ form `verb` | ===Etymology=== {{root\|en\|ine-pro\|*werh₁-\|*dʰeh₁-}} Attested in English since 1481<ref name="EOD-etymdateetc.">''Online Etymology Dictionary'', © 2001 Douglas H |
+| verbosity | verb | verb | verbum（词、话语） | ✅ form `verb` | ===Etymology=== From {{der\|en\|frm\|verbosité}}, from {{der\|en\|la-lat\|verbōsitās}}. {{surf\|en\|verbose\|-ity}}. |
+| proverb | verb | verb | verbum（词、话语） | ✅ form `verb` | ===Etymology=== {{root\|en\|ine-pro\|*per-\|id1=before\|*werh₁-\|*dʰeh₁-}} From {{uder\|en\|fro\|proverbe}}, from {{uder\|en\|la\|proverbium}}. |
+| verbose | verb | verb | verbum（词、话语） | ✅ form `verb` | ===Etymology=== {{root\|en\|ine-pro\|*werh₁-}} From {{der\|en\|la\|verbōsus\|t=prolix, wordy, verbose}}. {{m\|la\|\|Verbōsus}} is derived from {{m\|la\|verbum\|t=word}} (ult |
+| logic | log | log | logos（词、理性、学说） | ✅ form `log` | ===Etymology 1=== From {{inh\|en\|enm\|logike}}, from {{der\|en\|fro\|-}} and {{der\|en\|la\|logicus}}, from {{der\|en\|grc\|λογῐκός}}. Displaced native {{noncog\|ang\|flitcr |
+| etymology | log | log | logos（词、理性、学说） | ✅ form `log` | ===Etymology=== {{etymon\|en\|:inh\|enm:ethymologie\|tree=1}} From {{inh\|en\|enm\|ethymologie}}, from {{der\|en\|fro\|ethimologie}}, from {{der\|en\|la\|etymologia}}, from  |
+| neologism | log | log | logos（词、理性、学说） | ✅ form `log` | ===Etymology=== From {{uder\|en\|fr\|néologisme}}, from {{uder\|en\|grc\|νέος\|\|new}} + {{m\|grc\|λόγος\|\|word}} {{suf\|en\|\|-ism}}. |
+| monologue | log | log | logos（词、理性、学说） | ✅ form `log` | ===Etymology=== {{ety\|en\|:bor\|frm:monologue\|:af<surf>\|mono-\|-logue<id:discourse>\|etydate=c,1550\|tree=1}} {{etydate\|c\|1550}}. Borrowed from {{bor\|en\|frm\|monologu |
+| morphological | log | log | logos（词、理性、学说） | ✅ form `log` | ===Etymology=== {{ety\|en\|:af\|morphology\|-ical\|text=+\|tree=1}} |
+| advocate | voc | voc | vocāre | ✅ form `voc` | ===Etymology=== {{root\|en\|ine-pro\|*wekʷ-}} From {{inh\|en\|enm\|advocat}}, {{m\|enm\|advoket}}, from {{der\|en\|fro\|advocat}}, from {{der\|en\|la\|advocātus\|\|an advocate} |
+| equivocal | voc | voc | vox, vocis | ✅ form `voc` | ===Etymology=== {{etymon\|en\|:af\|la-lat:aequivocus\|-al<id:adjectival suffix>\|tree=1}} From {{af\|en\|aequivocus\|-al\|lang1=la-lat}}, from {{compound\|la\|aequus\|vocō\| |
+| evocative | voc | voc | vocāre | ✅ form `voc` | ===Etymology=== From {{uder\|en\|la\|evocativius\|ēvocātīvus\|pertaining to summoning}}. {{surf\|en\|evoke\|-ative}}. |
+| revocation | voc | voc | vocāre | ✅ form `voc` | ===Etymology=== From {{inh\|en\|enm\|revocacioun}}, {{m\|enm\|revocation}}, from {{der\|en\|fro\|revocacion}}, from {{der\|en\|la\|revocationem}} (accusative of {{m\|la\|rev |
+| vociferous | voc | voc | vox, vocis | ✅ form `voc` | ===Etymology=== From {{der\|en\|la\|vōcifer}} + {{af\|en\|-ous}}. |
+| nominate | nom | nom | nōmen | ✅ form `nom` | ===Etymology=== {{PIE word\|en\|h₁nómn̥}} The {{glossary\|adjective}} is {{etydate\|1450\|nocap=1}}, in {{w\|Middle English}}, the {{glossary\|verb}} in 1545; partly f |
+| nominal | nom | nom | nōmen | ✅ form `nom` | ===Etymology=== {{PIE word\|en\|h₁nómn̥}} {{etymon\|en\|:inh\|enm:nominalle<ety:der<la:nōminālis>>\|tree=1}} From the {{inh\|en\|enm\|nominalle\|\|of nouns}}, borrowed fro |
+| nomenclature | nom | nom | nōmen | ✅ form `nom` | ===Etymology=== {{bor+\|en\|la\|nōmenclātūra\|\|a calling by name, list of names}}, from {{m\|la\|nōmen\|\|name}} + {{m\|la\|calāre\|\|call}}. {{doublet\|en\|nomenklatura}}. |
+| ignominy | nom | nom | nōmen | ✅ form `nom` | ===Etymology=== {{bor+\|en\|fr\|ignominie}}, from {{der\|en\|la\|ignōminia}}, from {{m\|la\|ig-\|\|not}} + {{m\|la\|nomen\|\|name}} (prefix assimilated form of {{m\|la\|in-}}). |
+| misnomer | nom | nom | nōmen | ✅ form `nom` | ===Etymology=== [[File:Prairie Dog Washington Zoo.JPG\|thumb\|Black-tailed prairie dog forages above ground for grasses and leaves. The name ''[[prairie dog]]'' i |
+| autonomy | nom-law | nom | νόμος（nomos） | ✅ form `nom` | ===Etymology=== {{etymon\|en\|:bor\|grc:αὐτονομῐ́ᾱ\|:af<surf>\|auto-<id:self>\|-nomy\|tree=1}} {{bor+\|en\|grc\|αὐτονομῐ́ᾱ\|\|freedom to use its own laws, independence}}, f |
+| antinomy | nom-law | nom | νόμος（nomos） | ✅ form `nom` | ===Etymology=== {{etymon\|en\|:lbor\|la:antinomia<ety:der<grc:ἀντῐνομίᾱ>>\|tree=1}} {{lbor\|en\|la\|antinomia}}{{cln\|en\|terms suffixed with -y (abstract noun)}}, from  |
+| anomie | nom-law | nom | νόμος（nomos） | ✅ form `nom` | ===Etymology=== {{ety\|en\|:bor\|fr:anomie\|tree=1}} From {{bor\|en\|fr\|anomie}}, from {{der\|en\|grc\|ἀνομία\|\|lawlessness}}, from {{m\|grc\|ἄνομος\|\|lawless}}, from {{m\|gr |
+| taxonomy | nom-law | nom | νόμος（nomos） | ✅ form `nom` | ===Etymology=== {{root\|en\|ine-pro\|*teh₂g-\|id=order}} Borrowed from {{bor\|en\|fr\|taxonomie}}. {{surf\|+con\|en\|taxo\|nomy}}. |
+| nomothetic | nom-law | nom | νόμος（nomos） | ❌ no-hit | ===Etymology=== {{ety\|en\|:bor\|grc:νομοθετικός\|text=+\|tree=1}} |
+| oracle | ora | or | ōrāre | ❌ no-hit | ===Etymology=== From {{inh\|en\|enm\|oracle}}, from {{der\|en\|fro\|oracle\|g=m}}, from {{der\|en\|la\|ōrāculum\|g=n}}. |
+| oration | ora | or | ōrāre | ❌ no-hit | ===Etymology=== Borrowed from {{bor\|en\|la\|ōrātiō\|ōrātiō, ōrātiōnem}}, from {{m\|la\|ōrō\|\|to [[orate]]}} + {{m\|la\|-tiō\|\|action (nominalizer)}}. Cognate with and do |
+| orator | ora | or | ōrāre | ❌ no-hit | ===Etymology=== From {{inh\|en\|enm\|oratour}}, from {{der\|en\|xno\|oratour}}, from {{der\|en\|la\|ōrātor}}. |
+| inexorable | ora | or | ōrāre | ✅ lemma `orar` | ===Etymology=== From {{der\|en\|frm\|inexorable}}, from {{der\|en\|la\|inexōrābilis\|\|relentless, inexorable}} (or directly from the Latin word), from {{m\|la\|in-\|pos=p |
+| oratory | ora | or | ōrāre | ✅ lemma `orar` | ===Etymology 1=== From {{inh\|en\|enm\|oratorie}}, from {{der\|en\|xno\|oratorie}}, {{der\|en\|frm\|oratoire}}, and their source, {{der\|en\|la-lat\|ōrātōrium}}. {{doublet\| |
+| eloquent | loq | loqu | loquī | ✅ form `loqu` | ===Etymology=== {{ety\|en\|:der\|fro:eloquent<ety:lbor<la:ēloquēns>>\|tree=1}} From {{der\|en\|fro\|eloquent}}, from {{der\|en\|la\|eloquens\|\|speaking, having the faculty |
+| loquacious | loq | loqu | loquī | ✅ form `loqu` | ===Etymology=== From {{suf\|en\|loquāx\|t1=talkative\|ous\|lang1=la\|alt1=loquāx, loquācis}} or from {{suf\|en\|loquacity\|-ous}}, ultimately from {{der\|en\|la\|loquor\|noc |
+| elocution | loq | loc | loquī | ✅ form `loc` | ===Etymology=== From {{inh\|en\|enm\|elocucioun}}, {{m\|enm\|ellocucioun}}, from {{der\|en\|la-lat\|elocutio\|ēlocutiōnem}}. {{doublet\|en\|elocutio}}. |
+| circumlocution | loq | loc | loquī | ✅ form `loc` | ===Etymology=== From {{uder\|en\|la\|circumlocūtiō\|\|the act of speaking around; circumlocution, periphrasis}}. {{surf\|en\|circum-\|locution\|t1=around\|t2=talk}}, thus |
+| interlocutor | loq | locut | loquī | ✅ form `locut` | ===Etymology 1=== {{lbor\|en\|la-med\|interlocūtor}}, from the [[agent noun]] counterpart (''via'' the suffix {{m\|la\|-tor}}) of {{uder\|en\|la\|interloqui\|interloquor |
+| facilitate | fac | facil | facere | ✅ form `facil` | ===Etymology=== [[anglicisation\|Anglicisation]] of {{bor\|en\|fr\|faciliter\|\|facilitate}} through {{affix\|en\|-ate\|id1=verb\|pos1=verb-forming suffix}}, ultimately f |
+| artifact | fac | fact | facere | ✅ form `fact` | ===Etymology=== {{etymon\|en\|:der\|it:artefatto\|tree=1}} {{root\|en\|ine-pro\|*h₂er-}} Alteration of {{m\|en\|artefact}}, from {{der\|en\|it\|artefatto}}, from {{der\|en\|l |
+| facsimile | fac | fac | facere | ✅ form `fac` | ===Etymology=== {{etymon\|en\|id=reproduction\|:der\|la:[[fac]] [[simile]]<ety:from<facio><similis>>}} From {{der\|en\|la\|\|fac simile\|make like}}, from {{m\|la\|fac\|\|ma |
+| factitious | fac | fact | facere | ✅ form `fact` | ===Etymology=== Borrowed from {{bor\|en\|la\|factītius\|\|artificial}}, alternative form of {{m\|la\|factīcius}}, from {{m\|la\|faciō\|\|to make, do}}. {{doublet\|en\|fetish |
+| benefactor | fac | fact | facere | ✅ form `fact` | ===Etymology=== From {{inh\|en\|enm\|benefactor}}, borrowed from {{der\|en\|la-med\|benefactor\|\|he who bestows a favor}}, from {{der\|en\|la\|benefaciō\|\|benefit someone} |
+| efficient | fic | fic | facere | ✅ form `fic` | ===Etymology=== {{root\|en\|ine-pro\|*dʰeh₁-}} 1398, “making,” from {{der\|en\|fro\|-}}, from {{der\|en\|la\|efficientem}}, nominative {{m\|la\|efficiēns}}, participle of  |
+| proficient | fic | fic | facere | ✅ form `fic` | ===Etymology=== {{root\|en\|ine-pro\|*per-\|id1=before\|*dʰeh₁-}} From {{uder\|en\|la\|proficiens}}, present participle of {{m\|la\|proficere\|\|to go forward, advance, mak |
+| prolific | fic | ific | facere | ✅ form `ific` | ===Etymology=== First use appears c. 1635. From {{bor\|en\|fr\|prolifique}} and its etymon {{bor\|en\|la\|prōlificus}}, from {{m\|la\|prōlēs\|\|offspring}} + {{m\|la\|-ficu |
+| efficacy | fic | fic | facere | ✅ form `fic` | ===Etymology=== {{etymon\|en\|:der\|fro:efficace<ety:der<la-lat:efficācia>>\|tree=1}} From {{der\|en\|fro\|efficace}}, from {{der\|en\|la-lat\|efficācia\|\|efficacy}} (when |
+| sacrifice | fic | fic | facere | ✅ form `fic` | ===Etymology 1=== {{root\|en\|ine-pro\|*seh₂k-\|*dʰeh₁-}} {{etymon\|en\|id=offering\|:inh\|enm:sacrifice<id:offering>\|tree=1}} From {{inh\|en\|enm\|sacrifice\|t=act of offe |
+| construct | struct | struct | struere | ✅ form `struct` | ===Etymology=== {{etymon\|en\|:bor\|la:cōnstrūctus}} {{root\|en\|ine-pro\|*strew-}} Borrowed from {{bor\|en\|la\|cōnstrūctus}}, from {{m\|la\|cōnstruō\|\|to heap together}}, |
+| construction | struct | struct | struere | ✅ form `struct` | ===Etymology=== {{root\|en\|ine-pro\|*strew-}} From {{inh\|en\|enm\|construccioun}}, {{m\|enm\|construction}}, from {{der\|en\|fro\|construction}}, from {{der\|en\|la\|cōnstr |
+| instruct | struct | struct | struere | ✅ form `struct` | ===Etymology=== {{root\|en\|ine-pro\|*strew-}} From {{uder\|en\|la\|īnstrūctus}}, perfect passive participle of {{m\|la\|īnstruō\|gloss=I instruct; I arrange, furnish, o |
+| obstruct | struct | struct | struere | ✅ form `struct` | ===Etymology=== {{root\|en\|ine-pro\|*strew-}} From {{uder\|en\|la\|-}} past participle stem {{m\|la\|obstructus\|obstruct-\|blocked up}}, from verb {{m\|la\|obstruere}}, f |
+| structure | struct | struct | struere | ✅ form `struct` | ===Etymology=== From {{der\|en\|frm\|structure}}, from {{der\|en\|la\|structūra\|\|a fitting together, adjustment, building, erection, a building, edifice, structure}}, |
+| manuscript | man | manu | manus | ✅ form `manu` | ===Etymology 1=== 1597, from {{bor\|en\|la-med\|manūscrīptus}}, a {{calque\|nocap=1\|nocat=1\|la\|gem}} origin, equivalent to {{noncog\|la\|manū\|pos=ablative of {{m\|la\|m |
+| emancipate | man | man | manus | ✅ form `man` | ===Etymology=== {{word\|en\|ine\|h₁éǵʰs}}{{root\|en\|ine-pro\|*(s)meh₂-\|*kap-\|id2=seize}} {{lbor\|en\|la\|ēmancipātus\|t=liberated, emancipated}} + [[w:English language\|E |
+| manufacture | man | manu | manus | ✅ form `manu` | ===Etymology=== From {{der\|en\|frm\|manufacture}}, from {{der\|en\|fro\|-}}, from {{der\|en\|la-med\|manūfactūra\|\|a making by hand}}, from {{m\|la\|manūfactus}}, a compou |
+| manifest | man | mani | manus | ✅ form `mani` | ===Etymology=== {{ety\|en\|:inh\|enm:manifest<alt:manifest, manifeste><ety:der<la:manifestus>>}} From {{inh\|en\|enm\|manifest}}, {{m\|enm\|manifeste}}, from {{der\|en\|l |
+| maneuver | man | man | manus | ✅ form `man` | ===Etymology=== From {{der\|en\|frm\|manœuvre\|\|manipulation, maneuver}} and {{m\|frm\|manouvrer\|\|to maneuver}}, from {{der\|en\|fro\|manovre\|\|handwork, manual labor}},  |
+| permanent | man-stay | man | maneo | ✅ form `man` | ===Etymology=== {{root\|en\|ine-pro\|*men- (stay)}} {{etymon\|en\|id=without end\|:bor\|frm:permanent<id:without end>}} From {{inh\|en\|enm\|permanent}}, {{m\|enm\|permanen |
+| immanent | man-stay | man | maneo | ✅ form `man` | ===Etymology=== Entered English around 1530, via {{bor\|en\|fr\|-}}, from {{der\|en\|la-lat\|immanēns}}, present participle of {{der\|en\|la\|immanēre}}, from {{m\|la\|im- |
+| permanence | man-stay | man | maneo | ✅ form `man` | ===Etymology=== From {{inh\|en\|enm\|permanence}}, {{m\|enm\|permanens}}, from {{der\|en\|frm\|permanence}}, from {{der\|en\|la-med\|permanentia}}, from {{der\|en\|la\|perman |
+| manor | man-stay | man | maneo | ✅ form `man` | ===Etymology=== {{root\|en\|ine-pro\|*men- (stay)}} From {{inh\|en\|enm\|maner}}, {{m\|enm\|manour}}; from {{der\|en\|fro\|manoir}}, from earlier {{m\|fro\|maneir}}, from {{ |
+| mansion | man-stay | mans | maneo | ✅ form `mans` | ===Etymology=== {{inh+\|en\|enm\|mansioun}}, borrowed from {{der\|en\|xno\|mansion}}, {{m\|fro\|mansiun}}, from {{der\|en\|la\|mānsiō\|\|dwelling, stopping-place}}, from the |
+| mania | man-crazy | mani | mania | ✅ form `mani` | ===Etymology=== {{etymon\|en\|:bor\|la:mania\|tree=1}} {{bor+\|en\|la\|mania}}, from {{der\|en\|grc\|μανία\|\|madness}}. |
+| maniac | man-crazy | mani | mania | ✅ form `mani` | ===Etymology=== {{etymon\|en\|id=insane\|:bor\|fr:maniaque\|tree=1}} From {{af\|en\|mania\|-ac}}. {{bor+\|en\|fr\|maniaque}}, from {{der\|en\|la-lat\|maniacus}}, from {{der\|e |
+| manic | man-crazy | mani | mania | ✅ form `mani` | ===Etymology=== {{ety\|en\|:uder\|grc:μανικός\|:af<surf>\|mania\|-ic\|tree=1}} From {{suffix\|en\|mania\|ic}}; {{uder\|en\|grc\|μανικός}}. Compare {{m\|en\|maniac}}. |
+| megalomania | man-crazy | mania | mania | ✅ form `mania` | ===Etymology=== {{bor+\|en\|fr\|mégalomanie}}; equivalent to {{con\|en\|megalo\|mania}}. |
+| kleptomania | man-crazy | mania | mania | ✅ form `mania` | ===Etymology=== {{root\|en\|ine-pro\|*klep-}} From {{uder\|en\|grc\|κλέπτω\|\|to steal}} + {{m\|en\|-mania}}, analyzed as {{af\|en\|klepto-\|-mania}}. |
+| opera | op | op | opus | ✅ lemma `opus` | ===Etymology 1=== {{root\|en\|ine-pro\|*h₃ep-}} {{wp}} [[File:Palais Garnier.jpg\|thumb\|right\|upright=1.36\|Opéra Garnier in Paris]] Borrowed from {{bor\|en\|it\|opera} |
+| cooperate | op | oper | opus | ✅ form `oper` | ===Etymology=== Originated 1595–1605 from {{der\|en\|la-lat\|cooperātus}}, {{glossary\|perfect}} {{glossary\|passive}} {{glossary\|participle}} of {{m\|la-lat\|cooperor |
+| cooperative | op | oper | opus | ✅ form `oper` | ===Etymology=== {{ety\|en\|id=willing to cooperate\|:af\|co-\|operative\|text=+\|tree=1}} |
+| operator | op | oper | opus | ✅ form `oper` | ===Etymology=== {{root\|en\|ine-pro\|*h₃ep-}} Borrowed from {{bor\|en\|la\|operātor}}, from {{m\|la\|operor\|\|work, labour}}. Equivalent to {{suffix\|en\|operate\|-or}}. |
+| operetta | op | oper | opus | ✅ form `oper` | ===Etymology=== {{ety\|en\|:bor\|it:operetta\|text=+\|tree=1}} |
+| export | port | port | portare | ✅ form `port` | ===Etymology=== {{root\|en\|ine-pro\|*per- (fare)}} From {{der\|en\|la\|exportare}}. |
+| import | port | port | portare | ✅ form `port` | ===Etymology 1=== From {{inh\|en\|enm\|importen}}, from {{der\|en\|fro\|emporter}}, {{m\|fro\|importer}}, from {{der\|en\|la\|importō\|t=bring in from abroad, import\|pos=ve |
+| transport | port | port | portare | ✅ form `port` | ===Etymology=== {{ety\|en\|tree=1\|:inh\|enm:transporten<ety:bor<fro:transporter>>\|:af<surf>\|trans-<id:across, beyond>\|port<id:carry>}} {{inh+\|en\|enm\|transporten}}, |
+| portable | port | port | portare | ✅ form `port` | ===Etymology=== {{root\|en\|ine-pro\|*per- (fare)}} From {{inh\|en\|enm\|portable}}, from {{der\|en\|frm\|portable}} and {{der\|en\|la\|portābilis}}.<ref>{{R:OED Online\|pos |
+| purport | port | port | portare | ✅ form `port` | ===Etymology=== From {{inh\|en\|enm\|purporten}}, from {{der\|en\|xno\|purporter}} and {{cog\|fro\|porporter\|t=convey, contain, carry}}, from {{m\|fro\|pur-\|}}, from {{de |
+| portal | porta | port | porta | ✅ form `port` | ===Etymology=== {{root\|en\|ine-pro\|*per- (fare)}} From {{inh\|en\|enm\|portal}}, {{m\|enm\|porttol}}, from {{der\|en\|fro\|portal}} and {{der\|en\|la-med\|portāle}}, from { |
+| porter | porta | port | porta | ✅ form `port` | ===Etymology 1=== {{root\|en\|ine-pro\|*per- (fare)}} From {{inh\|en\|enm\|porter}}, {{m\|enm\|portere}}, {{m\|enm\|portier}}, borrowed from {{der\|en\|xno\|portour}} and {{ |
+| porch | porta | porch | porta | ✅ form `porch` | ===Etymology=== {{root\|en\|ine-pro\|*per- (fare)}} From {{inh\|en\|enm\|porche}}, from {{der\|en\|fro\|-}}, from {{der\|en\|la\|porticus\|t=portico}}. {{doublet\|en\|portego\| |
+| portcullis | porta | port | porta | ✅ form `port` | ===Etymology=== From {{inh\|en\|enm\|portcolyse}}, from {{der\|en\|fro\|porte colëice}}, from {{m\|fro\|porte\|\|door}} + feminine of {{m\|fro\|colëiz\|\|sliding}}, ultimatel |
+| portico | porta | port | porta | ✅ form `port` | ===Etymology=== {{root\|en\|ine-pro\|*per- (fare)}} From {{bor\|en\|it\|portico}}, from {{der\|en\|la\|porticus\|\|porch}}, from {{m\|la\|porta\|\|gate}}. {{doublet\|en\|porch\|p |
+| append | pend | pend | pendēre | ✅ form `pend` | ===Etymology=== {{etymon\|en\|:inh\|enm:appenden\|tree=1}} {{root\|en\|ine-pro\|*(s)pend-}} From {{uder\|en\|la\|appendere\|\|to hang up, suspend on, pay out}}, via {{cog\|f |
+| pendant | pend | pend | pendēre | ✅ form `pend` | ===Etymology=== {{root\|en\|ine-pro\|*(s)pend-}} From {{der\|en\|xno\|pendaunt}},<ref>{{R:Etymonline}}</ref> {{der\|en\|frm\|-}} {{m\|fr\|pendant}}, noun use of adjective. |
+| pending | pend | pend | pendēre | ❌ no-hit | ===Etymology=== From {{bor\|id\|min\|panding}}. |
+| pendulum | pend | pend | pendēre | ✅ form `pend` | ===Etymology=== Borrowed from the [[neuter]] of {{bor\|en\|la\|pendulus\|\|hanging}}. |
+| suspend | pend | pend | pendēre | ✅ form `pend` | ===Etymology=== {{root\|en\|ine-pro\|*(s)pend-}} From {{uder\|en\|fro\|sospendre}}, from {{uder\|en\|la\|suspendo\|suspendere}}. |
+| abduct | duct | duct | dūcere | ✅ form `duct` | ===Etymology=== {{etymon\|en\|:der\|la:abductus\|tree=1}} From {{der\|en\|la\|abductus}}, perfect passive participle of {{m\|la\|abduco\|\|to lead away}}, from {{m\|la\|ab\|\| |
+| adduct | duct | duct | dūcere | ✅ form `duct` | ===Etymology=== {{root\|en\|ine-pro\|*dewk-}} Borrowed from {{bor\|en\|la\|adductus}}, past participle of {{m\|la\|adduco}}. See [[adduce]]. |
+| conduct | duct | duct | dūcere | ✅ form `duct` | ===Etymology=== {{root\|en\|ine-pro\|*dewk-}} From {{der\|en\|la-lat\|conductus\|t=defense, escort}}, from {{der\|en\|la\|conductus}}, perfect passive participle of {{m\|l |
+| deduct | duct | duct | dūcere | ✅ form `duct` | ===Etymology=== {{root\|en\|ine-pro\|*dewk-}} Borrowed from {{bor\|en\|la\|deductus}}, perfect passive participle of verb {{m\|la\|deduco\|deducere\|lead from}}. |
+| induction | duct | duc | dūcere | ✅ form `duc` | ===Etymology=== {{root\|en\|ine-pro\|*dewk-}} {{inh+\|en\|enm\|induction}}, from {{der\|en\|fro\|induction}}, from {{der\|en\|la\|inductiō}}, from {{m\|la\|indūcō\|t=to lead}} |
+| progress | gress | gress | gradī | ✅ form `gress` | ===Etymology 1=== {{root\|en\|ine-pro\|*per-\|id1=before\|*gʰredʰ-}} From {{inh\|en\|enm\|progresse}}, from {{der\|en\|fro\|progres\|\|a going forward}}, from {{der\|en\|la\|pr |
+| aggression | gress | gress | gradī | ✅ form `gress` | ===Etymology=== {{etymon\|en\|:bor\|frm:aggression<ety:der<la:aggressiō>>\|tree=1}} From {{bor\|en\|frm\|aggression}}, from {{der\|en\|la\|aggressio}}, from {{m\|la\|aggres |
+| transgress | gress | gress | gradī | ✅ form `gress` | ===Etymology=== From {{inh\|en\|enm\|transgressen}}, from {{der\|en\|fro\|transgresser}} and {{der\|en\|la\|transgressus}}, past participle of {{m\|la\|transgredior}}. |
+| regress | gress | gress | gradī | ✅ form `gress` | ===Etymology=== (verb) From {{uder\|en\|la\|regressus}}, past participle of {{m\|la\|regredior\|\|to go back}}, from {{m\|la\|re-\|\|back}} + {{m\|la\|gradior\|\|to go}}. {{db |
+| ingress | gress | gress | gradī | ✅ form `gress` | ===Etymology=== {{ety\|en\|:bor\|la:ingressus\|tree=1}} From {{der\|en\|la\|ingressus}}, from the verb {{m\|la\|ingredior}}. |
+| attract | tract | tract | trahere | ✅ form `tract` | ===Etymology=== From {{uder\|en\|la\|attractus}}, past participle of {{m\|la\|attrahere\|\|to draw to, attract}}, from {{m\|la\|ad\|\|to}} + {{m\|la\|traho\|trahere\|to draw}} |
+| abstract | tract | tract | trahere | ✅ form `tract` | ===Etymology=== {{etymon\|en\|:inh\|enm:abstract}} From {{inh\|en\|enm\|abstract}}, borrowed from {{der\|en\|la\|abstractus}}, perfect passive participle of {{m\|la\|abstr |
+| contract | tract | tract | trahere | ✅ form `tract` | ===Etymology 1=== From {{der\|en\|enm\|-}}, from {{der\|en\|fro\|contract}}, from {{der\|en\|la\|contractus\|pos=noun}}, from {{m\|la\|contraho\|contrahere\|to bring together |
+| retract | tract | tract | trahere | ✅ form `tract` | ===Etymology 1=== {{root\|en\|ine-pro\|*dʰregʰ-}} From Late {{inh\|en\|enm\|retracten}}, {{m\|enm\|retract\|t=to absorb, draw in}},<ref>{{R:MED Online\|entry=retracten\|po |
+| detract | tract | tract | trahere | ✅ form `tract` | ===Etymology=== Borrowed from {{bor\|en\|frm\|détracter}}, from {{der\|en\|la\|detractum}}, past participle of {{m\|la\|detraho}}. |
+| compel | pel | pel | pellere | ✅ form `pel` | ===Etymology=== {{etymon\|en\|:inh\|enm:compellen\|tree=1}} From {{inh\|en\|enm\|compellen}}, borrowed from {{der\|en\|frm\|compellir}}, from {{der\|en\|la\|compello\|compell |
+| expel | pel | pel | pellere | ✅ form `pel` | ===Etymology=== {{root\|en\|ine-pro\|*pel-\|id=drive}} Late Middle English: from {{der\|en\|la\|expellere}}, from {{prefix\|la\|ex-\|t1=out\|pellere\|t2=to drive\|nocat=1}}. |
+| propel | pel | pel | pellere | ✅ form `pel` | ===Etymology=== {{root\|en\|ine-pro\|*per-\|id1=before\|*pel-\|id2=drive}} From {{inh\|en\|enm\|propellen\|t=drive out, expel}}, from {{der\|en\|la\|propellō}}, from {{m\|la\| |
+| repel | pel | pel | pellere | ✅ form `pel` | ===Etymology=== {{root\|en\|ine-pro\|*pel-\|id=drive}} From {{inh\|en\|enm\|repellen}}, a borrowing from {{der\|en\|fro\|\|*repeller}}, from {{der\|en\|la\|repellere\|\|to driv |
+| impulse | pel | puls | pellere | ✅ form `puls` | ===Etymology=== {{root\|en\|ine-pro\|*pel-\|id=drive}} Borrowed from {{bor\|en\|frm\|impulser}}, from {{der\|en\|la\|impulsus}}. |
+| transmit | mit | mit | mittere | ✅ form `mit` | ===Etymology=== From {{inh\|en\|enm\|transmitten}}, borrowed from {{der\|en\|la\|trānsmittō\|\|transmit\|lit=across-send\|pos=verb}}. |
+| commit | mit | mit | mittere | ✅ form `mit` | ===Etymology=== {{etymon\|en\|:inh\|enm:committen<id:commit>\|id=dedicate}} {{inh+\|en\|enm\|committen}}, itself borrowed from {{der\|en\|la\|committō\|\|to bring together, |
+| admit | mit | mit | mittere | ✅ form `mit` | ===Etymology=== {{root\|en\|ine-pro\|*mey- (change)}} From {{inh\|en\|enm\|admitten}}, {{m\|enm\|amitten}}, borrowed from {{der\|en\|fro\|admettre}}, {{m\|fro\|amettre\|\|to a |
+| intermittent | mit | mitt | mittere | ✅ form `mitt` | ===Etymology=== From {{bor\|en\|frm\|intermittent}}, from {{der\|en\|la\|intermittens\|\|sending between}}, from prefix {{m\|la\|inter-\|\|among, on}} + {{m\|la\|mittens\|\|sen |
+| remit | mit | mit | mittere | ✅ form `mit` | ===Etymology=== {{root\|en\|ine-pro\|*mey- (change)}} From {{inh\|en\|enm\|remitten}}, from {{der\|en\|la\|remittō\|remittere\|t=to send, send back}}. Compare {{cog\|fro\|re |
+| mitosis | mit-thread | mito | μίτος（丝线·经纬） | ✅ form `mito` | ===Etymology=== From {{bor\|en\|de\|Mitose}}, from {{der\|en\|grc\|μίτος\|\|thread}} + {{af\|en\|-osis}}, probably in reference to the thread-like [[chromatin]] seen duri |
+| mitochondrion | mit-thread | mito | μίτος（丝线·经纬） | ✅ form `mito` | ===Etymology=== From {{der\|en\|de\|Mitochondrium}}, coined by {{w\|Carl Benda}} in 1898, from {{der\|en\|grc\|μίτος\|\|thread}} + {{m\|grc\|χονδρίον}}, diminutive of {{m\| |
+| mitosome | mit-thread | mitos | μίτος（丝线·经纬） | ✅ form `mitos` | ===Etymology=== {{ety\|en\|:af\|mito-\|-some<id:body>\|text=+\|tree=1}} |
+| mitotic | mit-thread | mito | μίτος（丝线·经纬） | ✅ form `mito` | ===Etymology=== {{ety\|ro\|:bor\|fr:mitotique\|text=+\|tree=1}} |
+| mitochondrial | mit-thread | mito | μίτος（丝线·经纬） | ✅ form `mito` | ===Etymology=== {{ety\|en\|:af\|mitochondria\|-al<id:adjectival suffix>\|text=+\|tree=1}} |
+| converse | vers | vers | vertere（转动） | ✅ form `vers` | ===Etymology 1=== {{wikidata lexeme\|L72}} From {{der\|en\|fro\|converser\|}}, from {{der\|en\|la\|conversor\|conversor\|t=live, have dealings with}}. ====Pronunciation== |
+| adverse | vers | vers | vertere（转动） | ✅ form `vers` | ===Etymology=== {{root\|en\|ine-pro\|*wert-}} First attested around 1374, from {{der\|en\|fro\|avers}} (French {{m\|fr\|adverse}}), from {{der\|en\|la\|adversus\|\|turned ag |
+| controversy | vers | vers | vertere（转动） | ✅ form `vers` | ===Etymology=== {{etymon\|en\|id=debate\|:inh\|enm:controversie<ety:bor<fro:controversie<ety:inh<la:contrōversia>>>>\|tree=1}} From {{inh\|en\|enm\|controversie}}, from |
+| reverse | vers | vers | vertere（转动） | ✅ form `vers` | ===Etymology 1=== {{root\|en\|ine-pro\|*wert-}} {{ety\|en\|:inh\|enm:revers\|id=opposite\|tree=1}} From {{inh\|en\|enm\|revers}}, from {{der\|en\|xno\|revers}}, {{der\|en\|frm\| |
+| versatile | vers | vers | vertere（转动） | ✅ form `vers` | ===Etymology=== {{root\|en\|ine-pro\|*wert-}} From {{uder\|en\|la\|versātilis\|\|turning easily}}, from {{m\|la\|versātus}}, past participle of {{m\|la\|versō\|\|to turn, cha |
+| corrupt | rupt | rupt | rumpere（打破） | ✅ form `rupt` | ===Etymology=== {{root\|en\|ine-pro\|*Hrewp-}} From {{inh\|en\|enm\|corrupten}}, derived from {{der\|en\|la\|corruptus}}, past participle of {{m\|la\|corrumpō\|t=to destroy |
+| interrupt | rupt | rupt | rumpere（打破） | ✅ form `rupt` | ===Etymology=== {{ety\|en\|:inh\|enm:interrupten<ety:der<la:interruptus>>\|tree=1}} From {{inh\|en\|enm\|interrupten}}, derived from {{der\|en\|la\|interruptus}}, past pa |
+| abrupt | rupt | rupt | rumpere（打破） | ✅ form `rupt` | ===Etymology=== {{etymon\|en\|:bor\|la:abruptus}} {{root\|en\|ine-pro\|*Hrewp-}} First attested in 1583. Borrowed from {{bor\|en\|la\|abruptus\|\|broken off}}, perfect pas |
+| disrupt | rupt | rupt | rumpere（打破） | ✅ form `rupt` | ===Etymology=== {{root\|en\|ine-pro\|*Hrewp-}} {{bor+\|en\|la\|disruptus}}, from {{m\|la\|disrumpo}}, commonly {{m\|la\|dirumpo\|\|to break or burst asunder}}, from {{m\|la\| |
+| rupture | rupt | rupt | rumpere（打破） | ✅ form `rupt` | ===Etymology=== {{etymon\|en\|:bor\|frm:rupture<ety:der<la:ruptūra>>\|la:ruptūra\|tree=1}} {{bor+\|en\|frm\|rupture}}, or its source, {{bor\|en\|la\|ruptūra\|\|a breaking, r |
+| formal | form | form | fōrma（形状） | ✅ form `form` | ===Etymology 1=== From {{inh\|en\|enm\|formel}}, borrowed from {{der\|en\|fro\|formel}}, from {{der\|en\|la\|fōrmālis}}, from {{m\|la\|fōrma\|\|[[form]]}}; equivalent to {{s |
+| formation | form | form | fōrma（形状） | ✅ form `form` | ===Etymology=== From {{inh\|en\|enm\|formacioun}}, {{m\|enm\|formation}}, borrowed from {{der\|en\|fro\|formacion}}, from {{der\|en\|la\|fōrmātiō}}, from {{m\|la\|fōrmō\|t=fo |
+| formula | form | form | fōrma（形状） | ✅ form `form` | ===Etymology=== {{lbor\|en\|la\|formula\|alt=fōrmula\|\|a small pattern or mold, form, rule, principle, method, formula}}, diminutive of {{m\|la\|forma\|\|a form}}. See { |
+| formulate | form | form | fōrma（形状） | ✅ form `form` | ===Etymology=== {{ety\|en\|:af\|formula\|-ate<id:verb>\|text=+\|tree=1}} |
+| conform | form | form | fōrma（形状） | ✅ form `form` | ===Etymology=== From {{inh\|en\|enm\|conformen}}, borrowed from {{der\|en\|frm\|-}} and {{der\|en\|xno\|conformer}}, from {{der\|en\|la\|conformāre\|\|to mould, to shape afte |
+| express | press | press | premere（压） | ✅ form `press` | ===Etymology 1=== From {{bor\|en\|fr\|exprès}}, from {{der\|en\|la\|expressus}}, past participle of {{m\|la\|exprimere}} (see [[#Etymology 2\|Etymology 2]], below). ==== |
+| impression | press | press | premere（压） | ✅ form `press` | ===Etymology=== {{etymon\|en\|:der\|fro:impression<ety:der<la:impressiō>>\|tree=1}} From {{der\|en\|fro\|impression}}, from {{der\|en\|la\|impressio}}. Equivalent to {{su |
+| impressive | press | press | premere（压） | ✅ form `press` | ===Etymology=== {{etymon\|en\|:af\|impress\|-ive\|tree=1\|text=+}} |
+| suppress | press | press | premere（压） | ✅ form `press` | ===Etymology=== From {{der\|en\|la\|suppressus}}, perfect passive participle of {{m\|la\|supprimō\|\|press down or under}}, from {{m\|la\|sub\|\|under}} + {{m\|la\|premō\|\|pr |
+| oppress | press | press | premere（压） | ✅ form `press` | ===Etymology=== From {{inh\|en\|enm\|oppressen}}, from {{der\|en\|fro\|oppresser}}, from {{der\|en\|la-med\|oppressare\|\|to press against, oppress}}, frequentative of {{d |
+| procession | cess | cess | cēdere（行走、让步） | ✅ form `cess` | ===Etymology=== {{root\|en\|ine-pro\|*per-\|id1=before\|*ḱyesdʰ-}} From {{inh\|en\|enm\|processioun}}, borrowed from {{der\|en\|fro\|pourciession}}, from {{der\|en\|la\|prōce |
+| success | cess | cess | cēdere（行走、让步） | ✅ form `cess` | ===Etymology=== {{ety\|en\|:lbor\|la:successus}} {{lbor\|en\|la\|successus}}, from {{m\|la\|succēdō\|\|succeed}}, from {{m\|la\|sub-\|\|next to}} + {{m\|la\|cēdō\|\|go, move}}. |
+| access | cess | cess | cēdere（行走、让步） | ✅ form `cess` | ===Etymology 1=== {{wikidata lexeme\|L5719}} From {{inh\|en\|enm\|accesse}}, {{m\|enm\|acces}}, borrowed from {{der\|en\|frm\|acces\|\|attack, onslaught}} or from its sour |
+| succession | cess | cess | cēdere（行走、让步） | ✅ form `cess` | ===Etymology=== {{inh+\|en\|enm}}, from {{der\|en\|fro\|succession}}, from {{der\|en\|la\|successiō\|pos=noun}}. |
+| concession | cess | cess | cēdere（行走、让步） | ✅ form `cess` | ===Etymology=== From late {{der\|en\|enm\|concession}}, from {{der\|en\|frm\|concession}}, from {{der\|en\|la\|concessiō\|t=a grant, permission, conceding}}, from {{m\|la\| |
+| describe | scrib | scrib | scrībere（书写） | ✅ form `scrib` | ===Etymology=== {{root\|en\|ine-pro\|*(s)kreybʰ-}} From {{der\|en\|enm\|descriven}}, from {{der\|en\|fro\|descrivre}}, from {{der\|en\|la\|dēscrībō\|\|to copy off, transcribe |
+| scribe | scrib | scrib | scrībere（书写） | ✅ form `scrib` | ===Etymology 1=== {{wp}} {{root\|en\|ine-pro\|*(s)kreybʰ-}} From {{inh\|en\|enm\|scribe}}, from {{der\|en\|fro\|scribe\|\|scribe}}, from {{der\|en\|la-lat\|-}} usage of {{m\|l |
+| prescribe | scrib | scrib | scrībere（书写） | ✅ form `scrib` | ===Etymology=== {{etymon\|en\|:bor\|la:praescrībō\|tree=1}} {{root\|en\|ine-pro\|*(s)kreybʰ-}} {{bor+\|en\|la\|[[praescribo\|praescrībere]]}}, from {{m\|la\|prae-\|t=before,  |
+| subscribe | scrib | scrib | scrībere（书写） | ✅ form `scrib` | ===Etymology=== {{etymon\|en\|:inh\|enm:subscriben<ety:bor<la:subscrībō<alt:subscrībere>>>}} From {{inh\|en\|enm\|subscriben}}, {{m\|enm\|subskryben}}, from {{der\|en\|la |
+| scribble | scrib | scrib | scrībere（书写） | ✅ form `scrib` | ===Etymology 1=== {{root\|en\|ine-pro\|*(s)kreybʰ-}} From {{inh\|en\|enm\|scriblen}}, from (1) {{suf\|enm\|scrīben\|-len\|nocat=1}} and/or (2) {{der\|en\|la\|scrībillō}} (fo |
+| aspire | spir | spir | spirāre（呼吸） | ✅ form `spir` | ===Etymology=== From {{inh\|en\|enm\|aspiren}}, from {{der\|en\|fro\|aspirer}}, from {{der\|en\|la\|aspīrō\|t=breathe on; approach; desire}}. |
+| inspire | spir | spir | spirāre（呼吸） | ✅ form `spir` | ===Etymology=== {{etymon\|en\|:inh\|enm:enspiren<id:inspire>\|tree=1}} From {{inh\|en\|enm\|inspiren}}, {{m\|enm\|enspiren}}, from {{der\|en\|fro\|inspirer}}, variant of {{ |
+| conspire | spir | spir | spirāre（呼吸） | ✅ form `spir` | ===Etymology=== From {{inh\|en\|enm\|conspiren}}, from {{der\|en\|fro\|conspirer}}, from {{der\|en\|la\|conspirare}}, {{m\|la\|conspīrō}}, from {{m\|la\|con-}} (combining fo |
+| respiration | spir | spir | spirāre（呼吸） | ✅ form `spir` | ===Etymology=== From {{inh\|en\|enm\|respiracioun}}, borrowed from {{der\|en\|la\|respiratio\|respīrātiō, respīrātiōnem}}. |
+| spirit | spir | spir | spirāre（呼吸） | ✅ form `spir` | ===Etymology=== {{etymon\|en\|:inh\|enm:spirit\|tree=1}} From {{inh\|en\|enm\|spirit}}, from {{der\|en\|fro\|espirit\|\|spirit}}, from {{der\|en\|la\|spīritus\|\|breath; spirit} |
+| spend | pend-body | spend | pendere（称量、支付） | ✅ form `spend` | ===Etymology=== {{ety\|en\|:inh\|enm:spenden\|tree=1}} From {{inh\|en\|enm\|spenden}}, from {{inh\|en\|ang\|spendan}} (attested especially in compounds {{m\|ang\|āspendan\|\| |
+| expense | pend-body | pens | pendere（称量、支付） | ✅ form `pens` | ===Etymology=== {{root\|en\|ine-pro\|*(s)pend-}} From {{inh\|en\|enm\|expense}}, from {{der\|en\|xno\|expense}} and {{der\|en\|fro\|espense}}, from {{der\|en\|la-lat\|expēnsa} |
+| expend | pend-body | pend | pendere（称量、支付） | ✅ form `pend` | ===Etymology=== {{root\|en\|ine-pro\|*(s)pend-}} Borrowed from {{bor\|en\|la\|expendō\|\|to weigh; to pay out}}. {{doublet\|en\|spend}}. |
+| compensate | pend-body | pens | pendere（称量、支付） | ✅ form `pens` | ===Etymology=== Borrowed from {{bor\|en\|la\|compēnsātus}}, {{glossary\|perfect}} {{glossary\|passive}} {{glossary\|participle}} of {{m\|la\|compensō\|\|to weight togethe |
+| dispense | pend-body | pens | pendere（称量、支付） | ✅ form `pens` | ===Etymology=== From {{inh\|en\|enm\|-}}, from {{der\|en\|fro\|dispenser}}, from {{der\|en\|la\|dispenso\|dispēnsāre\|to weigh out, pay out, distribute, regulate, manage,  |
+| cardiac | card | cardi | kardia（心脏） | ✅ form `cardi` | ===Etymology=== {{etymon\|en\|:der\|frm:cardiaque\|tree=1}} From {{der\|en\|frm\|cardiaque//cardiacque}}, from {{der\|en\|la\|cardiacus}}, from {{der\|en\|grc\|καρδιακός\|\|re |
+| cardiology | card | cardi | kardia（心脏） | ✅ form `cardi` | ===Etymology=== {{root\|en\|ine-pro\|*ḱerd-}} {{ety\|en\|:af\|cardio-\|-logy\|text=+\|tree=1}} |
+| electrocardiogram | card | cardi | kardia（心脏） | ✅ form `cardi` | ===Etymology=== From {{affix\|en\|electro-\|cardio-\|-gram}}, Modelled on German {{m\|de\|Electrocardiogramm}}(modern German {{m\|de\|Elektrokardiogramm}}) <ref>{{R:OED |
+| pericardium | card | cardi | kardia（心脏） | ❌ no-hit | ===Etymology=== {{ety\|en\|:lbor\|grc:περικάρδιον\|text=+\|tree=1}} |
+| tachycardia | card | cardi | kardia（心脏） | ✅ form `cardi` | ===Etymology=== {{lbor\|en\|la-new\|tachycardia}}, from {{der\|en\|grc\|ταχύς\|\|[[swift#Adjective\|swift]]}} + {{m\|grc\|καρδία\|\|heart}}. {{surf\|en\|tachy-\|-cardia}}. Comp |
+| corporate | corp | corpor | corpus | ✅ form `corpor` | ===Etymology 1=== {{root\|en\|ine-pro\|*krep-}} The {{glossary\|adjective}} is {{etydate\|1429\|nocap=1}}, the {{glossary\|noun}} in 1849; from {{inh\|en\|enm\|corporat\|c |
+| corporation | corp | corpor | corpus | ✅ form `corpor` | ===Etymology=== {{root\|en\|ine-pro\|*krep-}} From {{inh\|en\|enm\|corporacion}}, {{m\|enm\|corporation}}, from {{der\|en\|la-lat\|corporatio\|\|assumption of a body}}, from |
+| corpus | corp | corpus | corpus | ✅ form `corpus` | ===Etymology=== {{ety\|en\|:lbor\|la:corpus<t:body>\|tree=1\|text=+}} {{doublet\|en\|corpse\|corps\|riff#Etymology 2}}. |
+| corporal | corp | corpor | corpus | ✅ form `corpor` | ===Etymology 1=== {{root\|en\|ine-pro\|*krep-}} From {{inh\|en\|enm\|corporal}}, {{m\|enm\|corporall}}, {{m\|enm\|corporel}}, {{m\|enm\|corporell}}, from {{der\|en\|fro\|corpo |
+| corporeal | corp | corpor | corpus | ✅ form `corpor` | ===Etymology=== {{root\|en\|ine-pro\|*krep-}} From {{inh\|en\|enm\|corporealle}}, equivalent to {{suffix\|en\|lang1=la\|corporeus\|al}}, from {{m\|la\|corpus\|\|body}}; compa |
+| nasal | nas | nas | nāsus | ✅ form `nas` | ===Etymology=== From {{inh\|en\|enm\|-}}, from {{der\|en\|la-med\|nāsālis}}, from {{af\|la\|nāsus\|-ālis\|t1=the nose\|t2=-al\|pos2=adjectival suffix\|nocat=1}}. {{doublet\|e |
+| intranasal | nas | nas | nāsus | ✅ form `nas` | ===Etymology=== {{ety\|en\|:af\|intra-\|nasal\|text=+\|tree=1}} |
+| nasality | nas | nas | nāsus | ✅ form `nas` | ===Etymology=== {{ety\|en\|:af\|nasal\|-ity\|text=+\|tree=1}} |
+| nasalis | nas | nas | nāsus | ✅ form `nas` | ===Etymology=== {{ubor\|en\|la-new\|nāsālis}}, {{ellipsis\|la\|[[mūsculus]] [[nāsālis]]\|\|nasal muscle\|nocap=1\|nocat=1}}. {{doublet\|en\|nasal}}. |
+| nasalance | nas | nas | nāsus | ✅ form `nas` | ===Etymology=== From {{suffix\|en\|nasal\|ance}}. |
+| aquatic | aqu | aqu | aqua | ✅ form `aqu` | ===Etymology=== {{etymon\|en\|:bor\|frm:aquatique<ety:der<la:aquāticus>>\|tree=1}} Borrowed from {{bor\|en\|frm\|aquatique\|\|living in water}}, from {{der\|en\|la\|aquatic |
+| aquarium | aqu | aqu | aqua | ✅ form `aqu` | ===Etymology=== {{etymon\|en\|id=tank\|:bor\|la:aquārius<alt:aquārium>\|tree=1}} Borrowed from {{bor\|en\|la\|aquārium}}, neuter of {{m\|la\|aquārius\|\|of or pertaining to |
+| aquaculture | aqu | aqu | aqua | ✅ form `aqu` | ===Etymology=== {{etymon\|en\|:af\|aqua-\|culture\|tree=1\|text=+}} |
+| aqueduct | aqu | aque | aqua | ✅ form `aque` | ===Etymology=== {{etymon\|en\|:bor\|la:aquaeductus\|tree=1}} {{root\|en\|ine-pro\|*dewk-}} Adapted borrowing from {{bor\|en\|la\|aquaeductus\|\|conveyance of water}}, from  |
+| aquifer | aqu | aqu | aqua | ✅ form `aqu` | ===Etymology=== {{ety\|en\|:af\|aqui-\|-fer\|text=+\|tree=1}} |
+| terrain | terr | terr | terra | ✅ form `terr` | ===Etymology=== {{root\|en\|ine-pro\|*ters-}} {{ubor\|en\|fr\|terrain}}, from {{der\|en\|la\|terrenum\|t=land, ground}}, neuter of {{m\|la\|terrenus\|t=consisting of earth}} |
+| terrestrial | terr | terr | terra | ✅ form `terr` | ===Etymology=== {{root\|en\|ine-pro\|*ters-}} From {{inh\|en\|enm\|terrestrialle}}, from {{m\|enm\|terrestre}} or {{der\|en\|la\|terrestris}}, from {{m\|la\|terra\|\|land, ear |
+| territory | terr | terr | terra | ✅ form `terr` | ===Etymology=== {{root\|en\|ine-pro\|*ters-}} {{inh+\|en\|enm\|territorie}}, from {{der\|en\|la\|territōrium}}. |
+| subterranean | terr | terr | terra | ✅ form `terr` | ===Etymology=== {{root\|en\|ine-pro\|*ters-}} From {{af\|en\|subterrāneus<lang:la>\|-an}}.<ref>{{R:OED Online\|pos=''adj.'' and ''n.''\|noformat=1\|id=1301140763}}</ref> |
+| terrace | terr | terr | terra | ✅ form `terr` | ===Etymology=== {{root\|en\|ine-pro\|*ters-}} Borrowed from {{bor\|en\|fr\|terrasse}}, from {{der\|en\|pro\|terrassa}}, from {{der\|en\|la-vul\|*terrāceus\|*terrācea}}, from |
+| terror | terre | terr | terrēre | ✅ form `terr` | ===Etymology=== {{etymon\|en\|:inh\|enm:terrour<id:terror>\|id=fright\|tree=1}} From late {{inh\|en\|enm\|terrour}}, from {{der\|en\|fro\|terreur\|g=f\|\|terror, fear, dread} |
+| terrible | terre | terr | terrēre | ✅ form `terr` | ===Etymology=== {{etymon\|en\|:inh\|enm:terrible<id:bad>\|id=bad\|tree=1}} {{inh+\|en\|enm\|terrible}}, from {{der\|en\|fro\|terrible}}, from {{der\|en\|la\|terribilis\|t=frig |
+| terrific | terre | terr | terrēre | ✅ form `terr` | ===Etymology=== {{etymon\|en\|:der\|fr:terrifique\|tree=1}} From {{der\|en\|fr\|terrifique}}, and its source, {{der\|en\|la\|terrificus\|t=terrifying}}, from {{m\|la\|terreō |
+| terrify | terre | terr | terrēre | ✅ form `terr` | ===Etymology=== From {{uder\|en\|frm\|terrifier}}, from {{uder\|en\|la\|-}} [[terrificare]]. |
+| deter | terre | ter | terrēre | ✅ form `ter` | ===Etymology=== {{etymon\|en\|:bor\|la:dēterreō<id:deter>\|id=scare away\|tree=1}} Borrowed from {{bor\|en\|la\|dēterreō\|\|deter, discourage}}, from {{m\|la\|de\|\|from}} +  |
+| phone | phon | phon | phōnē（声音、语音） | ✅ form `phon` | ===Etymology 1=== {{etymon\|en\|id=device\|:clipping\|telephone<id:device>\|tree=1}} {{clipping\|en\|telephone}}; {{etydate\|1884\|nocap=1}}. ====Alternative forms==== * |
+| phonetic | phon | phon | phōnē（声音、语音） | ✅ form `phon` | ===Etymology=== {{root\|en\|ine-pro\|*bʰeh₂-\|id=speak}} {{etymon\|en\|:bor\|la:phōnēticus<ety:der<grc:φωνητῐκός>>\|tree=1}} {{bor+\|en\|la\|phōnēticus}}, from {{der\|en\|gr |
+| phonetics | phon | phon | phōnē（声音、语音） | ✅ form `phon` | ===Etymology=== {{ety\|en\|:af\|phonetic\|-s<id:pluralia tantum>\|:af<surf>\|phone<id:sound><t:linguistic unit of sound>\|-etic\|-s<id:pluralia tantum>\|text=+\|tree=1}}{ |
+| phonology | phon | phon | phōnē（声音、语音） | ✅ form `phon` | ===Etymology=== {{root\|en\|ine-pro\|*bʰeh₂-\|id1=speak\|*leǵ-}} {{etymon\|en\|:af\|phono-\|-logy\|tree=1}} From {{confix\|en\|phono\|pos1={{glossary\|prefix}} denoting sound |
+| symphony | phon | phon | phōnē（声音、语音） | ✅ form `phon` | ===Etymology=== {{etymon\|en\|:inh\|enm:symphonye\|tree=1}} From {{inh\|en\|enm\|symphonye}}, from {{der\|en\|fro\|simphonie}}, from {{der\|en\|la\|symphonia}}, from {{der\|e |
+| chronic | chron | chron | khronos（时间） | ✅ form `chron` | ===Etymology=== {{etymon\|en\|:from\|chronical<ety:der<fro:cronike<ety:inh<la:chronicus>>>>\|tree=+}} From {{m\|en\|chronical}}, from {{der\|en\|fro\|cronike}}, from {{d |
+| chronology | chron | chron | khronos（时间） | ✅ form `chron` | ===Etymology=== {{etymon\|en\|:af\|chrono-\|-logy\|tree=1}} From {{confix\|en\|chrono\|t1=relating to time\|logy\|t2=study of, account of}}, after {{bor\|en\|la-new\|chronol |
+| chronicle | chron | chron | khronos（时间） | ✅ form `chron` | ===Etymology=== From {{inh\|en\|enm\|cronicle}}, {{m\|enm\|cronycle}}, from {{der\|en\|xno\|cronicle}}, from {{der\|en\|fro\|cronike}}, from {{der\|en\|la\|chronica}}, from { |
+| synchronize | chron | chron | khronos（时间） | ✅ form `chron` | ===Etymology=== {{root\|en\|ine-pro\|*sem-}} {{ety\|en\|:der\|grc:συγχρονίζω\|tree=1}} From {{uder\|en\|grc\|συγχρονίζω}}, equivalent to {{af\|en\|syn-\|chrono-\|-ize}}. |
+| asynchronous | chron | chron | khronos（时间） | ✅ form `chron` | ===Etymology=== {{ety\|en\|:af\|a-<id:not>\|synchronous\|text=+\|tree=1}} |
+| empathy | path | path | pathos（感受、痛苦） | ✅ form `path` | ===Etymology=== {{etymon\|en\|:bor\|grc:ἐμπάθεια\|:clq\|de:Einfühlung\|tree=+}} A 20th-century borrowing from {{bor\|en\|grc\|ἐμπάθεια\|lit=passion}} (formed from {{m\|grc |
+| sympathy | path | path | pathos（感受、痛苦） | ✅ form `path` | ===Etymology=== {{bor+\|en\|frm\|sympathie}}, from {{der\|en\|la-lat\|sympathīa\|\|feeling in common}}, from {{der\|en\|grc\|σῠμπᾰ́θειᾰ\|\|fellow feeling}}, from {{af\|grc\|σῠ |
+| antipathy | path | path | pathos（感受、痛苦） | ✅ form `path` | ===Etymology=== {{PIE word\|en\|h₂énti}}{{root\|en\|ine-pro\|*bʰendʰ-\|*kʷendʰ-}} Borrowed from {{bor\|en\|frm\|antipathie\|t=deep dislike; object of dislike; incompatibi |
+| apathetic | path | path | pathos（感受、痛苦） | ✅ form `path` | ===Etymology=== {{ety\|en\|:af\|apathy\|-etic\|text=+\|tree=1}} |
+| pathology | path | path | pathos（疾病、痛苦） | ✅ form `path` | ===Etymology=== {{etymon\|en\|:bor\|fr:pathologie<ety:af<grc:πᾰ́θος><-logie>>\|tree=1}} From {{bor\|en\|fr\|pathologie}}, from {{der\|en\|grc\|πάθος\|\|disease}} and {{m\|gr |
+| lucid | luc | luc | lūx, lūcis（光） | ✅ form `luc` | ===Etymology=== {{etymon\|en\|:uder\|la:lūcidus\|tree=1}} {{root\|en\|ine-pro\|*lewk-}} {{uder\|en\|la\|lūcidus}}, from {{m\|la\|lūceō\|\|shine}} + {{m\|la\|-idus}}. |
+| translucent | luc | luc | lūx, lūcis（光） | ✅ form `luc` | ===Etymology=== {{etymon\|en\|id=allowing light\|:bor\|la:trānslūcēns<id:translucent>\|tree=1}} From {{bor\|en\|la\|trānslūcentem}}, accusative of {{m\|la\|trānslūcēns}}, |
+| elucidate | luc | luc | lūx, lūcis（光） | ✅ form `luc` | ===Etymology 1=== {{root\|en\|ine-pro\|*lewk-}} From {{bor\|en\|la-lat\|ēlūcidātus}}, [[perfect passive participle]] of {{m\|la-lat\|ēlūcidō\|\|to lighten, enlighten}} (s |
+| pellucid | luc | luc | lūx, lūcis（光） | ✅ form `luc` | ===Etymology=== {{etymon\|en\|:lbor\|la:pellūcidus\|tree=1}} The {{glossary\|adjective}} is a {{lbor\|en\|la\|pellūcidus\|nocap=1}}, {{m\|la\|perlucidus\|t=transparent, pel |
+| lucidity | luc | luc | lūx, lūcis（光） | ✅ form `luc` | ===Etymology=== From {{bor\|en\|fr\|lucidité}}, from {{der\|en\|la-lat\|lūciditās}}. {{surf\|en\|lucid\|-ity}}. |
+| biology | bio | bio | βίος（生命） | ✅ form `bio` | ===Etymology=== {{etymon\|en\|id=life science\|:lbor\|la-new:biologia<id:biology>\|tree=1}} {{bor+\|en\|la-new\|biologia}} (1766), itself from {{der\|en\|grc\|-}} {{suffix |
+| biography | bio | bio | βίος（生命、生平） | ✅ form `bio` | ===Etymology=== {{etymon\|en\|:bor\|la-new:biographia\|tree=1\|text=++}} |
+| antibiotic | bio | bio | βίος（生命、活物） | ✅ form `bio` | ===Etymology=== {{bor+\|en\|fr\|antibiotique}}; {{surf\|en\|anti-\|-biotic\|nocap=1}}. |
+| microbiology | bio | bio | βίος（生命、活物） | ✅ form `bio` | ===Etymology=== {{ety\|en\|:af\|micro-<id:very small>\|biology\|text=+\|tree=1}} |
+| symbiotic | bio | bio | βίος（生命、生活） | ✅ form `bio` | ===Etymology=== From {{suffix\|en\|symbiosis\|tic}}, from {{uder\|en\|grc\|συμβίωσις}}, from {{m\|grc\|σύν\|\|with}} + {{m\|grc\|βίος\|\|life}}. |
+| paternal | pater | patern | pater / patris | ✅ form `patern` | ===Etymology=== {{root\|en\|ine-pro\|*peh₂-}} From {{der\|en\|fro\|paternal\|\|of a father}} (12th c.), from {{der\|en\|la-vul\|paternālis\|\|paternal}}, from {{der\|en\|la\|pa |
+| paternity | pater | patern | pater / patris | ✅ form `patern` | ===Etymology=== {{root\|en\|ine-pro\|*peh₂-}} From {{der\|en\|frm\|paternité}}, from {{der\|en\|fro\|-}}, from {{der\|en\|la\|paternitās\|t=paternity}}, from {{m\|la\|paternus |
+| patrimony | pater | patri | pater / patris | ✅ form `patri` | ===Etymology=== {{root\|en\|ine-pro\|*peh₂-}} From earlier {{m\|en\|patrimoyne}}, from {{m\|en\|patremoyne}}, from {{der\|en\|frm\|patrimoine}}/{{m\|frm\|patremoine}}, semi |
+| patriarch | pater | patri | pater / patris | ✅ form `patri` | ===Etymology=== {{root\|en\|ine-pro\|*peh₂-}} From {{inh\|en\|enm\|patriark}}, {{m\|enm\|patriarche}}, from {{der\|en\|la-lat\|patriarcha}}; later reinforced by {{der\|en\|f |
+| paternoster | pater | patern | pater / patris | ✅ form `patern` | ===Etymology=== From {{inh\|en\|enm\|paternoster}}, {{m\|enm\|pater noster}}, from {{inh\|en\|ang\|Paternoster}}, from {{der\|en\|la\|Pater noster\|\|our father}} (the first |
+| monogamy | gam | gam | γάμος / γαμέω | ✅ form `gam` | ===Etymology=== {{ety\|en\|:bor\|fr:monogamie\|tree=1}} From {{der\|en\|fr\|monogamie}}, from {{der\|en\|la-lat\|monogamia}}, from {{der\|en\|grc\|μονογαμία}}. {{surf\|en\|mon |
+| polygamy | gam | gam | γάμος / γαμέω | ✅ form `gam` | ===Etymology=== Recorded since 1591, from {{der\|en\|la-lat\|polygamia}}, from {{der\|en\|grc\|πολυγαμία}}, itself from {{m\|grc\|πολύγαμος\|t=married to many}}, from {{ |
+| gamete | gam | gam | γαμέτης（配偶） | ❌ no-hit | ===Etymology=== From {{uder\|en\|grc\|γαμετή\|\|wife}}, {{m\|grc\|γαμέτης\|\|husband}}, ultimately from {{m\|grc\|γάμος\|\|marriage}}. |
+| exogamy | gam | gam | γάμος / γαμέω | ✅ form `gam` | ===Etymology=== From {{confix\|en\|exo\|gamy}}. {{coinage\|en\|Q3499017}} in his ''Studies in Ancient History'', page 25.<ref>{{cite-book\|author=J. D. Unwin\|section= |
+| monogamous | gam | gam | γάμος / γαμέω | ✅ form `gam` | ===Etymology=== {{ety\|en\|:af\|mono-\|-gamous\|text=+\|tree=1}} |
+| sperm | speir | sperm | σπείρω（播种） | ✅ form `sperm` | ===Etymology=== {{ety\|en\|:inh\|enm:sperme}} From {{inh\|en\|enm\|sperme}}, from {{der\|en\|la\|sperma}}, from {{der\|en\|grc\|σπέρμα\|t=seed, semen}}. Compare also {{cog\|f |
+| spore | speir | spor | σπορά（撒种·种子） | ✅ form `spor` | ===Etymology=== {{root\|en\|ine-pro\|*sper-}} {{dercat\|en\|grk-pro}} From {{bor\|en\|la-new\|spora}}, from {{der\|en\|grc\|σπορά\|\|seed}}, related to {{m\|grc\|σπόρος\|\|sowin |
+| sporadic | speir | sporad | σποράς（零星散布的） | ✅ form `sporad` | ===Etymology=== From {{der\|en\|la-med\|sporadicus}} (whence also {{cog\|fr\|sporadique}}, {{cog\|it\|sporadico}}, {{cog\|es\|esporádico}}), from {{der\|en\|grc\|σποραδικός |
+| spermatozoon | speir | sperm | σπείρω（播种） | ✅ form `sperm` | ===Etymology=== From {{der\|en\|grc\|-}} {{af\|grc\|σπέρμα\|t1=sperm\|ζῷον\|t2=living thing\|nocat=1}}, equivalent to {{af\|en\|spermato-\|-zoon}}. |
+| spermatic | speir | sperm | σπείρω（播种） | ✅ form `sperm` | ===Etymology=== {{root\|en\|ine-pro\|*sper-}} From {{inh\|en\|enm\|spermatik}}, from {{der\|en\|la\|spermaticus}}, from {{der\|en\|grc\|σπερματικός}}. {{surf\|en\|spermat-\|-i |
+| atrophy | treph | troph | τρέφω（哺育·生长） | ✅ form `troph` | ===Etymology=== Borrowed from {{bor\|en\|fr\|atrophie}}, from {{der\|en\|la\|atrophia}}, from {{der\|en\|grc\|ἀτροφία\|\|a wasting away}}, from {{m\|grc\|ἄτροφος\|\|ill-fed, u |
+| trophic | treph | troph | τρέφω（哺育·生长） | ❌ no-hit | ===Etymology=== From {{bor\|en\|grc\|τροφικός\|\|pertaining to food or nourishment}}, from {{m\|grc\|τροφή\|\|food}}. |
+| autotroph | treph | troph | τρέφω（哺育·生长） | ✅ form `troph` | ===Etymology=== From {{confix\|en\|auto\|troph\|pos1=from {{der\|en\|grc\|αὐτο-\|\|[[self-]]}}\|pos2=from {{der\|en\|grc\|τροφή\|\|nourishment}}}}. |
+| heterotroph | treph | troph | τρέφω（哺育·生长） | ✅ form `troph` | ===Etymology=== {{ety\|en\|:af\|hetero-<t:other>\|-troph<t:nutrition>\|text=+\|tree=1}} |
+| trophoblast | treph | troph | τρέφω（哺育·生长） | ✅ form `troph` | ===Etymology=== From {{confix\|en\|tropho\|blast}}. |
+| gynecology | gyn | gyn | γυνή（女性） | ✅ form `gyn` | ===Etymology=== From {{der\|en\|fr\|gynécologie}}, from {{der\|en\|grc\|γυνή\|\|woman\|pos=stem ''γυναικ''-}} + {{m\|fr\|-logie\|\|-logy}}. Replaced earlier {{m\|en\|gyniatric |
+| misogynist | gyn | gyn | γυνή（女性） | ✅ form `gyn` | ===Etymology=== From {{uder\|en\|grc\|μῑσογύνης}}, from {{m\|grc\|μῑσέω\|\|I hate}} + {{m\|grc\|γυνή\|\|woman}}, equivalent to {{suf\|en\|misogyny\|ist}}. |
+| gynoid | gyn | gyn | γυνή（女性） | ✅ form `gyn` | ===Etymology 1=== {{wp}} From {{prefix\|en\|gyno\|android}}. ====Noun==== {{en-noun}} # {{lb\|en\|science fiction}} An [[android]] (humanoid [[robot]]) in [[female]] |
+| gynecomastia | gyn | gyn | γυνή（女性） | ✅ form `gyn` | ===Etymology=== {{intnat\|en}}. From {{af\|en\|gyneco-\|-mastia}}. |
+| androgynous | gyn | gyn | γυνή（女性） | ✅ form `gyn` | ===Etymology=== From {{der\|en\|la\|androgynus\|\|man-woman, hermaphrodite}}, from {{der\|en\|grc\|ἀνδρόγῠνος}}, from {{af\|grc\|ἀνήρ\|γῠνή\|-ος\|t1=man\|t2=woman\|t3={{af\|en\| |
+| android | andr | andr | ἀνήρ（男人） | ✅ form `andr` | ===Etymology=== {{etymon\|en\|id=robot\|:lbor\|la-new:androides<id:android>}} {{lbor\|en\|la-new\|androīdēs}}, from {{der\|en\|grc\|ἀνδροειδής\|t=human-shaped}}. {{surf\|en |
+| androgen | andr | andro | ἀνήρ（男人，词干 ἀνδρ-；-o- 为连接元音） | ✅ form `andro` | ===Etymology=== {{ety\|en\|:af\|andro-\|-gen\|text=+\|tree=1}} |
+| androphobia | andr | andro | ἀνήρ（男人，词干 ἀνδρ-；-o- 为连接元音） | ✅ form `andro` | ===Etymology=== {{ety\|en\|:af\|andro-\|-phobia\|text=+\|tree=1}} |
+| misandry | andr | andr | ἀνήρ（男人） | ✅ form `andr` | ===Etymology=== Formed in the late 19th century as {{af\|en\|mis-\|-andry\|gloss1=hatred\|gloss2=men}} by analogy with {{m\|en\|misogyny}}; compare the {{cog\|grc\|μισαν |
+| andrology | andr | andro | ἀνήρ（男人，词干 ἀνδρ-；-o- 为连接元音） | ✅ form `andro` | ===Etymology=== {{ety\|en\|:af\|andro-\|-logy\|text=+\|tree=1}} |
+| virile | vir | vir | vir（男人） | ✅ form `vir` | ===Etymology=== From {{der\|en\|frm\|viril}}, from {{uder\|en\|la\|virīlis}}, from {{suffix\|la\|vir\|īlis\|t1=man”, “male human\|pos2=suffix forming adjectives from nouns |
+| virility | vir | vir | vir（男人） | ✅ form `vir` | ===Etymology=== From {{suffix\|en\|virile\|ity}}, from {{der\|en\|frm\|virilité}}, from {{der\|en\|la\|virīlitās}}. |
+| virago | vir | vir | vir（男人） | ✅ form `vir` | ===Etymology=== Borrowed from {{bor\|en\|la\|virāgō\|\|warlike or heroic woman\|lit=manlike}}. |
+| triumvir | vir | vir | vir（男人） | ✅ form `vir` | ===Etymology=== {{lbor\|en\|la\|triumvir}}.<ref>{{R:OED Online\|pos=n\|id=9000652834}}</ref> Compare {{cog\|enm\|triumvir\|t=committee of three magistrates}}.<ref>{{R:M |
+| decemvir | vir | vir | vir（男人） | ✅ form `vir` | ===Etymology=== From {{der\|en\|la\|decemvir}}. |
+| virus | vir-venom | virus | vīrus（毒液·毒害） | ✅ form `virus` | ===Etymology=== {{PIE word\|en\|wisós}} {{ety\|en\|:inh\|enm:virus<ety:bor<la:vīrus>>\|tree=1}} From {{inh\|en\|enm\|virus}}, from {{der\|en\|la\|vīrus\|\|poison, slime, veno |
+| viral | vir-venom | vir | vīrus（毒液·病毒） | ✅ form `vir` | ===Etymology=== {{ety\|en\|:af\|virus\|-al<id:adjectival>\|text=+\|tree=1}} |
+| virulence | vir-venom | vir | vīrus（毒液·毒害） | ✅ form `vir` | ===Etymology=== From {{uder\|en\|frm\|virulence}}, from {{uder\|en\|la-lat\|virulentia}}. |
+| virulent | vir-venom | vir | vīrus（毒液·毒害） | ✅ form `vir` | ===Etymology=== {{PIE word\|en\|wisós}} From {{inh\|en\|enm\|virulent\|t=leaking or seeping pus, purulent; (''of putrefaction'') extremely severe (''sense uncertain'' |
+| rotavirus | vir-venom | virus | vīrus（毒液·毒害） | ✅ form `virus` | ===Etymology=== {{ety\|en\|:af\|la:rota\|virus\|tree=1}} From {{bor\|en\|la\|rota\|t=wheel}} + {{m\|en\|virus}}. The name was first proposed in July 1974 in an article in  |
+| virid | vir-green | vir | vireo（拉丁 viridis「绿色」由此派生） | ✅ form `vir` | ===Etymology 1=== [[File:Ahaetulla prasina, Oriental whipsnake - Kaeng Krachan National Park (15895767306).jpg\|thumb\|The {{vern\|Asian vine snake}} or {{vern\|Ori |
+| viridescent | vir-green | virid | vireo（拉丁 viridis「绿色」由此派生） | ✅ form `virid` | ===Etymology=== ''C'' 1850 from {{uder\|en\|la-lat\|viridescens}}, present participle of {{m\|la\|viridesco\|viridescere}}; see [[virescent]]. |
+| virescent | vir-green | vir | vireo（拉丁 virēre「是绿的」；virescere「变绿」由此派生） | ✅ form `vir` | ===Etymology=== Circa 1825, from {{der\|en\|la\|virescens}}, present participle of {{m\|la\|viresco\|virescere\|to become green}}, from {{m\|la\|vireo\|virēre\|to be green |
+| verdure | vir-green | verd | vireo（vireo → 拉丁 viridis → 古法语 verdoier → verd-） | ✅ form `verd` | ===Etymology=== {{inh+\|en\|enm\|verdure}}, from {{der\|en\|frm\|verdure}}, from {{der\|en\|fro\|verdure}}, from {{der\|en\|la-lat\|*viridūra}}, from {{af\|la\|viridis\|t1=gre |
+| verdant | vir-green | verd | vireo（vireo → 拉丁 viridis → 古法语 verdoier → verd-） | ✅ form `verd` | ===Etymology=== From {{uder\|en\|frm\|verdoyant}}, from {{uder\|en\|fro\|-}} verb {{m\|fro\|verdoiier}}, {{m\|fro\|verdoier}}, from {{m\|fro\|vert\|\|green}}, from {{uder\|en\| |
+| blastocyst | blast | blasto | βλαστός（胚芽·萌发） | ✅ form `blasto` | ===Etymology=== {{ety\|en\|:af\|blasto-\|cyst\|text=+\|tree=1}} |
+| blastoma | blast | blast | βλαστός（胚芽·萌发） | ✅ form `blast` | ===Etymology=== From {{confix\|en\|blast\|oma}}. |
+| blastula | blast | blast | βλαστός（胚芽·萌发） | ✅ form `blast` | ===Etymology=== {{ety\|en\|:bor\|la-new:blastula\|tree=1}} From {{bor\|en\|la-new\|blastula}}, diminutive of {{der\|en\|grc\|βλαστός\|\|a germ, bud, sprout, shoot}}, from { |
+| blastoderm | blast | blasto | βλαστός（胚芽·萌发） | ✅ form `blasto` | ===Etymology=== From {{confix\|en\|blasto\|t1=germ\|derm\|t2=skin}}. |
+| fibroblast | blast | blast | βλαστός（胚芽·萌发） | ✅ form `blast` | ===Etymology=== From {{confix\|en\|fibro\|blast}}. |
+| ad hominem | homin | homin | homo / hominis（人） | ✅ form `homin` | ===Etymology=== {{glossary\|Ellipsis}} of the {{der\|en\|la\|-}} expression {{m\|la\|[[argumentum]] [[ad]] [[hominem]]\|\|argument at the person}}. It can also mean ''a |
+| hominid | homin | homin | homo / hominis（人） | ✅ form `homin` | ===Etymology=== {{ety\|en\|id=Hominidae\|:bor\|mul:Hominidae<id:hominid>\|text=+\|tree=1}} {{surf\|en\|la:homo<alt:homin-><pos:stem of {{m\|la\|homō̆}}>\|-id<id:member of  |
+| humanity | homin | human | homo / hominis（人） | ✅ form `human` | ===Etymology=== {{dercat\|en\|fro\|la}} {{inh+\|en\|enm\|humanyte}}, {{m\|enm\|humanite}}, {{m\|enm\|humanitye}}, from {{der\|en\|fro\|humanité}}, from {{der\|en\|la\|hūmānitās |
+| humane | homin | human | homo / hominis（人） | ✅ form `human` | ===Etymology=== From {{inh\|en\|enm\|humain}}, {{m\|enm\|humayne}}, from {{der\|en\|fro\|humain}}, {{m\|fro\|umain}}, from {{der\|en\|la\|hūmānus}}, from {{der\|en\|la\|homō\|t= |
+| homicide | homin | homi | homo / hominis（人） | ✅ form `homi` | ===Etymology=== From {{der\|en\|fro\|homicide}}, from {{der\|en\|la\|homicīda\|t=man-slayer}} and {{m\|la\|homicīdium\|t=manslaughter}}. |
+| oocyte | oo | oo | ᾠόν（卵） | ❌ no-hit | ===Etymology=== {{ety\|en\|:af\|oo-\|-cyte\|tree=1}} From {{confix\|en\|oo\|cyte}}. |
+| oogenesis | oo | oo | ᾠόν（卵） | ❌ no-hit | ===Etymology=== {{ety\|en\|:af\|oo-\|-genesis\|text=+\|tree=1}} |
+| oocyst | oo | oo | ᾠόν（卵） | ❌ no-hit | ===Etymology=== From {{prefix\|en\|oo\|cyst}}. |
+| oology | oo | oo | ᾠόν（卵） | ❌ no-hit | ===Etymology=== [[File:Shorebird Eggs in a Nest (935a12f0-1dd8-b71c-0754-7f4ee248e1bb).jpg\|thumb\|A [[nest#Noun\|nest]] of [[egg#Noun\|eggs]] [[lay#Verb\|laid]] by  |
+| ootheca | oo | oo | ᾠόν（卵） | ❌ no-hit | ===Etymology=== {{ety\|en\|:af\|oo-<t:egg->\|theca<t:sheath>\|text=+\|tree=1}} |
+| accresce | cresc | cresc | crescere（生长） | ✅ form `cresc` | ===Etymology=== From {{bor\|en\|la\|accrescere}}. {{doublet\|en\|accrease}}. See {{m\|en\|accrue}}. |
+| accrescence | cresc | cresc | crescere（生长） | ✅ form `cresc` | ===Etymology=== From {{der\|en\|la-lat\|accrescentia}}. Compare {{cog\|it\|en\|accrescente}}. |
+| accrescent | cresc | cresc | crescere（生长） | ✅ form `cresc` | ===Etymology=== From {{der\|en\|la\|accrescens}}, {{m\|la\|accrescentis}}, present participle of {{m\|la\|accresco\|accrescere}}, from {{m\|la\|ad}} + {{m\|la\|cresco\|cresc |
+| crescendo | cresc | cresc | crescere（生长） | ✅ form `cresc` | ===Etymology=== {{root\|en\|ine-pro\|*ḱer- (grow)}} {{bor+\|en\|it\|crescendo}}, [[gerund]] of {{m\|it\|crescere\|\|to grow, to increase}}. |
+| crescent | cresc | cresc | crescere（生长） | ✅ form `cresc` | ===Etymology=== {{ety\|en\|:inh\|enm:cressaunt\|tree=1}} {{root\|en\|ine-pro\|*ḱer- (grow)}} From {{inh\|en\|enm\|cressaunt}}, from {{der\|en\|xno\|cressaunt}} and {{der\|en\| |
+| nutrition | nutri | nutri | nutrio（养育·滋养） | ✅ form `nutri` | ===Etymology=== {{bor+\|en\|frm\|nutrition}}, from {{der\|en\|fro\|nutricion}}, from {{der\|en\|la\|nutritio}}. |
+| nutritious | nutri | nutri | nutrio（养育·滋养） | ✅ form `nutri` | ===Etymology=== {{root\|en\|ine-pro\|*(s)neh₂-}} {{lbor\|en\|la\|nūtrītius}}, from {{l\|la\|nūtrītus}}, from {{l\|la\|nūtrīre}}.<ref>{{R:OED Online\|pos=adj\|id=1180704023} |
+| nutrient | nutri | nutri | nutrio（养育·滋养） | ✅ form `nutri` | ===Etymology=== {{root\|en\|ine-pro\|*(s)neh₂-}} Borrowed from {{bor\|en\|la\|nūtriēns}}, present participle of {{m\|la\|nūtriō\|\|to suckle, nourish, foster}}. |
+| nutritional | nutri | nutri | nutrio（养育·滋养） | ✅ form `nutri` | ===Etymology=== {{ety\|en\|:af\|nutrition\|-al<id:adjectival suffix>\|text=+\|tree=1}} |
+| malnutrition | nutri | nutri | nutrio（养育·滋养） | ✅ form `nutri` | ===Etymology=== {{ety\|en\|:af\|mal-\|nutrition\|text=+\|tree=1}} |
+| oval | ov | ov | ovum（卵） | ✅ lemma `ovum` | ===Etymology=== {{ety\|en\|:bor\|la-lat:ōvālis<id:egg->\|tree=1}} From {{der\|en\|la-lat\|ōvālis}}, from {{m\|la\|ōvum}}; cognate with French and Italian {{m\|fr\|ovale}}, |
+| ovary | ov | ov | ovum（卵） | ✅ lemma `ovum` | ===Etymology=== From {{bor\|en\|la-new\|ovarium}}, from {{der\|en\|la-med\|ovaria\|\|bird ovary}}, from {{der\|en\|la\|ovum\|\|egg}}. {{doublet\|en\|ovarium}}. |
+| oviduct | ov | ov | ovum（卵） | ✅ lemma `ovum` | ===Etymology=== {{bor+\|en\|la-new\|ōviductus}}. {{surf\|en\|ovi-<id:ovum>\|-duct}}. |
+| ovulation | ov | ov | ovum（卵） | ❌ no-hit | ===Etymology=== {{ety\|en\|:af\|ovulate\|-ion\|text=+\|tree=1}} |
+| ovum | ov | ovum | ovum（卵） | ✅ form `ovum` | ===Etymology=== {{ety\|en\|id=gamete\|:bor\|la:ōvum<id:egg>}} {{bor+\|en\|la\|ōvum\|\|egg}}. {{doublet\|en\|egg\|ey\|huevo\|oeuf}}. |

@@ -266,6 +266,180 @@
       ],
       "inputsHash": "cafc489c75a6177f3d9c8ca977553c58758000a14df91d40363a5eb4a7540a32",
       "note": "D15 M2 试点组：mit-thread / vers / rupt / form / press；草稿 data/drafts/group-08.draft.ts"
+    },
+    {
+      "id": "group-09",
+      "kind": "group",
+      "words": {
+        "module": "data/batches/group-09",
+        "export": "WORDS"
+      },
+      "questions": {
+        "module": "data/batches/group-09",
+        "export": "QUESTIONS"
+      },
+      "clozeNotes": {
+        "module": "data/batches/group-09",
+        "export": "CLOZE_NOTES"
+      },
+      "rootMemories": {
+        "module": "data/batches/group-09",
+        "export": "ROOT_MEMORIES"
+      },
+      "reviewSample": [
+        "spell-tachycardia",
+        "cloze-pend-body-compensate",
+        "cloze-scrib-scribe",
+        "mcq-dispense",
+        "spell-pericardium"
+      ],
+      "inputsHash": "39e407cde0990b3e1eb1e7ca7eecbdfcaf228938de237dd83d0e4922f8f3d283",
+      "note": "D15 M2 试点组：cess / scrib / spir / pend-body / card；草稿 data/drafts/group-09.draft.ts"
+    },
+    {
+      "id": "group-10",
+      "kind": "group",
+      "words": {
+        "module": "data/batches/group-10",
+        "export": "WORDS"
+      },
+      "questions": {
+        "module": "data/batches/group-10",
+        "export": "QUESTIONS"
+      },
+      "clozeNotes": {
+        "module": "data/batches/group-10",
+        "export": "CLOZE_NOTES"
+      },
+      "rootMemories": {
+        "module": "data/batches/group-10",
+        "export": "ROOT_MEMORIES"
+      },
+      "reviewSample": [
+        "mcq-terror",
+        "mcq-aquifer",
+        "spell-aquarium",
+        "cloze-terr-terrain",
+        "mcq-subterranean"
+      ],
+      "inputsHash": "0b1a1e2e50a33d2bcfe0b539c2b953443c5e42185e81b3310ef2ff2e0b5c9da1",
+      "note": "D15 M2 试点组：corp / nas / aqu / terr / terre；草稿 data/drafts/group-10.draft.ts"
+    },
+    {
+      "id": "group-11",
+      "kind": "group",
+      "words": {
+        "module": "data/batches/group-11",
+        "export": "WORDS"
+      },
+      "questions": {
+        "module": "data/batches/group-11",
+        "export": "QUESTIONS"
+      },
+      "clozeNotes": {
+        "module": "data/batches/group-11",
+        "export": "CLOZE_NOTES"
+      },
+      "rootMemories": {
+        "module": "data/batches/group-11",
+        "export": "ROOT_MEMORIES"
+      },
+      "reviewSample": [
+        "cloze-phon-phonetic",
+        "mcq-symphony",
+        "cloze-chron-asynchronous",
+        "spell-microbiology",
+        "mcq-phonetic"
+      ],
+      "inputsHash": "f2e0460c26c66ec52945b2d25cb4c7a33229f213ac9a14d0c4105cb59b49ef86",
+      "note": "D15 M2 试点组：phon / chron / path / luc / bio；草稿 data/drafts/group-11.draft.ts"
+    },
+    {
+      "id": "group-12",
+      "kind": "group",
+      "words": {
+        "module": "data/batches/group-12",
+        "export": "WORDS"
+      },
+      "questions": {
+        "module": "data/batches/group-12",
+        "export": "QUESTIONS"
+      },
+      "clozeNotes": {
+        "module": "data/batches/group-12",
+        "export": "CLOZE_NOTES"
+      },
+      "rootMemories": {
+        "module": "data/batches/group-12",
+        "export": "ROOT_MEMORIES"
+      },
+      "reviewSample": [
+        "mcq-androgynous",
+        "spell-exogamy",
+        "cloze-gyn-gynoid",
+        "spell-patriarch",
+        "mcq-trophic"
+      ],
+      "inputsHash": "bdbe671d0257a7a87514ee49aface32125433d26dc75bddb69267a81cebb20a4",
+      "note": "D15 M2 试点组：pater / gam / speir / treph / gyn；草稿 data/drafts/group-12.draft.ts"
+    },
+    {
+      "id": "group-13",
+      "kind": "group",
+      "words": {
+        "module": "data/batches/group-13",
+        "export": "WORDS"
+      },
+      "questions": {
+        "module": "data/batches/group-13",
+        "export": "QUESTIONS"
+      },
+      "clozeNotes": {
+        "module": "data/batches/group-13",
+        "export": "CLOZE_NOTES"
+      },
+      "rootMemories": {
+        "module": "data/batches/group-13",
+        "export": "ROOT_MEMORIES"
+      },
+      "reviewSample": [
+        "spell-blastoderm",
+        "spell-viridescent",
+        "cloze-vir-green-virescent",
+        "mcq-blastocyst",
+        "spell-virescent"
+      ],
+      "inputsHash": "bd3200c32723fd77dea6ebf16efad4d72a68147cbddd35cdf3b5040ab2bce04e",
+      "note": "D15 M2 试点组：andr / vir / vir-venom / vir-green / blast；草稿 data/drafts/group-13.draft.ts"
+    },
+    {
+      "id": "group-14",
+      "kind": "group",
+      "words": {
+        "module": "data/batches/group-14",
+        "export": "WORDS"
+      },
+      "questions": {
+        "module": "data/batches/group-14",
+        "export": "QUESTIONS"
+      },
+      "clozeNotes": {
+        "module": "data/batches/group-14",
+        "export": "CLOZE_NOTES"
+      },
+      "rootMemories": {
+        "module": "data/batches/group-14",
+        "export": "ROOT_MEMORIES"
+      },
+      "reviewSample": [
+        "oology",
+        "mcq-crescent",
+        "spell-hominid",
+        "cloze-oo-ootheca",
+        "mm-ov"
+      ],
+      "inputsHash": "2ae2548759d60e5bc2d365620ea25a00e1d2ea4fd1a9acb472a24aa81dc797a7",
+      "note": "D15 M2 试点组：homin / oo / cresc / nutri / ov；草稿 data/drafts/group-14.draft.ts"
     }
   ]
 }
