@@ -2146,9 +2146,9 @@ export const QUESTIONS: Question[] =
     "correctWordId": "abduct",
     "options": [
       "abduct",
-      "revocation",
+      "sinecure",
       "induction",
-      "orthodox"
+      "heterogeneous"
     ]
   },
   {
@@ -2241,8 +2241,8 @@ export const QUESTIONS: Question[] =
     "options": [
       "induction",
       "adduct",
-      "improvident",
-      "orthographic"
+      "prenatal",
+      "unification"
     ]
   },
   {
@@ -2334,9 +2334,9 @@ export const QUESTIONS: Question[] =
     "correctWordId": "conduct",
     "options": [
       "induction",
-      "providence",
+      "blastula",
       "conduct",
-      "microscope"
+      "scribe"
     ]
   },
   {
@@ -2428,9 +2428,9 @@ export const QUESTIONS: Question[] =
     "correctWordId": "deduct",
     "options": [
       "induction",
-      "introspection",
+      "diploid",
       "deduct",
-      "portable"
+      "gamete"
     ]
   },
   {
@@ -2643,7 +2643,7 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "progress",
     "options": [
-      "import",
+      "volitional",
       "regress",
       "progress",
       "transgress"
@@ -2737,7 +2737,7 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "aggression",
     "options": [
-      "invidious",
+      "virulent",
       "transgress",
       "regress",
       "aggression"
@@ -3022,7 +3022,7 @@ export const QUESTIONS: Question[] =
       "regress",
       "transgress",
       "ingress",
-      "purport"
+      "loquacious"
     ]
   },
   {
@@ -3144,7 +3144,7 @@ export const QUESTIONS: Question[] =
       "abstract",
       "contract",
       "attract",
-      "verdict"
+      "chromium"
     ]
   },
   {
@@ -3425,7 +3425,7 @@ export const QUESTIONS: Question[] =
     "options": [
       "retract",
       "contract",
-      "oration",
+      "nocuous",
       "abstract"
     ]
   },
@@ -3520,7 +3520,7 @@ export const QUESTIONS: Question[] =
       "contract",
       "abstract",
       "detract",
-      "prenatal"
+      "phone"
     ]
   },
   {
@@ -3641,8 +3641,8 @@ export const QUESTIONS: Question[] =
     "options": [
       "compel",
       "impulse",
-      "noble",
-      "introspection"
+      "retrospect",
+      "quadrennial"
     ]
   },
   {
@@ -3734,9 +3734,9 @@ export const QUESTIONS: Question[] =
     "correctWordId": "expel",
     "options": [
       "impulse",
-      "opera",
+      "construction",
       "expel",
-      "misnomer"
+      "agnostic"
     ]
   },
   {
@@ -3827,8 +3827,8 @@ export const QUESTIONS: Question[] =
     "requiredPos": "v",
     "correctWordId": "propel",
     "options": [
-      "periscope",
-      "verbal",
+      "homogeneous",
+      "verdure",
       "propel",
       "impulse"
     ]
@@ -3922,9 +3922,9 @@ export const QUESTIONS: Question[] =
     "correctWordId": "repel",
     "options": [
       "impulse",
-      "mania",
+      "portcullis",
       "repel",
-      "verisimilitude"
+      "verity"
     ]
   },
   {
@@ -4138,8 +4138,8 @@ export const QUESTIONS: Question[] =
     "correctWordId": "transmit",
     "options": [
       "intermittent",
-      "etymology",
-      "novitiate",
+      "criticism",
+      "orthographic",
       "transmit"
     ]
   },
@@ -4231,8 +4231,8 @@ export const QUESTIONS: Question[] =
     "requiredPos": "v",
     "correctWordId": "commit",
     "options": [
-      "novitiate",
-      "morphological",
+      "immense",
+      "gynoid",
       "intermittent",
       "commit"
     ]
@@ -4327,8 +4327,8 @@ export const QUESTIONS: Question[] =
     "options": [
       "admit",
       "intermittent",
-      "verisimilar",
-      "pending"
+      "planetary",
+      "virid"
     ]
   },
   {
@@ -4513,8 +4513,8 @@ export const QUESTIONS: Question[] =
     "requiredPos": "v",
     "correctWordId": "remit",
     "options": [
-      "innocence",
-      "introspection",
+      "heterotroph",
+      "ootheca",
       "intermittent",
       "remit"
     ]

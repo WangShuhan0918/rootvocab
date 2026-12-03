@@ -206,7 +206,7 @@
         "kleptomania",
         "cloze-porta-porch"
       ],
-      "inputsHash": "0664dc2dfdb9d1b19d80bf3588e23f06321db458bb2da122fa65e08cd99d128c",
+      "inputsHash": "615d419d90503425ec50cb1b9ec8063f46a39c3490ff591f17243e1a487c0e1e",
       "note": "D15 M2 试点组：man-crazy / op / port / porta / pend；草稿 data/drafts/group-06.draft.ts"
     },
     {
@@ -258,13 +258,13 @@
         "export": "ROOT_MEMORIES"
       },
       "reviewSample": [
-        "spell-mitotic",
+        "spell-samite",
         "suppress",
         "cloze-mit-thread-mitosis",
         "mcq-formulate",
         "formal"
       ],
-      "inputsHash": "cafc489c75a6177f3d9c8ca977553c58758000a14df91d40363a5eb4a7540a32",
+      "inputsHash": "37a07c391f2e2100e4bf91193e0d0d69faaa1856ff3e27af1f0ddfe7d80f4e4c",
       "note": "D15 M2 试点组：mit-thread / vers / rupt / form / press；草稿 data/drafts/group-08.draft.ts"
     },
     {
@@ -440,6 +440,180 @@
       ],
       "inputsHash": "2ae2548759d60e5bc2d365620ea25a00e1d2ea4fd1a9acb472a24aa81dc797a7",
       "note": "D15 M2 试点组：homin / oo / cresc / nutri / ov；草稿 data/drafts/group-14.draft.ts"
+    },
+    {
+      "id": "group-15",
+      "kind": "group",
+      "words": {
+        "module": "data/batches/group-15",
+        "export": "WORDS"
+      },
+      "questions": {
+        "module": "data/batches/group-15",
+        "export": "QUESTIONS"
+      },
+      "clozeNotes": {
+        "module": "data/batches/group-15",
+        "export": "CLOZE_NOTES"
+      },
+      "rootMemories": {
+        "module": "data/batches/group-15",
+        "export": "ROOT_MEMORIES"
+      },
+      "reviewSample": [
+        "mcq-lexicon",
+        "prologue",
+        "collegial",
+        "spell-suggest",
+        "cloze-plan-wander-planetary"
+      ],
+      "inputsHash": "4e34e28d9c7196a3467b714871e5d783a48e7901140e10ee3e76d9d2e8fbffc4",
+      "note": "D15 M2 试点组：plan-wander / ger-bear / leg / leg-law / leg-say；草稿 data/drafts/group-15.draft.ts"
+    },
+    {
+      "id": "group-16",
+      "kind": "group",
+      "words": {
+        "module": "data/batches/group-16",
+        "export": "WORDS"
+      },
+      "questions": {
+        "module": "data/batches/group-16",
+        "export": "QUESTIONS"
+      },
+      "clozeNotes": {
+        "module": "data/batches/group-16",
+        "export": "CLOZE_NOTES"
+      },
+      "rootMemories": {
+        "module": "data/batches/group-16",
+        "export": "ROOT_MEMORIES"
+      },
+      "reviewSample": [
+        "spell-innumerate",
+        "mcq-requisition",
+        "cloze-meter-parameter",
+        "spell-query",
+        "delegation"
+      ],
+      "inputsHash": "804bc704396e7189685a9160cb01ef525f1443010a2a829e9048db1e8be78321",
+      "note": "D15 M2 试点组：leg-send / cur / quer / meter / numer；草稿 data/drafts/group-16.draft.ts"
+    },
+    {
+      "id": "group-17",
+      "kind": "group",
+      "words": {
+        "module": "data/batches/group-17",
+        "export": "WORDS"
+      },
+      "questions": {
+        "module": "data/batches/group-17",
+        "export": "QUESTIONS"
+      },
+      "clozeNotes": {
+        "module": "data/batches/group-17",
+        "export": "CLOZE_NOTES"
+      },
+      "rootMemories": {
+        "module": "data/batches/group-17",
+        "export": "ROOT_MEMORIES"
+      },
+      "reviewSample": [
+        "mcq-criticism",
+        "spell-primordial",
+        "mcq-unification",
+        "triune",
+        "cloze-quadr-quadruped"
+      ],
+      "inputsHash": "7409ad14a0dbe2b748c35261dcda920ffdf681b71f641abf64c1d48c4cb141e5",
+      "note": "D15 M2 试点组：quadr / crit / un / norm / prim；草稿 data/drafts/group-17.draft.ts"
+    },
+    {
+      "id": "group-18",
+      "kind": "group",
+      "words": {
+        "module": "data/batches/group-18",
+        "export": "WORDS"
+      },
+      "questions": {
+        "module": "data/batches/group-18",
+        "export": "QUESTIONS"
+      },
+      "clozeNotes": {
+        "module": "data/batches/group-18",
+        "export": "CLOZE_NOTES"
+      },
+      "rootMemories": {
+        "module": "data/batches/group-18",
+        "export": "ROOT_MEMORIES"
+      },
+      "reviewSample": [
+        "mcq-oneiric",
+        "spell-volatile",
+        "cloze-simil-similitude",
+        "spell-oneiromancy",
+        "mcq-voluntary"
+      ],
+      "inputsHash": "3173e0198a4f54d0e7e126dbf4a3d5feba28d1da490ba2825fc736b6d0cf7043",
+      "note": "D15 M2 试点组：simil / oneir / psych / vol / vol-fly；草稿 data/drafts/group-18.draft.ts"
+    },
+    {
+      "id": "group-19",
+      "kind": "group",
+      "words": {
+        "module": "data/batches/group-19",
+        "export": "WORDS"
+      },
+      "questions": {
+        "module": "data/batches/group-19",
+        "export": "QUESTIONS"
+      },
+      "clozeNotes": {
+        "module": "data/batches/group-19",
+        "export": "CLOZE_NOTES"
+      },
+      "rootMemories": {
+        "module": "data/batches/group-19",
+        "export": "ROOT_MEMORIES"
+      },
+      "reviewSample": [
+        "mcq-diplomacy",
+        "phrenitis",
+        "spell-diploid",
+        "spell-physiognomy",
+        "cloze-gno-anagnorisis"
+      ],
+      "inputsHash": "4295906737859a7f08b647017d82e0c0ef5b9c72e566e6db7e313445242629d4",
+      "note": "D15 M2 试点组：dipl / phren / soph / gno / hept；草稿 data/drafts/group-19.draft.ts"
+    },
+    {
+      "id": "group-20",
+      "kind": "group",
+      "words": {
+        "module": "data/batches/group-20",
+        "export": "WORDS"
+      },
+      "questions": {
+        "module": "data/batches/group-20",
+        "export": "QUESTIONS"
+      },
+      "clozeNotes": {
+        "module": "data/batches/group-20",
+        "export": "CLOZE_NOTES"
+      },
+      "rootMemories": {
+        "module": "data/batches/group-20",
+        "export": "ROOT_MEMORIES"
+      },
+      "reviewSample": [
+        "cloze-ali-alibi",
+        "monochrome",
+        "cloze-chro-monochrome",
+        "spell-chromium",
+        "mcq-cycle"
+      ],
+      "inputsHash": "2c4b9d751e2e569fe1c3cc73c9ca915859074c6b06d21b68f041d164bfb65059",
+      "note": "D15 M2 试点组：ali / morph / chro / cycl / plan；草稿 data/drafts/group-20.draft.ts"
     }
   ]
 }

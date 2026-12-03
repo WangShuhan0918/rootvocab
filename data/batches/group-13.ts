@@ -2020,10 +2020,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "android",
     "options": [
-      "manic",
+      "phonetic",
       "android",
-      "verify",
-      "construct"
+      "benevolent",
+      "disrupt"
     ]
   },
   {
@@ -2115,9 +2115,9 @@ export const QUESTIONS: Question[] =
     "correctWordId": "androgen",
     "options": [
       "androgen",
-      "deter",
-      "verbatim",
-      "symbiotic"
+      "expend",
+      "manic",
+      "manufacture"
     ]
   },
   {
@@ -2208,10 +2208,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "androphobia",
     "options": [
-      "transmit",
-      "veracious",
+      "chromatic",
+      "obstruct",
       "androphobia",
-      "lucid"
+      "evident"
     ]
   },
   {
@@ -2303,9 +2303,9 @@ export const QUESTIONS: Question[] =
     "correctWordId": "misandry",
     "options": [
       "misandry",
-      "denature",
-      "verbatim",
-      "permanent"
+      "diacritic",
+      "cardiac",
+      "portable"
     ]
   },
   {
@@ -2397,9 +2397,9 @@ export const QUESTIONS: Question[] =
     "correctWordId": "andrology",
     "options": [
       "andrology",
-      "prescribe",
-      "paternal",
-      "attract"
+      "portable",
+      "suppress",
+      "cyclic"
     ]
   },
   {
@@ -2614,8 +2614,8 @@ export const QUESTIONS: Question[] =
     "options": [
       "virile",
       "virility",
-      "transgress",
-      "chronic"
+      "circumspect",
+      "conquer"
     ]
   },
   {
@@ -2708,8 +2708,8 @@ export const QUESTIONS: Question[] =
     "options": [
       "virago",
       "virile",
-      "conduct",
-      "deter"
+      "notify",
+      "corporal"
     ]
   },
   {
@@ -2800,9 +2800,9 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "triumvir",
     "options": [
-      "propel",
+      "corrupt",
       "virile",
-      "prolific",
+      "chronic",
       "triumvir"
     ]
   },
@@ -2894,8 +2894,8 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "decemvir",
     "options": [
-      "nascent",
-      "diaphanous",
+      "nasal",
+      "videlicet",
       "virile",
       "decemvir"
     ]
@@ -3017,7 +3017,7 @@ export const QUESTIONS: Question[] =
     "correctWordId": "virus",
     "options": [
       "virulent",
-      "suppress",
+      "verbose",
       "viral",
       "virus"
     ]
@@ -3204,7 +3204,7 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "virulence",
     "options": [
-      "nascent",
+      "interrupt",
       "virulence",
       "virulent",
       "viral"
@@ -3392,7 +3392,7 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "rotavirus",
     "options": [
-      "mental",
+      "innumerable",
       "rotavirus",
       "viral",
       "virulent"
@@ -3514,8 +3514,8 @@ export const QUESTIONS: Question[] =
     "requiredPos": "adj",
     "correctWordId": "virid",
     "options": [
-      "phantom",
-      "scope",
+      "autotroph",
+      "nutrient",
       "virid",
       "verdure"
     ]
@@ -3608,9 +3608,9 @@ export const QUESTIONS: Question[] =
     "requiredPos": "adj",
     "correctWordId": "viridescent",
     "options": [
-      "spore",
+      "telescope",
       "viridescent",
-      "instruct",
+      "esplanade",
       "verdure"
     ]
   },
@@ -3702,8 +3702,8 @@ export const QUESTIONS: Question[] =
     "requiredPos": "adj",
     "correctWordId": "virescent",
     "options": [
-      "manufacture",
-      "conscience",
+      "esplanade",
+      "numeracy",
       "verdure",
       "virescent"
     ]
@@ -3891,9 +3891,9 @@ export const QUESTIONS: Question[] =
     "correctWordId": "verdant",
     "options": [
       "verdant",
-      "antibiotic",
+      "formation",
       "verdure",
-      "innocence"
+      "planet"
     ]
   },
   {
@@ -4012,9 +4012,9 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "blastocyst",
     "options": [
-      "efficient",
-      "intranasal",
-      "prenatal",
+      "assimilate",
+      "verisimilar",
+      "agnostic",
       "blastocyst"
     ]
   },
@@ -4106,10 +4106,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "blastoma",
     "options": [
-      "nasal",
-      "reverse",
+      "abnormal",
+      "trophic",
       "blastoma",
-      "formulate"
+      "innovative"
     ]
   },
   {
@@ -4201,9 +4201,9 @@ export const QUESTIONS: Question[] =
     "correctWordId": "blastula",
     "options": [
       "blastula",
-      "formal",
-      "instruct",
-      "emancipate"
+      "conduct",
+      "circumspect",
+      "subterranean"
     ]
   },
   {
@@ -4294,10 +4294,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "blastoderm",
     "options": [
-      "facilitate",
-      "describe",
+      "spermatic",
+      "primitive",
       "blastoderm",
-      "mitotic"
+      "nominate"
     ]
   },
   {
@@ -4388,9 +4388,9 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "fibroblast",
     "options": [
-      "commit",
-      "conform",
-      "spend",
+      "abrupt",
+      "terrestrial",
+      "suppress",
       "fibroblast"
     ]
   },

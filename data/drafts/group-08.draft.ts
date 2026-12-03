@@ -55,7 +55,7 @@ const MIT_THREAD_WORDS: DraftWord[] = [
     ],
     collocations: ['cell division by mitosis', 'stages of mitosis', 'mitosis and meiosis'],
     synonyms: ['cell division'],
-    cognates: ['mitochondrion', 'mitosome', 'mitotic', 'mitochondrial'],
+    cognates: ['mitochondrion', 'mitosome', 'samite', 'mitochondrial'],
     irregularities: [
       '同形异义：mitosis 的 mit- 来自希腊 μίτος「丝线」，与拉丁 mittere「发送」同形不同源；教学时只讲“分裂时排成线”的意象。',
     ],
@@ -95,7 +95,7 @@ const MIT_THREAD_WORDS: DraftWord[] = [
     ],
     collocations: ['a mitochondrion in the cell', 'mitochondrial DNA', 'powerhouse of the cell'],
     synonyms: ['cell organelle'],
-    cognates: ['mitosis', 'mitosome', 'mitotic', 'mitochondrial'],
+    cognates: ['mitosis', 'mitosome', 'samite', 'mitochondrial'],
     irregularities: [
       '同形异义：mitochondrion 的 mit- 是希腊 μίτος「丝线」，不是 mittere「发送」；“线粒体”的“线”正来自这根线。',
     ],
@@ -135,7 +135,7 @@ const MIT_THREAD_WORDS: DraftWord[] = [
     ],
     collocations: ['the microsporidian mitosome', 'a mitosome in the parasite', 'mitosome structure'],
     synonyms: ['membrane-bound organelle', 'mitochondrion-related organelle'],
-    cognates: ['mitosis', 'mitochondrion', 'mitotic', 'mitochondrial'],
+    cognates: ['mitosis', 'mitochondrion', 'samite', 'mitochondrial'],
     irregularities: [
       '池外 Claude 补词（mitospore 换出），英语读音证据已取；mit- 表面形 mitos- 回指希腊 μίτος「丝线」，与 mittere「发送」同形不同源。',
     ],
@@ -143,43 +143,38 @@ const MIT_THREAD_WORDS: DraftWord[] = [
     difficulty: 3,
   },
   {
-    surface: 'mitotic',
-    pos: 'adj',
+    surface: 'samite',
+    pos: 'n',
     cefr: 'C2',
-    gloss: '有丝分裂的',
+    gloss: '（中世纪）萨米特织锦，六线丝绒（织入金银线的厚重丝织物）。',
     decomposition: [
       {
-        form: 'mito',
+        // 该词经 ἑξάμιτον → examitum → samit 传入，μίτος 在词面呈现为 -mit-（无连接元音 o）；
+        // mito- 带连接元音的结合形只属于 mitosis / mitochondrion 一族。
+        form: 'mit',
         lemma: 'μίτος（丝线·经纬）',
         type: 'root',
         lang: 'greek',
         coreImage: '丝线·经纬',
       },
-      {
-        form: 'tic',
-        lemma: '-τικός',
-        type: 'suffix',
-        lang: 'greek',
-        coreImage: '属于…的',
-      },
     ],
     morphemeGloss:
-      'mito-(有丝分裂) + -tic(…的)：属于有丝分裂阶段的 → 有丝分裂的；mito- 经 mitosis 回指 μίτος，不是发送义的 mit-',
+      'samite ← 希腊 ἑξάμιτον = ἕξ(六) + μίτος(线)，字面“六线织物”；词面里的 -mit- 就是 μίτος，中世纪指织入六股丝线（常加金银线）的厚重丝织物。',
     mnemonic:
-      'mitosis(有丝分裂) + -tic：把显微镜照片贴在实验记录本上，凡是出现染色体排队的那一页都盖 mitotic 戳',
+      '中世纪加冕礼：国王一抬手，samite 长袍的六股东方丝线把烛光抖成一片金红，厚得压肩、亮得晃眼——“六线”织出的就是这身重锦',
     examples: [
       {
-        en: 'The drug blocks the mitotic spindle and stops tumour cells from dividing.',
-        zh: '这种药物阻断有丝分裂纺锤体，阻止肿瘤细胞分裂。',
+        en: 'The medieval king’s coronation robe was cut from scarlet samite and edged with gold thread.',
+        zh: '那位中世纪国王的加冕长袍用猩红色萨米特织锦裁成，边缘镶着金线。',
       },
     ],
-    collocations: ['mitotic spindle', 'mitotic phase', 'mitotic index'],
-    synonyms: ['relating to cell division'],
+    collocations: ['a robe of samite', 'samite and gold thread', 'bolts of medieval samite'],
+    synonyms: ['a heavy silk fabric', 'brocade-like textile'],
     cognates: ['mitosis', 'mitochondrion', 'mitosome', 'mitochondrial'],
     irregularities: [
-      '同形异义：mitotic 的 mit- 来自 mitosis，源头仍是希腊 μίτος「丝线」，不是拉丁 mittere「发送」。',
+      '-mit- 嵌入：μίτος 词素在 samite 里以 -mit- 出现，是与 ἕξ(六)→sa- 融合后的形态（samite ← enm samite ← fro samit ← la examitum ← grc ἑξάμιτον），不是独立的 “mito” 子串；教学时按“六线织锦”整体讲，不要强拆出 mito- 前缀。',
     ],
-    frequencyRank: 40000,
+    frequencyRank: 60000,
     difficulty: 3,
   },
   {
@@ -222,7 +217,7 @@ const MIT_THREAD_WORDS: DraftWord[] = [
     ],
     collocations: ['mitochondrial DNA', 'mitochondrial disease', 'mitochondrial membrane'],
     synonyms: ['relating to mitochondria'],
-    cognates: ['mitosis', 'mitochondrion', 'mitosome', 'mitotic'],
+    cognates: ['mitosis', 'mitochondrion', 'mitosome', 'samite'],
     irregularities: [
       '同形异义：mitochondrial 的 mit- 是希腊 μίτος「丝线」的家族标记，与 mittere「发送」同形不同源。',
     ],
@@ -248,9 +243,9 @@ const MIT_THREAD_CLOZE: DraftCloze[] = [
       'The parasite’s membrane-bound ______ contains a filamentous internal structure.',
   },
   {
-    wordId: 'mitotic',
+    wordId: 'samite',
     sentence:
-      'The researchers measured the ______ index to estimate how quickly the tumour was growing.',
+      'For the queen’s wedding procession, the tailor unrolled a bolt of rich red ______ embroidered with threads of gold.',
   },
   {
     wordId: 'mitochondrial',
@@ -270,7 +265,7 @@ const MIT_THREAD_CLOZE_NOTES: DraftClozeNote[] = [
     wordId: 'mitochondrion',
     translation: '线粒体为肌肉细胞短跑时提供大部分 ATP。',
     explanation:
-      '空位是主语，后接 supplies most of the ATP，锁定“产生能量的细胞器”；肌肉冲刺这一高耗能场景进一步收窄答案。mito-(线) + -chondrion(小颗粒) 构成线粒体，故选 mitochondrion；名词性语境也排除形容词 mitotic / mitochondrial。',
+      '空位是主语，后接 supplies most of the ATP，锁定“产生能量的细胞器”；肌肉冲刺这一高耗能场景进一步收窄答案。mito-(线) + -chondrion(小颗粒) 构成线粒体，故选 mitochondrion；同为名词的 samite 指中世纪六线织锦，与“产生 ATP 的细胞器”无关；形容词 mitochondrial 也不能作本句主语。',
   },
   {
     wordId: 'mitosome',
@@ -279,16 +274,16 @@ const MIT_THREAD_CLOZE_NOTES: DraftClozeNote[] = [
       '空位是主语，后接 contains a filamentous internal structure，前面 membrane-bound 与 parasite 提示要填一种寄生真核生物的细胞器；microsporidia 等厌氧寄生生物中，mitosome 正是这种膜包线状小体。mitos-(丝线) + -some(体) 直接对应“线状体”，且名词性与线状结构线索同时锁定唯一答案；它不是有丝分裂孢子 mitospore，也不表示 mittere 发送。',
   },
   {
-    wordId: 'mitotic',
-    translation: '研究者测量有丝分裂指数，以估算肿瘤生长速度。',
+    wordId: 'samite',
+    translation: '为女王的婚礼巡游，裁缝展开了一匹绣着金线的深红色萨米特织锦。',
     explanation:
-      '空位在 measure 与 index 之间，必须是修饰名词的形容词；tumour growth 又把语义限定为细胞分裂相关。mitosis + -tic(…的) 构成 mitotic，故 mitotic index「有丝分裂指数」是固定搭配；其余名词候选不能修饰 index。',
+      '空位跟在 a bolt of 之后，bolt of ____ 意为“一匹……布料”，后面的 embroidered with threads of gold 又要求填一种可刺绣的织物，句法锁定单数织物名词。词源上 samite 经中古英语 samite ← 古法语 samit ← 中世纪拉丁 examitum ← 希腊 ἑξάμιτον，即 ἕξ(six 六) + μίτος(thread 线)，字面“六线织物”，中世纪正指织入六股丝线、常夹金银线的厚重丝锦，与“绣金线的布匹”完全吻合。干扰项里 mitosis / mitochondrion / mitosome 虽是名词，却分别指细胞分裂与细胞器，没有一种是布料；mitochondrial 是形容词，不能作 of 的宾语，故唯一解是 samite。',
   },
   {
     wordId: 'mitochondrial',
     translation: '线粒体 DNA 的基因数量很少，但其中的突变可能导致严重的肌无力。',
     explanation:
-      '空位直接修饰 DNA，需要形容词，后半句 muscle weakness 提供医学语境；mitochondrion + -al(…的) 构成 mitochondrial，故选 mitochondrial DNA。mitotic(有丝分裂的)虽同为形容词，却与“基因数量少、母系遗传”的线索不匹配。',
+      '空位直接修饰 DNA，需要形容词，后半句 muscle weakness 提供医学语境；mitochondrion + -al(…的) 构成 mitochondrial，故选 mitochondrial DNA。其余候选都是名词，不能像形容词一样直接修饰 DNA；即使把 samite 用作定语（萨米特织锦的），也与“基因数量少、母系遗传”的线索毫不相干。',
   },
 ];
 
@@ -303,15 +298,22 @@ const MIT_THREAD_ROOT_MEMORY: DraftRootMemory = {
     {
       sense: '线状小体',
       gloss: 'mit- + -some：以丝线命名的膜包线状细胞器',
-      hook: 'mitosome 是一间装着线的细胞小体，mitotic 是贴在分裂流程上的标签',
-      words: ['mitosome', 'mitotic'],
+      hook: 'mitosome 是一间装着线的细胞小体：mitos(线) + some(体)，膜包住的线状结构',
+      words: ['mitosome'],
+    },
+    {
+      sense: '六线织锦',
+      gloss: 'ἑξάμιτον：ἕξ(六) + μίτος(线) → 织入六股东方丝线的中世纪厚重丝锦',
+      hook: 'samite 的手感：六股东方丝线层层交叠，厚得能立住折痕，抖开时像一匹会流动的金属——“重锦”之名由此而来',
+      words: ['samite'],
     },
   ],
   memoryHook:
-    'μίτος「丝线·经纬」：把 mit- 记成“线”——有丝分裂时染色体排成线，线粒体因线状结构得名；拉丁 mittere「发送」的 mit 只属于 transmit / admit，不进本根。',
+    'μίτος「丝线·经纬」：把 mit- 记成“线”——有丝分裂时染色体排成线，线粒体因线状结构得名，samite 则是 ἕξ(六) + μίτος(线) 织成的六线厚锦；拉丁 mittere「发送」的 mit 只属于 transmit / admit，不进本根。',
   analogies: [
-    'mit-thread 与 mit 是同形异义：前者希腊 μίτος 讲“线”，后者拉丁 mittere 讲“送”；本组全部词都按“线/有丝分裂”讲。',
+    'mit-thread 与 mit 是同形异义：前者希腊 μίτος 讲“线”，后者拉丁 mittere 讲“送”；本组全部词都按“线/织物/有丝分裂”讲。',
     'mitochondrion 的“线粒”不是随便命名：mito(线) + chondrion(颗粒小体)，把显微图像直接写进词里。',
+    'samite 与四兄弟共享 μίτος 却活在完全不同的世界：samite ← 希腊 ἑξάμιτον = ἕξ(六) + μίτος(线)，词面只剩融合后的 -mit-；一个讲显微镜下的细胞，一个讲中世纪王袍，靠“六股东方丝线”把 μίτος 从实验室牵回织机。',
   ],
 };
 

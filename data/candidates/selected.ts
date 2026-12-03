@@ -44,7 +44,12 @@
  * 根：γέρων/γῆρας 全家族 Wiktionary 英语词条仅 geriatric/gerontocracy/progeria
  * 3 词可读，与 vern/man-flow/heb 同处置）；24 换入词证据全齐，逐一审计首个
  * Pronunciation + 首个 Etymology 属 English：候选 chroma 因 Etymology 属
- * Translingual 弃用改 chromium，最终 PASS 24/24；已顶替不再回流 fillable：
+ * Translingual 弃用改 chromium，最终 PASS 24/24；起草阶段补换 1 处：curate 的
+ * 缓存引文为名词义（clergyman）与动词卡不符，换池内 accurate（第 25 换入词，
+ * 英文审计 PASS，最终 25/25）；英语作用域根治（D17）后补换 2 处：pending 的英语块
+ * 无 Etymology 章节（原引文被印尼语块污染，重取后为 null）→ depend；mitotic 的英语块
+ * 无任何词源内容（原引文为罗马尼亚语块）→ samite（词源明写 μίτος thread）——第
+ * 26/27 换入词，英文审计 PASS；已顶替不再回流 fillable：
  * vern→sco、man-flow→pend、heb→cresc、ger→plan-wander；fallback 8 根。
  */
 import type { Cefr, Pos } from '../../src/types/schema';
@@ -332,7 +337,7 @@ export const SELECTED_CANDIDATES: SelectedCandidate[] = [
   { rootId: 'mit-thread', surface: 'mitosis', pos: 'n', cefr: 'C1', origin: 'harvest' },
   { rootId: 'mit-thread', surface: 'mitochondrion', pos: 'n', cefr: 'C1', origin: 'harvest' },
   { rootId: 'mit-thread', surface: 'mitosome', pos: 'n', cefr: 'C2', origin: 'claude-fallback' },
-  { rootId: 'mit-thread', surface: 'mitotic', pos: 'adj', cefr: 'C2', origin: 'claude-fallback' },
+  { rootId: 'mit-thread', surface: 'samite', pos: 'n', cefr: 'C2', origin: 'claude-fallback' },
   { rootId: 'mit-thread', surface: 'mitochondrial', pos: 'adj', cefr: 'C1', origin: 'claude-fallback' },
 
   // ── vers（order 33，转动 vertere）池 18，全部 harvest ───────────────────────
@@ -363,10 +368,10 @@ export const SELECTED_CANDIDATES: SelectedCandidate[] = [
   { rootId: 'press', surface: 'suppress', pos: 'v', cefr: 'C1', origin: 'harvest' },
   { rootId: 'press', surface: 'oppress', pos: 'v', cefr: 'C1', origin: 'harvest' },
 
-  // ── pend（order 37，悬挂 pendēre）池 5（P#55 pend=hang 行），M4 证据审计顶替 man-flow，全部 harvest ──
+  // ── pend（order 37，悬挂 pendēre）池 5（P#55 pend=hang 行），M4 证据审计顶替 man-flow；M4 wave-3 换词 4 harvest + 1 fallback ──
   { rootId: 'pend', surface: 'append', pos: 'v', cefr: 'C1', origin: 'harvest' },
   { rootId: 'pend', surface: 'pendant', pos: 'n', cefr: 'C1', origin: 'harvest' },
-  { rootId: 'pend', surface: 'pending', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'pend', surface: 'depend', pos: 'v', cefr: 'B2', origin: 'claude-fallback' },
   { rootId: 'pend', surface: 'pendulum', pos: 'n', cefr: 'C1', origin: 'harvest' },
   { rootId: 'pend', surface: 'suspend', pos: 'v', cefr: 'B2', origin: 'harvest' },
 
@@ -629,7 +634,7 @@ export const SELECTED_CANDIDATES: SelectedCandidate[] = [
   // ── cur（order 68，挂念·照料（Latin cūra/curare））池 33，5 harvest ──
   { rootId: 'cur', surface: 'curator', pos: 'n', cefr: 'B2', origin: 'harvest' },
   { rootId: 'cur', surface: 'curative', pos: 'adj', cefr: 'C1', origin: 'harvest' },
-  { rootId: 'cur', surface: 'curate', pos: 'v', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'cur', surface: 'accurate', pos: 'adj', cefr: 'B2', origin: 'harvest' },
   { rootId: 'cur', surface: 'procure', pos: 'v', cefr: 'C1', origin: 'harvest' },
   { rootId: 'cur', surface: 'sinecure', pos: 'n', cefr: 'C2', origin: 'harvest' },
 
@@ -861,7 +866,7 @@ export const FALLBACK_ROOTS: FallbackRootEntry[] = [
   {
     rootId: 'mit-thread',
     reason:
-      '机械池 42/5（M4 wave-1 批量登记）；丝线义池内可收 mitosis/mitochondrion/mitospore 3 词，但 mitospore 的 Wiktionary 英语词条无 Pronunciation 段已换出（M4 证据审计）；缺口 3 词 Claude 补：mitotic/mitochondrial（同 mitos 丝线家族）+ mitosome（换入，英语读音齐）',
+      '机械池 42/5（M4 wave-1 批量登记）；丝线义池内可收 mitosis/mitochondrion/mitospore 3 词，但 mitospore 的 Wiktionary 英语词条无 Pronunciation 段已换出（M4 证据审计）；缺口 3 词 Claude 补：mitotic/mitochondrial（同 mitos 丝线家族）+ mitosome（换入，英语读音齐）；M4 wave-3 英语作用域根治（D17）发现 mitotic 英语块无任何词源内容（原引文实为罗马尼亚语块），换入 samite（词源明写 μίτος thread，英语读音齐）',
   },
   // ── M4 wave-2（2026-12-02）追加 10 根 ────────────────────────────────────────
   {
@@ -915,7 +920,7 @@ export const FALLBACK_ROOTS: FallbackRootEntry[] = [
       '机械池 5/5 全被 wave-2 台账占用；M4 证据审计换出 paterfamilias/compaternity（Wiktionary 英语词条无 English Pronunciation 段），缺口 2 词池内无候选，Claude 依 originForm pater 补 patrimony/patriarch（英语读音已审计齐备）',
   },
 
-  // ── M4 wave-3（2026-12-03）追加 8 根 ─────────────────────────────────────
+  // ── M4 wave-3（2026-12-03）追加 9 根 ─────────────────────────────────────
   {
     rootId: 'ger-bear',
     reason:
@@ -955,5 +960,10 @@ export const FALLBACK_ROOTS: FallbackRootEntry[] = [
     rootId: 'phren',
     reason:
       '池 7 中 phrenetic 无 English Pronunciation，可用 phrenic/phrenology/phrenitis/schizophrenia 4 词；缺口 1 词 Claude 补 schizophrenic（φρήν 心智家族，英语读音 + 英文 Etymology 已审计齐备）',
+  },
+  {
+    rootId: 'pend',
+    reason:
+      'M4 wave-3 英语作用域根治（D17）：pending 英语块无 Etymology 章节（原引文被印尼语块污染），池 5 全占用且无池内候选，缺口 1 词 Claude 依 pendēre 补 depend（de+pendēre“挂在…之下”→依赖，英语读音已审计齐备）',
   },
 ];

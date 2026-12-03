@@ -1625,7 +1625,7 @@ export const WORDS: WordCard[] =
     ],
     "cognates": [
       "pendant",
-      "pending",
+      "depend",
       "pendulum",
       "suspend"
     ],
@@ -1701,7 +1701,7 @@ export const WORDS: WordCard[] =
     ],
     "cognates": [
       "append",
-      "pending",
+      "depend",
       "pendulum",
       "suspend"
     ],
@@ -1727,57 +1727,57 @@ export const WORDS: WordCard[] =
     "reviewStatus": "verified"
   },
   {
-    "id": "pending",
-    "surface": "pending",
+    "id": "depend",
+    "surface": "depend",
     "ipa": {
-      "uk": "/ˈpɛndɪŋ/",
-      "us": "/ˈpɛndɪŋ/"
+      "uk": "/dɪˈpɛnd/",
+      "us": "/dɪˈpɛnd/"
     },
-    "pos": "adj",
+    "pos": "v",
     "rootIds": [
       "pend"
     ],
     "cefr": "B2",
-    "frequencyRank": 7000,
-    "difficulty": 1,
-    "gloss": "待定的，悬而未决的",
+    "frequencyRank": 2500,
+    "difficulty": 2,
+    "gloss": "依靠，依赖；（条件、结果）取决于。",
     "decomposition": [
+      {
+        "form": "de",
+        "lemma": "de-",
+        "type": "prefix",
+        "lang": "latin",
+        "coreImage": "向下"
+      },
       {
         "form": "pend",
         "lemma": "pendēre",
         "type": "root",
         "lang": "latin",
         "coreImage": "悬挂"
-      },
-      {
-        "form": "ing",
-        "lemma": "-ing",
-        "type": "suffix",
-        "lang": "old-english",
-        "coreImage": "正在进行的（分词形容词）"
       }
     ],
-    "morphemeGloss": "pend(悬挂) + -ing(正在…的)：正「悬」着没有落地的 → 待定的，悬而未决的",
-    "mnemonic": "pend(挂) + ing(正…)：正「挂」在那儿还没落地的事——a pending decision 悬而未决的决定",
+    "morphemeGloss": "de-(向下) + pend(挂) → 挂在…之下 → 依附、由…支撑，引申为“依赖、取决于”。",
+    "mnemonic": "de(向下) + pend(挂)：把雨伞挂在屋檐下的钉子上——伞的全部重量都「挂在」那颗钉子上，出门你 depend on(依靠) 的就是它",
     "examples": [
       {
-        "en": "Several boundary disputes are still pending before the courts.",
-        "zh": "几起边界纠纷仍在法院审理中，尚未判决。"
+        "en": "You can depend on the night train to arrive within five minutes of its scheduled time.",
+        "zh": "你可以指望夜班火车在预定时间前后五分钟内到达。"
       }
     ],
     "collocations": [
-      "a pending decision",
-      "payment pending",
-      "remain pending"
+      "depend on her advice",
+      "depend entirely on the weather",
+      "a report we all depend on"
     ],
     "synonyms": [
-      "unresolved",
-      "undecided",
-      "awaiting decision"
+      "rely",
+      "count on",
+      "rest on"
     ],
     "antonyms": [
-      "settled",
-      "resolved"
+      "independent",
+      "self-sufficient"
     ],
     "cognates": [
       "append",
@@ -1786,22 +1786,22 @@ export const WORDS: WordCard[] =
       "suspend"
     ],
     "irregularities": [
-      "root-teaching-required：pending 是 pend「悬挂」根唯一的 B2 高频词——先讲 pend(挂) + -ing(正…) 给出「悬而未决」的意象，append / suspend / pendant / pendulum 才有共同抓手；且必须在此与 pend-body(称量·支付) 划界，pending 属悬挂义。",
-      "词源路径：pending 由英语动词 pend(< 古法语 pendre < 拉丁 pendēre) 的现在分词 -ing 构成；亦有辞书记为拉丁 gerundive pendendum 的传承——两条路径的词根均为 pendēre「悬挂」，与 pend-body(pendere 称量·支付) 无关，待证据层 quote 核验。"
+      "root-teaching-required：depend 是 pend「悬挂」根唯一的 B2 高频动词——先讲 de-(向下) + pend(挂) 给出「挂在…之下」的意象，append / pendant / pendulum / suspend 才有共同抓手；且必须在此与 pend-body(称量·支付) 划界，depend 属悬挂引申义。",
+      "词源路径：depend < 中古英语 dependen < 古法语 dependre < 拉丁 dependeō(de- 向下 + pendēre 悬挂)，字面「挂在…之下」，由空间悬垂引申为抽象依附与取决；与 pend-body(pendere 称量·支付) 无关，待证据层 quote 核验。"
     ],
     "provenance": {
       "generatedBy": "assemble-batch@round5",
       "generatedAt": "2026-12-01T00:00:00Z",
       "sources": [
-        "Wiktionary 'pending'"
+        "Wiktionary 'depend'"
       ],
       "reviewedBy": "maintainer@plan-approval-round5",
       "reviewedAt": "2026-12-01"
     },
     "verification": {
       "method": "source-quote",
-      "quote": "===Etymology===\nFrom {{bor|id|min|panding}}.",
-      "sourceUrl": "https://en.wiktionary.org/wiki/pending",
+      "quote": "===Etymology===\n{{ety|en|:inh|enm:dependen<ety:der<fro:dependre<ety:der<la:dependeō>>>>|text=++|tree=1}} In this sense, displaced native {{ncog|ang|hangian||to hang or depend}}.",
+      "sourceUrl": "https://en.wiktionary.org/wiki/depend",
       "checkedBy": "wiktionary-assemble@round5",
       "checkedAt": "2026-12-01"
     },
@@ -1859,7 +1859,7 @@ export const WORDS: WordCard[] =
     "cognates": [
       "append",
       "pendant",
-      "pending",
+      "depend",
       "suspend"
     ],
     "irregularities": [
@@ -1939,11 +1939,11 @@ export const WORDS: WordCard[] =
     "cognates": [
       "append",
       "pendant",
-      "pending",
+      "depend",
       "pendulum"
     ],
     "irregularities": [
-      "root-teaching-required：suspend 是 pend「悬挂」根最高频的动词锚点——sus-(sub- 从下吊住) + pend(挂) 把「暂停」变成一幅「吊起来搁置」的动作图，append / pending / pendant / pendulum 都能沿这个图展开；且须与 pend-body(称量·支付) 划界。",
+      "root-teaching-required：suspend 是 pend「悬挂」根最高频的动词锚点——sus-(sub- 从下吊住) + pend(挂) 把「暂停」变成一幅「吊起来搁置」的动作图，append / depend / pendant / pendulum 都能沿这个图展开；且须与 pend-body(称量·支付) 划界。",
       "前缀同化：sus- 是 sub- 在 p 前的同化形(sub- + pend → sus·pend)，与 suspect(sus- + spect) 同一规则；「使悬空」本义保留在 suspension bridge(悬索桥) 与 suspend a model from the ceiling(把模型吊在天花板下) 中。"
     ],
     "provenance": {
@@ -2057,8 +2057,8 @@ export const QUESTIONS: Question[] =
     "correctWordId": "mania",
     "options": [
       "mania",
-      "prenatal",
-      "dictate",
+      "abduct",
+      "immense",
       "manic"
     ]
   },
@@ -2151,8 +2151,8 @@ export const QUESTIONS: Question[] =
     "correctWordId": "maniac",
     "options": [
       "manic",
-      "equivocal",
-      "videlicet",
+      "accrescent",
+      "construct",
       "maniac"
     ]
   },
@@ -2338,8 +2338,8 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "megalomania",
     "options": [
-      "obstruct",
-      "commensurate",
+      "interplanetary",
+      "volplane",
       "manic",
       "megalomania"
     ]
@@ -2434,8 +2434,8 @@ export const QUESTIONS: Question[] =
     "options": [
       "kleptomania",
       "manic",
-      "verisimilar",
-      "instruct"
+      "accresce",
+      "normative"
     ]
   },
   {
@@ -2556,7 +2556,7 @@ export const QUESTIONS: Question[] =
     "options": [
       "cooperate",
       "cooperative",
-      "advocate",
+      "suspect",
       "opera"
     ]
   },
@@ -2837,7 +2837,7 @@ export const QUESTIONS: Question[] =
     "correctWordId": "operator",
     "options": [
       "cooperative",
-      "innate",
+      "paternal",
       "cooperate",
       "operator"
     ]
@@ -2930,7 +2930,7 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "operetta",
     "options": [
-      "eloquent",
+      "primary",
       "operetta",
       "cooperate",
       "cooperative"
@@ -3052,9 +3052,9 @@ export const QUESTIONS: Question[] =
     "requiredPos": "v",
     "correctWordId": "export",
     "options": [
-      "providence",
+      "dementia",
       "portable",
-      "retrospect",
+      "construction",
       "export"
     ]
   },
@@ -3146,9 +3146,9 @@ export const QUESTIONS: Question[] =
     "requiredPos": "v",
     "correctWordId": "import",
     "options": [
-      "nominal",
+      "structure",
       "import",
-      "evocative",
+      "scope",
       "portable"
     ]
   },
@@ -3241,8 +3241,8 @@ export const QUESTIONS: Question[] =
     "correctWordId": "transport",
     "options": [
       "transport",
-      "mensuration",
-      "cognition",
+      "supernumerary",
+      "antibiotic",
       "portable"
     ]
   },
@@ -3429,8 +3429,8 @@ export const QUESTIONS: Question[] =
     "correctWordId": "purport",
     "options": [
       "portable",
-      "orator",
-      "nomenclature",
+      "orthographic",
+      "sinecure",
       "purport"
     ]
   },
@@ -3550,10 +3550,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "portal",
     "options": [
-      "notify",
+      "ad hominem",
       "portal",
-      "prescient",
-      "orthotic"
+      "trophic",
+      "circumspect"
     ]
   },
   {
@@ -3644,10 +3644,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "porter",
     "options": [
-      "cognate",
+      "primary",
       "porter",
-      "efficient",
-      "veracious"
+      "loquacious",
+      "formulate"
     ]
   },
   {
@@ -3738,10 +3738,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "porch",
     "options": [
-      "innate",
+      "versatile",
       "porch",
-      "orthopedic",
-      "orthographic"
+      "noble",
+      "orthotic"
     ]
   },
   {
@@ -3832,10 +3832,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "portcullis",
     "options": [
-      "congenital",
+      "conduct",
       "portcullis",
-      "homogeneous",
-      "denature"
+      "suspect",
+      "terrific"
     ]
   },
   {
@@ -3926,10 +3926,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "portico",
     "options": [
-      "maneuver",
-      "omniscient",
+      "conduct",
+      "cognizant",
       "portico",
-      "circumspect"
+      "maneuver"
     ]
   },
   {
@@ -3986,13 +3986,13 @@ export const QUESTIONS: Question[] =
       "附加，添加（接到末尾）",
       "暂停，中止；使悬空",
       "坠子，垂饰",
-      "待定的，悬而未决的"
+      "依靠，依赖；（条件、结果）取决于。"
     ],
     "optionWordIds": [
       "append",
       "suspend",
       "pendant",
-      "pending"
+      "depend"
     ],
     "correctIndex": 0
   },
@@ -4049,9 +4049,9 @@ export const QUESTIONS: Question[] =
     "correctWordId": "append",
     "options": [
       "append",
-      "pendulum",
-      "pending",
-      "pendant"
+      "nominal",
+      "pendant",
+      "pendulum"
     ]
   },
   {
@@ -4077,13 +4077,13 @@ export const QUESTIONS: Question[] =
     "reviewStatus": "verified",
     "stem": "pendant",
     "options": [
-      "待定的，悬而未决的",
+      "依靠，依赖；（条件、结果）取决于。",
       "（钟表的）摆，摆锤",
       "暂停，中止；使悬空",
       "坠子，垂饰"
     ],
     "optionWordIds": [
-      "pending",
+      "depend",
       "pendulum",
       "suspend",
       "pendant"
@@ -4143,21 +4143,21 @@ export const QUESTIONS: Question[] =
     "correctWordId": "pendant",
     "options": [
       "pendant",
-      "pending",
+      "depend",
       "append",
       "suspend"
     ]
   },
   {
-    "id": "mcq-pending",
+    "id": "mcq-depend",
     "type": "meaning-mcq",
     "wordIds": [
-      "pending"
+      "depend"
     ],
     "rootIds": [
       "pend"
     ],
-    "difficulty": 1,
+    "difficulty": 2,
     "generatorVersion": "batch-assemble@0.1",
     "provenance": {
       "generatedBy": "assemble-batch@round6-D15",
@@ -4169,31 +4169,31 @@ export const QUESTIONS: Question[] =
       "reviewedAt": "2026-12-01"
     },
     "reviewStatus": "verified",
-    "stem": "pending",
+    "stem": "depend",
     "options": [
+      "附加，添加（接到末尾）",
       "暂停，中止；使悬空",
       "（钟表的）摆，摆锤",
-      "待定的，悬而未决的",
-      "附加，添加（接到末尾）"
+      "依靠，依赖；（条件、结果）取决于。"
     ],
     "optionWordIds": [
+      "append",
       "suspend",
       "pendulum",
-      "pending",
-      "append"
+      "depend"
     ],
-    "correctIndex": 2
+    "correctIndex": 3
   },
   {
-    "id": "spell-pending",
+    "id": "spell-depend",
     "type": "spell",
     "wordIds": [
-      "pending"
+      "depend"
     ],
     "rootIds": [
       "pend"
     ],
-    "difficulty": 1,
+    "difficulty": 2,
     "generatorVersion": "batch-assemble@0.1",
     "provenance": {
       "generatedBy": "assemble-batch@round6-D15",
@@ -4205,22 +4205,22 @@ export const QUESTIONS: Question[] =
       "reviewedAt": "2026-12-01"
     },
     "reviewStatus": "verified",
-    "clueZh": "待定的，悬而未决的",
+    "clueZh": "依靠，依赖；（条件、结果）取决于。",
     "rootHint": "pend = 悬挂",
     "accepted": [
-      "pending"
+      "depend"
     ]
   },
   {
-    "id": "cloze-pend-pending",
+    "id": "cloze-pend-depend",
     "type": "cloze",
     "wordIds": [
-      "pending"
+      "depend"
     ],
     "rootIds": [
       "pend"
     ],
-    "difficulty": 1,
+    "difficulty": 2,
     "generatorVersion": "batch-assemble@0.1",
     "provenance": {
       "generatedBy": "assemble-batch@round6-D15",
@@ -4232,14 +4232,14 @@ export const QUESTIONS: Question[] =
       "reviewedAt": "2026-12-01"
     },
     "reviewStatus": "verified",
-    "sentence": "The board postponed its vote on the merger, leaving the offer _____ until the audit concluded.",
-    "requiredPos": "adj",
-    "correctWordId": "pending",
+    "sentence": "Whether the bridge reopens on schedule will _____ entirely on how quickly the crews clear the landslide.",
+    "requiredPos": "v",
+    "correctWordId": "depend",
     "options": [
-      "pendulum",
+      "immanent",
       "pendant",
-      "pending",
-      "suspend"
+      "pendulum",
+      "depend"
     ]
   },
   {
@@ -4267,13 +4267,13 @@ export const QUESTIONS: Question[] =
     "options": [
       "附加，添加（接到末尾）",
       "暂停，中止；使悬空",
-      "待定的，悬而未决的",
+      "依靠，依赖；（条件、结果）取决于。",
       "（钟表的）摆，摆锤"
     ],
     "optionWordIds": [
       "append",
       "suspend",
-      "pending",
+      "depend",
       "pendulum"
     ],
     "correctIndex": 3
@@ -4333,7 +4333,7 @@ export const QUESTIONS: Question[] =
       "append",
       "suspend",
       "pendulum",
-      "pending"
+      "depend"
     ]
   },
   {
@@ -4359,13 +4359,13 @@ export const QUESTIONS: Question[] =
     "reviewStatus": "verified",
     "stem": "suspend",
     "options": [
-      "待定的，悬而未决的",
+      "依靠，依赖；（条件、结果）取决于。",
       "附加，添加（接到末尾）",
       "坠子，垂饰",
       "暂停，中止；使悬空"
     ],
     "optionWordIds": [
-      "pending",
+      "depend",
       "append",
       "pendant",
       "suspend"
@@ -4424,10 +4424,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "v",
     "correctWordId": "suspend",
     "options": [
-      "pendulum",
+      "fibroblast",
       "suspend",
       "pendant",
-      "pending"
+      "pendulum"
     ]
   },
   {
@@ -4749,9 +4749,9 @@ export const CLOZE_NOTES: ClozeNote[] =
     }
   },
   {
-    "questionId": "cloze-pend-pending",
-    "translation": "董事会推迟了对并购的表决，使这项报价在审计结束前一直处于待定状态。",
-    "explanation": "空在 leaving the offer 之后作宾语补足语，需要形容词，描述报价所处的状态；until the audit concluded(直到审计结束) 说明在此之前决定尚未落地。pend(悬挂) + -ing(正在…的)：正「悬」着没有落定的即 pending。approved(已批准的) 与 postponed(推迟的) 方向不符——表决被推迟不等于报价获批或被拒；suspended(暂停的) 指被人为中止、句中是等待审计结果，故选 pending。",
+    "questionId": "cloze-pend-depend",
+    "translation": "大桥能否按期重新通车，将完全取决于抢修人员清理塌方的速度。",
+    "explanation": "空在 will 之后、entirely on 之前，需要动词原形，后接 on how quickly the crews clear the landslide(抢修人员清理塌方的速度) 这一条件从句——句意是「能否按期通车完全______于清理速度」，考「取决于」的动词义。de-(向下) + pend(挂)：挂在…之下，由空间上的悬垂引申为抽象上的依附与取决，即依赖、取决于。suspend(暂停) 是及物动词、须直接带宾语，不能接 on 从句，且「人为中止」与「由条件决定」方向不符；append(附加) 须把具体材料接到末尾，抽象条件无法被「接到末尾」；hang(悬挂) 需要可被悬挂的具体对象，whether 从句不是实物，故选 depend。",
     "reviewStatus": "ai-draft",
     "provenance": {
       "generatedBy": "assemble-batch@round6-D15:notes-memory",
@@ -4973,17 +4973,17 @@ export const ROOT_MEMORIES: RootMemoryEntry[] =
         ]
       },
       {
-        "sense": "挂起·暂缓",
-        "gloss": "把事情「吊起来」搁置：附加、待定、暂停",
-        "hook": "接到末尾(append)、悬着没落地(pending)、吊起来搁置(suspend)——「挂着」就是「没处理完」",
+        "sense": "依附·挂起",
+        "gloss": "挂在另一物之下：附加、依赖、暂停",
+        "hook": "接到末尾(append)、挂在…之下而依赖(depend)、从下面吊住而暂停(suspend)——「挂着」就是「吊在另一物上」",
         "words": [
           "append",
-          "pending",
+          "depend",
           "suspend"
         ]
       }
     ],
-    "memoryHook": "pendēre「悬挂」：pend 是一根挂绳——挂上去是 append(附加)，挂着的饰物是 pendant，悬挂摆动的机件是 pendulum，悬而未决是 pending，把事情吊起来搁置是 suspend。",
+    "memoryHook": "pendēre「悬挂」：pend 是一根挂绳——挂上去是 append(附加)，挂着的饰物是 pendant，悬挂摆动的机件是 pendulum，挂在…之下而依赖、取决于是 depend，把事情吊起来搁置是 suspend。",
     "analogies": [
       "pend ↔ pend-body 未来对位根：pend(pendēre 悬挂，order 37，本组) 与 pend-body(pendere 称量·支付，order 41，尚未建词) 同写 pend，仅靠 ē 的长短与 coreImage 分家——本组 5 词全部取「悬挂」义，称量 / 支付义词一律不入；待 pend-body 建词后两根并排对照。",
       "方向前缀对：ad-(向) 与 sub-(在下) 是 pend 的两个方向——ad- 把东西挂上去(append)，sub- 把东西从下面吊住(suspend)；同写 -pend，一上一下，与 port 根的 ex- / im- 方向阵列同型。"

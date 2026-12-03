@@ -2117,7 +2117,7 @@ export const QUESTIONS: Question[] =
     "correctWordId": "hominid",
     "options": [
       "ad hominem",
-      "inexorable",
+      "manufacture",
       "humane",
       "hominid"
     ]
@@ -2211,7 +2211,7 @@ export const QUESTIONS: Question[] =
     "correctWordId": "humanity",
     "options": [
       "humanity",
-      "orthographic",
+      "scribble",
       "humane",
       "ad hominem"
     ]
@@ -2399,7 +2399,7 @@ export const QUESTIONS: Question[] =
     "correctWordId": "homicide",
     "options": [
       "humane",
-      "diaphanous",
+      "collegial",
       "homicide",
       "ad hominem"
     ]
@@ -2520,10 +2520,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "oocyte",
     "options": [
-      "homogeneous",
-      "androgynous",
+      "primitive",
+      "depend",
       "oocyte",
-      "prenatal"
+      "transmit"
     ]
   },
   {
@@ -2614,10 +2614,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "oogenesis",
     "options": [
-      "verbal",
+      "diaphanous",
       "oogenesis",
-      "cognate",
-      "adduct"
+      "pellucid",
+      "triune"
     ]
   },
   {
@@ -2708,10 +2708,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "oocyst",
     "options": [
-      "viridescent",
-      "adverse",
+      "orthotic",
+      "transgress",
       "oocyst",
-      "invidious"
+      "enumerate"
     ]
   },
   {
@@ -2802,10 +2802,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "oology",
     "options": [
-      "purport",
+      "cooperative",
       "oology",
-      "pellucid",
-      "paternal"
+      "evident",
+      "androgynous"
     ]
   },
   {
@@ -2896,9 +2896,9 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "ootheca",
     "options": [
-      "converse",
-      "chronic",
-      "spermatic",
+      "factitious",
+      "psychedelic",
+      "incognito",
       "ootheca"
     ]
   },
@@ -3114,7 +3114,7 @@ export const QUESTIONS: Question[] =
     "options": [
       "accresce",
       "accrescence",
-      "obstruct",
+      "subterranean",
       "accrescent"
     ]
   },
@@ -3303,7 +3303,7 @@ export const QUESTIONS: Question[] =
       "accrescent",
       "crescendo",
       "accresce",
-      "spermatic"
+      "commit"
     ]
   },
   {
@@ -3397,7 +3397,7 @@ export const QUESTIONS: Question[] =
       "crescent",
       "accrescent",
       "accresce",
-      "immense"
+      "sophisticate"
     ]
   },
   {
@@ -3516,7 +3516,7 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "nutrition",
     "options": [
-      "interrupt",
+      "innocuous",
       "nutritious",
       "nutritional",
       "nutrition"
@@ -3705,7 +3705,7 @@ export const QUESTIONS: Question[] =
     "correctWordId": "nutrient",
     "options": [
       "nutritious",
-      "rescind",
+      "conspire",
       "nutrient",
       "nutritional"
     ]
@@ -3893,7 +3893,7 @@ export const QUESTIONS: Question[] =
     "correctWordId": "malnutrition",
     "options": [
       "nutritious",
-      "factitious",
+      "innumerate",
       "malnutrition",
       "nutritional"
     ]
@@ -4109,9 +4109,9 @@ export const QUESTIONS: Question[] =
     "correctWordId": "ovary",
     "options": [
       "ovary",
-      "nomothetic",
+      "curative",
       "oval",
-      "noble"
+      "manic"
     ]
   },
   {
@@ -4203,8 +4203,8 @@ export const QUESTIONS: Question[] =
     "correctWordId": "oviduct",
     "options": [
       "oviduct",
-      "circumspect",
-      "converse",
+      "vociferous",
+      "aspire",
       "oval"
     ]
   },
@@ -4297,9 +4297,9 @@ export const QUESTIONS: Question[] =
     "correctWordId": "ovulation",
     "options": [
       "ovulation",
-      "eloquent",
+      "coplanar",
       "oval",
-      "converse"
+      "innumerate"
     ]
   },
   {
@@ -4391,8 +4391,8 @@ export const QUESTIONS: Question[] =
     "correctWordId": "ovum",
     "options": [
       "oval",
-      "interrupt",
-      "regress",
+      "formal",
+      "evocative",
       "ovum"
     ]
   },

@@ -125,6 +125,25 @@ export async function main(argv: string[] = process.argv.slice(2)): Promise<void
     process.exit(1);
   }
 
+  // ── 级联重建：目标根的旧语境题将被本波逐组重生成 ──
+  // 其干扰项对中间态词表的引用必然悬空，逐组检查结构性失效；
+  // 传递跳过集合给 assemble-batch（仅跳过目标根的已落盘语境题，
+  // 新生成题仍全量校验），终态由末尾 validate:data 全量兜底。
+  const skipClozeRoots = new Set<string>();
+  if (rebuildIds.length > 0 && targets.length > 1) {
+    for (const gid of targets) {
+      const abs = path.resolve(process.cwd(), DRAFTS_DIR, `${gid}.draft.ts`);
+      const mod = (await import(abs)) as {
+        BATCH_GROUP?: { drafts?: Array<{ rootId?: string }> };
+      };
+      const drafts = mod.BATCH_GROUP?.drafts;
+      if (!Array.isArray(drafts)) throw new Error(`${gid}: BATCH_GROUP.drafts 不可读`);
+      for (const d of drafts) {
+        if (typeof d?.rootId === 'string') skipClozeRoots.add(d.rootId);
+      }
+    }
+  }
+
   console.log(
     `assemble-all：草稿 ${draftIds.length} 组 · 已落盘 ${landedIds.size} · 待装配 ${targets.length} · 陈旧 ${stale.length} → ${mode}`,
   );
@@ -141,6 +160,9 @@ export async function main(argv: string[] = process.argv.slice(2)): Promise<void
       '--sign',
     ];
     if (args.apply) cmdArgs.push('--apply');
+    if (skipClozeRoots.size > 0) {
+      cmdArgs.push(`--skip-landed-cloze-roots=${[...skipClozeRoots].join(',')}`);
+    }
     try {
       const out = await run('npx', cmdArgs);
       // 只回汇总：抽取装配统计行

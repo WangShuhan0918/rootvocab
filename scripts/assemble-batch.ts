@@ -87,6 +87,8 @@ interface Args {
   reviewSample: number;
   wordsOut?: string;
   questionsOut?: string;
+  /** 级联重建期间：这些根的旧语境题将被本波重生成，跳过其干扰项中间态检查 */
+  skipLandedClozeRoots: Set<string>;
 }
 
 function parseArgs(argv: string[]): Args {
@@ -95,6 +97,7 @@ function parseArgs(argv: string[]): Args {
     sign: false,
     apply: false,
     reviewSample: DEFAULT_REVIEW_SAMPLE,
+    skipLandedClozeRoots: new Set<string>(),
   };
   for (const arg of argv) {
     if (arg === '--sign') args.sign = true;
@@ -108,6 +111,11 @@ function parseArgs(argv: string[]): Args {
       const n = Number(arg.slice('--review-sample='.length));
       if (!Number.isInteger(n) || n < 0) throw new Error(`--review-sample 非法：${arg}`);
       args.reviewSample = n;
+    } else if (arg.startsWith('--skip-landed-cloze-roots=')) {
+      for (const raw of arg.slice('--skip-landed-cloze-roots='.length).split(',')) {
+        const rootId = raw.trim();
+        if (rootId) args.skipLandedClozeRoots.add(rootId);
+      }
     } else throw new Error(`未知参数：${arg}`);
   }
   if (!args.draftPath) {
@@ -202,6 +210,7 @@ function questionGate(
   wordById: Map<string, WordCard>,
   landedCloze: readonly ClozeQuestion[],
   accumulatedCloze: readonly ClozeQuestion[],
+  skippedLandedRoots: ReadonlySet<string>,
 ): ValidationError[] {
   const rootById = new Map(ROOTS_SAMPLE.map((r) => [r.id, r]));
   const errors: ValidationError[] = [];
@@ -213,7 +222,13 @@ function questionGate(
       })),
     );
   }
-  const allCloze = [...landedCloze, ...accumulatedCloze, ...questions].filter(
+  // 级联重建期间，skippedLandedRoots 的旧语境题会被本波逐组重生成，
+  // 其干扰项对「中间态词表」的引用必然悬空 —— 逐组检查在此结构性失效，
+  // 保留未重建根的已落盘语境题检查，终态全量校验交给末尾 validate:data。
+  const retainedLandedCloze = landedCloze.filter(
+    (q) => !q.rootIds.some((r) => skippedLandedRoots.has(r)),
+  );
+  const allCloze = [...retainedLandedCloze, ...accumulatedCloze, ...questions].filter(
     (q): q is ClozeQuestion => q.type === 'cloze',
   );
   errors.push(
@@ -407,7 +422,13 @@ async function runGroup(
     const memory = assembleRootMemory(draft.rootMemory!, draft.rootId, semanticOpts);
 
     // ⑥ 题目/解析/记忆闸门
-    const qErrors = questionGate(questions, wordById, landedCloze, out.questions);
+    const qErrors = questionGate(
+      questions,
+      wordById,
+      landedCloze,
+      out.questions,
+      args.skipLandedClozeRoots,
+    );
     printIssues(`根 ${draft.rootId} 题目闸门`, qErrors);
     if (qErrors.length > 0) {
       console.error('\n拒绝组装：模板题目未通过 schema 闸门。');
@@ -574,6 +595,7 @@ async function runLegacy(
     wordById,
     landed.questions.filter((q): q is ClozeQuestion => q.type === 'cloze'),
     [],
+    new Set<string>(),
   );
   printIssues('题目闸门错误', qErrors);
   if (qErrors.length > 0) {

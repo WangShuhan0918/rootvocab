@@ -29,7 +29,7 @@ import type {
  *    porter 一形两根，台账 note 已冻结本组取门房义（porta），不入 port 根 cognates。
  *  - pend（拉丁 pendēre 悬挂，order 37）与 pend-body（拉丁 pendere 称量·支付，
  *    order 41，尚未建词的未来对位根）同写 pend：本组 5 词全部取「悬挂」义——
- *    pendant / pendulum 是垂挂的饰物与器具，pending 是「悬而未决」；
+ *    pendant / pendulum 是垂挂的饰物与器具，depend 是「挂在…之下」引申出的依赖、取决于；
  *    称量 / 支付义词一律不入。
  *  - man-crazy（希腊 μανία 疯狂）与 man-stay（拉丁 maneo 停留）、man（拉丁
  *    manus 手）同写 man：本根只收「疯狂」义，permanent / maneuver / manual 不入。
@@ -143,7 +143,7 @@ const GROUP25 = [
   'portico',
   'append',
   'pendant',
-  'pending',
+  'depend',
   'pendulum',
   'suspend',
 ] as const;
@@ -1123,7 +1123,7 @@ const PEND_WORDS: DraftWord[] = [
     collocations: ['append a note to', 'append data to the file', 'append a signature'],
     synonyms: ['add', 'attach', 'affix'],
     antonyms: ['remove', 'delete'],
-    cognates: ['pendant', 'pending', 'pendulum', 'suspend'],
+    cognates: ['pendant', 'depend', 'pendulum', 'suspend'],
     irregularities: [
       '词缀与词尾：ap- 是 ad- 在双唇音 p 前的同化形(ad- + pend → ap·pend，d 脱落、p 承接)；拉丁不定式词尾 -re 未进入英语，英语 append 的词尾 -d 属拉丁动词词干 pend- 本身，故 decomposition 恰为 ap- + pend 两词素（root 形态仍为冻结 form pend、lemma pendēre），待证据层核验。',
     ],
@@ -1157,7 +1157,7 @@ const PEND_WORDS: DraftWord[] = [
     ],
     collocations: ['a silver pendant', 'a pendant lamp', 'wear a pendant'],
     synonyms: ['charm', 'drop', 'hanging ornament'],
-    cognates: ['append', 'pending', 'pendulum', 'suspend'],
+    cognates: ['append', 'depend', 'pendulum', 'suspend'],
     irregularities: [
       '分词名词化：-ant(-ans) 是拉丁现在分词后缀「正在…的」，pendant 字面「正垂挂着的(东西)」，名词化后指垂挂的饰物——吊坠挂在链上、灯罩垂在灯下，都是 pendant，待证据层核验。',
     ],
@@ -1165,40 +1165,34 @@ const PEND_WORDS: DraftWord[] = [
     difficulty: 2,
   },
   {
-    surface: 'pending',
-    pos: 'adj',
+    surface: 'depend',
+    pos: 'v',
     cefr: 'B2',
-    gloss: '待定的，悬而未决的',
+    gloss: '依靠，依赖；（条件、结果）取决于。',
     decomposition: [
+      { form: 'de', lemma: 'de-', type: 'prefix', lang: 'latin', coreImage: '向下' },
       { form: 'pend', lemma: 'pendēre', type: 'root', lang: 'latin', coreImage: '悬挂' },
-      {
-        form: 'ing',
-        lemma: '-ing',
-        type: 'suffix',
-        lang: 'old-english',
-        coreImage: '正在进行的（分词形容词）',
-      },
     ],
     morphemeGloss:
-      'pend(悬挂) + -ing(正在…的)：正「悬」着没有落地的 → 待定的，悬而未决的',
+      'de-(向下) + pend(挂) → 挂在…之下 → 依附、由…支撑，引申为“依赖、取决于”。',
     mnemonic:
-      'pend(挂) + ing(正…)：正「挂」在那儿还没落地的事——a pending decision 悬而未决的决定',
+      'de(向下) + pend(挂)：把雨伞挂在屋檐下的钉子上——伞的全部重量都「挂在」那颗钉子上，出门你 depend on(依靠) 的就是它',
     examples: [
       {
-        en: 'Several boundary disputes are still pending before the courts.',
-        zh: '几起边界纠纷仍在法院审理中，尚未判决。',
+        en: 'You can depend on the night train to arrive within five minutes of its scheduled time.',
+        zh: '你可以指望夜班火车在预定时间前后五分钟内到达。',
       },
     ],
-    collocations: ['a pending decision', 'payment pending', 'remain pending'],
-    synonyms: ['unresolved', 'undecided', 'awaiting decision'],
-    antonyms: ['settled', 'resolved'],
+    collocations: ['depend on her advice', 'depend entirely on the weather', 'a report we all depend on'],
+    synonyms: ['rely', 'count on', 'rest on'],
+    antonyms: ['independent', 'self-sufficient'],
     cognates: ['append', 'pendant', 'pendulum', 'suspend'],
     irregularities: [
-      'root-teaching-required：pending 是 pend「悬挂」根唯一的 B2 高频词——先讲 pend(挂) + -ing(正…) 给出「悬而未决」的意象，append / suspend / pendant / pendulum 才有共同抓手；且必须在此与 pend-body(称量·支付) 划界，pending 属悬挂义。',
-      '词源路径：pending 由英语动词 pend(< 古法语 pendre < 拉丁 pendēre) 的现在分词 -ing 构成；亦有辞书记为拉丁 gerundive pendendum 的传承——两条路径的词根均为 pendēre「悬挂」，与 pend-body(pendere 称量·支付) 无关，待证据层 quote 核验。',
+      'root-teaching-required：depend 是 pend「悬挂」根唯一的 B2 高频动词——先讲 de-(向下) + pend(挂) 给出「挂在…之下」的意象，append / pendant / pendulum / suspend 才有共同抓手；且必须在此与 pend-body(称量·支付) 划界，depend 属悬挂引申义。',
+      '词源路径：depend < 中古英语 dependen < 古法语 dependre < 拉丁 dependeō(de- 向下 + pendēre 悬挂)，字面「挂在…之下」，由空间悬垂引申为抽象依附与取决；与 pend-body(pendere 称量·支付) 无关，待证据层 quote 核验。',
     ],
-    frequencyRank: 7000,
-    difficulty: 1,
+    frequencyRank: 2500,
+    difficulty: 2,
   },
   {
     surface: 'pendulum',
@@ -1221,7 +1215,7 @@ const PEND_WORDS: DraftWord[] = [
     ],
     collocations: ['a clock pendulum', 'the pendulum swings', 'a pendulum of opinion'],
     synonyms: ['bob', 'swing', 'oscillating weight'],
-    cognates: ['append', 'pendant', 'pending', 'suspend'],
+    cognates: ['append', 'pendant', 'depend', 'suspend'],
     irregularities: [
       '词尾后缀：-ulum 是拉丁指小·器具名词后缀(如 speculum「观察镜 / 器具」)，pendulum 字面「悬挂着的小器具」——钟摆就是挂在支架上摆动的那件器具；与 pend-body(称量·支付) 无关，待证据层核验。',
     ],
@@ -1250,9 +1244,9 @@ const PEND_WORDS: DraftWord[] = [
     collocations: ['suspend service', 'suspend a licence', 'suspend judgment'],
     synonyms: ['halt', 'postpone', 'interrupt'],
     antonyms: ['resume', 'continue'],
-    cognates: ['append', 'pendant', 'pending', 'pendulum'],
+    cognates: ['append', 'pendant', 'depend', 'pendulum'],
     irregularities: [
-      'root-teaching-required：suspend 是 pend「悬挂」根最高频的动词锚点——sus-(sub- 从下吊住) + pend(挂) 把「暂停」变成一幅「吊起来搁置」的动作图，append / pending / pendant / pendulum 都能沿这个图展开；且须与 pend-body(称量·支付) 划界。',
+      'root-teaching-required：suspend 是 pend「悬挂」根最高频的动词锚点——sus-(sub- 从下吊住) + pend(挂) 把「暂停」变成一幅「吊起来搁置」的动作图，append / depend / pendant / pendulum 都能沿这个图展开；且须与 pend-body(称量·支付) 划界。',
       '前缀同化：sus- 是 sub- 在 p 前的同化形(sub- + pend → sus·pend)，与 suspect(sus- + spect) 同一规则；「使悬空」本义保留在 suspension bridge(悬索桥) 与 suspend a model from the ceiling(把模型吊在天花板下) 中。',
     ],
     frequencyRank: 6000,
@@ -1272,9 +1266,9 @@ const PEND_CLOZE: DraftCloze[] = [
       'The gift shop sold a silver _____ in the shape of a compass to travellers passing through.',
   },
   {
-    wordId: 'pending',
+    wordId: 'depend',
     sentence:
-      'The board postponed its vote on the merger, leaving the offer _____ until the audit concluded.',
+      'Whether the bridge reopens on schedule will _____ entirely on how quickly the crews clear the landslide.',
   },
   {
     wordId: 'pendulum',
@@ -1302,10 +1296,10 @@ const PEND_CLOZE_NOTES: DraftClozeNote[] = [
       '空在 a silver 之后作宾语中心词，需要名词；in the shape of a compass(指南针形状) 与 travellers passing through(途经的旅行者) 说明这是一件可佩戴的随身饰物。pend(悬挂) + -ant(正在…的分词)：正垂挂着的那件东西即 pendant。necklace(项链) 是整条链、不含单件坠饰义；brooch(胸针) 别在胸前、不靠悬挂；charm(小挂饰) 多串在手链上且强调小巧，故选 pendant。',
   },
   {
-    wordId: 'pending',
-    translation: '董事会推迟了对并购的表决，使这项报价在审计结束前一直处于待定状态。',
+    wordId: 'depend',
+    translation: '大桥能否按期重新通车，将完全取决于抢修人员清理塌方的速度。',
     explanation:
-      '空在 leaving the offer 之后作宾语补足语，需要形容词，描述报价所处的状态；until the audit concluded(直到审计结束) 说明在此之前决定尚未落地。pend(悬挂) + -ing(正在…的)：正「悬」着没有落定的即 pending。approved(已批准的) 与 postponed(推迟的) 方向不符——表决被推迟不等于报价获批或被拒；suspended(暂停的) 指被人为中止、句中是等待审计结果，故选 pending。',
+      '空在 will 之后、entirely on 之前，需要动词原形，后接 on how quickly the crews clear the landslide(抢修人员清理塌方的速度) 这一条件从句——句意是「能否按期通车完全______于清理速度」，考「取决于」的动词义。de-(向下) + pend(挂)：挂在…之下，由空间上的悬垂引申为抽象上的依附与取决，即依赖、取决于。suspend(暂停) 是及物动词、须直接带宾语，不能接 on 从句，且「人为中止」与「由条件决定」方向不符；append(附加) 须把具体材料接到末尾，抽象条件无法被「接到末尾」；hang(悬挂) 需要可被悬挂的具体对象，whether 从句不是实物，故选 depend。',
   },
   {
     wordId: 'pendulum',
@@ -1330,14 +1324,14 @@ const PEND_ROOT_MEMORY: DraftRootMemory = {
       words: ['pendant', 'pendulum'],
     },
     {
-      sense: '挂起·暂缓',
-      gloss: '把事情「吊起来」搁置：附加、待定、暂停',
-      hook: '接到末尾(append)、悬着没落地(pending)、吊起来搁置(suspend)——「挂着」就是「没处理完」',
-      words: ['append', 'pending', 'suspend'],
+      sense: '依附·挂起',
+      gloss: '挂在另一物之下：附加、依赖、暂停',
+      hook: '接到末尾(append)、挂在…之下而依赖(depend)、从下面吊住而暂停(suspend)——「挂着」就是「吊在另一物上」',
+      words: ['append', 'depend', 'suspend'],
     },
   ],
   memoryHook:
-    'pendēre「悬挂」：pend 是一根挂绳——挂上去是 append(附加)，挂着的饰物是 pendant，悬挂摆动的机件是 pendulum，悬而未决是 pending，把事情吊起来搁置是 suspend。',
+    'pendēre「悬挂」：pend 是一根挂绳——挂上去是 append(附加)，挂着的饰物是 pendant，悬挂摆动的机件是 pendulum，挂在…之下而依赖、取决于是 depend，把事情吊起来搁置是 suspend。',
   analogies: [
     'pend ↔ pend-body 未来对位根：pend(pendēre 悬挂，order 37，本组) 与 pend-body(pendere 称量·支付，order 41，尚未建词) 同写 pend，仅靠 ē 的长短与 coreImage 分家——本组 5 词全部取「悬挂」义，称量 / 支付义词一律不入；待 pend-body 建词后两根并排对照。',
     '方向前缀对：ad-(向) 与 sub-(在下) 是 pend 的两个方向——ad- 把东西挂上去(append)，sub- 把东西从下面吊住(suspend)；同写 -pend，一上一下，与 port 根的 ex- / im- 方向阵列同型。',

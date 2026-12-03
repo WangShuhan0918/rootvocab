@@ -1563,7 +1563,7 @@
   },
   "mitotic": {
     "url": "https://en.wiktionary.org/wiki/mitotic",
-    "etymology": "===Etymology===\n{{ety|ro|:bor|fr:mitotique|text=+|tree=1}}",
+    "etymology": null,
     "ipa": {
       "uk": "/maɪˈtɒtɪk/",
       "us": "/maɪˈtɒtɪk/"
@@ -1779,7 +1779,7 @@
   },
   "pending": {
     "url": "https://en.wiktionary.org/wiki/pending",
-    "etymology": "===Etymology===\nFrom {{bor|id|min|panding}}.",
+    "etymology": null,
     "ipa": {
       "uk": "/ˈpɛndɪŋ/",
       "us": "/ˈpɛndɪŋ/"
@@ -4919,6 +4919,54 @@
     "ipa": {
       "uk": "/ˈkɹoʊ.mi.əm/",
       "us": "/ˈkɹoʊ.mi.əm/"
+    }
+  },
+  "accurate": {
+    "url": "https://en.wiktionary.org/wiki/accurate",
+    "etymology": "===Etymology===\n{{ety|en|:bor|la:accūrātus|tree=1|text=++|etydate=1610}} Compare {{cog|en|cure}}.",
+    "ipa": {
+      "uk": "/ˈak.jʊ.ɹɪt/",
+      "us": "/ˈæk.jə.ɹɪt/"
+    }
+  },
+  "depend": {
+    "url": "https://en.wiktionary.org/wiki/depend",
+    "etymology": "===Etymology===\n{{ety|en|:inh|enm:dependen<ety:der<fro:dependre<ety:der<la:dependeō>>>>|text=++|tree=1}} In this sense, displaced native {{ncog|ang|hangian||to hang or depend}}.",
+    "ipa": {
+      "uk": "/dɪˈpɛnd/",
+      "us": "/dɪˈpɛnd/"
+    }
+  },
+  "amitosis": {
+    "url": "https://en.wiktionary.org/wiki/amitosis",
+    "etymology": "===Etymology===\nFrom {{prefix|en|a|mitosis}}.",
+    "ipa": {},
+    "error": "no IPA extracted"
+  },
+  "mitogen": {
+    "url": "https://en.wiktionary.org/wiki/mitogen",
+    "etymology": "===Etymology===\n{{ety|en|:af|mitosis<t:cell division>|-gen<t:a producer of something>|text=+|tree=1}}",
+    "ipa": {},
+    "error": "no IPA extracted"
+  },
+  "mitogenesis": {
+    "url": "https://en.wiktionary.org/wiki/mitogenesis",
+    "etymology": "===Etymology===\n{{uder|en|grc|μίτος||thread}} {{suffix|en||genesis}}",
+    "ipa": {},
+    "error": "no IPA extracted"
+  },
+  "mitome": {
+    "url": "https://en.wiktionary.org/wiki/mitome",
+    "etymology": "===Etymology===\nFrom {{der|en|grc|μίτος||a thread}} + {{m|grc|-ωμα}}. According to the OED, the functional origin of {{af|en|-ome}}.",
+    "ipa": {},
+    "error": "no IPA extracted"
+  },
+  "samite": {
+    "url": "https://en.wiktionary.org/wiki/samite",
+    "etymology": "===Etymology===\nFrom {{der|en|enm|samite}}, from {{der|en|fro|samit}}, from {{der|en|la-med|samitum}}, {{m|la|examitum}}, from {{der|en|gkm|ἑξάμιτον}}, from {{m|grc|ἕξ||six}} + {{m|grc|μίτος||thread}}.",
+    "ipa": {
+      "uk": "/ˈsæmaɪt/",
+      "us": "/ˈsæmaɪt/"
     }
   }
 }

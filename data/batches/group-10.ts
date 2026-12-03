@@ -2105,7 +2105,7 @@ export const QUESTIONS: Question[] =
     "requiredPos": "adj",
     "correctWordId": "corporate",
     "options": [
-      "scope",
+      "alternate",
       "corporation",
       "corporate",
       "corpus"
@@ -2389,7 +2389,7 @@ export const QUESTIONS: Question[] =
     "options": [
       "corporation",
       "corporal",
-      "novice",
+      "diagnosis",
       "corpus"
     ]
   },
@@ -2483,7 +2483,7 @@ export const QUESTIONS: Question[] =
     "options": [
       "corporeal",
       "corpus",
-      "progeny",
+      "oology",
       "corporation"
     ]
   },
@@ -2793,7 +2793,7 @@ export const QUESTIONS: Question[] =
     "options": [
       "intranasal",
       "nasal",
-      "orthographic",
+      "advocate",
       "nasality"
     ]
   },
@@ -2886,7 +2886,7 @@ export const QUESTIONS: Question[] =
     "correctWordId": "nasalis",
     "options": [
       "nasal",
-      "denature",
+      "prescient",
       "nasalis",
       "intranasal"
     ]
@@ -2980,7 +2980,7 @@ export const QUESTIONS: Question[] =
     "correctWordId": "nasalance",
     "options": [
       "intranasal",
-      "import",
+      "detract",
       "nasal",
       "nasalance"
     ]
@@ -3195,8 +3195,8 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "aquarium",
     "options": [
-      "manifest",
-      "innocuous",
+      "versatile",
+      "assimilate",
       "aquatic",
       "aquarium"
     ]
@@ -3290,8 +3290,8 @@ export const QUESTIONS: Question[] =
     "correctWordId": "aquaculture",
     "options": [
       "aquatic",
-      "cardiac",
-      "notorious",
+      "describe",
+      "facilitate",
       "aquaculture"
     ]
   },
@@ -3385,8 +3385,8 @@ export const QUESTIONS: Question[] =
     "options": [
       "aqueduct",
       "aquatic",
-      "equivocal",
-      "innovative"
+      "instruct",
+      "accurate"
     ]
   },
   {
@@ -3477,9 +3477,9 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "aquifer",
     "options": [
-      "nocuous",
+      "suggest",
       "aquatic",
-      "pending",
+      "synchronize",
       "aquifer"
     ]
   },
@@ -3599,7 +3599,7 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "terrain",
     "options": [
-      "innate",
+      "unanimous",
       "terrestrial",
       "terrain",
       "subterranean"
@@ -3789,7 +3789,7 @@ export const QUESTIONS: Question[] =
     "options": [
       "terrestrial",
       "subterranean",
-      "veracious",
+      "maneuver",
       "territory"
     ]
   },
@@ -3975,7 +3975,7 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "terrace",
     "options": [
-      "immense",
+      "spermatic",
       "subterranean",
       "terrestrial",
       "terrace"
