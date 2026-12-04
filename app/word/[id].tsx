@@ -147,6 +147,38 @@ export default function WordDetailScreen() {
       <Text style={styles.meta}>
         {POS_LABEL[card.pos] ?? card.pos} · CEFR {card.cefr}
       </Text>
+
+      {/* D19：同根词条导航——学习任一词条时可见本根全部词条，点击直达该词学习页 */}
+      {card.rootIds.map((rid) => {
+        const siblings = bundle.wordsByRoot.get(rid) ?? [];
+        if (siblings.length <= 1) return null;
+        return (
+          <View key={`siblings-${rid}`} style={styles.siblings}>
+            <Text style={styles.siblingsTitle}>
+              本根词条 · {rid}（{siblings.length}）
+            </Text>
+            <View style={styles.tagRow}>
+              {siblings.map((sib) =>
+                sib.id === card.id ? (
+                  <View key={sib.id} style={[styles.tag, styles.sibCurrent]}>
+                    <Text style={[styles.tagText, styles.sibCurrentText]}>
+                      {sib.surface}（当前）
+                    </Text>
+                  </View>
+                ) : (
+                  <Link key={sib.id} href={`/word/${sib.id}`} asChild>
+                    {/* Slot 子组件不接受样式数组，须 flatten（同下方同根词既有约定） */}
+                    <Pressable style={StyleSheet.flatten([styles.tag, styles.tagLink])}>
+                      <Text style={[styles.tagText, styles.tagLinkText]}>{sib.surface}</Text>
+                    </Pressable>
+                  </Link>
+                ),
+              )}
+            </View>
+          </View>
+        );
+      })}
+
       <View style={[styles.tagRow, styles.phonRow]}>
         <Pressable
           accessibilityRole="button"
@@ -327,6 +359,17 @@ const styles = StyleSheet.create({
     paddingVertical: 5,
   },
   rootTagText: { fontSize: 12, color: '#6D28D9', fontWeight: '700' },
+  siblings: {
+    marginTop: 14,
+    backgroundColor: '#F8FAFC',
+    borderColor: '#E2E8F0',
+    borderWidth: 1,
+    borderRadius: 12,
+    padding: 12,
+  },
+  siblingsTitle: { fontSize: 12, fontWeight: '700', color: '#475569', marginBottom: 8 },
+  sibCurrent: { backgroundColor: '#DBEAFE', borderWidth: 1, borderColor: '#93C5FD' },
+  sibCurrentText: { color: '#1E40AF', fontWeight: '800' },
   meta: { marginTop: 4, fontSize: 13, color: '#6B7280' },
   phonRow: { marginTop: 6, gap: 8 },
   pressed: { opacity: 0.65 },
