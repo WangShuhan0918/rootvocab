@@ -1,4 +1,5 @@
 /**
+ * M4 wave-4（2026-12-03）追加 30 根 / 150 词（ledger 单写者）。
  * M4 wave-3（2026-12-03）追加 30 根 / 150 词（ledger 单写者）。
  * M4 wave-2（2026-12-02）追加 30 根 / 150 词（ledger 单写者）。
  * M4 wave-1（2026-12-02）追加 30 根 / 150 词（ledger 单写者）。
@@ -51,6 +52,15 @@
  * 无任何词源内容（原引文为罗马尼亚语块）→ samite（词源明写 μίτος thread）——第
  * 26/27 换入词，英文审计 PASS；已顶替不再回流 fillable：
  * vern→sco、man-flow→pend、heb→cresc、ger→plan-wander；fallback 8 根。
+ * M4 wave-4（2026-12-03）追加 30 根 / 150 词（order 91–120，ledger 单写者）；证据前置审计完成：
+ * 150 词 batch:fetch（fetch 单请求 30s 超时 + 6s 间隔，全程 0 次 429），32 词缺英语
+ * Etymology/Pronunciation 或无 /.../ IPA → 换词 25 处（15 根）+ 证据封锁整根顶替 3 个：
+ * scot（σκότος 家族仅 scotoma/scotopic 2 词可读）、actin（ἀκτίς 家族仅 actinic/actinium
+ * + actinoid/actinide 4 词）、bibl（βίβλος 家族仅 bible/bibliography/bibliomania/bibliophile
+ * 4 词）→ 接替根 par@119 / par-equal@119 / erg@120（15 词证据全齐）；25 换入词 + 15 接替
+ * 词逐一审计首个 Pronunciation 属 English、首个 Etymology 属 English（PASS）；fallback 登记
+ * 新增 8 根（wave-4 共 12 根）；已顶替不再回流 fillable：vern→sco、man-flow→pend、
+ * heb→cresc、ger→plan-wander、scot→par、actin→par-equal、bibl→erg。
  */
 import type { Cefr, Pos } from '../../src/types/schema';
 
@@ -798,6 +808,195 @@ export const SELECTED_CANDIDATES: SelectedCandidate[] = [
   { rootId: 'plan', surface: 'planar', pos: 'adj', cefr: 'C2', origin: 'harvest' },
   { rootId: 'plan', surface: 'coplanar', pos: 'adj', cefr: 'C2', origin: 'harvest' },
   { rootId: 'plan', surface: 'deplane', pos: 'v', cefr: 'C2', origin: 'harvest' },
+
+  // ── M4 wave-4（2026-12-03）追加 30 根 / 150 词 ──
+
+  // ── umbr（order 91，阴影·遮蔽（Latin umbra））池 20，5 harvest ──
+  { rootId: 'umbr', surface: 'umbrella', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'umbr', surface: 'penumbra', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'umbr', surface: 'adumbrate', pos: 'v', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'umbr', surface: 'umbrage', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'umbr', surface: 'obumbrate', pos: 'v', cefr: 'C2', origin: 'harvest' },
+  // ── ops（order 92，眼睛·目光（Ancient Greek ὄψομαι / ὀπτός / ὀπτικός））池 6，5 harvest ──
+  { rootId: 'ops', surface: 'synopsis', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'ops', surface: 'autopsy', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'ops', surface: 'biopsy', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'ops', surface: 'cyclops', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'ops', surface: 'optical', pos: 'adj', cefr: 'B2', origin: 'claude-fallback' },
+  // ── xanth（order 93，金黄·黄色（Ancient Greek ξανθός / ξανθότης））池 21，5 harvest ──
+  { rootId: 'xanth', surface: 'xanthine', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'xanth', surface: 'xanthic', pos: 'adj', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'xanth', surface: 'xanthous', pos: 'adj', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'xanth', surface: 'xanthoma', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'xanth', surface: 'xanthosis', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  // ── monstra（order 94，展示·警示（Latin monstro））池 22，5 harvest ──
+  { rootId: 'monstra', surface: 'demonstrate', pos: 'v', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'monstra', surface: 'demonstration', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'monstra', surface: 'remonstrate', pos: 'v', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'monstra', surface: 'remonstrance', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'monstra', surface: 'monstrance', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  // ── scot（order 95，黑暗·幽暗（Ancient Greek σκότος / σκοταῖος））池 19，5 harvest ──
+  // ── melan（order 96，黑色·幽暗（Ancient Greek μέλας / μελανότης））池 17，5 harvest ──
+  { rootId: 'melan', surface: 'melanin', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'melan', surface: 'melanoma', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'melan', surface: 'melancholy', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'melan', surface: 'melanism', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'melan', surface: 'melanic', pos: 'adj', cefr: 'C1', origin: 'claude-fallback' },
+  // ── actin（order 97，射线·光束（Ancient Greek ἀκτίς））池 15，5 harvest ──
+  // ── crypt（order 98，隐藏·秘密（Ancient Greek κρύπτω / κρυπτός））池 15，5 harvest ──
+  { rootId: 'crypt', surface: 'crypt', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'crypt', surface: 'cryptic', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'crypt', surface: 'cryptography', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'crypt', surface: 'cryptomnesia', pos: 'n', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'crypt', surface: 'cryptology', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  // ── color（order 99，色彩·染色（Latin color））池 15 缺基词 color，1 fallback + 4 harvest ──
+  { rootId: 'color', surface: 'color', pos: 'n', cefr: 'B2', origin: 'claude-fallback' },
+  { rootId: 'color', surface: 'multicolor', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'color', surface: 'discolor', pos: 'v', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'color', surface: 'colorful', pos: 'adj', cefr: 'B2', origin: 'claude-fallback' },
+  { rootId: 'color', surface: 'colorless', pos: 'adj', cefr: 'B2', origin: 'claude-fallback' },
+  // ── gyr（order 100，圆环·旋环（Ancient Greek γῦρος / γυρός））池 20，5 harvest ──
+  { rootId: 'gyr', surface: 'gyroscope', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'gyr', surface: 'gyre', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'gyr', surface: 'gyrate', pos: 'v', cefr: 'B2', origin: 'claude-fallback' },
+  { rootId: 'gyr', surface: 'gyrus', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'gyr', surface: 'gyration', pos: 'n', cefr: 'B2', origin: 'claude-fallback' },
+  // ── pand（order 101，摊开·铺展（Latin pando / pansus / passus））池 6，5 harvest ──
+  { rootId: 'pand', surface: 'expand', pos: 'v', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'pand', surface: 'pandiculate', pos: 'v', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'pand', surface: 'expanse', pos: 'n', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'pand', surface: 'expansion', pos: 'n', cefr: 'B2', origin: 'claude-fallback' },
+  { rootId: 'pand', surface: 'expansive', pos: 'adj', cefr: 'C1', origin: 'claude-fallback' },
+  // ── sema（order 102，标志·征象（Ancient Greek σῆμα））池 6，5 harvest ──
+  { rootId: 'sema', surface: 'semaphore', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'sema', surface: 'semantics', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'sema', surface: 'semiotics', pos: 'n', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'sema', surface: 'aposematic', pos: 'adj', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'sema', surface: 'semasiology', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  // ── spond（order 103，许诺·担保（Latin spondeo / sponsus））池 13 缺基词 sponsor，1 fallback + 4 harvest ──
+  { rootId: 'spond', surface: 'respond', pos: 'v', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'spond', surface: 'correspond', pos: 'v', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'spond', surface: 'sponsor', pos: 'n', cefr: 'B2', origin: 'claude-fallback' },
+  { rootId: 'spond', surface: 'correspondence', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'spond', surface: 'despond', pos: 'v', cefr: 'C2', origin: 'harvest' },
+  // ── graph（order 104，书写·描画（Ancient Greek γράφω / γραφικός / γραφή））池 32，5 harvest ──
+  { rootId: 'graph', surface: 'photograph', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'graph', surface: 'paragraph', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'graph', surface: 'autograph', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'graph', surface: 'telegraph', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'graph', surface: 'orthography', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  // ── judic（order 105，审判·裁断（Latin iudex / iūdicis））池 19，5 harvest ──
+  { rootId: 'judic', surface: 'judicial', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'judic', surface: 'judicious', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'judic', surface: 'prejudice', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'judic', surface: 'prejudicial', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'judic', surface: 'adjudicate', pos: 'v', cefr: 'C1', origin: 'harvest' },
+  // ── gramm（order 106，文字·字迹（Ancient Greek γράφω / γράμμα / γραμματικός））池 10，5 harvest ──
+  { rootId: 'gramm', surface: 'grammar', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'gramm', surface: 'programmatic', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'gramm', surface: 'pangrammatic', pos: 'adj', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'gramm', surface: 'telegram', pos: 'n', cefr: 'B2', origin: 'claude-fallback' },
+  { rootId: 'gramm', surface: 'program', pos: 'n', cefr: 'B2', origin: 'claude-fallback' },
+  // ── liber（order 107，自由·解放（Latin liber / liberare））池 14，5 harvest ──
+  { rootId: 'liber', surface: 'liberal', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'liber', surface: 'liberate', pos: 'v', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'liber', surface: 'liberty', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'liber', surface: 'liberation', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'liber', surface: 'libertine', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  // ── bibl（order 108，书卷·典籍（Ancient Greek βίβλος / βιβλίον））池 14，5 harvest ──
+  // ── cred（order 109，相信·信赖（Latin credo / creditus））池 13，5 harvest ──
+  { rootId: 'cred', surface: 'credit', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'cred', surface: 'credible', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'cred', surface: 'credence', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'cred', surface: 'credulous', pos: 'adj', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'cred', surface: 'incredible', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  // ── can（order 110，高歌·鸣唱（Latin cano / cantus））共享池 39 按 coreImage 分流，5 harvest ──
+  { rootId: 'can', surface: 'cantata', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'can', surface: 'incantation', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'can', surface: 'recant', pos: 'v', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'can', surface: 'canto', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'can', surface: 'canticle', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  // ── can-dog（order 110，犬·忠犬（Latin canis））共享池 39 按 coreImage 分流，5 harvest ──
+  { rootId: 'can-dog', surface: 'canine', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'can-dog', surface: 'canary', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'can-dog', surface: 'canicule', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'can-dog', surface: 'canid', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'can-dog', surface: 'canaille', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  // ── can-reed（order 110，芦苇·管（Ancient Greek κάννα / κανών））共享池 39 按 coreImage 分流，3 harvest + 2 fallback ──
+  { rootId: 'can-reed', surface: 'cane', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'can-reed', surface: 'canon', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'can-reed', surface: 'canister', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'can-reed', surface: 'cannon', pos: 'n', cefr: 'B2', origin: 'claude-fallback' },
+  { rootId: 'can-reed', surface: 'canna', pos: 'n', cefr: 'C2', origin: 'claude-fallback' },
+  // ── onym（order 111，名字·称号（Ancient Greek ὄνυμα））池 34，5 harvest ──
+  { rootId: 'onym', surface: 'synonym', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'onym', surface: 'acronym', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'onym', surface: 'anonymous', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'onym', surface: 'pseudonym', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'onym', surface: 'eponym', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  // ── liter（order 112，字母·文句（Latin littera））池 28，5 harvest ──
+  { rootId: 'liter', surface: 'literature', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'liter', surface: 'literacy', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'liter', surface: 'literal', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'liter', surface: 'literate', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'liter', surface: 'obliterate', pos: 'v', cefr: 'C1', origin: 'harvest' },
+  // ── son（order 113，声响·鸣响（Latin sonus））池 28，5 harvest ──
+  { rootId: 'son', surface: 'resonance', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'son', surface: 'resonate', pos: 'v', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'son', surface: 'consonant', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'son', surface: 'sonata', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'son', surface: 'ultrasonic', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  // ── nunci（order 114，通报·宣告（Latin nuntius））池 12，5 harvest ──
+  { rootId: 'nunci', surface: 'pronunciation', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'nunci', surface: 'enunciate', pos: 'v', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'nunci', surface: 'enunciation', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'nunci', surface: 'announce', pos: 'v', cefr: 'B2', origin: 'claude-fallback' },
+  { rootId: 'nunci', surface: 'nuncio', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  // ── not（order 115，标记·注记（Latin noto））池 27 缺基词 note，1 fallback + 4 harvest ──
+  { rootId: 'not', surface: 'note', pos: 'n', cefr: 'B2', origin: 'claude-fallback' },
+  { rootId: 'not', surface: 'notable', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'not', surface: 'notation', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'not', surface: 'annotate', pos: 'v', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'not', surface: 'denote', pos: 'v', cefr: 'C1', origin: 'harvest' },
+  // ── lingu（order 116，舌头·语言（Latin lingua））池 14，5 harvest ──
+  { rootId: 'lingu', surface: 'bilingual', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'lingu', surface: 'multilingual', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'lingu', surface: 'lingual', pos: 'adj', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'lingu', surface: 'linguine', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'lingu', surface: 'sublingual', pos: 'adj', cefr: 'C2', origin: 'harvest' },
+  // ── gloss（order 117，舌头·方言（Ancient Greek γλῶσσα / γλωττίς））池 9，5 harvest ──
+  { rootId: 'gloss', surface: 'gloss', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'gloss', surface: 'glossary', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'gloss', surface: 'diglossia', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'gloss', surface: 'isogloss', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'gloss', surface: 'idioglossia', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  // ── hab（order 118，握有·安居（Latin habeo / habitus / habitare））池 29，5 harvest ──
+  { rootId: 'hab', surface: 'habit', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'hab', surface: 'habitat', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'hab', surface: 'inhabit', pos: 'v', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'hab', surface: 'habitual', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'hab', surface: 'rehabilitate', pos: 'v', cefr: 'C1', origin: 'harvest' },
+
+  // ── par（order 119，备办·筹措（Latin paro））共享池 38 按 coreImage 分流，5 harvest ──
+  { rootId: 'par', surface: 'prepare', pos: 'v', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'par', surface: 'preparation', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'par', surface: 'apparatus', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'par', surface: 'parade', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'par', surface: 'preparatory', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+
+  // ── par-equal（order 119，均等·对等（Latin par））共享池 38 按 coreImage 分流，5 harvest ──
+  { rootId: 'par-equal', surface: 'par', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'par-equal', surface: 'parity', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'par-equal', surface: 'disparate', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'par-equal', surface: 'disparage', pos: 'v', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'par-equal', surface: 'subpar', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+
+  // ── erg（order 120，做工·做功（Ancient Greek ϝέργον / έργον / ἐργάτης））池 17，5 harvest ──
+  { rootId: 'erg', surface: 'energy', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'erg', surface: 'energetic', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'erg', surface: 'allergy', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'erg', surface: 'ergonomics', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'erg', surface: 'synergy', pos: 'n', cefr: 'C1', origin: 'harvest' },
 ];
 
 /** Claude fallback 登记（根枯竭或同形异义语义错位，附证据级理由） */
@@ -965,5 +1164,67 @@ export const FALLBACK_ROOTS: FallbackRootEntry[] = [
     rootId: 'pend',
     reason:
       'M4 wave-3 英语作用域根治（D17）：pending 英语块无 Etymology 章节（原引文被印尼语块污染），池 5 全占用且无池内候选，缺口 1 词 Claude 依 pendēre 补 depend（de+pendēre“挂在…之下”→依赖，英语读音已审计齐备）',
+  },
+
+  // ── M4 wave-4（2026-12-03）追加 12 根 ─────────────────────────────────────
+  {
+    rootId: 'color',
+    reason:
+      '池 15 缺基词 color（候选行示例未列基词）→ Claude 依 color「色彩」补 color，英语读音 + 英文 Etymology 已审计齐备',
+  },
+  {
+    rootId: 'spond',
+    reason:
+      '池 13 缺基词 sponsor → Claude 依 spondēre「担保」补 sponsor（sponsor ← spondēre，担保人；英语读音 + 英文 Etymology 已审计齐备）',
+  },
+  {
+    rootId: 'can-reed',
+    reason:
+      '共享池 39 按 coreImage 分流，芦苇·管义池内可用仅 cane/canon/canister 3 词（cannon/canna 基词不在池）→ Claude 补 cannon/canna（κάννα/καννα 芦苇·管家族，英语读音 + 英文 Etymology 已审计齐备）',
+  },
+  {
+    rootId: 'not',
+    reason:
+      '池 27 缺基词 note（候选行示例未列基词）且 notochord/Notogaea/Notomys/Nototherium 属 νῶτον 背部 / νότος 南方异源，不收 → Claude 依 nōta「记号」补 note（与 noc-know 的 notice/notion 按 coreImage 分流），英语读音 + 英文 Etymology 已审计齐备',
+  },
+  {
+    rootId: 'ops',
+    reason:
+      '机械池 6 词中 hemianopsia/opsoclonus 英语 Pronunciation 无 /.../ IPA，可用仅 autopsy/biopsy/cyclops/synopsis 4 词 → 缺口 1 词 Claude 依 ὀπτικός「视觉」补 optical（optical/optics/optician/optometry 家族），英语读音 + 英文 Etymology 审计 PASS',
+  },
+  {
+    rootId: 'gyr',
+    reason:
+      '机械池 20 词中 autogyro（rfp）/ gyromancy（无 Pronunciation 段）英语读音缺失，可用 gyre/gyroscope/gyrus 3 词 → 缺口 2 词 Claude 依 γῦρος「旋环」补 gyrate/gyration（γυρόω 意动家族），英语读音 + 英文 Etymology 审计 PASS',
+  },
+  {
+    rootId: 'pand',
+    reason:
+      '机械池 6 词仅 expand 英语读音齐（pandiculation/dispand/repand/subrepand 无 /.../ IPA）→ 池内补 pandiculate + 缺口 3 词 Claude 依 pandō「铺开」补 expanse/expansion/expansive（expandere 展开家族），英语读音 + 英文 Etymology 审计 PASS',
+  },
+  {
+    rootId: 'sema',
+    reason:
+      '机械池 6 词可用仅 aposematic/semantics/semaphore/semasiology（sematic 仅 rhymes、asemasia 无 IPA）→ 缺口 1 词 Claude 依 σημεῖον「记号」补 semiotics，英语读音 + 英文 Etymology 审计 PASS',
+  },
+  {
+    rootId: 'gramm',
+    reason:
+      '机械池 10 词中 diagrammatic/epigrammatic/anagrammatic 无 Pronunciation 段，可用 grammar/programmatic 2 词 → 池内补 pangrammatic + 缺口 2 词 Claude 依 γράμμα「文字」补 telegram/program，英语读音 + 英文 Etymology 审计 PASS',
+  },
+  {
+    rootId: 'nunci',
+    reason:
+      '机械池 12 词中 renunciation（rfp）/ denunciation（英语块无 Etymology 章节）不可用，可用 enunciate/nuncio/pronunciation 3 词 → 池内补 enunciation + 缺口 1 词 Claude 依 nūntius「通报」补 announce（ad+nūntiāre），英语读音 + 英文 Etymology 审计 PASS',
+  },
+  {
+    rootId: 'melan',
+    reason:
+      '机械池 17 词中 melanocyte 英语 Pronunciation 仅 audio 无 /.../ IPA，可用 melancholy/melanin/melanism/melanoma 4 词 → 缺口 1 词 Claude 依 μέλας「黑色」补 melanic，英语读音 + 英文 Etymology 审计 PASS',
+  },
+  {
+    rootId: 'crypt',
+    reason:
+      '机械池 15 词中 cryptanalysis 为 rfp（无 /.../ IPA），可用 crypt/cryptic/cryptography/cryptology 4 词 → 缺口 1 词 Claude 依 κρύπτω「隐藏」补 cryptomnesia（隐匿记忆，心理学），英语读音 + 英文 Etymology 审计 PASS',
   },
 ];
