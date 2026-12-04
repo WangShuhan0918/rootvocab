@@ -614,6 +614,180 @@
       ],
       "inputsHash": "2c4b9d751e2e569fe1c3cc73c9ca915859074c6b06d21b68f041d164bfb65059",
       "note": "D15 M2 试点组：ali / morph / chro / cycl / plan；草稿 data/drafts/group-20.draft.ts"
+    },
+    {
+      "id": "group-21",
+      "kind": "group",
+      "words": {
+        "module": "data/batches/group-21",
+        "export": "WORDS"
+      },
+      "questions": {
+        "module": "data/batches/group-21",
+        "export": "QUESTIONS"
+      },
+      "clozeNotes": {
+        "module": "data/batches/group-21",
+        "export": "CLOZE_NOTES"
+      },
+      "rootMemories": {
+        "module": "data/batches/group-21",
+        "export": "ROOT_MEMORIES"
+      },
+      "reviewSample": [
+        "mm-melan",
+        "mcq-cyclops",
+        "monstrance",
+        "synopsis",
+        "mcq-demonstration"
+      ],
+      "inputsHash": "f8b77a3b5819647287530aa7c2fdbc0b9e781d6d1ac8568bfca43a0503a518d9",
+      "note": "D15 M2 试点组：umbr / ops / xanth / monstra / melan；草稿 data/drafts/group-21.draft.ts"
+    },
+    {
+      "id": "group-22",
+      "kind": "group",
+      "words": {
+        "module": "data/batches/group-22",
+        "export": "WORDS"
+      },
+      "questions": {
+        "module": "data/batches/group-22",
+        "export": "QUESTIONS"
+      },
+      "clozeNotes": {
+        "module": "data/batches/group-22",
+        "export": "CLOZE_NOTES"
+      },
+      "rootMemories": {
+        "module": "data/batches/group-22",
+        "export": "ROOT_MEMORIES"
+      },
+      "reviewSample": [
+        "spell-colorless",
+        "aposematic",
+        "mcq-expansion",
+        "cloze-color-discolor",
+        "cloze-gyr-gyrate"
+      ],
+      "inputsHash": "24252c33f96b08b7a9d20476e019fbd2aec81719e8dfcbddfa2ecfe66817a8f2",
+      "note": "D15 M2 试点组：crypt / color / gyr / pand / sema；草稿 data/drafts/group-22.draft.ts"
+    },
+    {
+      "id": "group-23",
+      "kind": "group",
+      "words": {
+        "module": "data/batches/group-23",
+        "export": "WORDS"
+      },
+      "questions": {
+        "module": "data/batches/group-23",
+        "export": "QUESTIONS"
+      },
+      "clozeNotes": {
+        "module": "data/batches/group-23",
+        "export": "CLOZE_NOTES"
+      },
+      "rootMemories": {
+        "module": "data/batches/group-23",
+        "export": "ROOT_MEMORIES"
+      },
+      "reviewSample": [
+        "cloze-liber-liberal",
+        "cloze-gramm-telegram",
+        "cloze-liber-liberation",
+        "paragraph",
+        "mcq-liberate"
+      ],
+      "inputsHash": "ff34914dc7329c501ffde1b5276645054efa6f2c66d252dfa87f6ba6dbd32c8d",
+      "note": "D15 M2 试点组：spond / graph / judic / gramm / liber；草稿 data/drafts/group-23.draft.ts"
+    },
+    {
+      "id": "group-24",
+      "kind": "group",
+      "words": {
+        "module": "data/batches/group-24",
+        "export": "WORDS"
+      },
+      "questions": {
+        "module": "data/batches/group-24",
+        "export": "QUESTIONS"
+      },
+      "clozeNotes": {
+        "module": "data/batches/group-24",
+        "export": "CLOZE_NOTES"
+      },
+      "rootMemories": {
+        "module": "data/batches/group-24",
+        "export": "ROOT_MEMORIES"
+      },
+      "reviewSample": [
+        "cloze-can-reed-canon",
+        "mm-can",
+        "mcq-credible",
+        "spell-canto",
+        "mcq-pseudonym"
+      ],
+      "inputsHash": "1c2d001be86f8f5f19216df1954617d3bf813fec2c6ee4e518bc29fecbdf54cb",
+      "note": "D15 M2 试点组：cred / can / can-dog / can-reed / onym；草稿 data/drafts/group-24.draft.ts"
+    },
+    {
+      "id": "group-25",
+      "kind": "group",
+      "words": {
+        "module": "data/batches/group-25",
+        "export": "WORDS"
+      },
+      "questions": {
+        "module": "data/batches/group-25",
+        "export": "QUESTIONS"
+      },
+      "clozeNotes": {
+        "module": "data/batches/group-25",
+        "export": "CLOZE_NOTES"
+      },
+      "rootMemories": {
+        "module": "data/batches/group-25",
+        "export": "ROOT_MEMORIES"
+      },
+      "reviewSample": [
+        "mcq-linguine",
+        "mcq-denote",
+        "spell-literate",
+        "obliterate",
+        "denote"
+      ],
+      "inputsHash": "dd41ddbf11870ece18b8c17c993142644355fabd0eb37c234cc8ce1b1f5f974e",
+      "note": "D15 M2 试点组：liter / son / nunci / not / lingu；草稿 data/drafts/group-25.draft.ts"
+    },
+    {
+      "id": "group-26",
+      "kind": "group",
+      "words": {
+        "module": "data/batches/group-26",
+        "export": "WORDS"
+      },
+      "questions": {
+        "module": "data/batches/group-26",
+        "export": "QUESTIONS"
+      },
+      "clozeNotes": {
+        "module": "data/batches/group-26",
+        "export": "CLOZE_NOTES"
+      },
+      "rootMemories": {
+        "module": "data/batches/group-26",
+        "export": "ROOT_MEMORIES"
+      },
+      "reviewSample": [
+        "inhabit",
+        "mcq-par",
+        "cloze-gloss-idioglossia",
+        "gloss",
+        "apparatus"
+      ],
+      "inputsHash": "d4d671b6e8332e153356a449fc36c35d5914049fd463f3ef34defd9fc84f941a",
+      "note": "D15 M2 试点组：gloss / hab / par / par-equal / erg；草稿 data/drafts/group-26.draft.ts"
     }
   ]
 }

@@ -5,8 +5,8 @@
 
 ## 摘要
 
-- 词条 **520** · 命中 **495** · no-hit **25** · no-hit 率 **4.8%**
-- 命中来源：form 484 · lemma 11
+- 词条 **670** · 命中 **642** · no-hit **28** · no-hit 率 **4.2%**
+- 命中来源：form 629 · lemma 13
 
 ## 按根统计
 
@@ -116,6 +116,36 @@
 | chro | 5 | 0 |
 | cycl | 5 | 0 |
 | plan | 5 | 0 |
+| umbr | 5 | 0 |
+| ops | 5 | 0 |
+| xanth | 5 | 0 |
+| monstra | 5 | 0 |
+| melan | 5 | 0 |
+| crypt | 5 | 0 |
+| color | 5 | 0 |
+| gyr | 5 | 0 |
+| pand | 5 | 0 |
+| sema | 3 | 2 |
+| spond | 5 | 0 |
+| graph | 5 | 0 |
+| judic | 5 | 0 |
+| gramm | 4 | 1 |
+| liber | 5 | 0 |
+| cred | 5 | 0 |
+| can | 5 | 0 |
+| can-dog | 5 | 0 |
+| can-reed | 5 | 0 |
+| onym | 5 | 0 |
+| liter | 5 | 0 |
+| son | 5 | 0 |
+| nunci | 5 | 0 |
+| not | 5 | 0 |
+| lingu | 5 | 0 |
+| gloss | 5 | 0 |
+| hab | 5 | 0 |
+| par | 5 | 0 |
+| par-equal | 5 | 0 |
+| erg | 5 | 0 |
 
 ## no-hit 清单（进人工审核队列）
 
@@ -146,6 +176,9 @@
 | uniformity | un | un | ūnus（单一·合一） | ❌ no-hit | ===Etymology=== {{word\|en\|ine\|h₁óynos}} From Late {{inh\|en\|enm\|uniformite}}, {{m\|enm\|uniformitie\|t=conformity or equality among several parts; similar degree}}, |
 | oneirocritic | oneir | oneir | ὄνειρος（梦） | ❌ no-hit | ===Etymology=== {{root\|en\|ine-pro\|*krey-}} From {{uder\|en\|grc\|ὀνειροκριτικός\|\|fit for interpreting dreams}}, from {{m\|grc\|ὄνειρος\|\|dream}} + {{m\|grc\|κριτικός\|\|f |
 | anagnorisis | gno | gno | γιγνώσκω / γνῶναι, γνωτός / γνωστός | ❌ no-hit | ===Etymology=== {{lbor\|en\|grc\|ἀναγνώρισις}}, from {{m\|grc\|ἀναγνωρίζειν\|t=to recognise, discover}}. |
+| semiotics | sema | semio | σῆμα / σημεῖον | ❌ no-hit | ===Etymology=== {{coinage\|en\|John Locke\|nobycat=1}} from {{der\|en\|grc\|σημειωτικός\|\|fitted for marking, portending}}, from {{m\|grc\|σημειόω\|\|to mark, interpret as |
+| semasiology | sema | sema | σῆμα | ❌ no-hit | ===Etymology=== From {{der\|en\|grc\|σημασία\|\|the meaning of a word}} + {{af\|en\|-ology}}. |
+| telegram | gramm | gramm | γράφω / γράμμα / γραμματικός | ❌ no-hit | ===Etymology=== {{etymon\|en\|id=telegraph message\|:af\|tele-<id:over a distance>\|-gram<id:something recorded>}} From {{af\|en\|tele-\|-gram}}.<ref>{{cite-journal\|dat |
 
 ## 方法边界（必须保留）
 
@@ -677,3 +710,153 @@
 | planar | plan | plan | plānus | ✅ form `plan` | ===Etymology=== {{root\|en\|ine-pro\|*pleh₂-}} From {{bor\|en\|la-lat\|plānārius\|\|relating to a plane}}, derived from {{der\|en\|la\|plānus\|t=flat”, “level}}, equivalent |
 | coplanar | plan | plan | plānus | ✅ form `plan` | ===Etymology=== {{ety\|en\|:af\|co-\|planar\|text=+\|tree=1}} |
 | deplane | plan | plan | plānus | ✅ form `plan` | ===Etymology=== [[File:Operation Smile-2006 05 02 Baghdad.jpg\|thumb\|Iraqi children and their escorts '''deplane''' an Air Force C-17 Globemaster III at Baghdad  |
+| umbrella | umbr | umbr | umbra | ✅ form `umbr` | ===Etymology=== {{bor+\|en\|it\|ombrella\|t=parasol, sunshade}}, from {{der\|en\|LL.\|umbrella}} (influenced by {{m\|la\|umbra\|\|shadow, shade}}), from {{der\|en\|la\|umbell |
+| penumbra | umbr | umbr | umbra | ✅ form `umbr` | ===Etymology=== From {{bor\|en\|la-new\|pēnumbra}}, from {{der\|en\|la\|paene\|\|almost}} + {{m\|la\|umbra\|\|shadow}}.<ref>{{R:Online Etymology Dictionary\|passage={{...}}f |
+| adumbrate | umbr | umbr | umbra | ✅ form `umbr` | ===Etymology=== Borrowed from {{bor\|en\|la\|adumbrātus\|\|represented in outline}}, from {{m\|la\|adumbrō\|adumbrāre\|cast a shadow on}}, from {{m\|la\|umbra\|\|shadow}}. |
+| umbrage | umbr | umbr | umbra | ✅ form `umbr` | ===Etymology=== From {{bor\|en\|frm\|ombrage\|\|umbrage}},<ref>{{cite-web \|en \|url=https://getpocket.com/explore/item/12-old-words-that-survived-by-getting-fossilize |
+| obumbrate | umbr | umbr | umbra | ✅ form `umbr` | ===Etymology=== {{bor+\|en\|la\|obumbrātus}}, {{lg\|perfect}} {{lg\|passive}} {{lg\|participle}} of {{m\|la\|obumbrō\|\|to overshadow, cloud}}, from {{m\|la\|ob}} + {{m\|la\| |
+| synopsis | ops | ops | ὄψ / ὀπτ- | ✅ form `ops` | ===Etymology=== {{root\|en\|ine-pro\|*sem-\|*h₃ekʷ-}} From {{uder\|en\|la-lat\|synopsis}}, itself from {{uder\|en\|grc\|σύνοψις}}, from {{m\|grc\|σύν\|\|with or whole}} + {{m |
+| autopsy | ops | ops | ὄψ / ὀπτ- | ✅ form `ops` | ===Etymology=== From {{der\|en\|la-new\|autopsia}}, from {{der\|en\|grc\|αὐτοψῐ́ᾱ\|\|seeing with one's own eyes: [[see for oneself\|seeing for oneself]]}}. {{surf\|en\|aut |
+| biopsy | ops | ops | ὄψ / ὀπτ- | ✅ form `ops` | ===Etymology=== From {{bor\|en\|fr\|biopsie}}, from {{af\|en\|bi-\|-opsy\|id1=bio-}}. |
+| cyclops | ops | ops | ὄψ / ὀπτ- | ✅ form `ops` | ===Etymology=== {{root\|en\|ine-pro\|*klep-}} {{ety\|en\|:bor\|la:cyclōps\|tree=1}} {{bor+\|en\|la\|cyclōps}}, from {{der\|en\|grc\|Κύκλωψ\|\|Cyclops ['round eyes']}}. The sen |
+| optical | ops | opt | ὄψ / ὀπτ- | ✅ form `opt` | ===Etymology=== {{ety\|en\|:af\|optic\|-al<id:adjectival suffix>\|text=+\|tree=1}} |
+| xanthine | xanth | xanth | ξανθός / ξανθότης | ✅ form `xanth` | ===Etymology=== From {{w\|international scientific vocabulary}}, from {{uder\|en\|fr\|xanthine}}, reflecting New Latin {{w\|classical compound\|combining forms}}: {{a |
+| xanthic | xanth | xanth | ξανθός / ξανθότης | ✅ form `xanth` | ===Etymology=== {{ety\|en\|:af\|xanth-\|-ic\|text=+\|tree=1}} |
+| xanthous | xanth | xanth | ξανθός / ξανθότης | ✅ form `xanth` | ===Etymology=== {{surface analysis\|en\|xanth-\|-ous}}. |
+| xanthoma | xanth | xanth | ξανθός / ξανθότης | ✅ form `xanth` | ===Etymology=== {{ety\|en\|:af\|xanth-\|-oma\|text=+\|tree=1}} |
+| xanthosis | xanth | xanth | ξανθός / ξανθότης | ✅ form `xanth` | ===Etymology=== {{ety\|en\|:af\|xanth-\|-osis\|text=+\|tree=1}} |
+| demonstrate | monstra | monstr | monstro | ✅ form `monstr` | ===Etymology=== {{etymon\|en\|:bor\|la:dēmōnstrātus\|tree=1}} {{root\|en\|ine-pro\|*men- (think)}} {{bor+\|en\|la\|dēmonstrātus}}, the {{glossary\|perfect}} {{glossary\|pas |
+| demonstration | monstra | monstr | monstro | ✅ form `monstr` | ===Etymology=== From {{inh\|en\|enm\|demonstracioun}}, from {{der\|en\|fro\|demonstration}}, from {{der\|en\|la\|dēmōnstrātiō\|dēmōnstrātiōnem}}, from {{m\|la\|dēmōnstrō\|dē |
+| remonstrate | monstra | monstr | monstro | ✅ form `monstr` | ===Etymology=== {{root\|en\|ine-pro\|*men-\|id=think}} From (the participle stem of) {{uder\|en\|la-lat\|remōnstrō}}, from {{uder\|en\|la\|re-}} + {{m\|la\|mōnstrō}}. |
+| remonstrance | monstra | monstr | monstro | ✅ form `monstr` | ===Etymology=== From {{uder\|en\|frm\|remonstrance}} (French {{m\|fr\|remontrance}}). |
+| monstrance | monstra | monstr | monstro | ✅ form `monstr` | ===Etymology=== [[Image:Koeln monstranz im Domschatz.jpg\|thumb\|right\|150px\|'''Antique Monstrance from Cologne''']] From {{inh\|en\|enm\|mustraunce}}, from {{der\|en |
+| melanin | melan | melan | μέλας / μελανότης | ✅ form `melan` | ===Etymology=== {{root\|en\|ine-pro\|*melh₂-\|id=black}} From {{der\|en\|la-new\|-}}, from {{der\|en\|grc\|-}} stem of {{m\|grc\|μέλας\|\|black}} {{suffix\|en\|\|-in}}; {{surf\|e |
+| melanoma | melan | melan | μέλας / μελανότης | ✅ form `melan` | ===Etymology=== From {{confix\|en\|melan\|oma}}. |
+| melancholy | melan | melan | μέλας / μελανότης | ✅ form `melan` | ===Etymology=== From {{inh\|en\|enm\|malencolie}}, from {{der\|en\|fro\|melancolie}}, from {{uder\|en\|grc\|μελαγχολία\|t=[[atrabiliousness]]}} (from {{m\|grc\|μέλας}}, {{m |
+| melanism | melan | melan | μέλας / μελανότης | ✅ form `melan` | ===Etymology=== From {{der\|en\|fr\|mélanisme}}; {{surf\|en\|melan-\|-ism\|nocap=1}}. |
+| melanic | melan | melan | μέλας / μελανότης | ✅ form `melan` | ===Etymology=== From {{af\|en\|grc:μέλας\|pos1=stem ''mélan-''\|t1=black\|-ic}}. |
+| crypt | crypt | crypt | κρύπτω / κρυπτός | ✅ form `crypt` | ===Etymology=== {{etymon\|en\|id=underground vault\|:lbor\|la:crypta<id:crypt>}} {{lbor\|en\|la\|crypta\|\|vault}}, from {{der\|en\|grc\|κρυπτός\|\|hidden}}. {{doublet\|en\|gro |
+| cryptic | crypt | crypt | κρύπτω / κρυπτός | ✅ form `crypt` | ===Etymology=== From {{bor\|en\|la-lat\|crypticus\|}}, from {{der\|en\|grc\|κρυπτικός\|}}, from {{m\|grc\|κρυπτός\|\|hidden}}, from {{m\|grc\|κρύπτω\|\|to hide}}.<ref>{{R:OED O |
+| cryptography | crypt | crypt | κρύπτω / κρυπτός | ✅ form `crypt` | ===Etymology=== {{ety\|en\|:bor\|la:cryptographia}} {{bor+\|en\|la\|cryptographia}}, itself borrowed from {{der\|en\|grc\|κρῠπτογρᾰφῐ́ᾱ}}. {{surface analysis\|en\|crypto-\| |
+| cryptomnesia | crypt | crypt | κρύπτω / κρυπτός | ✅ form `crypt` | ===Etymology=== {{root\|en\|ine-pro\|*men-\|id=think}} From {{affix\|en\|crypto-\|pos1={{glossary\|prefix}} meaning ‘hidden’\|amnesia<alt:(a)mnesia>\|sort=mnesia}}, model |
+| cryptology | crypt | crypt | κρύπτω / κρυπτός | ✅ form `crypt` | ===Etymology=== From {{confix\|en\|crypto\|logy}}, from {{der\|en\|grc\|κρυπτός\|\|hidden}} + {{m\|grc\|λόγος\|\|word}}; originally after {{der\|en\|la\|cryptologia}}, which i |
+| color | color | color | color | ✅ form `color` | ===Etymology=== {{ety\|en\|:inh\|enm:colour\|tree=1}} From {{inh\|en\|enm\|colour}}, {{m\|enm\|color}}, borrowed from {{der\|en\|xno\|colur}}, from {{der\|en\|fro\|colour}}, { |
+| multicolor | color | color | color | ✅ form `color` | ===Etymology=== {{bor+\|en\|la\|multicolor}}, equivalent to {{af\|en\|multi-\|color}}; see below. |
+| discolor | color | color | color | ✅ form `color` | ===Etymology=== From {{inh\|en\|enm\|discoloren}}, {{m\|enm\|discoloren}}, from {{der\|en\|fro\|descolorer}}, {{m\|fro\|discolorer}}, from {{der\|en\|la\|discolōrus}}, equiv |
+| colorful | color | color | color | ✅ form `color` | ===Etymology=== From {{suffix\|en\|color\|-ful\|pos=adjective}}. |
+| colorless | color | color | color | ✅ form `color` | ===Etymology=== {{ety\|en\|:af\|color\|-less\|text=+\|tree=1}} |
+| gyroscope | gyr | gyr | γῦρος / γυρός | ✅ form `gyr` | ===Etymology=== {{ety\|en\|id=instrument\|:bor\|fr:gyroscope<id:instrument>\|tree=1}} Borrowed from {{bor\|en\|fr\|gyroscope}}, coined in 1852 by physicist {{w\|Leon Fou |
+| gyre | gyr | gyr | γῦρος / γυρός | ✅ form `gyr` | ===Etymology 1=== {{root\|en\|ine-pro\|*gew-}} Borrowed from {{bor\|en\|la\|gȳrus\|t=circle; circular motion}}, from {{der\|en\|grc\|γῦρος\|t=circle; ring}}, from {{der\|en |
+| gyrate | gyr | gyr | γῦρος / γυρός | ✅ form `gyr` | ===Etymology 1=== {{root\|en\|ine-pro\|*gew-}} {{back-formation\|en\|gyration}},<ref>{{R:Lexico\|pos=v}}</ref> on the basis of {{l\|en\|-ate\|id=verb\|pos=verb-forming su |
+| gyrus | gyr | gyr | γῦρος / γυρός | ✅ form `gyr` | ===Etymology=== From {{borrowed\|en\|la\|gȳrus\|gloss=circle}}, from {{der\|en\|grc\|γῦρος}}. {{doublet\|en\|gyro\|gyre}}. |
+| gyration | gyr | gyr | γῦρος / γυρός | ✅ form `gyr` | ===Etymology=== {{multiple images \|direction = vertical \|image1 = Rotating earth animated transparent.gif \|caption1 = An [[animation]] illustrating the gyration |
+| expand | pand | pand | pando / pansus / passus | ✅ form `pand` | ===Etymology=== {{root\|en\|ine-pro\|*peth₂-}} Recorded in {{inh\|en\|enm\|-}} since 1422 (as {{m\|enm\|expanden}}, {{m\|enm\|expaunden}}), from {{der\|en\|xno\|espaundre}}, |
+| pandiculate | pand | pand | pando / pansus / passus | ✅ form `pand` | ===Etymology=== From {{uder\|en\|la\|pandiculātus}}, perfect active participle of {{m\|la\|pandiculor\|\|stretch oneself}}. |
+| expanse | pand | pans | pando / pansus / passus | ✅ form `pans` | ===Etymology=== From {{uder\|en\|la\|expansum}}, from {{m\|la\|expandō}}. |
+| expansion | pand | pans | pando / pansus / passus | ✅ form `pans` | ===Etymology=== {{bor+\|en\|fr\|expansion}}, from {{der\|en\|la\|expānsiō}}. {{surf\|en\|expand\|-sion}}. |
+| expansive | pand | pans | pando / pansus / passus | ✅ form `pans` | ===Etymology=== From {{der\|en\|la\|\|expāns-}}, past-participle stem of {{m\|la\|expandere}} (“to spread out”; see {{m\|en\|expand}}){{suffix\|en\|\|ive}}.<ref>{{R:Online |
+| semaphore | sema | sema | σῆμα | ✅ form `sema` | ===Etymology=== {{wp}} {{root\|en\|ine-pro\|*dʰyeh₂-\|*bʰer-}} The noun is borrowed from {{bor\|en\|fr\|sémaphore}}, from {{der\|en\|grc\|σῆμα\|t=mark, sign, token}} + {{d |
+| semantics | sema | sem | σῆμα | ✅ form `sem` | ===Etymology=== {{ety\|en\|:af\|fr:sémantique\|-s<id:pluralia tantum>\|text=1\|nodot=1}}, {{lg\|displace\|displacing}} earlier {{m\|en\|semasiology}}. The French is a lea |
+| semiotics | sema | semio | σῆμα / σημεῖον | ❌ no-hit | ===Etymology=== {{coinage\|en\|John Locke\|nobycat=1}} from {{der\|en\|grc\|σημειωτικός\|\|fitted for marking, portending}}, from {{m\|grc\|σημειόω\|\|to mark, interpret as |
+| aposematic | sema | sema | σῆμα | ✅ form `sema` | ===Etymology=== From {{prefix\|en\|apo\|sematic}}. |
+| semasiology | sema | sema | σῆμα | ❌ no-hit | ===Etymology=== From {{der\|en\|grc\|σημασία\|\|the meaning of a word}} + {{af\|en\|-ology}}. |
+| respond | spond | spond | spondeo / sponsus | ✅ form `spond` | ===Etymology=== From {{inh\|en\|enm\|respounden}}, from {{der\|en\|fro\|respondre}}, from {{der\|en\|la-lat\|respondō}}, from {{der\|en\|la\|respondeō}}. Cf. Modern {{cog\|f |
+| correspond | spond | spond | spondeo / sponsus | ✅ form `spond` | ===Etymology=== From {{der\|en\|frm\|correspondre\|}}, from {{der\|en\|la\|com-\|\|with}} + {{m\|la\|respondeo\|\|to match, to answer to}}, equivalent to {{pre\|en\|co-\|respon |
+| sponsor | spond | spons | spondeo / sponsus | ✅ form `spons` | ===Etymology=== {{etymon\|en\|id=person\|:der\|la:sponsor\|tree=1}} {{lbor\|en\|la\|spōnsor\|t=a surety", in Late Latin "a sponsor in baptism}}. |
+| correspondence | spond | spond | spondeo / sponsus | ✅ form `spond` | ===Etymology=== From {{inh\|en\|enm\|correspondence}}, from {{der\|en\|la\|correspondentia}}.<ref>{{R:OED Online\|pos=n\|id=9344766064}}</ref> {{surf\|en\|correspond\|-enc |
+| despond | spond | spond | spondeo / sponsus | ✅ form `spond` | ===Etymology=== From {{uder\|en\|la\|dēspondeō\|\|give up, abandon}}, from {{compound\|la\|dē\|spondeō\|t1=from\|t2=promise\|nocat=1}}. |
+| photograph | graph | graph | γράφω / γραφικός / γραφή | ✅ form `graph` | ===Etymology=== {{etymon\|en\|:af\|photo-\|-graph\|tree=1}} From {{confix\|en\|photo\|graph}}. |
+| paragraph | graph | graph | γράφω / γραφικός / γραφή | ✅ form `graph` | ===Etymology=== From {{inh\|en\|enm\|paragraf}}, from {{der\|en\|frm\|paragraphe}} from {{der\|en\|la\|paragraphus\|t=sign for start of a new section of discourse}}, from |
+| autograph | graph | graph | γράφω / γραφικός / γραφή | ✅ form `graph` | ===Etymology=== {{ety\|en\|:uder\|la:autographum}} From {{uder\|en\|la\|autographum}}, in turn from {{uder\|en\|grc\|αὐτόγραφον\|\|a writing in one’s own hand}}. Equivalen |
+| telegraph | graph | graph | γράφω / γραφικός / γραφή | ✅ form `graph` | ===Etymology=== {{ety\|en\|:bor\|fr:télégraphe}} {{bor+\|en\|fr\|télégraphe}}, {{eq\|en\|tele-\|-graph\|t1=far, distant\|t2=writing\|nocap=1}}, suggested as a new name for  |
+| orthography | graph | graph | γράφω / γραφικός / γραφή | ✅ form `graph` | ===Etymology=== {{multiple images \|direction = vertical \|image1 = First angle projecting.svg \|caption1 = A [[diagram#Noun\|diagram]] showing how orthography ''(s |
+| judicial | judic | judic | iudex / iūdicis | ✅ lemma `iudic` | ===Etymology=== {{ety\|en\|:bor\|la:iūdiciālis\|text=+\|tree=1}} |
+| judicious | judic | judic | iudex / iūdicis | ✅ form `judic` | ===Etymology=== {{root\|en\|ine-pro\|*h₂yew-\|*deyḱ-}} From {{bor\|en\|fr\|judicieux}}, ultimately derived from {{der\|en\|la\|iudico}}. Related to {{m\|en\|judge}}, {{m\|en |
+| prejudice | judic | judic | iudex / iūdicis | ✅ form `judic` | ===Etymology=== From {{inh\|en\|enm\|prejudice}}, from {{der\|en\|fro\|prejudice}}, derived from {{der\|en\|la\|praeiūdicium\|\|previous judgment or damage}}, from {{m\|la\| |
+| prejudicial | judic | judic | iudex / iūdicis | ✅ form `judic` | ===Etymology=== From {{inh\|en\|enm\|prejudiceele}}, {{m\|enm\|prejudicial}}, {{m\|enm\|prejudiciall}}, {{m\|enm\|prejudiciel}}, {{m\|enm\|prejudiciell}}, {{m\|enm\|prejudyc |
+| adjudicate | judic | judic | iudex / iūdicis | ✅ lemma `iudic` | ===Etymology=== {{bor+\|en\|la\|adiudico\|adiūdicō, adiūdicātus}}, from {{m\|la\|ad}} + {{m\|la\|iūdicō\|\|to judge}}. {{doublet\|en\|adjudge}}. |
+| grammar | gramm | gramm | γράφω / γράμμα / γραμματικός | ✅ form `gramm` | ===Etymology=== {{ety\|en\|:inh\|enm:gramere\|tree=1}} {{root\|en\|ine-pro\|*gerbʰ-}} From {{inh\|en\|enm\|gramere}}, from {{der\|en\|fro\|gramaire\|\|classical learning}}, fr |
+| programmatic | gramm | gramm | γράφω / γράμμα / γραμματικός | ✅ form `gramm` | ===Etymology=== {{ety\|en\|:af\|programme\|-atic\|text=+\|tree=1}} |
+| pangrammatic | gramm | gramm | γράφω / γράμμα / γραμματικός | ✅ form `gramm` | ===Etymology=== From {{affix\|en\|pangram\|-atic}}, based on {{m\|en\|grammatic}}. |
+| telegram | gramm | gramm | γράφω / γράμμα / γραμματικός | ❌ no-hit | ===Etymology=== {{etymon\|en\|id=telegraph message\|:af\|tele-<id:over a distance>\|-gram<id:something recorded>}} From {{af\|en\|tele-\|-gram}}.<ref>{{cite-journal\|dat |
+| program | gramm | gramm | γράφω / γράμμα / γραμματικός | ✅ form `gramm` | ===Etymology=== {{root\|en\|ine-pro\|*per-\|id1=before\|*gerbʰ-}} {{bor+\|en\|fr\|programme}}, from {{der\|en\|la-lat\|programma\|\|a proclamation, edict}}, from {{der\|en\|gr |
+| liberal | liber | liber | liber / liberare | ✅ form `liber` | ===Etymology=== {{root\|en\|ine-pro\|*h₁lewdʰ-}} The adjective is from {{der\|en\|fro\|liberal}}, from {{der\|en\|la\|līberālis\|t=befitting a freeman}}, from {{m\|la\|lībe |
+| liberate | liber | liber | liber / liberare | ✅ form `liber` | ===Etymology 1=== {{root\|en\|ine-pro\|*h₁lewdʰ-}} {{lbor\|en\|la\|līberātus\|t=freed, liberated; absolved, acquitted; released}}; see {{m+\|en\|-ate\|w=1\|pos={{lg\|suffix |
+| liberty | liber | liber | liber / liberare | ✅ form `liber` | ===Etymology=== {{root\|en\|ine-pro\|*h₁lewdʰ-}} From {{inh\|en\|enm\|liberte}}, from {{der\|en\|fro\|liberté}}, from {{der\|en\|la\|libertas\|\|freedom}}, from {{m\|la\|liber\| |
+| liberation | liber | liber | liber / liberare | ✅ form `liber` | ===Etymology=== {{root\|en\|ine-pro\|*h₁lewdʰ-}} Borrowed from {{bor\|en\|frm\|libération}}, and from {{bor\|en\|la\|liberatio\|liberatio, liberationem\|a freeing}}, from  |
+| libertine | liber | liber | liber / liberare | ✅ form `liber` | ===Etymology 1=== {{root\|en\|ine-pro\|*h₁lewdʰ-}} From {{uder\|en\|la\|libertinus\|\|a freedman, prop. adj., of or belonging to the condition of a freedman}}, from {{m |
+| credit | cred | cred | credo / creditus | ✅ form `cred` | ===Etymology=== {{root\|en\|ine-pro\|*ḱerd-\|*dʰeh₁-}} Borrowed from {{bor\|en\|frm\|crédit\|\|belief, trust}}, from {{der\|en\|la\|crēditum\|\|a loan, credit}}, neuter of {{ |
+| credible | cred | cred | credo / creditus | ✅ form `cred` | ===Etymology=== {{root\|en\|ine-pro\|*ḱerd-\|*dʰeh₁-}} From {{inh\|en\|enm\|credible}}, borrowed from {{der\|en\|frm\|credible}}, from {{der\|en\|la\|crēdibilis\|\|worthy of b |
+| credence | cred | cred | credo / creditus | ✅ form `cred` | ===Etymology=== {{root\|en\|ine-pro\|*ḱerd-\|*dʰeh₁-}} From {{inh\|en\|enm\|credence}}, from {{der\|en\|fro\|credence}}, from {{der\|en\|la-med\|crēdentia\|\|belief, faith}},  |
+| credulous | cred | cred | credo / creditus | ✅ form `cred` | ===Etymology=== {{root\|en\|ine-pro\|*ḱerd-\|*dʰeh₁-}} Originated in 1576, borrowed from {{bor\|en\|la\|crēdulus\|\|that easily believes a thing, credulous}}, from {{m\|l |
+| incredible | cred | cred | credo / creditus | ✅ form `cred` | ===Etymology=== {{root\|en\|ine-pro\|*ḱerd-\|*dʰeh₁-}} {{etymon\|en\|:inh\|enm:incredible<ety:der<la:incrēdibilis>>\|tree=1}} From {{inh\|en\|enm\|incredible}}, from {{der |
+| cantata | can | cant | cano / cantus | ✅ form `cant` | ===Etymology=== From {{bor\|en\|it\|cantata}}. {{doublet\|en\|chanty}}. |
+| incantation | can | cant | cano / cantus | ✅ form `cant` | ===Etymology=== {{root\|en\|ine-pro\|*keh₂n-}} From {{inh\|en\|enm\|incantacioun}}, from {{der\|en\|fro\|incantation}}, from {{der\|en\|la\|incantatio}}. More at {{m\|en\|enc |
+| recant | can | cant | cano / cantus | ✅ form `cant` | ===Etymology 1=== {{root\|en\|ine-pro\|*keh₂n-}} First attested in 1535, from {{bor\|en\|la\|recanto\|recantare\|t=to sing back, reecho, sing again, repeat in singing,  |
+| canto | can | cant | cano / cantus | ✅ form `cant` | ===Etymology=== From {{bor\|en\|it\|canto\|t=song}}. {{doublet\|en\|chant}}. |
+| canticle | can | cant | cano / cantus | ✅ form `cant` | ===Etymology=== From {{der\|en\|la\|canticulum}}, diminutive of {{m\|la\|cantus\|\|song}}. |
+| canine | can-dog | can | canis | ✅ form `can` | ===Etymology=== From {{uder\|en\|la\|canīnus\|\|of [[dogs]], [[doglike]], [[dogtooth]]}}, from {{m\|la\|canis\|\|[[dog]]}}. Compare {{cog\|fr\|canin}}. |
+| canary | can-dog | can | canis | ✅ form `can` | ===Etymology=== From {{bor\|en\|fr\|canarie}}, from {{der\|en\|es\|canario}}, from the {{der\|en\|la\|Canariae insulae\|\|[[Canary Islands]]}} ({{m+\|es\|Islas Canarias}});  |
+| canicule | can-dog | cani | canis | ✅ form `cani` | ===Etymology=== {{bor+\|en\|fr\|canicule}}, from {{der\|en\|la\|-}}. {{doublet\|en\|chenille}}. |
+| canid | can-dog | can | canis | ✅ form `can` | ===Etymology=== By {{glossary\|surface analysis}}, an [[appellativization]] from {{m\|mul\|Canidae\|Canid(ae)}} minus {{m\|en\|-ae}} (a pattern that recurs with many  |
+| canaille | can-dog | can | canis | ✅ form `can` | ===Etymology=== {{ety\|en\|:bor\|frm:canaille<ety:bor<it:canaglia<ety:inh<la-vul:*canālia<ety:der<la:canis>>>>>>\|text=+\|tree=1}} |
+| cane | can-reed | can | κάννα / κανών | ✅ form `can` | ===Etymology=== {{etymon\|en\|:inh\|enm:cane<id:stem>\|id=grass\|tree=1}} From {{inh\|en\|enm\|cane}}, {{m\|enm\|canne}}, from {{der\|en\|fro\|cane\|t=sugar cane}}, from {{de |
+| canon | can-reed | can | κάννα / κανών | ✅ form `can` | ===Etymology 1=== From {{inh\|en\|enm\|canoun}}, from {{der\|en\|fro\|canon}} and {{inh\|en\|ang\|canon}}, both from {{der\|en\|la\|canōn}}, from {{der\|en\|grc\|κανών\|\|measur |
+| canister | can-reed | can | κάννα / κανών | ✅ form `can` | ===Etymology=== {{dercat\|en\|grc\|akk\|qsb-grc}} From {{inh\|en\|enm\|canustyr\|t=basket}}, a borrowing from {{der\|en\|la\|canistrum}}.<ref name="Etymonline">{{R:Online  |
+| cannon | can-reed | cann | κάννα / κανών | ✅ form `cann` | ===Etymology 1=== Attested from around 1400 as {{inh\|en\|enm\|canon}}, {{m\|enm\|canoun}}, from {{der\|en\|fro\|canon}}, from {{der\|en\|it\|cannone}}, from {{der\|en\|la\|c |
+| canna | can-reed | cann | κάννα / κανών | ✅ form `cann` | ===Etymology 1=== [[File:Canna 'Pacific Beauty' Flowers Closeup 1800px.jpg\|thumb]] {{bor+\|en\|mul-tax\|Canna}}, from {{der\|en\|la\|canna\|\|reed}}, from {{der\|en\|grc\| |
+| synonym | onym | onym | ὄνυμα | ✅ form `onym` | ===Etymology=== {{ety\|en\|:inh\|enm:sinonyme<ety:der<la:synōnymum>>\|tree=1}} From {{der\|en\|enm\|sinonyme}}, from {{der\|en\|la\|synōnymum}}, from {{der\|en\|grc\|συνώνυμ |
+| acronym | onym | onym | ὄνυμα | ✅ form `onym` | ===Etymology=== {{root\|en\|ine-pro\|*h₂eḱ-}} {{ety\|en\|:bor\|de:Akronym}} {{bor+\|en\|de\|Akronym}} (from {{der\|en\|grc\|ἄκρον\|t=end; peak}} + {{m\|grc\|ὄνυμα\|t=name}}), m |
+| anonymous | onym | onym | ὄνυμα | ✅ form `onym` | ===Etymology=== {{ety\|en\|:bor\|la-lat:anonymus}} Borrowed into English around 1600 from {{der\|en\|la-lat\|anonymus}}, from {{der\|en\|grc\|ᾰ̓νώνῠμος\|t=without name}}, |
+| pseudonym | onym | onym | ὄνυμα | ✅ form `onym` | ===Etymology 1=== {{ety\|en\|id=noun\|:bf\|pseudonymous\|:bor\|fr:pseudonyme<id:Q61002>\|tree=1}} {{back-formation\|en\|pseudonymous}}, from {{der\|en\|la\|pseudonymus\|pos= |
+| eponym | onym | onym | ὄνυμα | ✅ form `onym` | ===Etymology=== {{ety\|en\|:bor\|fr:éponyme<id:adjective>\|tree=1}} {{bor+\|en\|fr\|éponyme<id:person><t:eponymous person>}}, from the nominalization of the adjective  |
+| literature | liter | liter | littera | ✅ form `liter` | ===Etymology=== {{etymon\|en\|:inh\|enm:literature<ety:bor<fro:littérature<ety:der<la:litterātūra>>>>\|tree=1}} From {{inh\|en\|enm\|literature}}, from {{der\|en\|fro\|li |
+| literacy | liter | liter | littera | ✅ form `liter` | ===Etymology=== From {{suf\|en\|literate\|alt1=liter(ate)\|-acy}}. |
+| literal | liter | liter | littera | ✅ form `liter` | ===Etymology=== {{ety\|en\|:inh\|enm:literal<ety:bor<fro:literal>>\|tree=1}} From {{inh\|en\|enm\|literal}}, from {{der\|en\|fro\|literal}}, from {{der\|en\|la-lat\|litteral |
+| literate | liter | liter | littera | ✅ form `liter` | ===Etymology=== {{inh+\|en\|enm\|litterate}}, borrowed from {{der\|en\|la\|lītterātus}}, {{m\|la\|līterātus}}, see {{af\|en\|-ate\|id1=adjective\|pos1=adjective-forming suf |
+| obliterate | liter | liter | littera | ✅ form `liter` | ===Etymology 1=== {{wikidata lexeme\|L227576}} {{PIE word\|en\|h₁epi}}{{root\|en\|ine-pro\|*h₁lengʷʰ-}} (start of 17th century) From earlier {{m\|en\|obliterat}}, {{lbo |
+| resonance | son | son | sonus | ✅ form `son` | ===Etymology=== From {{der\|en\|fro\|resonance}} (French {{m\|fr\|résonance}}), from {{uder\|en\|la\|resonantia\|\|echo}}, from {{m\|la\|resonō\|\|to resound}}. |
+| resonate | son | son | sonus | ✅ form `son` | ===Etymology=== {{ety\|en\|:bor\|la:resonō\|text=+\|tree=1}} |
+| consonant | son | son | sonus | ✅ form `son` | ===Etymology=== {{etymon\|en\|:inh\|enm:consonant<ety:bor<fro:consonant<ety:inh<la:cōnsonāns>>>>\|tree=1}} From {{inh\|en\|enm\|consonant}} or {{m\|enm\|consonaunt}}, fr |
+| sonata | son | son | sonus / sonāre | ✅ form `son` | ===Etymology=== From {{bor\|en\|it\|sonata}}, from the feminine past participle of ''sonare'' (modern {{m\|it\|suonare}}), from {{der\|en\|la\|sonāre\|\|to make sound}}.  |
+| ultrasonic | son | son | sonus | ✅ form `son` | ===Etymology=== {{ety\|en\|:af\|ultra-\|sonic\|text=+\|tree=1}} |
+| pronunciation | nunci | nunci | nuntius / nuntiāre（英语词面 pronunci-） | ✅ form `nunci` | ===Etymology=== From {{inh\|en\|enm\|pronunciacioun}}, from {{der\|en\|frm\|prononciation}}, {{m\|frm\|pronunciation}}, from {{der\|en\|la\|prōnūntiātiō}}, noun of action  |
+| enunciate | nunci | nunci | nuntiāre（英语词面 enunci-） | ✅ form `nunci` | ===Etymology 1=== From {{uder\|en\|la\|ēnūntiātus}}, past participle of {{m\|la\|ēnūntiō\|\|to report, declare}}, from {{m\|la\|ē-}} + {{m\|la\|nūntiō\|\|to report}}. {{doub |
+| enunciation | nunci | nunci | nuntiāre（英语词面 enunci-） | ✅ form `nunci` | ===Etymology=== From {{bor\|en\|la\|ēnuntiātiō}}. {{surf\|en\|enunciate\|-ion}}. |
+| announce | nunci | nunci | nuntiāre（英语词面 announc-） | ✅ form `nunci` | ===Etymology=== {{etymon\|en\|:der\|fro:anoncier\|tree=1}} From {{der\|en\|fro\|anoncier}}, from {{der\|en\|la\|annuntio\|annūntiāre}}, from {{m\|la\|ad}} + {{m\|la\|nūntiō\|t= |
+| nuncio | nunci | nunci | nuntius（意大利语 nunzio / nuncio） | ✅ form `nunci` | ===Etymology=== From {{bor\|en\|es\|nuncio}}, from {{der\|en\|la\|nūntius\|\|envoy}}. |
+| note | not | not | noto / nota | ✅ form `not` | ===Etymology 1=== {{etymon\|en\|id=remark\|:inh\|enm:note<id:remark>}} From {{inh\|en\|enm\|note<id:remark>}}, from {{inh\|en\|ang\|not}}, {{m\|ang\|nōt\|\|note, mark, sign}} |
+| notable | not | not | noto / nota | ✅ form `not` | ===Etymology=== {{inh+\|en\|enm\|notable\|t=worthy of note, profitable, useful}}, in some senses from {{der\|en\|xno\|notable\|t=noteworthy}}, from {{der\|en\|la\|notābili |
+| notation | not | not | noto / nota | ✅ form `not` | ===Etymology=== From {{bor\|en\|la\|notātiō}}, equivalent to {{suf\|en\|notate\|-ion}} or {{af\|en\|note\|-ation}}. |
+| annotate | not | not | noto / nota | ✅ form `not` | ===Etymology=== From {{bor\|en\|la\|annotātus}}, past participle of {{m\|la\|[[annoto\|annotāre]]}} (an alternative form of {{m\|la\|[[adnoto\|adnotāre]]}}), from {{af\|l |
+| denote | not | not | noto / nota | ✅ form `not` | ===Etymology=== From {{der\|en\|frm\|denoter}}, from {{der\|en\|la\|denotare}}, from {{m\|la\|de-\|\|complete}} and {{m\|la\|notare\|\|to mark out}}. |
+| bilingual | lingu | lingu | lingua | ✅ form `lingu` | ===Etymology=== From {{der\|en\|la\|bilinguis}} {{suf\|en\|\|al}}; equivalent to {{af\|en\|bi-\|lingual\|nocat=1}}. |
+| multilingual | lingu | lingu | lingua | ✅ form `lingu` | ===Etymology=== {{ety\|en\|:af\|multi-\|lingual\|text=+\|tree=1}} |
+| lingual | lingu | lingu | lingua | ✅ form `lingu` | ===Etymology=== {{etymon\|en\|:lbor\|la:linguālis\|id=related to the tongue\|tree=1}} {{lbor\|en\|la-med\|linguālis}}, from {{af\|la\|lingua\|-ālis\|t1=the tongue; a langua |
+| linguine | lingu | lingu | lingua（意大利语 linguina 小舌头） | ✅ form `lingu` | ===Etymology=== Borrowed from {{bor\|en\|it\|linguine\|lit=little tongues}}, from {{m\|it\|lingua\|\|tongue}}. |
+| sublingual | lingu | lingu | lingua | ✅ form `lingu` | ===Etymology=== Borrowed from {{bor\|en\|la-new\|sublinguālis}}, from {{af\|la\|sub-\|linguālis\|t1=under, below, beneath\|t2=relating to the tongue\|nocat=1}}; equivale |
+| gloss | gloss | gloss | γλῶσσα / γλωττίς | ✅ form `gloss` | ===Etymology 1=== {{etymid\|en\|shine}} Probably from a {{der\|en\|gmq\|-}} language, compare {{cog\|is\|glossi\|t=spark, flame}}, {{m\|is\|glossa\|t=to flame}}; or perhap |
+| glossary | gloss | gloss | γλῶσσα / γλωττίς | ✅ form `gloss` | ===Etymology=== From {{inh\|en\|enm\|glosarie}}, from {{der\|en\|la\|glossārium}}, from {{der\|en\|grc\|γλῶσσα\|t=tongue}}. {{dbt\|en\|glossarium}}. |
+| diglossia | gloss | gloss | γλῶσσα / γλωττίς | ✅ form `gloss` | ===Etymology=== From {{bor\|en\|la\|diglōssia}}. In linguistics introduced 1959 by {{w\|Charles A. Ferguson}},<ref>{{cite-journal\|author=Charles A. Ferguson\|title=D |
+| isogloss | gloss | gloss | γλῶσσα / γλωττίς | ✅ form `gloss` | ===Etymology=== [[File:Ik-ich-Isogloss - Uerdinger Lien.svg\|thumb\|A map showing the {{w\|Uerdingen line}}, the '''isogloss''' between {{cog\|nds\|ik}} and Central  |
+| idioglossia | gloss | gloss | γλῶσσα / γλωττίς | ✅ form `gloss` | ===Etymology=== {{ety\|en\|:af\|idio-\|-glossia\|text=+\|tree=1}} |
+| habit | hab | hab | habeo / habitus / habitare | ✅ form `hab` | ===Etymology 1=== {{root\|en\|ine-pro\|*gʰeh₁bʰ-}} {{ety\|en\|:inh\|enm:habit<ety:der<la:habitus<ety:der<la:habeō<ety:der<ine-pro:*gʰeh₁bʰ->>>>>>\|tree=1}} From {{inh\| |
+| habitat | hab | hab | habeo / habitus / habitare | ✅ form `hab` | ===Etymology=== {{root\|en\|ine-pro\|*gʰeh₁bʰ-}} {{etymon\|en\|:bor\|la:habitat\|tree=+}} From {{bor\|en\|la\|habitat\|\|it dwells, lives}}, the 3rd person singular present |
+| inhabit | hab | hab | habeo / habitus / habitare | ✅ form `hab` | ===Etymology=== From {{der\|en\|fro\|enhabiter}}, from {{der\|en\|la\|inhabitāre}} ({{m\|la\|in}} + {{m\|la\|habito\|habitāre}}). |
+| habitual | hab | hab | habeo / habitus / habitare | ✅ form `hab` | ===Etymology=== {{root\|en\|ine-pro\|*gʰeh₁bʰ-}} {{ety\|en\|habit\|-ual\|tree=1}} The adjective is derived from Late {{inh\|en\|enm\|habitual\|t=of one's inherent disposit |
+| rehabilitate | hab | hab | habeo / habitus / habitare | ✅ form `hab` | ===Etymology=== {{lbor\|en\|la-med\|rehabilitātus\|}}, perfect passive participle of {{der\|en\|la\|rehabilitō}}. See {{m\|en\|habilitate}}. |
+| prepare | par | par | paro | ✅ form `par` | ===Etymology=== {{root\|en\|ine-pro\|*per-\|id=before}} Partially a {{back-formation\|en\|preparation\|nocap=1}}; and partially borrowed from {{bor\|en\|frm\|preparer}},  |
+| preparation | par | par | paro | ✅ form `par` | ===Etymology=== {{root\|en\|ine-pro\|*per-\|id=before}} From {{inh\|en\|enm\|preparacion}}, from {{der\|en\|frm\|preparacion}}, from {{der\|en\|la\|praeparatio\|praeparātiō,  |
+| apparatus | par | par | paro | ✅ form `par` | ===Etymology=== {{etymon\|en\|:lbor\|la:apparātus<id:preparation>\|tree=1}} {{lbor\|en\|la\|apparātus}}. {{doublet\|en\|apparat}}. |
+| parade | par | par | paro | ✅ form `par` | ===Etymology 1=== From {{bor\|en\|fr\|parade\|\|an [[ostentatious]] [[display]], a [[military]] [[display]]}}, from {{m\|fr\|parer\|\|to [[beautify]], [[prepare]], [[tak |
+| preparatory | par | par | paro | ✅ form `par` | ===Etymology=== From {{inh\|en\|enm\|preparatori}}, from {{der\|en\|la-lat\|praeparatorius}}. {{surf\|en\|prepare\|-atory}}. |
+| par | par-equal | par | par | ✅ form `par` | ===Etymology 1=== Abbreviations ====Noun==== {{head\|en\|noun}} # {{abbr of\|en\|paragraph}}. #* {{quote-book\|en\|year=2022\| title=The Heretic\|author=Liam McIlvanney |
+| parity | par-equal | par | par | ✅ form `par` | ===Etymology 1=== From {{uder\|en\|frm\|parité}}, from {{uder\|en\|la-lat\|paritās}}, from {{uder\|en\|la\|pār\|\|equal}}. Equivalent to {{confix\|en\|pari-\|-ty}}. ====Noun= |
+| disparate | par-equal | par | par | ✅ form `par` | ===Etymology=== {{etymon\|en\|:bor\|frm:desparat<ety:der<la:disparātus>>\|la:disparātus\|tree=1}} {{word\|en\|ine\|dwóh₁}} {{root\|en\|ine-pro\|*per-\|id=fare}} {{etydate\|1 |
+| disparage | par-equal | par | par | ✅ form `par` | ===Etymology=== From {{inh\|en\|enm\|disparage\|pos=noun}}, {{m\|enm\|disparagen\|pos=verb}}, from {{der\|en\|fro\|desparage\|pos=noun}}, {{m\|fro\|desparagier\|pos=verb}}, f |
+| subpar | par-equal | par | par | ✅ form `par` | ===Etymology=== {{ety\|en\|:af\|sub-\|par\|text=+\|tree=1}} |
+| energy | erg | erg | ϝέργον / έργον / ἐργάτης | ✅ form `erg` | ===Etymology=== {{etymon\|en\|:der\|frm:énergie<ety:der<la-lat:energīa>>\|tree=1}} From {{der\|en\|frm\|énergie}}, from {{der\|en\|la-lat\|energia}}, from {{der\|en\|grc\|ἐν |
+| energetic | erg | erg | ϝέργον / έργον / ἐργάτης | ✅ form `erg` | ===Etymology 1=== From {{der\|en\|la-new\|energeticus}} (16th c.), or its source, {{der\|en\|grc\|ἐνεργητικός}}, from {{m\|grc\|ἐνεργέω\|\|to be active}}, from {{m\|grc\|ἐν |
+| allergy | erg | erg | ϝέργον / έργον / ἐργάτης | ✅ form `erg` | ===Etymology=== {{etymon\|en\|:bor\|de:Allergie\|tree=1}} Borrowed from {{bor\|en\|de\|Allergie}}. Coined by Austrian pediatrician [[w:Clemens von Pirquet\|Clemens von  |
+| ergonomics | erg | erg | ϝέργον / έργον / ἐργάτης | ✅ form `erg` | ===Etymology=== {{ety\|en\|:af\|ergo-\|-nomics\|:lbor\|pl:ergonomia<unc>}} From {{confix\|en\|ergo\|pos1=prefix indicating work\|nomics\|pos2=suffix indicating the rules o |
+| synergy | erg | erg | ϝέργον / έργον / ἐργάτης | ✅ form `erg` | ===Etymology=== {{ety\|en\|:lbor\|grc:συνεργία<t:cooperation>\|tree=1\|text=+\|:af<surf>\|syn-\|-ergy}} |

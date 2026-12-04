@@ -93,6 +93,30 @@ import { WORDS as WORDS_group_20 } from './group-20';
 import { QUESTIONS as QUESTIONS_group_20 } from './group-20';
 import { CLOZE_NOTES as CLOZE_NOTES_group_20 } from './group-20';
 import { ROOT_MEMORIES as ROOT_MEMORIES_group_20 } from './group-20';
+import { WORDS as WORDS_group_21 } from './group-21';
+import { QUESTIONS as QUESTIONS_group_21 } from './group-21';
+import { CLOZE_NOTES as CLOZE_NOTES_group_21 } from './group-21';
+import { ROOT_MEMORIES as ROOT_MEMORIES_group_21 } from './group-21';
+import { WORDS as WORDS_group_22 } from './group-22';
+import { QUESTIONS as QUESTIONS_group_22 } from './group-22';
+import { CLOZE_NOTES as CLOZE_NOTES_group_22 } from './group-22';
+import { ROOT_MEMORIES as ROOT_MEMORIES_group_22 } from './group-22';
+import { WORDS as WORDS_group_23 } from './group-23';
+import { QUESTIONS as QUESTIONS_group_23 } from './group-23';
+import { CLOZE_NOTES as CLOZE_NOTES_group_23 } from './group-23';
+import { ROOT_MEMORIES as ROOT_MEMORIES_group_23 } from './group-23';
+import { WORDS as WORDS_group_24 } from './group-24';
+import { QUESTIONS as QUESTIONS_group_24 } from './group-24';
+import { CLOZE_NOTES as CLOZE_NOTES_group_24 } from './group-24';
+import { ROOT_MEMORIES as ROOT_MEMORIES_group_24 } from './group-24';
+import { WORDS as WORDS_group_25 } from './group-25';
+import { QUESTIONS as QUESTIONS_group_25 } from './group-25';
+import { CLOZE_NOTES as CLOZE_NOTES_group_25 } from './group-25';
+import { ROOT_MEMORIES as ROOT_MEMORIES_group_25 } from './group-25';
+import { WORDS as WORDS_group_26 } from './group-26';
+import { QUESTIONS as QUESTIONS_group_26 } from './group-26';
+import { CLOZE_NOTES as CLOZE_NOTES_group_26 } from './group-26';
+import { ROOT_MEMORIES as ROOT_MEMORIES_group_26 } from './group-26';
 
 const EMPTY_WORDS: WordCard[] = [];
 const EMPTY_QUESTIONS: Question[] = [];
@@ -100,10 +124,10 @@ const EMPTY_CLOZE_NOTES: ClozeNote[] = [];
 const EMPTY_ROOT_MEMORIES: RootMemoryEntry[] = [];
 
 export const ALL_WORDS: WordCard[] =
-  [...WORDS_legacy_1, ...WORDS_BATCH2_legacy_2_spect, ...WORDS_group_02, ...WORDS_group_01, ...WORDS_group_03, ...WORDS_group_04, ...WORDS_group_05, ...WORDS_group_06, ...WORDS_group_07, ...WORDS_group_08, ...WORDS_group_09, ...WORDS_group_10, ...WORDS_group_11, ...WORDS_group_12, ...WORDS_group_13, ...WORDS_group_14, ...WORDS_group_15, ...WORDS_group_16, ...WORDS_group_17, ...WORDS_group_18, ...WORDS_group_19, ...WORDS_group_20];
+  [...WORDS_legacy_1, ...WORDS_BATCH2_legacy_2_spect, ...WORDS_group_02, ...WORDS_group_01, ...WORDS_group_03, ...WORDS_group_04, ...WORDS_group_05, ...WORDS_group_06, ...WORDS_group_07, ...WORDS_group_08, ...WORDS_group_09, ...WORDS_group_10, ...WORDS_group_11, ...WORDS_group_12, ...WORDS_group_13, ...WORDS_group_14, ...WORDS_group_15, ...WORDS_group_16, ...WORDS_group_17, ...WORDS_group_18, ...WORDS_group_19, ...WORDS_group_20, ...WORDS_group_21, ...WORDS_group_22, ...WORDS_group_23, ...WORDS_group_24, ...WORDS_group_25, ...WORDS_group_26];
 export const ALL_QUESTIONS: Question[] =
-  [...QUESTIONS_legacy_1, ...QUESTIONS_BATCH2_legacy_2_spect, ...QUESTIONS_group_02, ...QUESTIONS_group_01, ...QUESTIONS_group_03, ...QUESTIONS_group_04, ...QUESTIONS_group_05, ...QUESTIONS_group_06, ...QUESTIONS_group_07, ...QUESTIONS_group_08, ...QUESTIONS_group_09, ...QUESTIONS_group_10, ...QUESTIONS_group_11, ...QUESTIONS_group_12, ...QUESTIONS_group_13, ...QUESTIONS_group_14, ...QUESTIONS_group_15, ...QUESTIONS_group_16, ...QUESTIONS_group_17, ...QUESTIONS_group_18, ...QUESTIONS_group_19, ...QUESTIONS_group_20];
+  [...QUESTIONS_legacy_1, ...QUESTIONS_BATCH2_legacy_2_spect, ...QUESTIONS_group_02, ...QUESTIONS_group_01, ...QUESTIONS_group_03, ...QUESTIONS_group_04, ...QUESTIONS_group_05, ...QUESTIONS_group_06, ...QUESTIONS_group_07, ...QUESTIONS_group_08, ...QUESTIONS_group_09, ...QUESTIONS_group_10, ...QUESTIONS_group_11, ...QUESTIONS_group_12, ...QUESTIONS_group_13, ...QUESTIONS_group_14, ...QUESTIONS_group_15, ...QUESTIONS_group_16, ...QUESTIONS_group_17, ...QUESTIONS_group_18, ...QUESTIONS_group_19, ...QUESTIONS_group_20, ...QUESTIONS_group_21, ...QUESTIONS_group_22, ...QUESTIONS_group_23, ...QUESTIONS_group_24, ...QUESTIONS_group_25, ...QUESTIONS_group_26];
 export const ALL_CLOZE_NOTES: ClozeNote[] =
-  [...CLOZE_NOTES_legacy_1, ...CLOZE_NOTES_group_02, ...CLOZE_NOTES_group_01, ...CLOZE_NOTES_group_03, ...CLOZE_NOTES_group_04, ...CLOZE_NOTES_group_05, ...CLOZE_NOTES_group_06, ...CLOZE_NOTES_group_07, ...CLOZE_NOTES_group_08, ...CLOZE_NOTES_group_09, ...CLOZE_NOTES_group_10, ...CLOZE_NOTES_group_11, ...CLOZE_NOTES_group_12, ...CLOZE_NOTES_group_13, ...CLOZE_NOTES_group_14, ...CLOZE_NOTES_group_15, ...CLOZE_NOTES_group_16, ...CLOZE_NOTES_group_17, ...CLOZE_NOTES_group_18, ...CLOZE_NOTES_group_19, ...CLOZE_NOTES_group_20];
+  [...CLOZE_NOTES_legacy_1, ...CLOZE_NOTES_group_02, ...CLOZE_NOTES_group_01, ...CLOZE_NOTES_group_03, ...CLOZE_NOTES_group_04, ...CLOZE_NOTES_group_05, ...CLOZE_NOTES_group_06, ...CLOZE_NOTES_group_07, ...CLOZE_NOTES_group_08, ...CLOZE_NOTES_group_09, ...CLOZE_NOTES_group_10, ...CLOZE_NOTES_group_11, ...CLOZE_NOTES_group_12, ...CLOZE_NOTES_group_13, ...CLOZE_NOTES_group_14, ...CLOZE_NOTES_group_15, ...CLOZE_NOTES_group_16, ...CLOZE_NOTES_group_17, ...CLOZE_NOTES_group_18, ...CLOZE_NOTES_group_19, ...CLOZE_NOTES_group_20, ...CLOZE_NOTES_group_21, ...CLOZE_NOTES_group_22, ...CLOZE_NOTES_group_23, ...CLOZE_NOTES_group_24, ...CLOZE_NOTES_group_25, ...CLOZE_NOTES_group_26];
 export const ALL_ROOT_MEMORIES: RootMemoryEntry[] =
-  [...ROOT_MEMORIES_legacy_1, ...ROOT_MEMORIES_group_02, ...ROOT_MEMORIES_group_01, ...ROOT_MEMORIES_group_03, ...ROOT_MEMORIES_group_04, ...ROOT_MEMORIES_group_05, ...ROOT_MEMORIES_group_06, ...ROOT_MEMORIES_group_07, ...ROOT_MEMORIES_group_08, ...ROOT_MEMORIES_group_09, ...ROOT_MEMORIES_group_10, ...ROOT_MEMORIES_group_11, ...ROOT_MEMORIES_group_12, ...ROOT_MEMORIES_group_13, ...ROOT_MEMORIES_group_14, ...ROOT_MEMORIES_group_15, ...ROOT_MEMORIES_group_16, ...ROOT_MEMORIES_group_17, ...ROOT_MEMORIES_group_18, ...ROOT_MEMORIES_group_19, ...ROOT_MEMORIES_group_20];
+  [...ROOT_MEMORIES_legacy_1, ...ROOT_MEMORIES_group_02, ...ROOT_MEMORIES_group_01, ...ROOT_MEMORIES_group_03, ...ROOT_MEMORIES_group_04, ...ROOT_MEMORIES_group_05, ...ROOT_MEMORIES_group_06, ...ROOT_MEMORIES_group_07, ...ROOT_MEMORIES_group_08, ...ROOT_MEMORIES_group_09, ...ROOT_MEMORIES_group_10, ...ROOT_MEMORIES_group_11, ...ROOT_MEMORIES_group_12, ...ROOT_MEMORIES_group_13, ...ROOT_MEMORIES_group_14, ...ROOT_MEMORIES_group_15, ...ROOT_MEMORIES_group_16, ...ROOT_MEMORIES_group_17, ...ROOT_MEMORIES_group_18, ...ROOT_MEMORIES_group_19, ...ROOT_MEMORIES_group_20, ...ROOT_MEMORIES_group_21, ...ROOT_MEMORIES_group_22, ...ROOT_MEMORIES_group_23, ...ROOT_MEMORIES_group_24, ...ROOT_MEMORIES_group_25, ...ROOT_MEMORIES_group_26];
