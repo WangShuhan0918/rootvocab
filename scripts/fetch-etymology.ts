@@ -120,6 +120,9 @@ export async function main(argv: string[] = process.argv.slice(2)): Promise<void
       }).toString();
       const res = await fetch(api, {
         headers: { 'User-Agent': 'RootVocab/0.1 (personal vocabulary study project)' },
+        // 单请求硬超时：无超时的 fetch 会把整批卡死在一个挂起连接上（实测块 2 首词挂 15 分钟）。
+        // 超时记入 error 字段，重跑同批会自动重试（断点续跑只跳过齐备项）。
+        signal: AbortSignal.timeout(30_000),
       });
       if (!res.ok) {
         out[key] = { url, etymology: null, ipa: {}, error: `HTTP ${res.status}` };
