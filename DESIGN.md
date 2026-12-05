@@ -196,16 +196,21 @@ Esc   退出本轮
 
 ---
 
-## 5. 复习调度（Phase 3）
+## 5. 复习调度（Phase 3 · 由 D22 设计裁决统领）
 
-- 库：[ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs)（TypeScript 原生，MIT）
-- 参数：默认 `w` 向量起步，积累 500+ 次答题后可自行调优
-- **grade 映射**：
-  - 一次过 = 1（Again 0 / Hard 2 / Good 4 / Easy 5 的 0-1 归一）
-  - 错题强化后才对 = 0.6
-  - 查看提示后对 = 0.5
-- **Mastered 派生视图**：`stability >= 21 && retrievability >= 0.9`，仅用于 UI 徽章，不写回 FSRS
-- 每日队列：`due <= now` 的卡片，按 root `order` 排序
+> **权威设计**：`docs/design/daily-review-plan.md`（D22，用户 2026-12-05 七项裁决）。冲突以 D22 文档为准；本节为摘要。
+
+- 库：[ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs)（TypeScript 原生，MIT），**版本锁定 FSRS-6**（19 权重）
+- 参数：官方默认 `w` 向量起步；累计 **≥1000** 次有效评分后 `optimize()` 拟合用户专属权重（此后每 +500 可再拟合）
+- **grade 映射（FSRS 1–4，取代本节旧 0-1 折算）**：
+  - 一次过无提示 = Good(3)；极快(<1.5s)/自评太简单 = Easy(4)
+  - 查看提示后对 / 明显迟疑 = Hard(2)
+  - **首次答错 = Again(1)** → 当日 relearn（10 min 单步），补对 = Good
+  - 跳过 / 放弃不写 FSRS
+- 目标保持率 `r` 默认 **0.9**，设置页 0.85 / 0.9 / 0.95
+- **Mastered 派生视图**：`stability >= 21 && retrievability >= 0.9`，仅用于 UI 徽章，不写回 FSRS（不变）
+- 每日队列：**固定配额 新词 15 / 复习 100**；到期卡按「超期最久优先 → root order → 组内洗牌」取前 100，余者顺延（`due` 不改）；**有积压次日新词 = 0**，连续 7 天积压提示调参（详见 D22 §2.2）
+- ~~旧 grade 折算：一次过=1 / 错后对=0.6 / 提示后对=0.5~~ —— **已作废**（D22 §2.4），见 git 历史
 
 ---
 
