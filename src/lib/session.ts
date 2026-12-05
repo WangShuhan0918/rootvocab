@@ -38,7 +38,7 @@ export interface SessionState {
   currentDrillWordId?: string;
   /** D18：L1 未过、待 L3 结束后补一轮语境训练的词；补练队列建成时清空（exactly-once） */
   pendingContextWordIds?: string[];
-  /** D18：当前 phase=l2 是否为语境补练（单轮：队尾直接 finish，错 cloze 也不回 L3） */
+  /** D18/D20：当前 phase=l2 是否为语境补练（D20：队尾按本轮裁决回 L3 强化；pending 已空，L3 收口后不再二次补练） */
   remedialL2?: boolean;
   drills: Record<string, DrillProgress>;
   startedAt: string;
@@ -494,14 +494,44 @@ function advanceFromL1(state: SessionState, bundle: DataBundle): SessionState {
 }
 
 function advanceFromL2(state: SessionState, bundle: DataBundle): SessionState {
-  // D18 单轮补练：语境队列尾直接结束——错 cloze 也已写入 response_events，
-  // 由下次会话接手，不并入 L3 名单、不再开 drill。
-  if (state.remedialL2) return finish(state);
-
   const group = buildGroup(state.rootId, { includeL1b: state.includeL1b }, bundle);
   const base = cloneBase(state);
   const l2ByWord = l2GradesByWord(state, bundle);
   const wordStatuses = { ...state.wordStatuses };
+
+  // D20（用户 2026-12-05 指定「L2 没做对 → L3 强化」，覆盖 D18「补练不回 L3」）：
+  // 补练相只裁决本轮补练队列覆盖的词（l2GradesByWord 依已持久化 levelQueue 收分）——
+  // 答错词置 pending 并回 L3；答对词维持原状态（drilled / hard 不降级为 clean）；
+  // 历史 wrongWords 不重算（前序 L3 已消化）。防循环：补练队列建成时 pendingContextWordIds
+  // 已清空且本分支不回填 → L3 收口时 finishOrEnterRemedialL2 见空即 summary，
+  // L2↔L3 不会无限循环。
+  if (state.remedialL2) {
+    const wrongSet = new Set<string>();
+    for (const w of group.words) {
+      if (!Object.hasOwn(l2ByWord, w.id)) continue; // 本轮补练队列未覆盖 → 维持原状
+      if (l2ByWord[w.id] !== 1) {
+        wordStatuses[w.id] = 'pending';
+        wrongSet.add(w.id);
+      }
+    }
+    const wrongWords = group.wordIds.filter((id) => wrongSet.has(id));
+    if (wrongWords.length === 0) return finish({ ...base, wordStatuses });
+    return startDrill(
+      {
+        ...base,
+        assessment: { ...state.assessment, level: 3 },
+        phase: 'l3',
+        wrongWords,
+        l3Queue: [...wrongWords],
+        wordStatuses,
+        levelQueue: [],
+        queueIndex: 0,
+        currentGrades: [],
+      },
+      wrongWords[0],
+      group,
+    );
+  }
 
   // 词级耦合（D15 裁决）：L1 错词 ∪ L2 错词 → L3；语境过关的词 clean。
   const wrongSet = new Set(state.wrongWords.filter((id) => group.wordIds.includes(id)));

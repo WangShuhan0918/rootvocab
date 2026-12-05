@@ -473,9 +473,15 @@ describe('L3 连错 3 轮 → hard', () => {
     expect(s.drills[drillWord!].attemptCount).toBe(3);
     expect(s.wordStatuses[drillWord!]).toBe('hard');
 
-    // 补练 cloze 答错也不回 L3（单轮）
+    // D20：补练 cloze 答错 → 回 L3 强化；pending 已空，L3 收口后不再二次补练
     s = answer(s, false);
+    expect(s.phase).toBe('l3');
+    expect(s.l3Queue).toEqual([drillWord]);
+    expect(s.wordStatuses[drillWord!]).toBe('pending'); // 进强化 drill，尚未裁决（与正常 L2→L3 同款）
+    while (s.phase === 'l3') s = answer(s, true); // 强化 drill 全对 → drilled
     expect(s.phase).toBe('summary');
+    expect(s.remedialL2).toBe(false);
+    expect(s.wordStatuses[drillWord!]).toBe('drilled');
   });
 });
 
@@ -830,19 +836,28 @@ describe('D18：L1 未过词的语境补练', () => {
     expect(s.wrongWords).toEqual([]);
   });
 
-  it('补练 cloze 答错也直接 summary，不再回 L3（单轮）', () => {
+  it('D20：补练 cloze 答错 → 回 L3 强化；L3 收口后不再二次补练（exactly-once 防循环）', () => {
     const missWord = g.wordIds[0];
     let s = l3Done(l1WithMiss(missWord, 'd18-single'));
     expect(s.phase).toBe('l2');
     expect(s.remedialL2).toBe(true);
 
-    const drillSnapshot = { ...s.drills[missWord] };
     const drillCount = Object.keys(s.drills).length;
+    const attemptBefore = s.drills[missWord].attemptCount; // 首轮 drill 通过 = 1
     s = answer(s, false); // 补练答错
+    expect(s.phase).toBe('l3');
+    expect(s.l3Queue).toEqual([missWord]);
+    expect(s.remedialL2).toBe(true); // 补练相标志保留至 summary
+    expect(Object.keys(s.drills)).toHaveLength(drillCount); // 复用同词 drill（题集相同）
+    expect(s.assessment.drill?.passed).toBe(false); // 进 drill 即重置通过标记
+    expect(s.wordStatuses[missWord]).toBe('pending');
+
+    while (s.phase === 'l3') s = answer(s, true); // 强化 drill 全对
     expect(s.phase).toBe('summary');
-    expect(Object.keys(s.drills)).toHaveLength(drillCount); // 无第二轮 drill
-    expect(s.drills[missWord]).toEqual(drillSnapshot); // L3 结果不被改写
-    expect(s.l3Queue).toEqual([]);
+    expect(s.remedialL2).toBe(false);
+    expect(s.drills[missWord].attemptCount).toBe(attemptBefore + 1); // 累计尝试
+    expect(s.wordStatuses[missWord]).toBe('drilled');
+    expect(s.pendingContextWordIds).toEqual([]); // 不回填 → 不会再开补练
   });
 
   it('直起 L2 / 直起 L3 均无补练：pending 恒空', () => {

@@ -235,7 +235,7 @@ describe('L3 靶向强化的两遍拼写', () => {
     expect(isScaffoldPass(s, replay)).toBe(true);
   });
 
-  it('attemptCount 到 3 → hard；随后 L1 未过词补一轮语境（D18）', () => {
+  it('attemptCount 到 3 → hard；补练语境答错回 L3（D18/D20）', () => {
     let s = toL3Drill(
       createSession('gen', { now: '2026-01-01T00:00:00.000Z' }, bundle),
     );
@@ -246,13 +246,24 @@ describe('L3 靶向强化的两遍拼写', () => {
       s = answer(s, false).state; // 每题都错 → 每轮必失败
       guard += 1;
     }
-    expect(s.phase).toBe('l2'); // L1 未过词的语境补练（单轮）
+    expect(s.phase).toBe('l2'); // L1 未过词的语境补练
     expect(s.remedialL2).toBe(true);
     expect(s.drills[drillWord].attemptCount).toBe(3);
     expect(s.wordStatuses[drillWord]).toBe('hard');
 
-    s = answer(s, false).state; // 补练答错也直接结束，不再回 L3
+    s = answer(s, false).state; // D20：补练答错 → 回 L3 强化
+    expect(s.phase).toBe('l3');
+    expect(s.l3Queue).toEqual([drillWord]);
+    // hard 词 re-drill 连错 → attemptCount 4 ≥ 3 → 仍 hard，收口（pending 空不再补练）
+    let guard2 = 0;
+    while (s.phase === 'l3' && guard2 < 10) {
+      s = answer(s, false).state;
+      guard2 += 1;
+    }
     expect(s.phase).toBe('summary');
+    expect(s.drills[drillWord].attemptCount).toBe(4);
+    expect(s.wordStatuses[drillWord]).toBe('hard');
+    expect(s.remedialL2).toBe(false);
   });
 
   it('D1：mm-only-error 的 drill 首题也走 [mcq, spell, spell]', () => {
