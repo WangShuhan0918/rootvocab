@@ -1,5 +1,5 @@
 /**
- * M4 wave-4（2026-12-03）追加 30 根 / 150 词（ledger 单写者）。
+ * M4 wave-5（2026-12-04）追加 30 根 / 150 词（ledger 单写者）。
  * M4 wave-3（2026-12-03）追加 30 根 / 150 词（ledger 单写者）。
  * M4 wave-2（2026-12-02）追加 30 根 / 150 词（ledger 单写者）。
  * M4 wave-1（2026-12-02）追加 30 根 / 150 词（ledger 单写者）。
@@ -61,6 +61,18 @@
  * 词逐一审计首个 Pronunciation 属 English、首个 Etymology 属 English（PASS）；fallback 登记
  * 新增 8 根（wave-4 共 12 根）；已顶替不再回流 fillable：vern→sco、man-flow→pend、
  * heb→cresc、ger→plan-wander、scot→par、actin→par-equal、bibl→erg。
+ * M4 wave-5（2026-12-04）追加 30 根 / 150 词（order 121–146，ledger 单写者）；证据前置审计完成：
+ * 150 词 batch:fetch（fetch 单请求 30s 超时 + 6s 间隔，全程 0 次 429），10 词缺英语 Etymology/
+ * Pronunciation 或无 /.../ IPA → 换词 9 处 + 证据封锁整根顶替 1 个：trunc（仅 truncate/truncation/
+ * truncheon/trunk 4 词可读，第 5 词 13 候选 detruncate/obtruncate/truncal/detruncation/truncated/
+ * truncature/troncature/truncus/trunkfish/trunkless/trunkful/tronc/troncation 逐一审计全部无 English
+ * /.../ IPA）→ 接替根 ba@146（βαίνω/βατός/βάσις 踏步·行走，5 词证据全齐），第 8 个证据封锁根；
+ * 换词 9 处：syllabism→octosyllabic、trisyllable→syllabary、syntagmatic→syntax、mystagogue→
+ * pedagogical、hegumen→exegesis、protohegumen→hegumene、countermove→promote、circumjacent→
+ * superjacent、ballism→problem，换入词逐一审计首个 Pronunciation 属 English、首个 Etymology 属
+ * English（PASS）；fallback 登记 13 根（累计 57）；已顶替不再回流 fillable：vern→sco、
+ * man-flow→pend、heb→cresc、ger→plan-wander、scot→par、actin→par-equal、bibl→erg、trunc→ba
+ * （累计 8 个）。
  */
 import type { Cefr, Pos } from '../../src/types/schema';
 
@@ -997,6 +1009,190 @@ export const SELECTED_CANDIDATES: SelectedCandidate[] = [
   { rootId: 'erg', surface: 'allergy', pos: 'n', cefr: 'B2', origin: 'harvest' },
   { rootId: 'erg', surface: 'ergonomics', pos: 'n', cefr: 'C1', origin: 'harvest' },
   { rootId: 'erg', surface: 'synergy', pos: 'n', cefr: 'C1', origin: 'harvest' },
+
+  // ── M4 wave-5（2026-12-04）追加 30 根 / 150 词 ──
+
+  // ── caed（order 121，砍伐·杀（Latin caedo / caesus））池 0，5 fallback ──
+  { rootId: 'caed', surface: 'decide', pos: 'v', cefr: 'B2', origin: 'claude-fallback' },
+  { rootId: 'caed', surface: 'precise', pos: 'adj', cefr: 'B2', origin: 'claude-fallback' },
+  { rootId: 'caed', surface: 'concise', pos: 'adj', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'caed', surface: 'caesura', pos: 'n', cefr: 'C2', origin: 'claude-fallback' },
+  { rootId: 'caed', surface: 'suicide', pos: 'n', cefr: 'B2', origin: 'claude-fallback' },
+  // ── the（order 122，放置·摆定（Ancient Greek τίθημι / θετός / θετικός））池 50，5 harvest ──
+  { rootId: 'the', surface: 'thesis', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'the', surface: 'synthesis', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'the', surface: 'hypothesis', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'the', surface: 'theme', pos: 'n', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'the', surface: 'antithesis', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  // ── the-god（order 122，神明·神性（Ancient Greek θεός））池 50，5 harvest ──
+  { rootId: 'the-god', surface: 'theology', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'the-god', surface: 'atheism', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'the-god', surface: 'theocracy', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'the-god', surface: 'monotheism', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'the-god', surface: 'theogony', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  // ── domin（order 123，主宰·统治（Latin dominus / domus））池 23，5 harvest ──
+  { rootId: 'domin', surface: 'dominate', pos: 'v', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'domin', surface: 'dominant', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'domin', surface: 'dominion', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'domin', surface: 'domineer', pos: 'v', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'domin', surface: 'domination', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  // ── arch（order 124，统治·起始（Ancient Greek ἄρχω / ἄρχων / ἀρχή））池 31，5 harvest ──
+  { rootId: 'arch', surface: 'monarchy', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'arch', surface: 'anarchy', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'arch', surface: 'monarch', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'arch', surface: 'architect', pos: 'n', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'arch', surface: 'archetype', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  // ── lab（order 125，抓取·握住（Ancient Greek λαμβάνω / λῆψις / λῆμμα））池 8，4 harvest + 1 fallback ──
+  { rootId: 'lab', surface: 'syllable', pos: 'n', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'lab', surface: 'syllabic', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'lab', surface: 'trisyllabic', pos: 'adj', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'lab', surface: 'octosyllabic', pos: 'adj', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'lab', surface: 'syllabary', pos: 'n', cefr: 'C2', origin: 'claude-fallback' },
+  // ── lab-slip（order 125，滑落·失足（Latin labor / lapsus））池 8，1 harvest + 4 fallback ──
+  { rootId: 'lab-slip', surface: 'labile', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'lab-slip', surface: 'collapse', pos: 'v', cefr: 'B1', origin: 'claude-fallback' },
+  { rootId: 'lab-slip', surface: 'lapse', pos: 'n', cefr: 'B2', origin: 'claude-fallback' },
+  { rootId: 'lab-slip', surface: 'elapse', pos: 'v', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'lab-slip', surface: 'relapse', pos: 'n', cefr: 'C1', origin: 'claude-fallback' },
+  // ── typ（order 126，印记·模型（Ancient Greek τύπτω / τύπος / τυπικός））池 27，5 harvest ──
+  { rootId: 'typ', surface: 'type', pos: 'n', cefr: 'A2', origin: 'harvest' },
+  { rootId: 'typ', surface: 'prototype', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'typ', surface: 'phenotype', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'typ', surface: 'typography', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'typ', surface: 'typology', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  // ── mand（order 127，托付·下令（Latin mando / mandātus））池 14，5 harvest ──
+  { rootId: 'mand', surface: 'command', pos: 'n', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'mand', surface: 'demand', pos: 'v', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'mand', surface: 'mandate', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'mand', surface: 'mandatory', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'mand', surface: 'countermand', pos: 'v', cefr: 'C2', origin: 'harvest' },
+  // ── tem（order 128，切割·切分（Ancient Greek τέμνω / τομός / τόμος））池 2，5 fallback ──
+  { rootId: 'tem', surface: 'anatomy', pos: 'n', cefr: 'B2', origin: 'claude-fallback' },
+  { rootId: 'tem', surface: 'atom', pos: 'n', cefr: 'A2', origin: 'claude-fallback' },
+  { rootId: 'tem', surface: 'diatom', pos: 'n', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'tem', surface: 'epitome', pos: 'n', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'tem', surface: 'dichotomy', pos: 'n', cefr: 'C1', origin: 'claude-fallback' },
+  // ── trunc（order 129，截断·砍去（Latin truncare / truncus））池 8，证据封锁（第 8 个，无行）──
+  // ── phag（order 130，吞食·噬（Ancient Greek φαγεῖν / φαγία））池 19，5 harvest ──
+  { rootId: 'phag', surface: 'sarcophagus', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'phag', surface: 'autophagy', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'phag', surface: 'phagocyte', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'phag', surface: 'bacteriophage', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'phag', surface: 'dysphagia', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  // ── cracy（order 131，统治·政体（Ancient Greek κράτος / κρατία））池 8，5 harvest ──
+  { rootId: 'cracy', surface: 'democracy', pos: 'n', cefr: 'A2', origin: 'harvest' },
+  { rootId: 'cracy', surface: 'autocracy', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'cracy', surface: 'bureaucracy', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'cracy', surface: 'aristocracy', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'cracy', surface: 'plutocracy', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  // ── pon（order 132，放置·安置（Latin pono / positus））池 6，5 harvest ──
+  { rootId: 'pon', surface: 'component', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'pon', surface: 'opponent', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'pon', surface: 'postpone', pos: 'v', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'pon', surface: 'proponent', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'pon', surface: 'exponent', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  // ── pasc（order 133，放牧·喂养（Latin pasco / pāstus））池 0，5 fallback ──
+  { rootId: 'pasc', surface: 'pasture', pos: 'n', cefr: 'B1', origin: 'claude-fallback' },
+  { rootId: 'pasc', surface: 'pastor', pos: 'n', cefr: 'B1', origin: 'claude-fallback' },
+  { rootId: 'pasc', surface: 'pastoral', pos: 'adj', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'pasc', surface: 'repast', pos: 'n', cefr: 'C2', origin: 'claude-fallback' },
+  { rootId: 'pasc', surface: 'pabulum', pos: 'n', cefr: 'C2', origin: 'claude-fallback' },
+  // ── tag（order 134，编排·整顿（Ancient Greek τάσσω / τακτός / τακτικός））池 4，2 harvest + 3 fallback ──
+  { rootId: 'tag', surface: 'syntagma', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'tag', surface: 'tagma', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'tag', surface: 'syntax', pos: 'n', cefr: 'B2', origin: 'claude-fallback' },
+  { rootId: 'tag', surface: 'tactic', pos: 'n', cefr: 'B2', origin: 'claude-fallback' },
+  { rootId: 'tag', surface: 'syntactic', pos: 'adj', cefr: 'B2', origin: 'claude-fallback' },
+  // ── glyph（order 135，雕刻·刻符（Ancient Greek γλύφω / γλυφή / γλυπτός））池 12，5 harvest ──
+  { rootId: 'glyph', surface: 'glyph', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'glyph', surface: 'hieroglyph', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'glyph', surface: 'hieroglyphic', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'glyph', surface: 'petroglyph', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'glyph', surface: 'anaglyph', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  // ── ag（order 136，驱动·作为（Latin ago / actus））池 14，4 harvest + 1 fallback ──
+  { rootId: 'ag', surface: 'agent', pos: 'n', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'ag', surface: 'agile', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'ag', surface: 'agitate', pos: 'v', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'ag', surface: 'agenda', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'ag', surface: 'agency', pos: 'n', cefr: 'B2', origin: 'claude-fallback' },
+  // ── ag-lead（order 136，引导·带领（Ancient Greek ἄγω / ἀγωγός））池 14，4 harvest + 1 fallback ──
+  { rootId: 'ag-lead', surface: 'demagogue', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'ag-lead', surface: 'pedagogue', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'ag-lead', surface: 'pedagogy', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'ag-lead', surface: 'synagogue', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'ag-lead', surface: 'pedagogical', pos: 'adj', cefr: 'B2', origin: 'claude-fallback' },
+  // ── heg（order 137，引领·霸权（Ancient Greek ἄγω / ἡγέομαι / ἡγούμενος））池 5，3 harvest + 2 fallback ──
+  { rootId: 'heg', surface: 'hegemony', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'heg', surface: 'hegemonic', pos: 'adj', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'heg', surface: 'hegemon', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'heg', surface: 'exegesis', pos: 'n', cefr: 'C2', origin: 'claude-fallback' },
+  { rootId: 'heg', surface: 'hegumene', pos: 'n', cefr: 'C2', origin: 'claude-fallback' },
+  // ── mov（order 138，推动·移动（Latin moveo / motus））池 14，4 harvest + 1 fallback ──
+  { rootId: 'mov', surface: 'move', pos: 'v', cefr: 'A2', origin: 'harvest' },
+  { rootId: 'mov', surface: 'movement', pos: 'n', cefr: 'A2', origin: 'harvest' },
+  { rootId: 'mov', surface: 'remove', pos: 'v', cefr: 'A2', origin: 'harvest' },
+  { rootId: 'mov', surface: 'removal', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'mov', surface: 'promote', pos: 'v', cefr: 'B1', origin: 'claude-fallback' },
+  // ── tend（order 139，绷紧的弦（Latin tendo））池 21，5 harvest ──
+  { rootId: 'tend', surface: 'tend', pos: 'v', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'tend', surface: 'attend', pos: 'v', cefr: 'A2', origin: 'harvest' },
+  { rootId: 'tend', surface: 'intend', pos: 'v', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'tend', surface: 'extend', pos: 'v', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'tend', surface: 'contend', pos: 'v', cefr: 'C1', origin: 'harvest' },
+  // ── jac（order 140，投掷·抛出（Latin jacio / iacio / iectus (jectus)））池 18，2 harvest + 3 fallback ──
+  { rootId: 'jac', surface: 'ejaculate', pos: 'v', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'jac', surface: 'ejaculation', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'jac', surface: 'project', pos: 'n', cefr: 'B2', origin: 'claude-fallback' },
+  { rootId: 'jac', surface: 'inject', pos: 'v', cefr: 'B2', origin: 'claude-fallback' },
+  { rootId: 'jac', surface: 'reject', pos: 'v', cefr: 'B2', origin: 'claude-fallback' },
+  // ── jac-lie（order 140，躺卧·横陈（Latin jaceo））池 18，5 harvest ──
+  { rootId: 'jac-lie', surface: 'adjacent', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'jac-lie', surface: 'adjacency', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'jac-lie', surface: 'subjacent', pos: 'adj', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'jac-lie', surface: 'interjacent', pos: 'adj', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'jac-lie', surface: 'superjacent', pos: 'adj', cefr: 'C2', origin: 'harvest' },
+  // ── bal（order 141，投石·抛掷（Ancient Greek βάλλω / βολή / βλῆμα））池 6，2 harvest + 3 fallback ──
+  { rootId: 'bal', surface: 'ballista', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'bal', surface: 'ballistic', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'bal', surface: 'parabola', pos: 'n', cefr: 'B2', origin: 'claude-fallback' },
+  { rootId: 'bal', surface: 'symbol', pos: 'n', cefr: 'B2', origin: 'claude-fallback' },
+  { rootId: 'bal', surface: 'problem', pos: 'n', cefr: 'B2', origin: 'claude-fallback' },
+  // ── st（order 142，扶起·竖立（Ancient Greek ἵστημι））池 116，5 harvest ──
+  { rootId: 'st', surface: 'static', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'st', surface: 'stasis', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'st', surface: 'ecstasy', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'st', surface: 'apostasy', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'st', surface: 'episteme', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  // ── st-stand（order 142，站立·立定（Latin sto / statuere / status））池 116，5 harvest ──
+  { rootId: 'st-stand', surface: 'stable', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'st-stand', surface: 'station', pos: 'n', cefr: 'A2', origin: 'harvest' },
+  { rootId: 'st-stand', surface: 'state', pos: 'n', cefr: 'A2', origin: 'harvest' },
+  { rootId: 'st-stand', surface: 'statue', pos: 'n', cefr: 'A2', origin: 'harvest' },
+  { rootId: 'st-stand', surface: 'establish', pos: 'v', cefr: 'B2', origin: 'harvest' },
+  // ── cad（order 143，坠落·跌倒（Latin cado / casus））池 14，5 harvest ──
+  { rootId: 'cad', surface: 'cascade', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'cad', surface: 'cadence', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'cad', surface: 'cadenza', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'cad', surface: 'decadence', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'cad', surface: 'cadaver', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  // ── sali（order 144，腾跃·跳起（Latin salio / saltus））池 2，2 harvest + 3 fallback ──
+  { rootId: 'sali', surface: 'salient', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'sali', surface: 'salience', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'sali', surface: 'resilient', pos: 'adj', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'sali', surface: 'exult', pos: 'v', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'sali', surface: 'assault', pos: 'n', cefr: 'B2', origin: 'claude-fallback' },
+  // ── rot（order 145，车轮·旋转（Latin rota / rotāre））池 20，5 harvest ──
+  { rootId: 'rot', surface: 'rotate', pos: 'v', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'rot', surface: 'rotation', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'rot', surface: 'rotary', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'rot', surface: 'rotifer', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'rot', surface: 'rotunda', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  // ── ba（order 146，踏步·行走（Ancient Greek βαίνω / βατός / βάσις））M4 顶替 trunc（第 8 个证据封锁根）；池 31，5 harvest ──
+  { rootId: 'ba', surface: 'base', pos: 'n', cefr: 'A2', origin: 'harvest' },
+  { rootId: 'ba', surface: 'basic', pos: 'adj', cefr: 'A2', origin: 'harvest' },
+  { rootId: 'ba', surface: 'basis', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'ba', surface: 'acrobat', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'ba', surface: 'anabasis', pos: 'n', cefr: 'C2', origin: 'harvest' },
 ];
 
 /** Claude fallback 登记（根枯竭或同形异义语义错位，附证据级理由） */
@@ -1226,5 +1422,71 @@ export const FALLBACK_ROOTS: FallbackRootEntry[] = [
     rootId: 'crypt',
     reason:
       '机械池 15 词中 cryptanalysis 为 rfp（无 /.../ IPA），可用 crypt/cryptic/cryptography/cryptology 4 词 → 缺口 1 词 Claude 依 κρύπτω「隐藏」补 cryptomnesia（隐匿记忆，心理学），英语读音 + 英文 Etymology 审计 PASS',
+  },
+  // ── M4 wave-5（2026-12-04）追加 13 根 ─────────────────────────────────────
+  {
+    rootId: 'caed',
+    reason:
+      "机械池 0/5（冻结拼写 'caed' 无候选行命中）→ 5 词全部 Claude 依 originForm caedo/caesus「砍·杀」补：decide（de+caedere 切断→决断）、precise（prae+caesus 切中→精确）、concise（con+caesus 切短）、caesura（caes- 切口→诗行顿歇）、suicide（sui+caedere 自戕），英语读音 + 英文 Etymology 审计 PASS",
+  },
+  {
+    rootId: 'lab',
+    reason:
+      '共享池 8（συλλαβή 音节家族）中 syllabism/trisyllable 英语 Pronunciation 无 /.../ IPA，换池内 octosyllabic（审计 PASS）；缺口 1 词 Claude 依 originForm λαμβάνω/λῆψις 补 syllabary（συλλαβάριον 音节文字表），英语读音 + 英文 Etymology 审计 PASS',
+  },
+  {
+    rootId: 'lab-slip',
+    reason:
+      '共享池 8 按 coreImage 分流，滑落·失足义池内仅 labile（labilis 易滑的）1 词 → 缺口 4 词 Claude 依 originForm labor/lapsus「滑落」补：collapse（col+lapsus 倒塌）、lapse（lapsus 滑失）、elapse（e+lapsus 流逝）、relapse（re+lapsus 复发），英语读音 + 英文 Etymology 审计 PASS',
+  },
+  {
+    rootId: 'tem',
+    reason:
+      '机械池 2 词中 Temnospondyli 为灭绝类群（taxa）、apotemnophilia 为性癖术语，均不可作教学锚点 → 5 词全部 Claude 依 originForm τέμνω/τόμος「切割」补：anatomy（ἀνατομή 切开）、atom（ἄτομος 不可切分）、diatom（διάτομος 二分）、epitome（ἐπιτομή 切短→缩影）、dichotomy（διχοτομία 二分），英语读音 + 英文 Etymology 审计 PASS',
+  },
+  {
+    rootId: 'pasc',
+    reason:
+      "机械池 0/5（冻结拼写 'pasc' 无候选行命中）→ 5 词全部 Claude 依 originForm pasco/pāstus「放牧·喂养」补：pasture（牧场）、pastor（牧者）、pastoral（田园的）、repast（餐食）、pabulum（食料/精神食粮），英语读音 + 英文 Etymology 审计 PASS",
+  },
+  {
+    rootId: 'tag',
+    reason:
+      '池 4 中 contagious ← Latin tangere「接触」语义错位不收，syntagmatic 证据前置审计无 English /.../ IPA 废弃，τάσσω「编排」义池内仅 syntagma/tagma 2 词 → 缺口 3 词 Claude 依 originForm τάσσω/τακτικός 补 syntax（σύνταξις 句法）、tactic（τακτικός 阵法的）、syntactic（συντακτικός 句法的），英语读音 + 英文 Etymology 审计 PASS',
+  },
+  {
+    rootId: 'ag',
+    reason:
+      '共享池 14 按 coreImage 分流，拉丁 agere「驱动·作为」义池内仅 agent/agile/agitate/agenda 4 词（agglomerate←glomus、aggregate←grex、aggression←gradior 均语义错位，aggression 已归 gress）→ 缺口 1 词 Claude 依 originForm ago/actus 补 agency（agentia ← agens 行使代理），英语读音 + 英文 Etymology 审计 PASS',
+  },
+  {
+    rootId: 'ag-lead',
+    reason:
+      '共享池 14 按 coreImage 分流，希腊 ἄγω「引导」义词 demagogue/pedagogue/pedagogy/synagogue 4 词在池（mystagogue 证据前置审计无 English /.../ IPA 废弃）→ 缺口 1 词 Claude 依 originForm ἄγω/ἀγωγός 补 pedagogical（παιδαγωγικός 教学法的），英语读音 + 英文 Etymology 审计 PASS',
+  },
+  {
+    rootId: 'heg',
+    reason:
+      '池 5 中 hegumen 英语 Pronunciation 无 /.../ IPA、protohegumen en.wiktionary 无页面 → 池内可用 hegemony/hegemonic/hegemon 3 词 → 缺口 2 词 Claude 依 originForm ἡγέομαι（ἄγω 引领）补 exegesis（ἐξήγησις 引申阐释）、hegumene（ἡγούμενος 长上·住持变体），英语读音 + 英文 Etymology 审计 PASS',
+  },
+  {
+    rootId: 'mov',
+    reason:
+      '池 14 中 countermove 英语 Pronunciation 无 /.../ IPA 废弃，rare 词 admove/amove/emove/movant/movent/promove/transmove 不收 → 池内 move/movement/remove/removal 4 词 → 缺口 1 词 Claude 依 originForm moveo/motus 补 promote（promovēre 推举·推广），英语读音 + 英文 Etymology 审计 PASS',
+  },
+  {
+    rootId: 'jac',
+    reason:
+      '共享池 18 中 adjacent 系（jaceo 躺卧）归 jac-lie；投掷义池内仅 -jacul- 系生僻词可用 ejaculate/ejaculation 2 词 → 缺口 3 词 Claude 依 originForm iacio/iectus（jectus）「投掷」补 project（pro+iacere 投出）、inject（in+iacere 射入）、reject（re+iacere 抛回），英语读音 + 英文 Etymology 审计 PASS',
+  },
+  {
+    rootId: 'bal',
+    reason:
+      '池 6 中 ball ← Old Norse bǫllr「球」语义错位不收，ballism 证据前置审计无 English /.../ IPA 废弃，ballistospore/hemiballismus 过专 → 池内仅 ballistic/ballista 2 词 → 缺口 3 词 Claude 依 originForm βάλλω/βολή/βλῆμα「投掷」补 parabola（παραβολή 抛物线）、symbol（σύμβολον 投合之信物）、problem（πρόβλημα 抛出之问→问题），英语读音 + 英文 Etymology 审计 PASS',
+  },
+  {
+    rootId: 'sali',
+    reason:
+      '机械池 2（salience/salient），腾跃义池枯竭 → 缺口 3 词 Claude 依 originForm salio/saltus「腾跃」补 resilient（re+salire 弹回→坚韧）、exult（exsultare 跃起→狂喜）、assault（ad+saltus 扑上→袭击），英语读音 + 英文 Etymology 审计 PASS',
   },
 ];

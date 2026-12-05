@@ -7104,5 +7104,1513 @@
       "uk": "/ˈsɪnəd͡ʒi/",
       "us": "/ˈsɪnəɹd͡ʒi/"
     }
+  },
+  "decide": {
+    "url": "https://en.wiktionary.org/wiki/decide",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*kh₂eyd-}}\nFrom {{inh|en|enm|deciden}}, from {{der|en|fro|decider}}, from {{der|en|la|dēcīdere}}, infinitive of {{m|la|dēcīdō|t=cut off, decide}}, from {{m|la|dē|t=down from}} + {{m|la|caedō|t=cut}}.",
+    "ipa": {
+      "uk": "/dɪˈsaɪd/",
+      "us": "/də-/"
+    }
+  },
+  "precise": {
+    "url": "https://en.wiktionary.org/wiki/precise",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*preh₂-|*kh₂eyd-}}\n{{etymon|en|:der|frm:précis<ety:der<la:praecīsus>>|tree=1}}\nFrom {{der|en|frm|précis}}, from {{der|en|la|praecīsus}}, perfect passive participle of {{m|la|[[praecido|praecīdere]]}}, from {{affix|la|prae-|[[caedo|caedere]]|t1=before, in front|t2=cut; strike|nocat=1}}, cognate with {{m|en|hit}}. Related to {{m|en|incise}}. {{doublet|en|précis}}.",
+    "ipa": {
+      "uk": "/pɹɪˈsaɪs/",
+      "us": "/pɹɪˈsaɪs/"
+    }
+  },
+  "concise": {
+    "url": "https://en.wiktionary.org/wiki/concise",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*kh₂eyd-}}\nFrom {{der|en|la|concīsus|t=cut short}}, from {{m|la|concido|concīdere|t=cut to pieces}}, from {{m|la|caedo|caedēre|t=to cut, to strike down}}.",
+    "ipa": {
+      "uk": "/kənˈsaɪs/",
+      "us": "/kənˈsaɪs/"
+    }
+  },
+  "caesura": {
+    "url": "https://en.wiktionary.org/wiki/caesura",
+    "etymology": "===Etymology===\n{{etymon|en|:uder|la:caesūra|tree=1}}\n{{root|en|ine-pro|*kh₂eyd-}}\n{{uder|en|la|caesūra||cutting, hewing}}, from {{m|la|caesus}}, perfect passive participle of {{m|la|caedō||to cut down, hew}}.",
+    "ipa": {
+      "uk": "/sɪˈzjʊəɹə/",
+      "us": "/səˈʒʊɹə/"
+    }
+  },
+  "suicide": {
+    "url": "https://en.wiktionary.org/wiki/suicide",
+    "etymology": "===Etymology===\nFirst attested in {{w|Thomas Browne}}'s ''{{w|Religio Medici}}'' (1643) in {{senseno|en|killing of oneself}}, ostensibly from New Latin {{m|la|suīcīdium}}, from {{suffix|la|suī|pos1=genitive reflexive pronoun|-cīdium|t2=act of killing or murder|nocat=1}}, but often believed to have originated in English before entering Latin. Displaced native {{ncog|enm|seolf-cwale}} from {{ncog|ang|selfcwalu|lit=self-slaughter}}, after which ''suicide'' may have been modelled, or calqued (compare {{m|en|manuscript}}). {{senseno|en|killer of oneself|uc=1}} is perhaps by analogy with words like {{m|en|homicide}}, {{m|en|patricide}} (see {{m|en|-cide#Etymology_2}}), or, although unlikely, from Medieval Latin {{m|la|suīcīda}}; see the Etymology section at {{m|la|suīcīdium}}.",
+    "ipa": {
+      "uk": "/ˈs(j)uːɪˌsaɪd/",
+      "us": "/ˈsuɪˌsaɪd/"
+    }
+  },
+  "thesis": {
+    "url": "https://en.wiktionary.org/wiki/thesis",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*dʰeh₁-}}\nFrom Late {{inh|en|enm|thesis|t=lowering of the voice}}<ref>{{R:MED Online|entry=thē̆sis|pos=n|id=MED45219}}</ref> and also borrowed directly from its {{glossary|etymon}} {{bor|en|la|thesis|t=proposition, thesis; lowering of the voice}}, from {{der|en|grc|θέσῐς|t=arrangement, placement, setting; conclusion, position, thesis; lowering of the voice}}, from {{m|grc|τῐ́θημῐ|t=to place, put, set; to put down in writing; to consider as, regard}}<ref name=\"OED\">{{R:OED Online|pos=n|id=200655|date=1912}}</ref><ref>{{R:Lexico|pos=n}}</ref> (ultimately from {{der|en|ine-pro|*dʰeh₁-|t=to do; to place, put}}) + {{m|grc|-σῐς|pos={{glossary|suffix}} forming {{glossary|abstract noun}}s or {{glossary|noun}}s of action, process, or result}}. The English word is a {{doublet|en|deed|nocap=1}}.\n\nSense 1.1 (“proposition or statement supported by arguments”) is adopted from {{m|en|antithesis}}.<ref name=\"OED\"/> Sense 1.4 (“initial stage of reasoning”) was first used by the German philosopher {{w|Johann Gottlieb Fichte}} (1762–1814), and later applied to the [[dialectical]] [[method]] of his countryman, the philosopher {{w|Georg Wilhelm Friedrich Hegel}} (1770–1831).\n\nThe {{glossary|plural}} form {{m|en|theses}} is borrowed from {{bor|en|la|thesēs}}, from {{der|en|grc|θέσεις}}.",
+    "ipa": {
+      "uk": "/ˈθiːsɪs/",
+      "us": "/ˈθisɪs/"
+    }
+  },
+  "synthesis": {
+    "url": "https://en.wiktionary.org/wiki/synthesis",
+    "etymology": "===Etymology===\n{{ety|en|:der|la:synthesis|tree=1}}\n{{root|en|ine-pro|*sem-|*dʰeh₁-}}\nFrom {{der|en|la|synthesis}}, from {{der|en|grc|σύνθεσις||a putting together; composition}}, from {{m|grc|συντίθημι||put together, combine}}, from {{m|grc|συν-||together}} + {{m|grc|τίθημι||set, place}}. {{doublet|en|sandhi}}.",
+    "ipa": {
+      "uk": "/ˈsɪnθəsɪs/",
+      "us": "/ˈsɪnθəsɪs/"
+    }
+  },
+  "hypothesis": {
+    "url": "https://en.wiktionary.org/wiki/hypothesis",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*dʰeh₁-}}\nRecorded since 1596, from {{bor|en|frm|hypothese}}, from {{der|en|la-lat|hypothesis}}, from {{der|en|grc|ὑπόθεσις|t=base, basis of an argument, supposition|lit=a placing under}}, itself from {{m|grc|ὑποτίθημι|t=to set before, suggest}}, from {{m|grc|ὑπό|t=below}} + {{m|grc|τίθημι|t=to put, place}}. Compare {{m|en|hypothec}}.",
+    "ipa": {
+      "uk": "/haɪˈpɒθɪsɪs/",
+      "us": "/hɪˈpɒθɪsɪs/"
+    }
+  },
+  "theme": {
+    "url": "https://en.wiktionary.org/wiki/theme",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*dʰeh₁-}}\nFrom {{der|en|enm|teme}}, from {{der|en|fro|teme}}, {{m|fro|tesme}} ({{cog|fr|thème}}), from {{der|en|la|thema}}, from {{der|en|grc|θέμα}}, from {{m|grc|τίθημι||to put, place}}, reduplicative from {{der|en|ine-pro|*dʰeh₁-||to put, place, do}} (whence also {{cog|en|do}}). {{doublet|en|thema}}.",
+    "ipa": {
+      "uk": "/θiːm/",
+      "us": "/θiːm/"
+    }
+  },
+  "antithesis": {
+    "url": "https://en.wiktionary.org/wiki/antithesis",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*dʰeh₁-}}\n{{bor+|en|la|antithesis}}, itself a borrowing from {{der|en|grc|ἀντίθεσις}}. {{surf|en|anti-|thesis}}.",
+    "ipa": {
+      "uk": "/ænˈtɪθ.ɪ.sɪs/",
+      "us": "/ænˈtɪ.θə.sɪs/"
+    }
+  },
+  "theology": {
+    "url": "https://en.wiktionary.org/wiki/theology",
+    "etymology": "===Etymology===\nFrom {{inh|en|enm|theologie}}, from {{der|en|frm|theologie}}, from {{der|en|fro|theologie}}, from {{der|en|la|theologia}}, from {{der|en|grc-koi|θεολογία}}, from {{m|grc|θεολόγος|pos=a}}, from {{m|grc|θεός}} + {{m|grc|λόγος}}. {{surf|en|theo-|-logy}}.<ref name=\"autrefois\"/><ref name=\"TLFi\"/><ref name=\"Skeat1910\"/><ref name=\"OEDonline\"/>",
+    "ipa": {
+      "uk": "/θiˈɒ.lə.d͡ʒi/",
+      "us": "/θiˈɒ.lə.d͡ʒi/"
+    }
+  },
+  "atheism": {
+    "url": "https://en.wiktionary.org/wiki/atheism",
+    "etymology": "===Etymology===\n16th century {{der|en|frm|athéisme}}, from {{m|fr|athée||atheist}}, a loan from {{der|en|grc|ἄθεος||godless|pos=from {{af|grc|ἀ-|t1=without|θεός|t2=deity, god|nocat=1}}}}.\nFirst English attestation dates to 1587 (OED).",
+    "ipa": {
+      "uk": "/ˈeɪ.θi.ɪ.zəm/",
+      "us": "/ˈeɪ.θi.ɪ.zəm/"
+    }
+  },
+  "theocracy": {
+    "url": "https://en.wiktionary.org/wiki/theocracy",
+    "etymology": "===Etymology===\nFrom {{confix|en|theo|cracy}}, originally from {{uder|en|grc|θεοκρατία||rule of (a) God}}, a term coined in the 1st century by Josephus (''Against Apion'' 2.17) in reference to the ancient Israelite polity under the Mosaic covenant. Attested in English from the 1620s, first by John Donne in ''A Sermon upon the fifth of November 1622. being the Anniversary celebration of our Deliverance from the Powder Treason'': \"The Jews were onely under a Theocratie, an immediate government of God...\"",
+    "ipa": {
+      "uk": "/θiːˈɒkɹəsi/",
+      "us": "/θiːˈɒkɹəsi/"
+    }
+  },
+  "monotheism": {
+    "url": "https://en.wiktionary.org/wiki/monotheism",
+    "etymology": "===Etymology===\n{{etymon|en|:af|mono-<aftype:prefix>|theism|tree=1}}\nA learned 17th-century coinage, {{af|en|mono-|theism}}, from ({{m|grc|μόνος|t=one}}) and ({{m|grc|θεός|t=god, deity}} + {{m|grc|-ισμός}}) The term parallels the earlier [[polytheism]], [[atheism]] (the simplex [[theism]] being slightly later).\nThe term was coined by Henry More, ca. 1660, in explicit juxtaposition with both ''atheism'' and ''polytheism''. It was redefined through [[etymological fallacy]] by Daniel Webster ca. 1828.",
+    "ipa": {
+      "uk": "/ˌmɒnəʊˈθiːɪzəm/",
+      "us": "/ˌmɑnoʊ̯ˈθiɪzm̩/"
+    }
+  },
+  "theogony": {
+    "url": "https://en.wiktionary.org/wiki/theogony",
+    "etymology": "===Etymology===\nBorrowed from {{bor|en|grc|θεογονία}}. {{surf|en|theo-|-gony}}.",
+    "ipa": {
+      "uk": "/θiˈɒɡəni/",
+      "us": "/θiˈɑːɡəni/"
+    }
+  },
+  "dominate": {
+    "url": "https://en.wiktionary.org/wiki/dominate",
+    "etymology": "===Etymology 1===\n{{root|en|ine-pro|*dem-}}\n{{bor+|en|la|dominātus}}, {{glossary|perfect}} {{glossary|active}} {{glossary|participle}} of {{m|la|dominor||to rule, have dominion}} (see {{af|en|-ate|id1=verb|pos1=verb-forming suffix}}), from {{m|la|dominus||lord, master}} + {{m|la|-ō|id=denominative|pos=verb-forming suffix|-or}}.\n\n====Pronunciation====\n* {{IPA|en|/ˈdɒm.ɪ.neɪt/|/ˈdɒm.əˌneɪt/|a=UK}}\n** {{audio|en|LL-Q1860 (eng)-Vealhurl-dominate.wav|a=Berkshire,SSB}}\n** {{audio|en|LL-Q1860 (eng)-Berrely-dominate.wav|a=London}}\n* {{IPA|en|/ˈdɑ.məˌneɪt/|/ˈdɑ.mɪˌneɪt/|a=GA,Atlantic Canada}}\n* {{IPA|en|/ˈdɒm.ɪ.neɪt/|/ˈdɒm.əˌneɪt/|a=CA,Boston,Maine}}\n* {{IPA|en|/ˈdɔm.ɪˌnæɪt/|/ˈdɔm.əˌnæɪt/|a=AU}}\n* {{IPA|en|/ˈdɒm.əˌnæɪt/|[ˈdɔ̟m.əˌnæɪt]|a=NZ}}\n\n====Verb====\n{{en-verb}}\n\n# To [[govern]], [[rule]] or [[control]] by [[superior]] [[authority]] or [[power]].\n#: {{ant|en|obey|submit}}\n#* {{quote-web|en|date=2021-03-15 |author=Guermantes Lailari |title=The Lebensraum Factor in Xi Jinping’s Strategy for Hong Kong and Taiwan\n|work=w:Jewish Policy Center\n|archiveurl=https://web.archive.org/web/20210405023409/https://www.jewishpolicycenter.org/2021/03/15/the-lebensraum-factor-in-xi-jinpings-strategy-for-hong-kong-and-taiwan/\n|archivedate=5 April 2021\n|text=The title of this article evokes memories of the beginning of World War II and reveals one method dictators use to increase their power. In China’s case, Xi Jinping’s ''Anschluss'' of Hong Kong in June 2020 fits nicely with the way Hitler began his initial European expansion strategy, called ''Lebensraum'' (living space). In ''Zweites Buch'', Hitler said that to '''dominate''' the world, Germany must expand its borders and areas it controls. The first way to start achieving ''Lebensraum'' would be through ''Anschluss'' — the unification of Austria and Germany. Further, he envisioned an expansion that would include Poland, Czechoslovakia, the rest of Europe and Russia.}}\n# To [[exert]] an [[overwhelming]] [[guiding]] [[influence]] over something or someone.\n#: {{ant|en|obey|submit}}\n#* {{quote-book|en|author=Heikki Seppä|title=Form Emphasis for Metalsmiths|location=[Kent, Oh.]|publisher=[[w:Kent State University#University Press|Kent State University Press]]|year=1978|page=1|isbn=978-0-87338-212-0|passage=THE THREE DOMINANT FORMS IN METALSMITHING {{...}} At present, there are but three basic volumetric forms '''dominating''' the work of metalsmiths, the ''spherical'' (usually in its most practical form, the ''domical''), the ''cylindrical'', and the ''cubical''. {{...}} The possibilities for further variations on them are all but exhausted, there being little chance to express new and unusual ideas within the framework of such limited choices. As a result, much of twentieth-century metalsmithing has relied on surface enrichment rather than formal development for its originality.}}\n# To [[enjoy]] a [[commanding]] [[position]] in some field.\n#* {{quote-web|en\n|date=2011-10-15\n|author=Michael Da Silva\n|title=Wigan 1 - 3 Bolton\n|work=w:BBC Sport\n|url=http://news.bbc.co.uk/sport2/hi/football/eng_prem/15226200.stm\n|page=\n|passage=Individual mistakes proved costly for Wigan who, particularly after the half-time introduction of Hugo Rodallega, '''dominated''' for long periods.|archiveurl=https://web.archive.org/web/20251104222048/http://news.bbc.co.uk/sport2/hi/football/eng_prem/15226200.stm|archivedate=4 November 2025}}\n#* {{RQ:en:New York Times|author=Diane Cardwell|title=G.E. to Phase Out CFL Bulbs|url=https://www.nytimes.com/2016/02/02/business/energy-environment/ge-to-phase-out-cfl-light-bulbs.html|date=2016-02-01|passage=Halogen '''dominates''' standard bulb shipments, the association reported, representing almost half of the total, followed by CFLs at about 27 percent, a share that is on the decline.|archiveurl=https://web.archive.org/web/20260217212738/https://www.nytimes.com/2016/02/02/business/energy-environment/ge-to-phase-out-cfl-light-bulbs.html|archivedate=17 February 2026}}\n# To [[overlook]] from a [[height]].\n#* {{quote-journal|en|date=2020-12-02|author=Paul Bigland|title=My weirdest and wackiest Rover yet|journal=Rail|page=67|text=Our arrival at [[Worcester]] is heralded by the appearance of the city's cathedral tower, a solid square structure that's '''dominated''' the skyline since the 12th century.}}\n# {{lb|en|computing|graph theory|linguistics}} To precede another {{l|en|node|id=graph}} of a [[directed graph]] in all paths from the start of the graph to the other node.\n\n=====Derived terms=====\n{{col|en|codominated|nondominated|undominated|codominate|dominable|dominand|dominatable|dominatee|dominative|overdominate|phenodominate|postdominate|redominate|dominatingly|undominating\n|male-dominated}}\n\n=====Related terms=====\n{{col3|en|domination\n|domineering\n|dominant\n|dominator\n|dominion\n|domain}}\n\n{{rootsee|en|ine|demh₂}}\n{{rootsee|en|ine|dem}}\n\n=====Translations=====\n{{trans-top|to govern, rule or control by superior authority or power}}\n* Albanian: {{t|sq|balltoj}}\n* Arabic: {{t|ar|سَيْطَرَ}}\n* Bulgarian: {{t+|bg|господствам}}, {{t+|bg|преобладавам}}\n* Catalan: {{t+|ca|dominar}}\n* Chinese:\n*: Mandarin: {{t+|cmn|主宰}}, {{t+|cmn|宰制}}, {{t+|cmn|獨霸}}\n* Czech: {{t+|cs|dominovat}}\n* Dutch: {{t+|nl|domineren}}, {{t+|nl|overheersen}}\n* Esperanto: {{t+|eo|domini}}, {{t|eo|superregi}}\n* Finnish: {{t+|fi|vallita}}, {{t+|fi|hallita}}\n* French: {{t+|fr|dominer}}\n* Galician: {{t+|gl|dominar}}\n* German: {{t+|de|dominieren}}, {{t+|de|herrschen}}\n* Greek: {{t+|el|δεσπόζω}}\n* Hindi: {{t|hi|प्रभुत्व रखना}}\n* Ido: {{t+|io|dominacar}}\n* Interlingua: {{t|ia|dominar}}\n* Italian: {{t+|it|dominare}}\n* Japanese: {{t+|ja|治める|tr=osameru}}, {{t+|ja|統べる|tr=suberu}}, {{t+|ja|支配|alt=支配する|tr=しはいする, shihai-suru}}\n* Korean: {{t+|ko|지배(支配)하다}}\n* Latin: {{t+|la|dominor}}\n* Mirandese: {{t|mwl|adominar}}\n* Norwegian: {{t|no|råda}}, {{t+|no|herska}}\n* Polish: {{t+|pl|dominować|impf}}, {{t+|pl|zdominować|pf}}, {{t+|pl|przewyższać|impf}}, {{t+|pl|przewyższyć|pf}}\n* Portuguese: {{t+|pt|dominar}}\n* Romanian: {{t+|ro|domina}}\n* Russian: {{t+|ru|госпо́дствовать}}, {{t+|ru|преоблада́ть}}, {{t+|ru|домини́ровать}}\n* Slovene: {{t+|sl|vladati}}\n* Spanish: {{t+|es|dominar}}\n* Swedish: {{t+|sv|dominera}}\n* Thai: {{t+|th|ปกครอง}}, {{t+|th|ครอบงำ}}\n* Turkish: {{t+|tr|hükmetmek}}\n{{trans-bottom}}\n\n{{trans-top|to exert an overwhelming guiding influence over something or someone}}\n* Bulgarian: {{t+|bg|доминирам}}\n* Dutch: {{t+|nl|domineren}}\n* Finnish: {{t+|fi|hallita}}, {{t+|fi|dominoida}}\n* Galician: {{t+|gl|dominar}}\n* Interlingua: {{t|ia|dominar}}\n* Japanese: {{t+|ja|支配|alt=支配する|tr=しはいする, shihai-suru}}\n* Korean: {{t|ko|우세(優勢)하다}}\n* Middle English: {{t|enm|daunten}}\n* Polish: {{t+|pl|dominować|impf}}, {{t+|pl|zdominować|pf}}\n* Russian: {{t+|ru|домини́ровать}}\n* Spanish: {{t+|es|imperar}}\n* Swedish: {{t+|sv|dominera}}\n* Thai: {{t+|th|ครอบงำ}}\n{{trans-bottom}}\n\n{{trans-top|to enjoy a commanding position in some field}}\n* Bulgarian: {{t+|bg|властвам}}\n* Finnish: {{t|fi|[[olla]] [[ylivoimainen]]}}, {{t+|fi|hallita}}\n* Korean: {{t|ko|좌우하다}}\n* Spanish: {{t+|es|imperar}}\n* Swedish: {{t+|sv|dominera}}\n{{trans-bottom}}\n\n{{trans-top|to overlook from a height}}\n* Finnish: {{t+|fi|hallita}}\n* Italian: {{t+|it|dominare}}\n* Korean: {{t+|ko|내려다보다}}\n* Polish: {{t+|pl|dominować|impf}}, {{t+|pl|górować|impf}}\n{{trans-bottom}}",
+    "ipa": {
+      "uk": "/ˈdɒm.ɪ.neɪt/",
+      "us": "/ˈdɑ.məˌneɪt/"
+    }
+  },
+  "dominant": {
+    "url": "https://en.wiktionary.org/wiki/dominant",
+    "etymology": "===Etymology===\n{{ety|en|:bor|frm:dominant|text=+|tree=1}}",
+    "ipa": {
+      "uk": "/ˈdɒmɪnənt/",
+      "us": "/ˈdɑmənənt/"
+    }
+  },
+  "dominion": {
+    "url": "https://en.wiktionary.org/wiki/dominion",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*dem-}}\nFrom {{inh|en|enm|dominion}}, from {{der|en|frm|dominion}}, from {{der|en|la|dominium||lordship, right of ownership}}, from {{m|la|dominus||lord}}, from {{m|la|domus||house}}. See [[demain]], [[demesne]], [[domain]], [[dominium]].",
+    "ipa": {
+      "uk": "/dəˈmɪnjən/",
+      "us": "/doʊˈmɪnjən/"
+    }
+  },
+  "domineer": {
+    "url": "https://en.wiktionary.org/wiki/domineer",
+    "etymology": "===Etymology===\nFrom {{der|en|nl|domineren}}, from {{uder|en|frm|dominer}}.",
+    "ipa": {
+      "uk": "/ˈdɑːm.ɪnˌɪɹ/",
+      "us": "/ˈdɑːm.ɪnˌɪɹ/"
+    }
+  },
+  "domination": {
+    "url": "https://en.wiktionary.org/wiki/domination",
+    "etymology": "===Etymology===\nFrom {{der|en|enm|domynacion||}}, from {{der|en|fro|dominacion||}}, from {{der|en|la|dominātiō||rule, dominion}}, from {{m|la|dominor||domineer; rule}}; see [[dominate]].",
+    "ipa": {
+      "uk": "/ˌdɒməˈneɪʃən/",
+      "us": "/ˌdɑːməˈneɪʃən/"
+    }
+  },
+  "monarchy": {
+    "url": "https://en.wiktionary.org/wiki/monarchy",
+    "etymology": "===Etymology===\nFrom {{uder|en|fro|monarchie}}, from {{uder|en|la-lat|monarchia}}, from {{uder|en|grc|μοναρχία}}, from {{m|grc|μόνος||only}} + {{m|grc|ἀρχή||power, authority}}. {{surf|en|mon-|t1=one, single|-archy|t2=rule, command}}.",
+    "ipa": {
+      "uk": "/ˈmɒnəki/",
+      "us": "/ˈmɑnɚki/"
+    }
+  },
+  "anarchy": {
+    "url": "https://en.wiktionary.org/wiki/anarchy",
+    "etymology": "===Etymology===\n{{etymon|en|:der|la-new:anarchia|tree=1}}\nFrom {{der|en|la-new|anarchia}}, from {{der|en|grc|ἀναρχία}}. {{surf|en|an-|-archy}}.",
+    "ipa": {
+      "uk": "/ˈæn.ə.ki/",
+      "us": "/ˈæn.ɚ.ki/"
+    }
+  },
+  "monarch": {
+    "url": "https://en.wiktionary.org/wiki/monarch",
+    "etymology": "===Etymology===\nFrom {{bor|en|frm|monarque}}, from {{der|en|la-lat|monarcha}}, from {{der|en|grc|μονάρχης}}, variant of {{m|grc|μόναρχος||sole ruler}}, from {{m|grc|μόνος||only}} + {{m|grc|ἀρχός||leader}}, equivalent to {{con|en|mono|arch}}.\n\n* {{sense|butterfly}} See {{m|en|monarch butterfly}}.",
+    "ipa": {
+      "uk": "/ˈmɒnək/",
+      "us": "/ˈmɑnɚk/"
+    }
+  },
+  "architect": {
+    "url": "https://en.wiktionary.org/wiki/architect",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*tetḱ-}}\nFrom {{der|en|frm|architecte}}, from {{der|en|la|architectus}}, from {{der|en|grc|ἀρχιτέκτων||master builder}}, from {{m|grc|ἀρχι-||chief}} + {{m|grc|τέκτων||builder}}. {{surf|en|archi-|-tect}}.",
+    "ipa": {
+      "uk": "/ˈɑː.kɪˌtɛkt/",
+      "us": "/ˈɑɹ.kɪˌtɛkt/"
+    }
+  },
+  "archetype": {
+    "url": "https://en.wiktionary.org/wiki/archetype",
+    "etymology": "===Etymology===\nFrom {{der|en|fro|architipe}} (modern {{cog|fr|archétype}}), from {{der|en|la|archetypum||original}}, from {{der|en|grc|ἀρχέτυπον||model, pattern}}, the {{glossary|neuter}} form of {{m|grc|ἀρχέτυπος||first-moulded}}, from {{m|grc|ἀρχή||beginning, origin}} (from {{m|grc|ἄρχω||to begin; to lead, rule}}, from {{der|en|ine-pro|*h₂ergʰ-||to begin; to command, rule}}) + {{m|grc|τῠ́πος||blow, pressing; sort, type}} (from {{m|grc|τύπτω||to beat, strike}}, from {{der|en|ine-pro|*(s)tewp-||to push; to stick}}).",
+    "ipa": {
+      "uk": "/ˈɑːkɪtaɪp/",
+      "us": "/ˈɑɹkɪtaɪp/"
+    }
+  },
+  "syllable": {
+    "url": "https://en.wiktionary.org/wiki/syllable",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*sem-}}\nFrom {{inh|en|enm|syllable}}, {{m|enm|sillable}}, {{m|enm|syllabylle}}, {{m|enm|sylabul}}, from {{der|en|xno|sillable}}, from {{der|en|fro|sillebe}}, from {{der|en|la|syllaba}}, from {{der|en|grc|συλλαβή|}}, from {{m|grc|συλλαμβάνω||to gather together}}, from {{m|grc|συν-||together}} + {{m|grc|λαμβάνω||to take}}.",
+    "ipa": {
+      "uk": "/ˈsɪl.ə.bəl/",
+      "us": "/ˈsɪl.ə.bəl/"
+    }
+  },
+  "syllabic": {
+    "url": "https://en.wiktionary.org/wiki/syllabic",
+    "etymology": "===Etymology===\nFrom {{der|en|la-med|syllabicus}}, from {{der|en|grc|συλλαβικός}}, from {{m|grc|συλλαβή|t=syllable}}.",
+    "ipa": {
+      "uk": "/sɪˈlæb.ɪk/",
+      "us": "/sɪˈlæb.ɪk/"
+    }
+  },
+  "syllabism": {
+    "url": "https://en.wiktionary.org/wiki/syllabism",
+    "etymology": null,
+    "ipa": {},
+    "error": "no IPA extracted"
+  },
+  "trisyllabic": {
+    "url": "https://en.wiktionary.org/wiki/trisyllabic",
+    "etymology": "===Etymology===\n{{ety|en|:af|tri-|syllabic|text=+|tree=1}}",
+    "ipa": {
+      "uk": "/ˌtɹaɪ.sɪˈlæb.ɪk/",
+      "us": "/ˌtɹaɪ.sɪˈlæb.ɪk/"
+    }
+  },
+  "trisyllable": {
+    "url": "https://en.wiktionary.org/wiki/trisyllable",
+    "etymology": "===Etymology===\n{{ety|en|:af|tri-|syllable|text=+|tree=1}}",
+    "ipa": {},
+    "error": "no IPA extracted"
+  },
+  "labile": {
+    "url": "https://en.wiktionary.org/wiki/labile",
+    "etymology": "===Etymology===\n{{ety|en|:bor|frm:labile<ety:bor<la:lābilis<t:slipping, transitent>>>|text=:la|tree=1}}",
+    "ipa": {
+      "uk": "/ˈleɪ.baɪl/",
+      "us": "/ˈleɪ.baɪl/"
+    }
+  },
+  "collapse": {
+    "url": "https://en.wiktionary.org/wiki/collapse",
+    "etymology": "===Etymology===\nFrom {{der|en|la|collāpsus}} (past participle of {{m|la|collābor}}).",
+    "ipa": {
+      "uk": "/kəˈlæps/",
+      "us": "/kəˈlæps/"
+    }
+  },
+  "lapse": {
+    "url": "https://en.wiktionary.org/wiki/lapse",
+    "etymology": "===Etymology===\nFrom {{der|en|frm|laps}}, from {{der|en|la|lāpsus}}, from {{m|la|lābī||to slip}}. {{doublet|en|lapsus}}.",
+    "ipa": {
+      "uk": "/læps/",
+      "us": "/læps/"
+    }
+  },
+  "elapse": {
+    "url": "https://en.wiktionary.org/wiki/elapse",
+    "etymology": "===Etymology===\n{{ety|en|:uder|frm:elapser<ety:der<la:elapsus>>|tree=+}}\nFrom {{uder|en|frm|elapser}}, from {{uder|en|la|elapsus}}.",
+    "ipa": {
+      "uk": "/ɪˈlæps/",
+      "us": "/ɪˈlæps/"
+    }
+  },
+  "relapse": {
+    "url": "https://en.wiktionary.org/wiki/relapse",
+    "etymology": "===Etymology===\nFrom {{uder|en|la|relapsus}}, past participle of {{m|la|relabi||to slide back, fall back}}, from {{m|la|re-||back}} + {{m|la|labi||to slip, slide, fall}}.",
+    "ipa": {
+      "uk": "/ɹɪˈlæps/",
+      "us": "/ˈɹiːˌlæps/"
+    }
+  },
+  "type": {
+    "url": "https://en.wiktionary.org/wiki/type",
+    "etymology": "===Etymology===\n{{ety|en|:inh|enm:type<ety:der<la:typus<id:figure>>>}}\n{{root|en|ine-pro|*(s)tewp-}}\nFrom {{inh|en|enm|type|t=symbol, figure, emblem}}, from {{der|en|la|typus}}, from {{der|en|grc|τύπος|t=mark, impression, type}}, from {{m|grc|τύπτω|t=to strike, beat}}.",
+    "ipa": {
+      "uk": "/taɪp/",
+      "us": "/taɪp/"
+    }
+  },
+  "prototype": {
+    "url": "https://en.wiktionary.org/wiki/prototype",
+    "etymology": "===Etymology===\n{{ety|en|:der|fr:prototype|la-lat:prototypon<ety:bor<grc:πρωτότυπος>>|tree=1}}\nFrom {{der|en|fr|prototype}} or {{der|en|la-lat|prototypon}},<ref>{{R:New English Dictionary|entry=Prototype|volume=VII|page=1512|column=2}}</ref> from {{der|en|grc|πρωτότυπος||original; prototype}},<ref>{{R:Lexico}}</ref> from {{m|grc|πρωτο-||first}} (from {{m|grc|πρῶτος||first; earliest}}) + {{m|grc|τῠ́πος||blow, pressing; sort, type}} (from {{m|grc|τύπτω||to beat, strike}}, from {{der|en|ine-pro|*(s)tewp-||to push; to stick}}). The word is analysable as {{confix|en|proto|type}}.",
+    "ipa": {
+      "uk": "/ˈpɹəʊtətaɪp/",
+      "us": "/ˈpɹoʊtəˌtaɪp/"
+    }
+  },
+  "phenotype": {
+    "url": "https://en.wiktionary.org/wiki/phenotype",
+    "etymology": "===Etymology===\n{{ety|en|:af|pheno-<id:showing>|-type|tree=1}}\nFrom {{affix|en|pheno-<id:showing>|-type}}, from {{der|en|grc|φαίνω||to shine, to show, to appear}} + {{m|grc|τύπος||mark, type}}.",
+    "ipa": {
+      "uk": "/ˈfiː.nə(ʊ)ˌtaɪp/",
+      "us": "/ˈfiː.nəˌtaɪp/"
+    }
+  },
+  "typography": {
+    "url": "https://en.wiktionary.org/wiki/typography",
+    "etymology": "===Etymology===\nFrom {{der|en|fr|typographie}} from {{der|en|la-med|-}} {{m|la|typographia}} from {{der|en|grc|τυπογράφος|t=certified copy}} + {{m|grc|-ίᾱ}}.\n{{surf|en|type|-o-|-graphy|id1=printing block letter/character}}.",
+    "ipa": {
+      "uk": "/taɪˈpɒɡɹəfi/",
+      "us": "/taɪˈpɑɡɹəfi/"
+    }
+  },
+  "typology": {
+    "url": "https://en.wiktionary.org/wiki/typology",
+    "etymology": "===Etymology===\n{{ety|en|:af|type|-ology|text=+|tree=1}}",
+    "ipa": {
+      "uk": "/taɪˈpɒl.ə.d͡ʒi/",
+      "us": "/taɪˈpɒl.ə.d͡ʒi/"
+    }
+  },
+  "command": {
+    "url": "https://en.wiktionary.org/wiki/command",
+    "etymology": "===Etymology===\n{{etymon|en|:inh|enm:comaunden|tree=1}}\n{{root|en|ine-pro|*(s)meh₂-||*deh₃-}}\nFrom {{inh|en|enm|commanden}}, {{m|enm|commaunden}}, {{m|enm|comaunden}}, {{m|enm|comanden}}, from {{der|en|fro|comander}}, from {{der|en|la-lat|commando|commandāre}}, from {{der|en|la|commendo|commendāre}}. Ultimately from {{m+|la|com-}} + {{m|la|mandō}} (whence ultimately also {{doublet|en|notext=1|commend}} (a doublet), {{m|en|mandate}}, and {{m|en|recommend}}), from {{m|la|manus}} + {{m|la|-dō}}.\n\nCompare typologically {{m+|ru|поручи́ть}}, {{m|ru|поруче́ние}}, {{m|ru|руководи́ть}}, {{m|ru|руководи́тель}} related to {{m|ru|рука́}}.",
+    "ipa": {
+      "uk": "/kəˈmɑːnd/",
+      "us": "/kəˈmænd/"
+    }
+  },
+  "demand": {
+    "url": "https://en.wiktionary.org/wiki/demand",
+    "etymology": "===Etymology===\n{{etymon|en|id=desire|:inh|enm:demaunden<id:demand>|tree=1}}\nFrom late {{inh|en|enm|demaunden}}, from {{der|en|fro|demander}}, from {{der|en|la|demando|dēmandō, dēmandāre}}. Displaced native {{noncog|ang|ġiwian||to demand}}.",
+    "ipa": {
+      "uk": "/dɪˈmɑːnd/",
+      "us": "/dɪˈmænd/"
+    }
+  },
+  "mandate": {
+    "url": "https://en.wiktionary.org/wiki/mandate",
+    "etymology": "===Etymology 1===\n[[File:League of Nations mandate Middle East and Africa.png|thumb|A map showing Middle Eastern and African mandates.]]\n{{root|en|ine-pro|*(s)meh₂-||*deh₃-}}\n{{etydate|1521}}; {{bor+|en|la|mandātum|t=a charge, order, command, commission, injunction|nocap=1}}, [[substantivize]]d from the {{glossary|neuter}} forms of {{m|la|mandātus}}, {{glossary|perfect}} {{glossary|passive}} {{glossary|participle}} of {{m|la|mandō|t=to commit to one's charge, order, command, commission, literally to put into one's hands}} (see {{af|en|-ate|id1=substantive|pos1=noun-forming suffix}}), from {{m|la|manus|t=hand}} + {{m|la|-do|-dere|t=to put}}. \n\nSense 3 in Canadian English is likely a {{semantic loan|en|fr|mandat|nocap=1}}.\n\n====Pronunciation====\n* {{IPA|en|/ˈmændeɪ̯t/|[ˈmændeɪ̯t]|a=non-æ-tensing}}\n** {{audio|en|LL-Q1860 (eng)-Vealhurl-mandate1.wav|a=Southern England}}\n\n* {{a|en|æ-tensing}}\n** {{IPA|en|/ˈmeə̯ndeɪ̯t/|[ˈmeə̯ndeɪ̯t]|;|/ˈmɛə̯ndeɪ̯t/|[ˈmɛə̯ndeɪ̯t]|a=US,CA}}\n*** {{audio|en|en-us-mandate.ogg|a=US}}\n** {{IPA|en|/ˈmɛ̝ːndæ̝ɪ̯t/|[ˈmɛ̝ːndæ̝ɪ̯t]|a=AU}}\n* {{hyph|en|man|date}}\n\n====Noun====\n{{en-noun}}\n\n# An [[official]] or [[authoritative]] [[command]]; an [[order]] or [[injunction]]; a [[commission]]; a [[judicial]] [[precept]]; an [[authorization]].\n#: {{syn|en|compulsion|obligation|;|authority|sanction|Thesaurus:permission}}\n#* {{quote-book|en|passage=Enactive. Expositive. / Art. 57. XIII 2. The Registrative, or say Recordative: exercised, by the arrangements and operations, by which, in conformity to corresponding ordinances and '''mandates''', the accounts, given at different periods by the exercise of the statistic function, are kept in contiguity, and in a regular series, for the purpose of reference and comparison.|title=Constitutional code: for the use all nations and all governments ...|volume=1|author=w:Jeremy Bentham|page=251|year=1830}}\n# {{lb|en|politics}} The [[order]] or [[authority]] to do something, as granted to a [[politician]] by the [[electorate]].\n#* {{quote-book|en|year=2002|author=Leroy G. Dorsey|title=The Presidency and Rhetorical Leadership|publisher=Texas A&M University Press|isbn=9781603444439|page=30\n|passage=John Tyler and  James K. Polk both regarded the election results as a '''mandate''' for the annexation  of Texas.}}\n#* {{RQ:Observer|date=2017-03-27| title=The Observer view on triggering article 50| url=https://www.theguardian.com/commentisfree/2017/mar/26/observer-editorial-triggering-of-article-50-jeopardises-60-years-of-unparalleled-peace| passage=Instead, May, more sheep than shepherd, has feebly allowed herself to be driven ever further towards an extreme, inflexible, take-it-or-leave-it stance for which she has neither '''mandate''' nor credible grounds.|archiveurl=https://web.archive.org/web/20261016124343/https://www.theguardian.com/commentisfree/2017/mar/26/observer-editorial-triggering-of-article-50-jeopardises-60-years-of-unparalleled-peace|archivedate=16 October 2026}}\n# {{lb|en|Canada}} A period during which a government is in power.\n#* {{RQ:G&M| date=October 6, 2000| author=John Richards| title=Pierre Elliott Trudeau: 1919-2000| url=http://images.globeandmail.com/series/trudeau/jrichards_oct06.html| passage=Throughout his last '''mandate''', from 1980 to 1984, Mr. Trudeau insisted that we see ourselves solely as Canadians, that we set aside the historic compromises that underlie Canada as a federation.| accessdate=9 October 2019| archiveurl=https://web.archive.org/web/20191009154609/http://images.globeandmail.com/series/trudeau/jrichards_oct06.html| archivedate=9 October 2019}}\n# {{lb|en|historical}} An order by the [[League of Nations]] to a member nation to establish a government responsible for a conquered territory, as the colonies of Germany after World War I.\n## {{lb|en|historical}} Such a territory.\n\n=====Derived terms=====\n{{col|en|antimandate|mandative\n|dual mandate|imperative mandate|mandate fraud}}\n\n=====Related terms=====\n{{col|en\n|command\n|commend\n|demand\n|remand\n|countermand}}\n\n=====Translations=====\n{{trans-top|official command}}\n* Albanian: {{t+|sq|mandat|m}}\n* Arabic: {{t|ar|اِنْتِدَاب|m}}, {{t+|ar|حُكْم|m}}\n* Armenian: {{t+|hy|մանդատ}}, {{t+|hy|հանձնագիր}}\n* Basque: {{t|eu|aginpide}}\n* Belarusian: {{t|be|манда́т|m}}\n* Bulgarian: {{t+|bg|манда́т|m}}, {{t+|bg|за́повед|f}}, {{t+|bg|наре́ждане|n}}\n* Catalan: {{t+|ca|mandat|m}}\n* Chinese:\n*: Mandarin: {{qualifier|authorisation}} {{t+|cmn|授權|tr=shòuquán}}, {{qualifier|power; right; privilege}} {{t+|cmn|權利|tr=quánlì}}, {{qualifier|order; command}} {{t+|cmn|命令|tr=mìnglìng}}\n* Czech: {{t|cs|mandát|m}}\n* Dutch: {{t+|nl|mandaat|n}}\n* Esperanto: {{t+|eo|mandato}}\n* Estonian: {{t|et|mandaat}}\n* Finnish: {{t+|fi|mandaatti}}, {{t+|fi|valtuutus}}, {{t+|fi|valtakirja}}\n* French: {{t+|fr|mandat|m}}\n* Georgian: {{t|ka|მანდატი}}\n* German: {{t+|de|Mandat|n}}\n* Greek: {{t+|el|εντολή|f}}\n* Hebrew: {{t+|he|סַמְכוּת|f|tr=samkhút}}, {{t+|he|מַנְדָּט|m|tr=mandát}}\n* Hindi: {{t|hi|अधिदेश|m}}, {{t|hi|शासनादेश|m}}\n* Hungarian: {{t+|hu|mandátum}}\n* Indonesian: {{t+|id|mandat}}\n* Italian: {{t+|it|mandato|m}}\n* Japanese: {{t+|ja|委任|tr=いにん, inin}}, {{t+|ja|指図|tr=さしず, sashizu}}\n* Korean: {{t+|ko|위임(委任)}}\n* Latin: {{t|la|mandātum|n}}\n* Latvian: {{t|lv|mandāts|m}}\n* Lithuanian: {{t|lt|mandatas|m}}\n* Macedonian: {{t|mk|мандат|m}}\n* Malay: {{t|ms|mandat}}\n* Mongolian: {{t-needed|mn}}\n* Pashto: {{t|ps|انتداب|m|tr=intidā́b}}\n* Persian:\n*: Iranian Persian: {{t|fa-ira|دَسْتور}}, {{t|fa-ira|حُکْم}}\n* Polish: {{t+|pl|mandat|m}}\n* Portuguese: {{t+|pt|mandado|m}}\n* Romanian: {{t+|ro|mandat|n}}\n* Russian: {{t+|ru|манда́т|m}}, {{t+|ru|полномо́чие|n}}, {{t+|ru|поруче́ние|n}}, {{t+|ru|распоряже́ние|n}}, {{t+|ru|указа́ние|n}}, {{t+|ru|обяза́тельство|n}}\n* Slovak: {{t|sk|mandát|m}}\n* Spanish: {{t+|es|mandato|m}}, {{t|es|comandamiento|m}}\n* Swedish: {{t+|sv|påbud}}\n* Thai: {{t+|th|อาณัติ}}, {{t+|th|คำสั่ง}}\n* Turkish: {{t+|tr|manda}}\n* Ukrainian: {{t|uk|манда́т|m}}\n* Vietnamese: {{t+|vi|chỉ thị}}, {{t+|vi|lệnh}}\n{{trans-bottom}}\n\n{{trans-top|the authority to do something or to act}}\n* Armenian: {{t+|hy|մանդատ}}\n* Belarusian: {{t|be|манда́т|m}}\n* Bulgarian: {{t+|bg|манда́т|m}}\n* Dutch: {{t+|nl|mandaat|n}}\n* Esperanto: {{t+|eo|mandato}}\n* German: {{t+|de|Ermächtigung|f}}, {{t+|de|Legitimation|f}}\n* Hebrew: {{t+|he|מַנְדָּט|m|tr=mandát}}\n* Hindi: {{t+|hi|अधिकार|m}}, {{t|hi|जनादेश|m}}\n* Indonesian: {{t+|id|mandat}}\n* Japanese: {{t+|ja|権限|tr=けんげん, kengen}}\n* Korean: {{t+|ko|권한(權限)}}\n* Māori: {{t|mi|mana whakahaere}}, {{t|mi|mana kōkiri}}\n* Russian: {{t+|ru|манда́т|m}}\n* Spanish: {{t+|es|mando|m}}, {{t|es|comandamiento|m}}\n* Ukrainian: {{t|uk|манда́т|m}}\n{{trans-bottom}}",
+    "ipa": {
+      "uk": "/ˈmændeɪ̯t/",
+      "us": "/ˈmeə̯ndeɪ̯t/"
+    }
+  },
+  "mandatory": {
+    "url": "https://en.wiktionary.org/wiki/mandatory",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*deh₃-}}\nFrom {{der|en|la-lat|mandatorius||of or belonging to a mandator}}, from {{m|la|mandātor||one who commands}}, equivalent to {{suf|en|mandate|ory}}; see {{m|en|mandate}}.",
+    "ipa": {
+      "uk": "/ˈmæn.də.t(ə)ɹi/",
+      "us": "/ˈmæn.dəˌtɔɹ.i/"
+    }
+  },
+  "countermand": {
+    "url": "https://en.wiktionary.org/wiki/countermand",
+    "etymology": "===Etymology===\nFrom {{der|en|fro|contremander}}, from {{der|en|la-med|contramandō}}, from {{m|la|contra}} + {{m|la|mandō||to order; to command}}.",
+    "ipa": {
+      "uk": "/ˌkaʊntəˈmɑːnd/",
+      "us": "/ˈkaʊntɚˌmænd/"
+    }
+  },
+  "anatomy": {
+    "url": "https://en.wiktionary.org/wiki/anatomy",
+    "etymology": "===Etymology===\n{{etymon|en|:inh|enm:anatomie|tree=1}}\nFrom {{inh|en|enm|anatomie}}, from {{der|en|fro|anatomie}}, from {{der|en|la|anatomia}}, from {{der|en|grc|ἀνατομή||dissection|lit=cutting up}}, from {{m|grc|ἀνα-||up}} + {{m|grc|τέμνω||to cut, incise}}. {{surf|+con|en|ana|tomy}}. {{doublet|en|ottomy}}.",
+    "ipa": {
+      "uk": "/əˈnætəmi/",
+      "us": "/əˈnætəmi/"
+    }
+  },
+  "atom": {
+    "url": "https://en.wiktionary.org/wiki/atom",
+    "etymology": "===Etymology===\n{{ety|en|:inh|enm:attome}}\nFrom {{inh|en|enm|attome}}, from {{der|en|frm|athome}}, from {{der|en|la|atomus||[[smallest]] [[particle]]}}, from {{der|en|grc|ἄτομος||[[indivisible]]}}, from {{affix|grc|ἀ-|t1=not|τέμνω|-ος|t2=to cut|pos2=o-grade in ''τομ-''|nocat=1}}. Atoms are so named because they were historically thought up as to be the smallest unit of matter, and thus indivisible. {{dbt|en|atomus}}.",
+    "ipa": {
+      "uk": "/ˈætəm/",
+      "us": "/ˈætəm/"
+    }
+  },
+  "diatom": {
+    "url": "https://en.wiktionary.org/wiki/diatom",
+    "etymology": "===Etymology 1===\n{{etymid|en|from bisecting-referent origins}}\nFrom (deprecated) genus name {{taxfmt|Diatoma|genus}}, from {{der|en|grc|διάτομος||cut through, cut in half}}.\n\n====Pronunciation====\n* {{IPA|en|/ˈdaɪ.ə.təm/|a=RP}}\n* {{IPA|en|/ˈdaɪ.əˌtɔm/|a=GA}}\n** {{audio|en|en-us-diatom.ogg|a=US}}\n\n====Noun====\n{{en-noun}}\n\n# {{senseid|en|Q162678}} Any of a group of minute unicellular [[alga]]e having a [[siliceous]] covering of great delicacy, now categorized as class {{taxlink|Diatomophyceae|class}} or division {{taxfmt|Bacillariophyta|subphylum}}.\n#* {{quote-book|en|author=George K. Reid|editors={{w|Herbert Zim|Herbert S. Zim}}; George S. Fichter|title={{w|Golden Guide|Pond Life}}|location=New York|publisher={{w|Western Publishing|Golden Press}}|year=1967|lccn=67016477|oclc=712369|page=31|pageurl=https://archive.org/details/pondlifeguidetoc00reid/page/31|text='''Diatoms''' are enclosed in two shells that fit together like a pillbox.}}\n#* {{quote-book|en|year=2012|author=w:Caspar Henderson|title=The Book of Barely Imagined Beings|year_published=2013| publisher=Granta Books| page=287\n|passage='''Diatoms''' are characterized by a cell wall called a fistula made of silica, which usually has two overlapping sections.}}\n#* {{quote-journal|en|date=2013-07-20|volume=408|issue=8845|magazine=w:The Economist\n|url=http://www.economist.com/news/science-and-technology/21581981-what-pollution-some-opportunity-others-welcome-plastisphere|title=Welcome to the plastisphere\n|passage=These included unicellular algae called '''diatoms''' and dinoflagellates, and photosynthetic bacteria known as cyanobacteria.|archiveurl=https://web.archive.org/web/20130823104847/http://www.economist.com/news/science-and-technology/21581981-what-pollution-some-opportunity-others-welcome-plastisphere}}\n\n=====Derived terms=====\n{{col|en|diatomaceous\n|diatomic\n|diatomine\n|diatomist\n|diatomite\n|diatomivorous\n|diatomophile\n}}\n\n=====Translations=====\n{{trans-top|grouping of minute algae}}\n* Catalan: {{t|ca|diatomea}}\n* Chinese:\n*: Mandarin: {{t+|cmn|硅藻}} {{q|Mainland China}}, {{t+|cmn|矽藻|tr=xīzǎo}} {{q|Taiwan}}\n* Czech: {{t|cs|rozsivka|f}}\n* Dutch: {{t+|nl|kiezelwier}}, {{t+|nl|diatomee}}\n* Finnish: {{t+|fi|piilevä}}\n* French: {{t+|fr|diatomée|f}}\n* Galician: {{t|gl|diatomea|f}}\n* German: {{t+|de|Kieselalge|f}}\n* Greek: {{t+|el|διάτομα|n-p}}\n* Italian: {{t+|it|diatomea|f}}\n* Japanese: {{t+|ja|珪藻|tr=けいそう, keisō}}\n* Korean: {{t|ko|규조(硅藻)}}\n* Occitan: {{t|oc|diatomea|f}}\n* Polish: {{t+|pl|okrzemka|f}}\n* Portuguese: {{t|pt|diatomácea|f}}\n* Scottish Gaelic: {{t|gd|dà-dhadam|m}}\n* Spanish: {{t|es|diatomea|f}}\n* Swedish: {{t+|sv|kiselalg|c}}\n* Turkish: {{t|tr|diyatom}}\n{{trans-bottom}}\n\n=====See also=====\n{{col|en\n|infusorium\n}}",
+    "ipa": {
+      "uk": "/ˈdaɪ.ə.təm/",
+      "us": "/ˈdaɪ.əˌtɔm/"
+    }
+  },
+  "epitome": {
+    "url": "https://en.wiktionary.org/wiki/epitome",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*temh₁-}}\nFrom {{bor|en|frm|-}}, from {{der|en|la|epitomē}}, from {{der|en|grc|ἐπιτομή||an abridgment, also a surface-incision}}, from {{m|grc|ἐπιτέμνω||to cut upon the surface, cut short, abridge}}, from {{prefix|grc|ἐπι-|t1=up|τέμνω|t2=to cut|nocat=1}}.",
+    "ipa": {
+      "uk": "/əˈpɪt.ə.mi/",
+      "us": "/ɪˈpɪt.ə.mi/"
+    }
+  },
+  "dichotomy": {
+    "url": "https://en.wiktionary.org/wiki/dichotomy",
+    "etymology": "===Etymology===\nFrom {{der|en|grc|διχοτομία||dichotomy}}.",
+    "ipa": {
+      "uk": "/daɪˈkɒtəmi/",
+      "us": "/daɪˈkɑtəmi/"
+    }
+  },
+  "truncate": {
+    "url": "https://en.wiktionary.org/wiki/truncate",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*twerḱ-}}\nFrom {{der|en|la|truncātus}}, perfect passive participle of {{m|la|truncō||maim, reduce to a trunk}}; see {{m|en|trunk}} as a verb.",
+    "ipa": {
+      "uk": "/tɹʌŋˈkeɪt/",
+      "us": "/ˈtɹʌŋˌke̯ɪ̯t/"
+    }
+  },
+  "truncation": {
+    "url": "https://en.wiktionary.org/wiki/truncation",
+    "etymology": "===Etymology===\nFrom {{der|en|la-lat|truncātiō}}, from {{der|en|la|truncāre}}, past participle {{m|la|truncātus|t=to cut off}}. {{surf|en|truncate|-ion}}.",
+    "ipa": {
+      "uk": "/tɹʌŋˈkeɪʃən/",
+      "us": "/tɹʌŋˈkeɪʃən/"
+    }
+  },
+  "truncheon": {
+    "url": "https://en.wiktionary.org/wiki/truncheon",
+    "etymology": "===Etymology===\nFrom {{inh|en|enm|tronchoun}}, from {{der|en|fro|tronchon|t=thick stick}}, from {{der|en|la-lat|*troncionem}}, from {{der|en|la|truncus}}.",
+    "ipa": {
+      "uk": "/ˈtɹʌnt͡ʃən/",
+      "us": "/ˈtɹʌnt͡ʃən/"
+    }
+  },
+  "detruncate": {
+    "url": "https://en.wiktionary.org/wiki/detruncate",
+    "etymology": "===Etymology===\n{{etydate|1623}}; {{bor+|en|la|dētruncātus|nocap=1}}, {{glossary|perfect}} {{glossary|passive}} {{glossary|participle}} of {{m|la|dētruncō||to cut off}} (see {{af|en|-ate|id1=verb|pos1=verb-forming suffix}}), from {{m|la|dē-}} + {{m|la|truncō||to maim, shorten, cut off}}.",
+    "ipa": {},
+    "error": "no IPA extracted"
+  },
+  "trunk": {
+    "url": "https://en.wiktionary.org/wiki/trunk",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*twerḱ-}}\n{{ety|en|:inh|enm:tronke|tree=1}}\nFrom {{inh|en|enm|tronke}}, {{m|enm|trunke}}, from {{der|en|fro|tronc|t=alms box, tree trunk, headless body}}, from {{der|en|la|truncus|t=a stock, lopped tree trunk}}, from {{m|la|truncus|t=cut off, maimed, mutilated}}. For the verb, compare {{cog|fr|tronquer}}, and see {{m|en|truncate}}. {{doublet|en|truncus|tronk}}.",
+    "ipa": {
+      "uk": "/tɹʌŋk/",
+      "us": "/tɹʌŋk/"
+    }
+  },
+  "sarcophagus": {
+    "url": "https://en.wiktionary.org/wiki/sarcophagus",
+    "etymology": "===Etymology===\n{{multiple images\n|direction = vertical\n|image1 = By ovedc - Egyptian Museum (Cairo) - 034.jpg\n|caption1 = The [[w:Fourth Dynasty of Egypt|Fourth Dynasty]] ({{circa2|2613|short=1}}&nbsp;– 2494 {{B.C.E.}}) sarcophagus ''(sense 1)'' of Khufuankh, found in [[Giza]], [[Egypt]].{{ref|group=n|name=n1|From the collection of the {{w|Egyptian Museum}} in [[Cairo]], [[Egypt]].}}\n|image2 = Sarkophag.JPG\n|caption2 = The [[modern#Adjective|modern]] sarcophagus ''(sense 1)'' of [[German#Adjective|German]] [[politician]] {{w|Franz Adickes}} in the {{w|Frankfurt Main Cemetery}}, [[Frankfurt am Main]], [[Germany]].\n|image3 = 4th block of the Chernobyl Nuclear Power Plant.jpg\n|caption3 = The [[w:Chernobyl Nuclear Power Plant sarcophagus|sarcophagus]] ''(sense 2.1)'' [[enclose|enclosing]] the [[nuclear reactor]] [[number#Noun|number]] 4 [[building#Noun|building]] of the {{w|Chernobyl Nuclear Power Plant}}, in [[Chernobyl]], [[Ukraine]], which [[suffer]]ed a [[meltdown]] in 1986. Since 2019, the sarcophagus has itself been enclosed in the {{w|Chernobyl New Safe Confinement}}.\n|image4 = Sideboard and sarcophagus.jpg\n|caption4 = An [[illustration]] of a [[sideboard]] with a sarcophagus ''(sense 2.2)'' beneath it.{{ref|group=n|name=n2|From {{cite-book|author=J[ohn] C[laudius] Loudon|authorlink=John Claudius Loudon|chapter=Of the Furniture of Villas|title=An Encyclopædia of Cottage, Farm, and Villa Architecture and Furniture;{{nb...|Containing Numerous Designs for Dwellings, from the Cottage to the Villa, Including Farm Houses, Farmeries, and Other Agricultural Buildings; Several Designs for Country Inns, Public Houses, and Parochial Schools; with the Requisite Fittings-up, Fixtures, and Furniture; and Appropriate Offices, Gardens, and Garden Scenery; Each Design Accompanied by Analytical and Critical Remarks, Illustrative of the Principles of Architectural Science and Taste of which It is Composed. [...] Illustrated by More than Two Thousand Engravings; the Designs by Upwards of Fifty Different Architects, Surveyors, Builders, Upholsterers, Cabinet-makers, Landscape-gardeners, and Others, of whom a List is Given. A New Edition, with Numerous Corrections, and with Many of the Plates Re-engraved.}}|edition=new|location=London|publisher=[[w:Longman|Longman, Rees, Orme, Brown, Green, & Longmans]], and sold by [[w:John Weale (publisher)|John Weale]],{{nb...|at the Architectural Library, High Holborn.}}|year=1839|section=book III (Designs for Villas, with Various Degrees of Accommodation, and in Different Styles of Architecture), figure 1873|page=1045|pageurl=https://books.google.com/books?id=AkEFimYNoxgC&pg=PA1045|oclc=869926439}}.}} To [[cool#Verb|cool]] [[bottle#Noun|bottles]] of [[wine#Noun|wine]], the [[lid#Noun|lid]] of the sarcophagus is [[remove#Verb|removed]], and the bottles are [[place#Noun|placed]] in the sarcophagus which is then [[fill#Verb|filled]] with [[ice#Noun|ice]].\n}}\n\n{{root|en|ine-pro|*twerḱ-|*bʰeh₂g-}}\nThe {{glossary|noun}} is borrowed from {{bor|en|la|sarcophagus|t=grave; sarcophagus; flesh-eating, carnivorous}}, from {{der|en|grc|σᾰρκοφᾰ́γος|t=sarcophagus; flesh-eating, carnivorous}} (so named from {{m|grc|[[λῐ́θος]] [[σᾰρκοφᾰ́γος]]|lit=flesh-eating stone}} a type of limestone found at {{w|Assos}} in [[Troas]] (now Behramkale, [[Turkey]]) thought to consume the flesh of corpses, and thus used to make coffins), from {{m|grc|σαρκός}} (the {{glossary|genitive}} form of {{m|grc|σάρξ|t=flesh; body}}, from {{der|en|ine-pro|*twerḱ-|t=to carve; to cut off, trim}}) + {{m|grc|-φάγος|pos={{glossary|suffix}} meaning ‘eater (of); eating’}} (from {{m|grc|ἔφαγον|t=to devour, eat}} (possibly ultimately from {{der|en|ine-pro|*bʰeh₂g-|t=to allot, distribute; to divide}}).<ref>{{R:OED Online|pos=n|id=170991|date=September 2022|nodot=1}}; {{R:Lexico|pos=n}}</ref>\n\nThe {{glossary|plural}} form {{m|en|sarcophagi}} is borrowed from {{bor|en|la|sarcophagī}}.\n\nThe {{glossary|verb}} is derived from the noun.",
+    "ipa": {
+      "uk": "/sɑːˈkɒfəɡəs/",
+      "us": "/sɑɹˈkɑfəɡəs/"
+    }
+  },
+  "autophagy": {
+    "url": "https://en.wiktionary.org/wiki/autophagy",
+    "etymology": "===Etymology===\n{{ety|en|:af|auto-<id:reflexive>|-phagy|tree=1|text=1}} {{coinage|en|Christian de Duve\n|in=1963|nat=Belgian|occ=cytologist|occ2=biochemist}}.",
+    "ipa": {
+      "uk": "/ɔˈtɑfəd͡ʒi/",
+      "us": "/ɔˈtɑfəd͡ʒi/"
+    }
+  },
+  "phagocyte": {
+    "url": "https://en.wiktionary.org/wiki/phagocyte",
+    "etymology": "===Etymology 1===\nFrom the {{uder|en|de|Phagocyt}}, modified on the pattern of {{m|en|-cyte}}; {{confix|en|phago|cyte}}.\n\n====Noun====\n{{wp}}\n{{en-noun}}\n\n# {{lb|en|cytology}} A [[cell]] of the [[immune system]], such as a [[neutrophil]], [[macrophage]] or [[dendritic cell]], that [[engulf]]s and [[destroy]]s [[virus]]es, [[bacteria]] and waste materials, or in the case of mature dendritic cells; displays [[antigen]]s from invading [[pathogens]] to cells of the [[lymphoid lineage]].\n\n=====Derived terms=====\n{{col|en|haemophagocyte|hemophagocyte|interphagocyte|intraphagocyte|macrophagocyte|microphagocyte|phagocytal|phagocytary|phagocytic|phagocytical|phagocytise|phagocytism|phagocytosis\n|haemophagocyte|hemophagocyte|interphagocyte|intraphagocyte|macrophagocyte|microphagocyte|phagocytal|phagocytary|phagocytic|phagocytical|phagocytise|phagocytism|phagocytosis}}\n\n=====Translations=====\n{{trans-top|cell of the immune system}}\n* Catalan: {{t|ca|fagòcit|m}}\n* Chinese:\n*: Mandarin: {{t+|cmn|吞噬細胞|tr=tūnshì xìbāo}}\n* Czech: {{t|cs|fagocyt|m}}\n* Dutch: {{t+|nl|fagocyt|m}}\n* Finnish: {{t|fi|syöjäsolu}}, {{t+|fi|fagosyytti}}\n* French: {{t+|fr|phagocyte|m}}\n* Galician: {{t+|gl|fagocito|m}}\n* Georgian: {{t+|ka|ფაგოციტი}}\n* German: {{t+|de|Phagozyt|m}}\n* Hungarian: {{t+|hu|fagocita}}, {{t+|hu|falósejt}}\n* Italian: {{t+|it|fagocita}}\n* Japanese: {{t|ja|食細胞|tr=shokusaibō}}\n* Kurdish:\n*: Northern Kurdish: {{t|kmr|hellûşêner}}, {{t|kmr|xaneya hellûşêner|f}}\n* Portuguese: {{t+|pt|fagócito|m}}\n* Romanian: {{t+|ro|fagocit|n}}\n* Russian: {{t+|ru|фагоци́т|m}}\n* Spanish: {{t+|es|fagocito|m}}\n* Swedish: {{t+|sv|fagocyt|c}}\n* Welsh: {{t|cy|ffagocyt|m}}\n{{trans-bottom}}",
+    "ipa": {
+      "uk": "/ˈfæɡəsaɪt/",
+      "us": "/ˈfæɡəsaɪt/"
+    }
+  },
+  "bacteriophage": {
+    "url": "https://en.wiktionary.org/wiki/bacteriophage",
+    "etymology": "===Etymology===\n{{ety|en|:bor|fr:bactériophage|tree=+}}\nBorrowed from {{bor|en|fr|bactériophage}}, coined by microbiologist {{w|Félix d'Hérelle}}, from {{af|en|bacterio-|-phage|t1=bacteria|t2=eater}}.",
+    "ipa": {
+      "uk": "/bækˈtɪəɹ.ɪəʊˌfeɪd͡ʒ/",
+      "us": "/bækˈtɪəɹ.ɪəʊˌfeɪd͡ʒ/"
+    }
+  },
+  "dysphagia": {
+    "url": "https://en.wiktionary.org/wiki/dysphagia",
+    "etymology": "===Etymology===\n{{ety|en|:af|dys-|-phagia|text=+|tree=1}}",
+    "ipa": {
+      "uk": "/dɪsˈfeɪ̯d͡ʒ(i)ə/",
+      "us": "/dɪsˈfeɪ̯d͡ʒ(i)ə/"
+    }
+  },
+  "democracy": {
+    "url": "https://en.wiktionary.org/wiki/democracy",
+    "etymology": "===Etymology===\nFrom {{bor|en|frm|democratie}} (French {{m|fr|démocratie}}), from {{der|en|la-med|dēmocratia}}, from {{der|en|grc|δημοκρᾰτῐ́ᾱ}}.<br />\n{{surf|en|demo-|t1=people|-cracy|t2=rule}}.",
+    "ipa": {
+      "uk": "/dɪˈmɒk.ɹə.si/",
+      "us": "/dɪˈmɑ.kɹə.si/"
+    }
+  },
+  "autocracy": {
+    "url": "https://en.wiktionary.org/wiki/autocracy",
+    "etymology": "===Etymology===\nFrom {{af|en|auto-|-cracy|id1=self}}, from {{der|en|grc|αὐτοκρατία|t=A system of government by one person with absolute power.}}, from {{m|grc|αὐτός|t=single, self, same, alone}} + {{m|grc|κράτος|t=power}} + {{m|grc|-ία|t=feminine abstract nouns suffix}}; see also {{der|en|grc|αὐτοκρατής|t=one who governs alone}}.",
+    "ipa": {
+      "uk": "/ɔːˈtɒkɹəsi/",
+      "us": "/ɔːˈtɒkɹəsi/"
+    }
+  },
+  "bureaucracy": {
+    "url": "https://en.wiktionary.org/wiki/bureaucracy",
+    "etymology": "===Etymology===\n{{etymon|en|:uder|fr:bureaucratie|:afeq|bureau|-cracy|tree=1}}\nFrom {{af|en|bureau|-cracy}}, from {{uder|en|fr|bureaucratie}}, coined by {{w|Jean Claude Marie Vincent de Gournay}} from {{m|fr|bureau||office}} + {{m|fr|-cratie||rule of}}.",
+    "ipa": {
+      "uk": "/bjʊəˈɹɒk.ɹə.si/",
+      "us": "/bjʊˈɹɑ.kɹə.si/"
+    }
+  },
+  "aristocracy": {
+    "url": "https://en.wiktionary.org/wiki/aristocracy",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*h₂er-}}\nBorrowed from {{bor|en|frm|aristocratie}}, from {{der|en|la-med|aristocratia}}, from {{der|en|grc|ἀριστοκρατίᾱ||the rule of the best“, that is, “the best-born”, “nobility}}, from {{m|grc|ἄριστος||best, noblest}} + {{m|grc|-κρατίᾱ}}, from {{m|grc|κράτος||power, rule}}. {{surf|en|aristo-|-cracy}}.",
+    "ipa": {
+      "uk": "/ˌæɹ.ɪˈstɒk.ɹə.si/",
+      "us": "/ˌɛɹ.ɪˈstɑ.kɹə.si/"
+    }
+  },
+  "plutocracy": {
+    "url": "https://en.wiktionary.org/wiki/plutocracy",
+    "etymology": "===Etymology===\nFrom {{der|en|grc|πλουτοκρατία|t=rule of the wealthy}}, from {{m|grc|πλουτοκρατέω|t=I rule through wealth}}, from {{m|grc|πλοῦτος|t=wealth}} + {{m|grc|κρατέω|t=I rule}} (from {{m|grc|κράτος|t=power”, “might}}).",
+    "ipa": {
+      "uk": "/pluːˈtɒkɹəsi/",
+      "us": "/pluːˈtɑːkɹəsi/"
+    }
+  },
+  "component": {
+    "url": "https://en.wiktionary.org/wiki/component",
+    "etymology": "===Etymology===\n{{bor+|en|la|componens|compōnēns, compōnēntis}}, present participle of {{m|la|compōnō||assemble, put together}}.",
+    "ipa": {
+      "uk": "/kəmˈpəʊ.nənt/",
+      "us": "/kəmˈpoʊ.nənt/"
+    }
+  },
+  "opponent": {
+    "url": "https://en.wiktionary.org/wiki/opponent",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*tḱey-}}\nBorrowed from {{bor|en|la|oppōnēns||opposing}}, present active participle of {{m|la|oppōnō||to oppose}}.",
+    "ipa": {
+      "uk": "/əˈpəʊ.nənt/",
+      "us": "/əˈpəʊ.nənt/"
+    }
+  },
+  "postpone": {
+    "url": "https://en.wiktionary.org/wiki/postpone",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*tḱey-}}\nFrom {{der|en|la|postpōnō|t=to put after; to postpone}} from {{m|la|post|t=after}} + {{m|la|pōnō|t=to put; to place}}, compare {{m|en|forestall}}.",
+    "ipa": {
+      "uk": "/pəʊstˈpəʊn/",
+      "us": "/poʊstˈpoʊn/"
+    }
+  },
+  "proponent": {
+    "url": "https://en.wiktionary.org/wiki/proponent",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*tḱey-}}\nFrom {{bor|en|la|prōpōnēns}}, present participle of {{m|la|prōpōnō|t=to put forward; propose}}.",
+    "ipa": {
+      "uk": "/pɹəˈpəʊnənt/",
+      "us": "/pɹəˈpoʊnənt/"
+    }
+  },
+  "exponent": {
+    "url": "https://en.wiktionary.org/wiki/exponent",
+    "etymology": "===Etymology===\nFrom {{der|en|la|expōnēns}}, {{lg|present participle}} of {{m|la|expōnō||to [[expose]]; to [[exhibit]], [[display]], [[set out]]; to [[explain]]}}, from {{af|la|ex-<t:[[out]], [[away]]>|pōnō<t:to [[lay]], [[place]], [[put]]>|nocat=1}}.",
+    "ipa": {
+      "uk": "/ɛkˈspəʊ.nənt/",
+      "us": "/ɛkˈspoʊ.nənt/"
+    }
+  },
+  "pasture": {
+    "url": "https://en.wiktionary.org/wiki/pasture",
+    "etymology": "===Etymology===\n{{ety|en|:inh|enm:pasture<ety:bor<xno:pasture<alt:pastour>>>|tree=1|text=++}}",
+    "ipa": {
+      "uk": "/ˈpɑːst͡ʃə/",
+      "us": "/ˈpæst͡ʃəɹ/"
+    }
+  },
+  "pastor": {
+    "url": "https://en.wiktionary.org/wiki/pastor",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*peh₂-}}\nFrom {{inh|en|enm|pastour}}, from {{der|en|fro|pastor}} (Modern French {{m|fr|pasteur}}), from {{der|en|la|pāstor}}.",
+    "ipa": {
+      "uk": "/ˈpɑː.stə/",
+      "us": "/ˈpæs.tɚ/"
+    }
+  },
+  "pastoral": {
+    "url": "https://en.wiktionary.org/wiki/pastoral",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*peh₂-}}\nFrom {{uder|en|frm|-}}, {{uder|en|fro|pastoral}}, from {{uder|en|la|pāstōrālis}}, from {{m|la|pāstor||shepherd}}, + adjective suffix {{m|la|-ālis}}.",
+    "ipa": {
+      "uk": "/ˈpɑːstə.ɹəl/",
+      "us": "/ˈpæs.tə.ɹəl/"
+    }
+  },
+  "repast": {
+    "url": "https://en.wiktionary.org/wiki/repast",
+    "etymology": "===Etymology 1===\n{{root|en|ine-pro|*peh₂-}}\nFrom {{inh|en|enm|repast}}, {{m|enm|repaste|t=feast, meal; food, nourishment; the Eucharist; refreshment, rest}}{{nb...|repaast, repaaste, repaest|otherforms=1}},<ref name=\"MED\">{{R:MED Online|entry=repā̆st(e|pos=n|id=MED36863}}</ref> from {{der|en|xno|-}}, {{der|en|frm|-}}, {{der|en|fro|repast}}, {{der|en|frm|-}}, {{der|en|fro|repas|t=meal, repast; spiritual nourishment}} (modern {{cog|fr|repas}}), probably from {{der|en|la-med|-}}, {{der|en|la-lat|repastus|t=meal}}, from {{m|la-lat|repāstus}}, the {{glossary|perfect}} {{glossary|passive}} {{glossary|participle}} of {{m|la-lat|repāscō|t=to feed; to feed one after another}}, from {{der|en|la|re-|pos={{glossary|prefix}} meaning ‘again’}} + {{m|la|pāscō|t=to feed, nourish; to pasture (an animal); of an animal: to browse, graze; to maintain, support}} (ultimately from {{der|en|ine-pro|*peh₂-|t=to protect; to shepherd}}).<ref>Compare {{R:OED Online|pos=n|id=162680|date=December 2020|nodot=1}}; {{R:Lexico|pos=n}}</ref>\n\n====Noun====\n{{en-noun|~}}\n\n# {{lb|en|countable}}\n## {{lb|en|archaic|or|literary}} A [[meal#Noun|meal]].\n##: {{synonyms|en|refection|Thesaurus:meal}}\n##* {{RQ:Milton Of Education|page=4|passage=After evening '''repaſt''', till bed time their thoughts will be beſt taken up in the eaſie grounds of Religion, and the ſtory of Scripture.}}\n##* {{RQ:Milton Paradise Lost|book=V|lines=630–633|page=146|passage=Forthwith from dance to ſweet '''repaſt''' they turn / Deſirous, all in Circles as they ſtood, / Tables are ſet, and on a ſudden pil'd / With Angels Food, and rubied Nectar flows: {{...}}|year=1873}}\n##* {{RQ:Dryden Georgics|book=2|page=93|lines=755–756|passage=The Winter comes, and then the falling Maſt, / For greedy Swine, provides a full '''repaſt'''.}}\n##* {{RQ:Defoe New Voyage|part=II|page=118|passage=We pitch'd our little Camp here, and ſet down to our '''Repaſt'''; for I found, that tho' we were to go back to lodge, yet my Patron had taken care we ſhould be furniſhed ſufficiently for Dinner, and have a good Houſe to eat it in; that is to ſay, a Tent, as before.}}\n##* {{RQ:Byron Corsair|stanza=II|page=4|lines=71–74|passage=Earth's coarsest bread, the garden's homeliest roots, / And scarce the summer luxury of fruits, / His short '''repast''' in humbleness supply / With all a hermit's board would scarce deny.}}\n##* {{RQ:Grahame Wind in the Willows|chapter=Mr. Badger|page=73|passage=When at last they were thoroughly toasted, the Badger summoned them to the table, where he had been busy laying a '''repast'''.}}\n##* {{quote-journal|en|date=1958 August|author=T. S. Lascelles|title=Diamond Jubilee of the Waterloo & City Railway|journal=Railway Magazine|page=523|text=About 200 guests were invited and entertained to lunch in the so-called booking hall at Waterloo; the contractors, Spiers & Pond Limited, were much praised for organising the '''repast''', with attendant cloak room facilities, so well in such unfavourable surroundings.}}\n##* {{quote-book|en|author={{w|Pseudonymous Bosch}} [pseudonym; Raphael Simon]|chapter=The Royal Kennels|title=[[w:This Isn't What It Looks Like|This Isn’t What It Looks Like]]|series=w:The Secret Series|seriesvolume=4|location=New York, N.Y.|publisher=w:Little, Brown and Company|month=September|year=2010|page=127|pageurl=https://archive.org/details/thisisntwhatitlo00bosc_0/page/127/mode/1up|isbn=978-0-316-07625-8|passage=I do not run from the King, the King has run me out. Now that Lord Pharaoh has his ear, he says my sense of humor is in doubt. 'Tis true, tonight I ate my last of the royal '''repast'''.}}\n## {{lb|en|obsolete}} A [[period]] of [[refreshment]] or [[rest#Noun|rest]].\n##* {{RQ:Evelyn Sylva|edition=2nd|chapter=XXXV|chaptername=An Historical Account of the Sacrednesse, and Use of Standing Groves, &c.|page=235|passage=[T]he nobleſt Raptures have been conceiv'd in the Walks and ſhades of Trees, {{...}} the Profound Philoſophers lov'd here to paſſe their lives in repoſe and Contemplation, and the frugal '''Repaſts'''—''molleſque ſub arbore ſomni'' [a soft sleep under the tree] were the natural and chaſt delights of our ''Fore-Fathers''.}}\n# {{lb|en|uncountable}}\n## {{lb|en|archaic}} [[food|Food]] or [[drink#Noun|drink]] that may be [[consume]]d as a meal.\n##* {{RQ:Shakespeare Taming of the Shrew|act=IV|scene=iii|page=223|column=2|passage=I prethee go, and get me ſome '''repaſt''', / I care not what, ſo it be holſome foode.}}\n##* {{RQ:Purchas Pilgrimes|part=5|chapter=Of Cumana and Paria|page=899|section=III (Of Trinidado and Paria)|passage=In honour therefore of the Sunne, and for ſuſtenance of his Chariot-beaſts, they carefully waſh the carkaſſes of their dead, and lay them forth in the night, for '''repaſt''' vnto the Tigres, wearied with their long and late iourney in the day.}}\n##* {{RQ:Milton Paradise Lost|book=II|lines=799–800|page=60|passage=[T]hey return, and howle and gnaw / My Bowels, their '''repaſt'''; {{...}}|year=1873}}\n##* {{RQ:Milton Paradise Lost|book=V|lines=229–233|page=133|passage=Go therefore, half this day as friend with friend / Converſe with ''{{w|Adam}}'', in what Bowre or ſhade / Thou find'ſt him from the heat of Noon retir'd, / To reſpit his day-labour with '''repaſt''', / Or with repoſe; {{...}}|year=1873}}\n##* {{RQ:Denham Poems|poem=A Song|page=116|passage=Sleep that is thy beſt '''repaſt''', / Yet of Death it bears a taſt, / And both are the ſame thing at laſt.}}\n##* {{RQ:Milton Poems 1673|poem=Sonnet XVII|page=60|passage=What neat '''repaſt''' ſhall feaſt us, light and choice, / Of Attick taſt, with Wine, whence we may riſe / To hear the Lute well toucht, or artfull voice / Warble immortal Notes and ''Tuskan'' Ayre?}}\n##* {{RQ:Byron Corsair|stanza=IV|page=37|lines=718–721|passage=The feast was usher'd in—but sumptuous fare / He shunn'd as if some poison mingled there. / For one so long condemn'd to toil and fast, / Methinks he strangely spares the rich '''repast'''.}}\n## {{lb|en|archaic|figuratively}} Something that is [[intellectually]] or [[spiritually]] [[nourishing#Adjective|nourishing]].\n##: {{synonyms|en|refection}}\n##* {{RQ:Spenser Faerie Queene|book=I|canto=X|stanza=48|page=148|passage=For nought he car'd his carcas long vnfed; / His mind was full of ſpirituall '''repaſt''', / And pyn'd his fleſh, to keepe his body low and chaſt.}}\n##* {{RQ:Shakespeare Cymbeline|act=V|scene=iv|page=394|column=2|passage=''Gao''[''ler'']. Come Sir, are you ready for death? / ''Poſt''[''humus'']. Ouer-roaſted rather: ready long ago. / ''Gao.'' Hanging is the word, Sir, if you bee readie for that, you are well Cook'd. / ''Poſt.'' So if I proue a good '''repaſt''' to the Spectators, the diſh payes the ſhot.}}\n##* {{RQ:Cowper Task|page=143|passage=He ſucks intelligence in ev'ry clime, / And ſpreads the honey of his deep reſearch / At his return, a rich '''repaſt''' for me.}}\n## {{lb|en|obsolete}} The [[consumption]] of food; also, refreshment obtained from [[eat#Verb|eating]]; {{lb|en|generally}} refreshment; rest.\n##: {{synonyms|en|refection}}\n##* {{RQ:Spenser Faerie Queene|book=I|canto=II|stanza=4|page=20|passage=Forthwith he runnes with feigned faithfull haſt / Vnto his gueſt, who after troublous ſights / And dreames gan now to take more ſound '''repaſt''', {{...}}}}\n##* {{RQ:Shakespeare Love's Labour's Lost Q1|act=IV|scene=ii|page=33|passage=I do dine today at the fathers of a certaine pupill of mine, where if (before '''repaſt''') it ſhall pleaſe you to gratifie the table with a Grace, I will on my priuiledge I haue with the parentes of the foreſaid childe or pupill, vndertake your ''bien venuto'', where I will proue thoſe Verſes to be very vnlearned, neither fauoring of Poetrie, wit, nor inuention.}}\n##* {{RQ:Browne Pseudodoxia Epidemica|edition=2nd|chapter=Of the Pictures of Eastern Nations, and the Jews at Their Feasts, Especially Our Saviour at the Passover|page=204|passage=The other [room] was termed Triclinium, that is, Three beds encompaſſing a table, as may be ſeen in the figures thereof, and particularly in the Rhamnuſian Triclinium, ſet down by Mercurialis &#91;{{w|Girolamo Mercuriale}}?&#93;. The cuſtomary uſe hereof was probably deduced from the frequent uſe of bathing, after which they commonly retired to bed, and refected themſelves with '''repaſt'''; {{...}}}}\n##* {{RQ:Fuller Worthies of England|part=2|chapter=Oxford-shire|page=328|passage=[H]ow inconſiſtent is it with his ''gravity'' and ''goodneſs'', to couple a ''ſpiritual grace'' with matters of ''corporeal '''repaſt''''': {{...}}}}\n##* {{RQ:Dryden Fables|chapter=Theodore and Honoria|page=260|passage=The Day already half his Race had run, / And ſummon'd him to due '''Repaſt''' at Noon, / But Love could feel no Hunger but his own.}}\n##* {{RQ:Tennyson Idylls|pages=245–246|pageref=246|passage=The silk pavilions of {{w|King Arthur}} raised / For brief '''repast''' or afternoon repose / By couriers gone before; {{...}}}}\n\n=====Related terms=====\n* {{l|en|antepast}}\n\n=====Translations=====\n{{trans-top-also|(''archaic or literary'') meal|meal}}<!--Add only archaic or literary words for \"meal\", or words cognate to \"repast\"; add modern uses at [[meal]]-->\n* Bulgarian: {{t+|bg|хранене|n}}\n* Chinese:\n*: Mandarin: {{t|cmn|餐宴|tr=cānyàn}}\n* Dutch: {{t+|nl|maaltijd|m}}\n* German: {{t+|de|Mahl|n}}\n* Ido: {{t+|io|repasto}}\n* Irish: {{t|ga|séire|m|f}}\n* Norman: {{t|nrf|r'pas|m}} {{qualifier|Guernsey|Jersey}}\n* Spanish: {{t+|es|condumio}}, {{t+|es|pitanza}}, {{t+|es|refacción}}, {{t|es|refección}}\n{{trans-bottom}}",
+    "ipa": {
+      "uk": "/ɹɪˈpɑːst/",
+      "us": "/ɹɪˈpæst/"
+    }
+  },
+  "pabulum": {
+    "url": "https://en.wiktionary.org/wiki/pabulum",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*peh₂-}}\nBorrowed from {{bor|en|la|pābulum||[[food]], [[nourishment]]; [[fodder]] or [[pasture]] for [[animal]]s; nourishment for the [[mind#Noun|mind]], [[food for thought]]}}, from {{suffix|la|pāscō|alt1=pā(scō)|gloss1=to [[nourish]]|bulum|pos2=suffix denoting an instrument|nocat=1}}, or directly from {{der|en|ine-pro|*peh₂-dʰlom}} ({{m|ine-pro|*peh₂-||to [[protect]], [[shepherd#Verb|shepherd]]}} + {{m|ine-pro|*-dʰlom}}, variant of {{m|ine-pro|*-trom|pos=suffix denoting a tool or instrument}}).",
+    "ipa": {
+      "uk": "/ˈpabjʊləm/",
+      "us": "/ˈpæbjʊləm/"
+    }
+  },
+  "syntagma": {
+    "url": "https://en.wiktionary.org/wiki/syntagma",
+    "etymology": "===Etymology===\n{{ety|en|:bor|la-lat:syntagma<ety:bor<grc:σύνταγμα>>|tree=1}}\nFrom {{bor|en|la-lat|syntagma}}, from {{uder|en|grc|σύνταγμα||orderly arrangement}}, from {{m|grc|συντάσσω||arrange together”, “to order}}.",
+    "ipa": {
+      "uk": "/sɪnˈtæɡmə/",
+      "us": "/sɪnˈtæɡmə/"
+    }
+  },
+  "syntagmatic": {
+    "url": "https://en.wiktionary.org/wiki/syntagmatic",
+    "etymology": "===Etymology===\nFrom {{bor|en|fr|syntagmatique}}, from {{der|en|grc|συνταγμᾰτικός}}.<ref>{{R:American Heritage Dictionary}}</ref>",
+    "ipa": {},
+    "error": "no IPA extracted"
+  },
+  "tagma": {
+    "url": "https://en.wiktionary.org/wiki/tagma",
+    "etymology": "===Etymology===\n{{ety|en|:bor|grc:τάγμα<t:something which has been ordered or arranged>|text=+|tree=1}}",
+    "ipa": {
+      "uk": "/ˈtæɡ.mə/",
+      "us": "/ˈtæɡ.mə/"
+    }
+  },
+  "tactic": {
+    "url": "https://en.wiktionary.org/wiki/tactic",
+    "etymology": "===Etymology===\n{{etymon|en|:bor|la-new:tactica<ety:bor<grc:τακτικός>>|tree=1}}\nBorrowed from {{bor|en|la-new|tactica}}, from {{der|en|grc|τακτικός||fit for ordering}}, from {{m|grc|τάσσω||to order, to arrange}}.",
+    "ipa": {
+      "uk": "/ˈtæktɪk/",
+      "us": "/ˈtæktɪk/"
+    }
+  },
+  "syntactic": {
+    "url": "https://en.wiktionary.org/wiki/syntactic",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*teh₂g-|id=order}}\nFrom {{bor|en|la-new|syntacticus}}, from {{der|en|grc|συντακτικός}}.",
+    "ipa": {
+      "uk": "/sɪnˈtæktɪk/",
+      "us": "/sɪnˈtæktɪk/"
+    }
+  },
+  "glyph": {
+    "url": "https://en.wiktionary.org/wiki/glyph",
+    "etymology": "===Etymology===\n{{ety|en|:bor|fr:glyphe|tree=+}}\nFirst attested in 1727. {{bor+|en|fr|glyphe}}, from {{der|en|grc|γλυφή|t=carving}}, from {{m|grc|γλύφω|t=I carve, engrave}}.",
+    "ipa": {
+      "uk": "/ɡlɪf/",
+      "us": "/ɡlɪf/"
+    }
+  },
+  "hieroglyph": {
+    "url": "https://en.wiktionary.org/wiki/hieroglyph",
+    "etymology": "===Etymology===\n{{ety|en|:bf|hieroglyphic|tree=+}}\n{{root|en|ine-pro|*glewbʰ-}}\n<div>First attested around 1598, a back-formation from {{m|en|hieroglyphic}} (1580s), from {{der|en|frm|hiéroglyphique}}, from {{der|en|la-lat|hieroglyphicus}}, from {{der|en|grc|ἱερογλυφικός}} (Plutarch τά ἱερογλυφικά [γράμματα] \"hieroglyphic [writing]),  {{m|grc|ἱερόγλυφος||carver of hieroglyphs}} (Ptolemy), a compound of {{m|grc|ἱερός||sacred, holy}} and {{m|grc|γλυφή||carved work}}, a [[calque]] of {{der|en|egy|mdw-nṯr||the god’s word}}, {{egy-h|nTr-md}}.<ref>{{R:egy:Allen|pages=2, 177}}</ref> {{surf|en|hiero-|glyph}}.</div>",
+    "ipa": {
+      "uk": "/ˈhaɪ.ɹəˌɡlɪf/",
+      "us": "/ˈhaɪɚ.əˌɡlɪf/"
+    }
+  },
+  "hieroglyphic": {
+    "url": "https://en.wiktionary.org/wiki/hieroglyphic",
+    "etymology": "===Etymology===\n{{ety|en|:bor|fr:hiéroglyphique|tree=+}}\nFirst coined 1726, from {{bor|en|fr|hiéroglyphique}}, from {{der|en|la|hieroglyphicus}}, from {{der|en|grc|ἱερογλυφικός}}, from {{m|grc|ἱερογλυφέω||to represent hieroglyphically}}, from {{m|grc|ἱερός||sacred, holy}} + {{m|grc|γλύφω||to carve, to engrave, to cut out}}. {{surf|en|hiero-|glyphic}}.",
+    "ipa": {
+      "uk": "/ˌhaɪɹəˈɡlɪfɪk/",
+      "us": "/ˌhaɪɹəˈɡlɪfɪk/"
+    }
+  },
+  "petroglyph": {
+    "url": "https://en.wiktionary.org/wiki/petroglyph",
+    "etymology": "===Etymology===\nFrom {{bor|en|fr|pétroglyphe}}, from {{der|en|grc|πέτρα||rock}} + {{m|grc|γλυφή||carved work}}. {{surf|en|petro-<id:of stone>|glyph}}.",
+    "ipa": {
+      "uk": "/ˈpɛ.tɹəˌɡlɪf/",
+      "us": "/ˈpɛ.tɹəˌɡlɪf/"
+    }
+  },
+  "anaglyph": {
+    "url": "https://en.wiktionary.org/wiki/anaglyph",
+    "etymology": "===Etymology===\nFrom {{bor|en|grc|ἀναγλυφή||work in low relief}}; from {{m|grc|ανα-|t=up}} + {{m|grc|γλῠ́φειν|t=carve out}}. {{surf|en|ana-|glyph}}.",
+    "ipa": {
+      "uk": "/ˈæn.əˌɡlɪf/",
+      "us": "/ˈæn.əˌɡlɪf/"
+    }
+  },
+  "agent": {
+    "url": "https://en.wiktionary.org/wiki/agent",
+    "etymology": "===Etymology===\n{{etymon|en|:der|la:agēns|tree=1}}\n{{root|en|ine-pro|*h₂eǵ-|id=drive}}\nFrom {{der|en|la|agēns}}, present active participle of {{m|la|ago|agere|to drive, lead, conduct, manage, perform, do}}.",
+    "ipa": {
+      "uk": "/ˈeɪ̯d͡ʒənt/",
+      "us": "/ˈeɪ̯d͡ʒənt/"
+    }
+  },
+  "agile": {
+    "url": "https://en.wiktionary.org/wiki/agile",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*h₂eǵ-|id=drive}}\nFrom earlier {{m|en|agil}}, borrowed from {{bor|en|la|agilis||agile, nimble}}, from {{m|la|agō||do, act; move}}. See {{m|en|agent}}.",
+    "ipa": {
+      "uk": "/ˈæd͡ʒ.aɪl/",
+      "us": "/ˈæd͡ʒ.aɪl/"
+    }
+  },
+  "agitate": {
+    "url": "https://en.wiktionary.org/wiki/agitate",
+    "etymology": "===Etymology===\n{{etymon|en|:inh|enm:agitat<t:set in motion><alt:agitat(e)><ety:bor<la:agitō<alt:agitātus>>>|tree=1}}\nFrom {{inh|en|enm|agitat|alt=agitat(e)|t=set in motion}}, {{bor+|en|la|agitātus|nocap=1}}, {{glossary|perfect}} {{glossary|passive}} {{glossary|participle}} of {{m|la|agitō||to put in motion}} (see {{af|en|-ate|id1=verb|pos1=verb-forming suffix}}), [[frequentative]] of {{m|la|agō||to drive, move, push}}, see {{m|la|-tō}}. Cognate with {{cog|fr|agiter}}. See also {{m|en|act}} and {{m|en|agent}}.",
+    "ipa": {
+      "uk": "/ˈæ.d͡ʒɪ.teɪt/",
+      "us": "/ˈæ.d͡ʒɪ.teɪt/"
+    }
+  },
+  "agenda": {
+    "url": "https://en.wiktionary.org/wiki/agenda",
+    "etymology": "===Etymology===\n{{etymon|en|:der|la:agendus<alt:agenda>|tree=1}}\n{{root|en|ine-pro|*h₂eǵ-|id=drive}}\nFrom {{der|en|la|agendus|agenda|things that ought to be done}}, future passive participle ([[gerundive]]) of {{m|la|agō||to do, act, make}}.",
+    "ipa": {
+      "uk": "/əˈd͡ʒɛn.də/",
+      "us": "/əˈd͡ʒɪn.də/"
+    }
+  },
+  "agency": {
+    "url": "https://en.wiktionary.org/wiki/agency",
+    "etymology": "===Etymology===\n{{etymon|en|:bor|la-med:agēntia|tree=1}}\nFrom {{bor|en|la-med|agentia}}, from {{der|en|la|agēns}} (present participle of {{m|la|agere||to act}}), {{m|la|agentis}} (cognate with {{cog|fr|agence}}, see also {{m|en|agent}}).",
+    "ipa": {
+      "uk": "/ˈeɪ.d͡ʒən.si/",
+      "us": "/ˈeɪ.d͡ʒən.si/"
+    }
+  },
+  "demagogue": {
+    "url": "https://en.wiktionary.org/wiki/demagogue",
+    "etymology": "===Etymology===\nFrom {{uder|en|frm|démagogue}}, from {{uder|en|grc|δημαγωγός||popular leader, mob leader}}, from {{m|grc|δῆμος||people}} + {{m|grc|ἀγωγός||guide}}. {{surf|en|demo-|alt1=dem-|-agogue}}.",
+    "ipa": {
+      "uk": "/ˈdɛməɡɒɡ/",
+      "us": "/ˈdɛməɡɑɡ/"
+    }
+  },
+  "pedagogue": {
+    "url": "https://en.wiktionary.org/wiki/pedagogue",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*peh₂w-}}\nFrom {{inh|en|enm|pedagoge}}, from {{der|en|frm|pedagogue}}, from {{der|en|la|paedagōgus}}, from {{der|en|grc|παιδαγωγός}}, from {{m|grc|παῖς|t=child}} + {{m|grc|ἀγωγός|t=guide}} (from {{m|grc|ἄγω|t=lead}}).<ref>{{R:Online Etymology Dictionary}}</ref> {{surf|en|ped-<t:child><id:child>|-agogue}}.",
+    "ipa": {
+      "uk": "/ˈpɛdəɡɒɡ/",
+      "us": "/ˈpɛdəɡɒɡ/"
+    }
+  },
+  "pedagogy": {
+    "url": "https://en.wiktionary.org/wiki/pedagogy",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*peh₂w-}}\nFrom {{der|en|frm|pédagogie}}, from {{der|en|grc|παιδαγωγία}}. {{surf|en|ped-|-agogy|t1=child|id1=child}}.",
+    "ipa": {
+      "uk": "/ˈpɛdəˌɡɒd͡ʒi/",
+      "us": "/ˈpɛdəˌɡɑd͡ʒi/"
+    }
+  },
+  "synagogue": {
+    "url": "https://en.wiktionary.org/wiki/synagogue",
+    "etymology": "===Etymology===\n[[File:Lauderdale Road Sephardic Synagogue (3).JPG|thumb|A ''synagogue'', with several of the architectural features traditional to such a building.]]\n\n{{root|en|ine-pro|*sem-|*h₂eǵ-|id2=drive}}\n{{inh+|en|enm|synagoge}}, from {{der|en|fro|synagoge}}, from {{der|en|la|synagōga}}, from {{der|en|grc|σῠνᾰγωγή||assembly, gathering}}, from {{m|grc|συνάγω||to gather together}}, from {{m|grc|σῠ́ν||with, together}} & {{m|grc|ᾰ̓́γω||to lead}}. {{surf|en|syn-|-agogue}}.",
+    "ipa": {
+      "uk": "/ˈsɪnəɡɒɡ/",
+      "us": "/ˈsɪnəˌɡɑɡ/"
+    }
+  },
+  "mystagogue": {
+    "url": "https://en.wiktionary.org/wiki/mystagogue",
+    "etymology": "===Etymology===\nFrom {{bor|en|la|mystagōgus}}, {{der|en|grc|μυσταγωγός}}. {{surf|en|mystic|-agogue}}.",
+    "ipa": {},
+    "error": "no IPA extracted"
+  },
+  "hegemony": {
+    "url": "https://en.wiktionary.org/wiki/hegemony",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*seh₂g-}}\nFrom {{der|en|grc|ἡγεμονία|t=supremacy or leadership, chief command}}, from {{m|grc|ἡγεμών|t=a leader, guide, commander, chief}}, from {{m|grc|ἡγέομαι|t=to lead}}.  Early 19th-century usage influenced by {{cog|de|Hegemonie}}.",
+    "ipa": {
+      "uk": "/hɪˈɡɛ.mə.ni/",
+      "us": "/hɪˈd͡ʒɛ.mə.ni/"
+    }
+  },
+  "hegemonic": {
+    "url": "https://en.wiktionary.org/wiki/hegemonic",
+    "etymology": "===Etymology===\n{{ety|en|:af|hegemony|-ic|text=+|tree=1}}",
+    "ipa": {
+      "uk": "/hɛɡ.ɪˈmɒn.ɪk/",
+      "us": "/ˌhɛd͡ʒ.ɪˈmɑ.nɪk/"
+    }
+  },
+  "hegemon": {
+    "url": "https://en.wiktionary.org/wiki/hegemon",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*seh₂g-}}\nFrom {{bor|en|grc|ἡγεμών||a leader, guide, commander, chief}}, from {{m|grc|ἡγέομαι||to lead}}.",
+    "ipa": {
+      "uk": "/ˈhɛ.ɡɪ.mɒn/",
+      "us": "/ˈhɛ.d͡ʒɛ.mən/"
+    }
+  },
+  "hegumen": {
+    "url": "https://en.wiktionary.org/wiki/hegumen",
+    "etymology": "===Etymology===\nUltimately from {{der|en|grc|ἡγούμενος||leader}}.",
+    "ipa": {},
+    "error": "no IPA extracted"
+  },
+  "protohegumen": {
+    "url": "https://en.wiktionary.org/wiki/protohegumen",
+    "etymology": null,
+    "ipa": {},
+    "error": "no wikitext in response"
+  },
+  "move": {
+    "url": "https://en.wiktionary.org/wiki/move",
+    "etymology": "===Etymology===\n{{etymon|en|:inh|enm:moven<ety:bor<fro-nor:movoir<alt:mover>>>|tree=1}}\nFrom {{inh|en|enm|moven}}, {{m|enm|moeven}}, {{m|enm|meven}}, borrowed from {{der|en|fro-nor|mover}}, {{m|fro|moveir}} and {{der|en|fro|mouver}}, {{m|fro|moveir|t=to move}} (compare modern French {{m|fr|mouvoir}} from Old French {{m|fro|movoir}}), from {{der|en|la|moveō|movēre|t=move; change, exchange, go in or out, quit}}, from {{der|en|ine-pro|*m(y)ewh₁-|t=to move, drive}}. Cognate with {{cog|lt|mauti|t=to push on, rush}}, {{cog|sa|मीवति|tr=mī́vati|t=pushes, presses, moves}}, {{cog|dum|mouwe|t=sleeve}}. Largely displaced native {{noncog|en|stir}}, from {{noncog|enm|stiren}}, {{m|enm|sturien}}, from {{noncog|ang|styrian}}. See also {{noncog|ang|hrēran}}.",
+    "ipa": {
+      "uk": "/muːv/",
+      "us": "/muːv/"
+    }
+  },
+  "movement": {
+    "url": "https://en.wiktionary.org/wiki/movement",
+    "etymology": "===Etymology===\n{{etymon|en|:inh|enm:mevement<ety:bor<fro:movement>>|tree=1}}\nFrom {{inh|en|enm|mevement}}, from {{der|en|fro|movement}} (modern {{cog|fr|mouvement}}), from {{m|fro|movoir}} + {{m|fro|-ment}}; cf. also {{der|en|la-med|movimentum}}, from {{der|en|la|movere||move}}. {{doublet|en|moment|momentum}}. In this sense, displaced native {{ncog|ang|styring}}, which led to {{w|Modern English}} {{m|en|stirring}}.\n\nMorphologically {{suffix|en|move|ment}}.",
+    "ipa": {
+      "uk": "/ˈmuːv.mənt/",
+      "us": "/ˈmuːv.mənt/"
+    }
+  },
+  "remove": {
+    "url": "https://en.wiktionary.org/wiki/remove",
+    "etymology": "===Etymology===\n{{etymon|en|:inh|enm:removen<ety:bor<xno:remover<ety:from<fro:removoir>>>>|tree=1}}\nFrom {{inh|en|enm|removen}}, from {{der|en|xno|remover}}, {{m|fro|removeir}}, from {{der|en|fro|remouvoir}}, from {{der|en|la|removeo|removēre}}, from {{m|la|re-}} + {{m|la|moveo|movēre|to move}}, equivalent to {{affix|en|re-|move}}. Displaced native {{ncog|ang|āfierran}}.",
+    "ipa": {
+      "uk": "/ɹɪˈmuːv/",
+      "us": "/ɹɪˈmuv/"
+    }
+  },
+  "removal": {
+    "url": "https://en.wiktionary.org/wiki/removal",
+    "etymology": "===Etymology===\n{{ety|en|:af|remove|-al<id:nominal>|tree=1|text=+}}",
+    "ipa": {
+      "uk": "/ɹɪˈmuː.vəl/",
+      "us": "/ɹɪˈmu.vəl/"
+    }
+  },
+  "countermove": {
+    "url": "https://en.wiktionary.org/wiki/countermove",
+    "etymology": "===Etymology===\n{{etymon|en|:af|counter-|move|tree=1|text=+}}",
+    "ipa": {},
+    "error": "no IPA extracted"
+  },
+  "tend": {
+    "url": "https://en.wiktionary.org/wiki/tend",
+    "etymology": "===Etymology 1===\n{{etymid|en|to incline towards}}\n{{root|en|ine-pro|*tend-|id=stretch}}\n{{ety|en|:inh|enm:tenden}}\nFrom {{inh|en|enm|tenden|id=to extend}}, from {{der|en|frm|tendre}}, from {{der|en|fro|tendre||to stretch, stretch out, hold forth, offer, tender}}, from {{der|en|la|tendere||to stretch, stretch out, extend, spread out}}.\n\n====Verb====\n{{en-verb}}\n\n# {{lb|en|law}} To make a {{l|en|tender|id=offer}} of; to [[offer#Verb|offer]] or [[tender#Verb_3|tender]].\n# {{lb|en|auxiliary}} To be [[likely]], or [[probable]] to do something, or to have a certain [[habit]] or [[leaning]]. {{defdate|from mid-14th c.}}\n#: {{ux|en|They '''tend''' to go out on Saturdays.}}\n#: {{ux|en|It '''tends''' to snow here in winter.}}\n#: {{ux|en|I was '''tending''' to get up later and later after the breakup.}}\n#* {{quote-book\n|en\n|year=1961\n|first=Rhoads\n|last=Murphey\n|authorlink=Rhoads Murphey\n|chapter=The Middle Kingdom: Splendid Isolation\n|title=An Introduction to Geography\n|series=Rand McNally Geography Series\n|url=https://archive.org/details/introductiontoge0000murp/\n|location=Chicago\n|publisher=w:Rand McNally & Company\n|LCCN=61-5047\n|OCLC=491963\n|page=418\n|pageurl=https://archive.org/details/introductiontoge0000murp/page/418/\n|column=1\n|text=Difficult broken country extends almost to the coast between Swatow (Shant’ou) on the south and Hangchow on the north, and this succession of barriers has '''tended''' to cut off southeast coastal China from the main body of the country.}} \n#* {{RQ:Austen Sense and Sensibility|volume=III|chapter=I|passage=She had found in her everything that could '''tend''' to make a farther connection between the families undesirable.}}\n# {{lb|en|intransitive}} To [[contribute]] ''to'' or ''toward'' some outcome.\n#* {{quote-book|en|year=1812|author=William Cobbett|title=The Parliamentary History of England|passage=The Lords in 1722 declared that annexing such Clauses '''tends''' to the destruction of this government. And yet there are such bills every session and you pass them.}}\n\n=====Usage notes=====\n* In sense 2, this is a [[catenative]] verb that takes the ''to'' infinitive.\n* See [[Appendix:English catenative verbs]]\n\n=====Derived terms=====\n{{col|en|tendency}}\n\n=====Related terms=====\n{{col|en|tense|tension|tent|intend}}\n\n=====Translations=====\n{{trans-top|to make a tender of; to offer or tender}}\n* Finnish: {{t+|fi|tarjota}}\n* French: {{t+|fr|traiter}} {{t+|fr|de}}\n* Italian: {{t+|it|appaltare}}\n* Occitan: {{t+|oc|ofrir}}, {{t|oc|[[far]] [[una]] [[ofèrta]]}}\n* Russian: {{t+|ru|предлага́ть|impf}}, {{t+|ru|предложи́ть|pf}} {{qualifier|to offer}}\n* Spanish: {{t+|es|ofrecer}}\n* Zazaki: {{t|zza|tendene}}\n{{trans-bottom}}\n\n{{trans-top|to be probable or likely}}\n* Bulgarian: {{t+|bg|клоня}}, {{t|bg|насочен съм}}\n* Catalan: {{t+|ca|tendir}}\n* Esperanto: {{t+|eo|emi}}\n* Estonian: {{t|et|kippuma}}\n* Finnish: {{t|fi|olla tapana}}, {{t+|fi|pyrkiä}}, {{t+|fi|tahtoa}}, {{t+|fi|tupata}}; {{t+|fi|yleensä}} {{q|+ ''verb''}}\n* French: {{t|fr|[[avoir]] [[tendance]] [[à]]}}\n* Galician: {{t+|gl|tender}}\n* German: {{t|de|[[tendieren]] [[zu]]}}\n* Greek: {{t+|el|τείνω}}, {{t+|el|ρέπω}}\n* Hebrew: {{t+|he|נָטָה}}\n* Hungarian: {{t+|hu|szokott}}\n* Ingrian: {{t|izh|pruukata}}\n* Italian: {{t+|it|tendere}}, {{t|it|[[essere]] [[probabile]]}}, {{t+|it|propendere}}\n* Portuguese: {{t+|pt|tender}}\n* Russian: {{t|ru|[[име́ть]] [[тенденция|тенде́нцию]]|impf|tr=imétʹ tɛndɛ́nciju}}, {{t|ru|[[проявля́ть]] [[тенденция|тенде́нцию]]|impf|tr=projavljátʹ tɛndɛ́nciju}}, {{t|ru|[[име́ть]] [[скло́нность]]|impf}}, {{t|ru|[[проявля́ть]] [[скло́нность]]|impf}}, {{t+|ru|склоня́ться|impf}}, {{t+|ru|клони́ться|impf}}\n* Spanish: {{t+|es|tender}}, {{t+|es|propender}}, {{t+|es|estilar}}\n* Swedish: {{t+|sv|tendera}}\n* Ukrainian: {{t|uk|ма́ти тенде́нцію}}, {{t|uk|схиля́тися}}\n* Zazaki: {{t|zza|tendene}}\n{{trans-bottom}}\n\n====See also====\n{{col|en|be [[given to]]}}",
+    "ipa": {
+      "uk": "/ˈtɛnd/",
+      "us": "/ˈtɪnd/"
+    }
+  },
+  "attend": {
+    "url": "https://en.wiktionary.org/wiki/attend",
+    "etymology": "===Etymology===\n{{PIE word|en|h₂éd}}{{root|en|ine-pro|*tend-|id=stretch}}\nFrom {{inh|en|enm|attenden}}, {{m|enm|atenden|t=to devote oneself (to a task, etc.); to pay attention to (something), to look after; to consider (something); to expect or look forward to (something); to intend to do (something); to help or serve (someone), attend upon; to take care of (something)}},<ref>{{R:MED Online|entry=attenden|pos=v|id=MED2913}}</ref> from {{der|en|fro|atendre|t=to await, wait for; to expect; to intend}}, from {{der|en|la|attendō|attendere}}, {{m|la|adtendō|adtendere|t=to pay attention to, attend; to direct or turn toward}}, from {{m|la|ad-|t={{glossary|prefix}} meaning ‘to, towards’}} + {{m|la|tendō|t=to direct one’s course; to extend, stretch; to exert, strive}}.<ref>{{R:OED Online|pos=v|id=5114524740|date=December 2023|nodot=1}}; {{R:Lexico|pos=v}}</ref> {{doublet|en|attempt|tend}}.",
+    "ipa": {
+      "uk": "/əˈtɛnd/",
+      "us": "/əˈtɛnd/"
+    }
+  },
+  "intend": {
+    "url": "https://en.wiktionary.org/wiki/intend",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*tend-|id=stretch}}\nFrom {{inh|en|enm|intenden}}, {{m|enm|entenden||[[direct]] (one’s) [[attention]] towards}}, borrowed from {{der|en|fro|entendre}}, from {{der|en|la|intendo|intendō, intendere}}. See also ''[[intensive#Etymology|intensive]]''. {{doublet|en|entendre}}.\n\nLargely displaced native {{ncog|ang|myntan||to mean, intend; to think, suppose}}, whence dialectal {{m|en|mint}}.",
+    "ipa": {
+      "uk": "/ɪnˈtɛnd/",
+      "us": "/ɪnˈtɛnd/"
+    }
+  },
+  "extend": {
+    "url": "https://en.wiktionary.org/wiki/extend",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*tend-|id=stretch}}\nFrom {{inh|en|enm|extenden}}, from {{der|en|xno|extendre}}, {{m|fro|estendre}}, from {{der|en|la|extendō||to stretch out}}.",
+    "ipa": {
+      "uk": "/ɛkˈstɛnd/",
+      "us": "/ɛkˈstɛnd/"
+    }
+  },
+  "contend": {
+    "url": "https://en.wiktionary.org/wiki/contend",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*tend-|id=stretch}}\nFrom {{inh|en|enm|contenden}}, borrowed from {{der|en|fro|contendre}}, from {{der|en|la|contendere||to stretch out, extend, strive after, contend}}, from {{m|la|com-||together}} + {{m|la|tendere||to stretch}}; see {{m|en|tend}}, and compare {{m|en|attend}}, {{m|en|extend}}, {{m|en|intend}}, {{m|en|subtend}}.",
+    "ipa": {
+      "uk": "/kənˈtɛnd/",
+      "us": "/kənˈtɛnd/"
+    }
+  },
+  "ejaculate": {
+    "url": "https://en.wiktionary.org/wiki/ejaculate",
+    "etymology": "===Etymology===\n{{ety|en|:bor|la:ēiaculātus|tree=1}}\n{{bor+|en|la|ēiaculātus}}, {{glossary|perfect}} {{glossary|active}} {{glossary|participle}} of {{m|la|ēiaculor||to hurl, shoot out}} (see {{af|en|-ate|id1=verb|pos1=verb-forming suffix}} and {{af|en|-ate|id1=substantive|pos1=noun-forming suffix}}), from {{m|la|ex-|ē|t=out}} + {{m|la|iaculor||throw, dart}}, from {{m|la|iaculum||a missile, a dart}}, from {{m|la|iaciō||to throw, to hurl}}.",
+    "ipa": {
+      "uk": "/ɪˈdʒæk.jʊ.leɪt/",
+      "us": "/ɪˈd͡ʒæk.jə.leɪt/"
+    }
+  },
+  "ejaculation": {
+    "url": "https://en.wiktionary.org/wiki/ejaculation",
+    "etymology": "===Etymology===\nFrom {{uder|en|fr|éjaculation}}, borrowed from {{uder|en|la|ēiaculārī}}.",
+    "ipa": {
+      "uk": "/iˌdʒækjuˈleɪʃən/",
+      "us": "/iˌdʒækjuˈleɪʃən/"
+    }
+  },
+  "project": {
+    "url": "https://en.wiktionary.org/wiki/project",
+    "etymology": "===Etymology===\n{{ety|en|:bor|la:prōiectus}}\nFrom {{bor|en|la|prōiectus}}, perfect passive participle of {{m|la|prōiciō||throw forth, extend; expel}}.\n\nCompare typologically {{m+|ru|прики́дывать}}, {{m|ru|прики́дка}} (akin to {{m|ru|кида́ть}}); {{m|ru|набро́сок}} (akin to {{m|ru|броса́ть}}).",
+    "ipa": {
+      "uk": "/ˈpɹɒd͡ʒ.ɛkt/",
+      "us": "/ˈpɹəʊ.dʒɛkt/"
+    }
+  },
+  "inject": {
+    "url": "https://en.wiktionary.org/wiki/inject",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*(H)yeh₁-}}\nFrom {{der|en|la|iniectus|iniectus, injectus}}, participle of {{m|la|iniciō|iniciō, injiciō|t=to throw in}}, from {{af|la|in-|iaciō<t:I throw>|nocat=1}}.",
+    "ipa": {
+      "uk": "/ɪnˈd͡ʒɛkt/",
+      "us": "/ɪnˈd͡ʒɛkt/"
+    }
+  },
+  "reject": {
+    "url": "https://en.wiktionary.org/wiki/reject",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*(H)yeh₁-}}\nFrom Late {{inh|en|enm|rejecten|}}, from {{der|en|la|reiectus}}, past participle of {{m|la|reicio|reicere|to throw back}}, from {{m|la|re-||back}} + {{m|la|iacio|iacere|to throw}}. Displaced native {{ncog|ang|āweorpan|lit=to throw out}}.",
+    "ipa": {
+      "uk": "/ɹɪˈd͡ʒɛkt/",
+      "us": "/ɹɪˈd͡ʒɛkt/"
+    }
+  },
+  "adjacent": {
+    "url": "https://en.wiktionary.org/wiki/adjacent",
+    "etymology": "===Etymology===\n{{rfe|en|OED says this comes from middle/old French, then from Latin}}\n{{etymon|en|:der|la:adiacēns|tree=1}}\n{{root|en|ine-pro|*(H)yeh₁-}}\nBorrowed from {{bor|en|la|adiacēns}}, {{m|la|adiacentis}}, derivative of {{m|la|adiaceō||to lie beside}}; from {{m|la|ad||to}} + {{m|la|iaceō||to lie down}}.",
+    "ipa": {
+      "uk": "/əˈd͡ʒeɪ.sənt/",
+      "us": "/əˈd͡ʒeɪ.sənt/"
+    }
+  },
+  "adjacency": {
+    "url": "https://en.wiktionary.org/wiki/adjacency",
+    "etymology": "===Etymology===\nFrom {{suf|en|adjacence|-y}}.",
+    "ipa": {
+      "uk": "/əˈdʒeɪsənsi/",
+      "us": "/əˈdʒeɪsənsi/"
+    }
+  },
+  "subjacent": {
+    "url": "https://en.wiktionary.org/wiki/subjacent",
+    "etymology": "===Etymology===\nFrom {{der|en|la|subiaceō||lie beneath}}.",
+    "ipa": {
+      "uk": "/sʌbˈdʒeɪsənt/",
+      "us": "/sʌbˈdʒeɪsənt/"
+    }
+  },
+  "interjacent": {
+    "url": "https://en.wiktionary.org/wiki/interjacent",
+    "etymology": "===Etymology===\nFrom {{uder|en|la|inter-||between}} + {{m|la|iacere|jacēre|to lie down}}.",
+    "ipa": {
+      "uk": "/ˌɪntəɹˈd͡ʒeɪsənt/",
+      "us": "/ˌɪntəɹˈd͡ʒeɪsənt/"
+    }
+  },
+  "circumjacent": {
+    "url": "https://en.wiktionary.org/wiki/circumjacent",
+    "etymology": "===Etymology===\nFrom {{inh|en|enm|circumjacent}}, from {{der|en|la|circumiacēns}}, from {{m|la|circum-||around}} + {{m|la|iacēns||lying down}}.<ref>{{R:OED Online|pos=adj|id=4200431967}}</ref>",
+    "ipa": {},
+    "error": "no IPA extracted"
+  },
+  "ballista": {
+    "url": "https://en.wiktionary.org/wiki/ballista",
+    "etymology": "===Etymology===\n{{ety|en|:lbor|la:ballista|tree=1}}\n{{lbor|en|la|ballista}}, from {{der|en|grc|βαλλίστρα}}, from {{m|grc|βάλλω||to throw}}.",
+    "ipa": {
+      "uk": "/bəˈlɪstə/",
+      "us": "/bəˈlɪstə/"
+    }
+  },
+  "ballistic": {
+    "url": "https://en.wiktionary.org/wiki/ballistic",
+    "etymology": "===Etymology===\n{{etymon|en|:lbor|la-new:ballisticus<ety:af<la-cla:ballista><la-cla:-icus<id:adjectival suffix>>>|:af<surf>|ballista|-ic|tree=1}}\n{{lbor|en|la-new|ballisticus}}, from {{der|en|la-cla|ballista||[[ballista]], a military siege engine for throwing stones}} + {{m|la|-icus|pos=adjectival suffix}}.<ref>{{R:OED Online|pos=adj|id=6558284239}}</ref> {{surf|en|ballista|-ic}}.",
+    "ipa": {
+      "uk": "/bəˈlɪs.tɪk/",
+      "us": "/bəˈlɪs.tɪk/"
+    }
+  },
+  "ballism": {
+    "url": "https://en.wiktionary.org/wiki/ballism",
+    "etymology": null,
+    "ipa": {},
+    "error": "no IPA extracted"
+  },
+  "parabola": {
+    "url": "https://en.wiktionary.org/wiki/parabola",
+    "etymology": "===Etymology===\n{{ety|en|:bor|la-new:parabola|tree=1}}\nBorrowed from {{bor|en|la-new|parabola}}, from {{der|en|grc|παραβολή|}}, from {{m|grc|παραβάλλω||to set side by side}}, from {{m|grc|παρά||beside}} + {{m|grc|βάλλω||to throw}}. {{doublet|en|parable|parole|palaver}}.",
+    "ipa": {
+      "uk": "/pəˈɹæb.ə.lə/",
+      "us": "/pəˈɹæb.ə.lə/"
+    }
+  },
+  "symbol": {
+    "url": "https://en.wiktionary.org/wiki/symbol",
+    "etymology": "===Etymology===\n{{ety|en|:der|fr:symbole|tree=1}}\n[[File:Religious syms.png|thumb|upright|Symbols of various religions.]]\nFrom {{bor|en|fr|symbole}}, from {{der|en|la|symbolus}}, {{m|la|symbolum||a sign, mark, token, symbol, in Late Latin also a creed}}, from {{der|en|grc|σύμβολον||a sign by which one infers something; a mark, token, badge, ticket, tally, check, a signal, watchword, outward sign}}, from {{m|grc|συμβάλλω||to throw together, dash together, compare, correspond, tally, come to a conclusion}}, from {{m|grc|σύν||with, together}} + {{m|grc|βάλλω||to throw, put}}.",
+    "ipa": {
+      "uk": "/ˈsɪmbəl/",
+      "us": "/ˈsɪmbəl/"
+    }
+  },
+  "static": {
+    "url": "https://en.wiktionary.org/wiki/static",
+    "etymology": "===Etymology===\n{{etymon|en|:der|la:staticus<ety:der<grc:στᾰτῐκός>>|tree=1}}\nModern {{der|en|la|staticus}}, from {{der|en|grc|στατικός}}, from {{m|grc|ἵστημι||to make stand}}. {{surf|en|stasis|-tic}}.",
+    "ipa": {
+      "uk": "/ˈstæt.ɪk/",
+      "us": "/ˈstæt.ɪk/"
+    }
+  },
+  "stasis": {
+    "url": "https://en.wiktionary.org/wiki/stasis",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*steh₂-}}\nFrom {{bor|en|la-new|stasis}}, from {{der|en|grc|στάσις}}. See the doublet {{doublet|en|stead|notext=-}}.",
+    "ipa": {
+      "uk": "/ˈsteɪsɪs/",
+      "us": "/ˈsteɪsɪs/"
+    }
+  },
+  "ecstasy": {
+    "url": "https://en.wiktionary.org/wiki/ecstasy",
+    "etymology": "===Etymology===\nFrom {{uder|en|fro|estaise||ecstasy, rapture}}, from {{uder|en|la|ecstasis}}, from {{uder|en|grc|ἔκστασις}}, from {{m|grc|ἐξίστημι||to displace}}, from {{m|grc|ἐκ||out}} and {{m|grc|ἵστημι||to stand}}.",
+    "ipa": {
+      "uk": "/ˈɛkstəsi/",
+      "us": "/ˈɛkstəsi/"
+    }
+  },
+  "apostasy": {
+    "url": "https://en.wiktionary.org/wiki/apostasy",
+    "etymology": "===Etymology===\nFrom {{der|en|la|apostasia}}, from {{der|en|grc|ἀποστασία||defection, revolt}}, from {{m|grc|ἀφίστημι||to withdraw, revolt}}, from {{m|grc|ἀπό||from}} + {{m|grc|ἵστημι||to stand}}.",
+    "ipa": {
+      "uk": "/əˈpɒ.stə.si/",
+      "us": "/əˈpɔs.tə.si/"
+    }
+  },
+  "episteme": {
+    "url": "https://en.wiktionary.org/wiki/episteme",
+    "etymology": "===Etymology===\n{{ety|en|:bor|grc:ἐπιστήμη<t:knowledge>|text=+|tree=1}}",
+    "ipa": {
+      "uk": "/ˌɛp.ɪˈstiː.mi/",
+      "us": "/ˌɛp.əˈsti.mi/"
+    }
+  },
+  "stable": {
+    "url": "https://en.wiktionary.org/wiki/stable",
+    "etymology": "===Etymology 1===\n[[File:Häststall Elfviks gård dec 2008.jpg|thumb|The [[interior]] of a [[horse]] stable ''(sense 1)'']]\n{{root|en|ine-pro|*steh₂-}}\n{{etymon|en|id=building for horses|:inh|enm:stable<id:building for horses>|tree=1|text=3}}\nFrom {{inh|en|enm|stable}}, borrowed from {{der|en|xno|estable|stable}}, from {{der|en|la|stabulum|stab(u)lum}}.\n\n====Alternative forms====\n* {{alt|en|stables||British}}\n\n====Noun====\n{{en-noun}}\n\n# {{senseid|en|Q214252}}A building, wing or dependency set apart and adapted for lodging and feeding (and training) ungulates, especially horses.\n#: {{syn|en|horsebarn|stabling}}\n#: {{cot|en|byre|sty}}\n#: {{ux|en|There were stalls for fourteen horses in the squire's '''stables'''.}}\n#* {{RQ:Churchill Celebrity|chapter=5|passage=We made an odd party before the arrival of the Ten, particularly when the Celebrity dropped in for lunch or dinner. He could not be induced to remain permanently at Mohair because Miss Trevor was at Asquith, but he appropriated a Hempstead cart from the Mohair '''stables''' and made the trip sometimes twice in a day.}}\n# {{lb|en|metonymy}} All the racehorses of a particular stable, i.e. belonging to a given owner.\n# {{lb|en|Scotland}} A set of [[advocate]]s; a barristers' chambers.\n# {{lb|en|sumo}} An [[organization]] of [[sumo]] [[wrestler]]s who live and train together.\n#: {{synonyms|en|heya}}\n# {{lb|en|professional wrestling}} A group of [[wrestlers]] who support each other within a wrestling [[storyline]].\n#* {{quote-web|en|url=https://www.newsweek.com/wwes-logan-paul-confronts-roman-reigns-amid-rumors-major-title-bout-1743930|work=Newsweek|passage=Paul, who signed with WWE in late June, appeared in a segment with Reigns' '''stable''', the Bloodline, on Friday's episode of SmackDown after making comments earlier in the week regarding a potential match with the Tribal Chief.|title=WWE's Logan Paul Confronts Roman Reigns Amid Rumors of Major Title Bout|date=2022-09-17|author=Thomas Kika|archiveurl=https://web.archive.org/web/20260208000405/https://www.newsweek.com/wwes-logan-paul-confronts-roman-reigns-amid-rumors-major-title-bout-1743930|archivedate=8 February 2026}}\n# {{lb|en|slang}} A group of [[prostitute]]s managed by one [[pimp]].\n#: {{synonyms|en|string}}\n#* {{quote-book|en|year=2013|author=Noble Dee|title=Pimp: Reflection of My Life|page=167\n|passage=My pimp vision enabled me to see that no hoe in my '''stable''' would be more worthy of the game than my young turnout red-bones.}}\n# A group of people who are looked after, mentored, considered or trained in one place or for a particular purpose or profession.\n# A [[coherent]] or [[consistent]] [[set]] of things (typically abstract) available or presented; [[array]].\n#* {{quote-journal|en|year=2013|title=Statutory Proximate Cause|journal=Notre Dame Law Review|volume=88|issue=3|author=Sandra F. Sperino|page=1207|text=This Article argues that to date, the Supreme Court has drawn from a narrow '''stable''' of arguments to create a fairly standard, yet coarse, analysis to consider when to apply proximate cause to statutes.}}\n#* {{quote-journal|en|year=2019|month=January|author=Leila McNeill|title=Surely You’re a Creep, Mr. Feynman|journal=The Baffler|number=43|url=https://thebaffler.com/outbursts/surely-youre-a-creep-mr-feynman-mcneill|text=Built into the popular conception of the genius mythos in the sciences is something more than mere intelligence; the solitary free-thinking scientist is also expected to showcase a proclivity for eccentricity, rule breaking, and unconventional thinking and behavior. But when it comes to the abuse of scientific power for sexual predation, this '''stable''' of behaviors represents a slippery slope.|archiveurl=https://web.archive.org/web/20260911053425/https://thebaffler.com/outbursts/surely-youre-a-creep-mr-feynman-mcneill|archivedate=11 September 2026}}\n#* {{quote-web|en|url=https://www.theguardian.com/news/ng-interactive/2026/sep/03/a-crisis-of-authenticity-the-truth-about-food-influencers|work=The Guardian|author=Stephen Buranyi|title=‘A crisis of authenticity’: the truth about food influencers|date=3 September 2026\n|text=“From 2015 the free meal exchange really starts,” said Tong, referring to the general agreement that Instagrammers would trade coverage for free meals. This represented a great deal for the industry, given that an outright marketing campaign could cost thousands of pounds. Soon every savvy PR was cultivating a '''stable''' of Instagrammers to send to restaurants. }}\n\n=====Derived terms=====\n{{col|en|Augean stables|close the stable door after the horse has bolted|livery stable|shelf-stable|stable boy|stable fly|stable girl|stable vice|stable-stand|stablemate|stablehand|close the stable door after the horse has been stolen|lock the stable door after the horse has been stolen|stable lad|lock the stable door after the horse has bolted|shut the stable door after the horse has bolted| boarding stable|stableful|stablekeeper|stableless|stablelike|stableman|stablemaster|stableward|stablewards|stablewoman|stableyard}}\n\n=====Descendants=====\n* {{desc|unm|stèpël|bor=1}}\n\n=====Translations=====\n{{trans-top|building for managing ungulates, normally horses}}\n* Arabic: {{t|ar|حَظِيرَة|f}}, {{t|ar|اِسْطَبْل|m}}, {{t|ar|زَرِيبَة|f}}\n*: Chadian Arabic: {{t|shu|شاية|f|tr=šāye}}\n*: Egyptian Arabic: {{t|arz|زريبة|f|tr=zerība}}\n*: Hijazi Arabic: {{t|acw|إسطبل|m|tr=ʔisṭabil}}\n* Armenian: {{t+|hy|ախոռ}}\n* Asturian: {{t|ast|establu|m}}\n* Belarusian: {{t|be|каню́шня|f}}, {{t|be|ста́йня|f}}, {{t|be|хлеў|m}}\n* Bulgarian: {{t+|bg|коню́шня|f}}\n* Catalan: {{t+|ca|estable|m}}\n* Chinese:\n*: Mandarin: {{t+|cmn|馬厩|tr=mǎjiù}}, {{t+|cmn|馬棚|tr=mǎpéng}}\n* Crimean Tatar: {{t|crh|aran}}, {{t|crh|dam}}, {{t|crh|ahır}}\n* Czech: {{t+|cs|stáj|f}}, {{t|cs|konírna|f}}, {{t+|cs|maštal|f}}\n* Danish: {{t+|da|stald|c}}\n* Dutch: {{t+|nl|stal|m}}\n* Esperanto: {{t+|eo|stalo}}\n* Estonian: {{t+|et|tall}}\n* Faroese: {{t|fo|stallur|m}}\n* Finnish: {{t+|fi|talli}}\n* French: {{t+|fr|étable|f}}, {{t+|fr|écurie|f}}\n* Friulian: {{t|fur|stale|f}}\n* Galician: {{t+|gl|corte|f}}, {{t+|gl|cortello|m}}\n* Georgian: {{t+|ka|თავლა}}, {{t+|ka|საჯინიბო}}\n* German: {{t+|de|Stall|m}}, {{qualifier|horse}} {{t+|de|Pferdestall|m}}\n* Greek: {{t+|el|στάβλος|m}}\n* Hindi: {{t+|hi|गोष्ठ|m}}, {{t|hi|अश्वालय}}\n* Icelandic: {{t|is|gripahús|n}}, {{t+|is|fjós|n}}\n* Ido: {{t+|io|kavaleyo}}\n* Indonesian: {{t+|id|kandang}}, {{t+|id|istal}}\n* Ingrian: {{t|izh|talli}}, {{t|izh|lautta}}\n* Irish: {{t|ga|stábla|m}}\n* Italian: {{t+|it|stalla|f}}, {{t+|it|scuderia|f}}\n* Japanese: {{t+|ja|馬小屋|tr=うまごや, umagoya}}, {{t+|ja|厩舎|tr=きゅうしゃ, kyūsha}}\n* Korean: {{t+|ko|마구간(馬廏間)}}, {{t+|ko|축사(畜舍)}}\n*: Middle Korean: {{t|okm|멀험}}\n* Latin: {{t|la|stabulum|n}}\n* Latvian: {{t|lv|stallis|m}}\n* Macedonian: {{t|mk|штала|f}}\n* Malay: {{t+|ms|kandang}}\n* Māori: {{t|mi|tēpara}}\n* Norwegian:\n*: Bokmål: {{t+|nb|stall|m}}\n* Occitan: {{t+|oc|estable|m}}\n* Old English: {{t|ang|steall|m}}\n* Persian: {{t+|fa|اصطبل|tr=establ}}, {{t+|fa|آخور|tr=axor}}\n* Plautdietsch: {{t|pdt|Staul|m}}\n* Polish: {{t+|pl|stajnia|f}}\n* Portuguese: {{t+|pt|estábulo|m}}\n* Romanian: {{t+|ro|staul|n}}, {{t+|ro|grajd|n}}\n* Romansh: {{t|rm|uigl|m}}, {{t|rm|nuegl|m}}, {{t|rm|stalla|f}}, {{t|rm|stala|f}}\n* Russian: {{t+|ru|коню́шня|f}}, {{t+|ru|хлев|m}}, {{t+|ru|сто́йло|n}}\n* Sanskrit: {{t+|sa|पस्त्य|n}}, {{t+|sa|गोत्र|n}}, {{t+|sa|गोष्ठ|m}}\n* Scottish Gaelic: {{t|gd|stàball|m}}\n* Serbo-Croatian:\n*: Cyrillic: {{t|sh|ста̏ја|f}}, {{t|sh|шта̏ла|f}}, {{t|sh|ста́јница|f}}, {{t|sh|коњу̀ша̄рница|f}}\n*: Latin: {{t+|sh|stȁja|f}}, {{t+|sh|štȁla|f}}, {{t+|sh|stájnica|f}}, {{t+|sh|konjùšārnica|f}}\n* Sicilian: {{t|scn|stadda|f}}\n* Sikkimese: {{t|sip|རྟ་ར}}\n* Slovak: {{t|sk|stajňa|f}}, {{t|sk|maštaľ|f}}\n* Slovene: {{t+|sl|hlev|m}}\n* Spanish: {{t+|es|establo|m}}, {{t+|es|cuadra|f}}, {{t+|es|caballeriza|f}}, {{t|es|establía|f}}, {{t|es|caballericero|m}}\n* Swahili: {{t+|sw|imarika}}\n* Swedish: {{t+|sv|stall|n}}\n* Tagalog: {{t|tl|kuwadra}}\n* Tatar: {{t+|tt|ат абзары}}\n* Telugu: {{t+|te|కొట్టము}}\n* Tok Pisin: {{t|tpi|haus bilong hos}}, {{t|tpi|haus bilong ol hos}}, {{t|tpi|haus bilong putim ol hos}}, {{t|tpi|haus slip bilong ol hos}}\n* Turkish: {{t+|tr|ahır}}\n* Udmurt: {{t|udm|вал гид}}, {{t|udm|гид}}\n* Ukrainian: {{t+|uk|ста́йня|f}}, {{t|uk|кінни́ця|f}}, {{t+|uk|коню́шня|f}}, {{t+|uk|хлів|m}}, {{t+|uk|коша́ра|f}}, {{t+|uk|саж|m}}\n* Unami: {{t|unm|stèpël}}\n* Venetan: {{t|vec|stała|f}}, {{t|vec|stala|f}}, {{t|vec|scudarìa|f}}\n* Vietnamese: {{t+|vi|chuồng}}, {{t|vi|[[chuồng]] [[ngựa]]}}\n* Vilamovian: {{t|wym|śtoł|m}}\n* Volapük: {{t+|vo|lecek}}\n* Walloon: {{t+|wa|ståve|m}}\n{{trans-bottom}}\n\n{{trans-top|building for horses}}\n* Arabic: {{t|ar|إِسْطَبْل|m}}\n*: Egyptian Arabic: {{t|arz|اسطبل|m|tr=esṭabl}}\n*: Hijazi Arabic: {{t|acw|إسطبل|m|tr=ʔisṭabil}}\n* Armenian: {{t+|hy|ախոռ}}\n* Bulgarian: {{t+|bg|коню́шня|f}}\n* Catalan: {{t+|ca|estable|m}}, {{t|ca|cavallerissa|f}}, {{t|ca|quadra|f}}\n* Chinese:\n*: Mandarin: {{t+|cmn|馬厩|tr=mǎjiù}}, {{t+|cmn|馬棚|tr=mǎpéng}}\n* Crimean Tatar: {{t|crh|at aranı}}\n* Dutch: {{t+|nl|paardenstal|m}}\n* Esperanto: {{t|eo|ĉevalejo}}\n* Finnish: {{t+|fi|talli}}, {{t+|fi|hevostalli}}\n* French: {{t+|fr|écurie|f}}\n* Galician: {{t|gl|estrabiza|f}}\n* German: {{t+|de|Stall|m}}, {{t+|de|Pferdestall|m}}, {{t+|de|Rennstall|m}}\n* Greek: {{t|el|σταύλος}}\n*: Ancient Greek: {{t|grc|ἱππών|m}}\n* Gujarati: {{t|gu|અસ્તબલ|m}}, {{t|gu|તબેલો|m}}, {{t|gu|અશ્વશાળા|f}}\n* Hebrew: {{t+|he|אורווה|f|tr=urvá|alt=אֻרְוָה}}\n* Hindi: {{t+|hi|तबेला|m}}, {{t+|hi|घुड़साल|m}}, {{t+|hi|अस्तबल|m}}, {{t+|hi|अश्वशाला|f}}\n* Icelandic: {{t|is|hesthús|n}}, {{t|is|stallur}}\n* Indonesian: {{t+|id|istal}}\n* Irish: {{t|ga|stábla|m}}\n* Italian: {{t+|it|scuderia|f}}, {{t+|it|scuderie|p}}\n* Kannada: {{t|kn|ಅಶ್ವಶಾಲೆ}}\n* Latin: {{t|la|equīle|n}}\n* Lithuanian: {{t|lt|arklidės|f-p}}\n* Macedonian: {{t|mk|коњу́шница|f}}\n* Malay: {{t|ms|kandang kuda}}\n* Māori: {{t|mi|whare hōiho}}\n* Marathi: {{t+|mr|तबेला|m}}, {{t+|mr|अश्वशाला|f}}\n* Norwegian:\n*: Bokmål: {{t+|nb|stall|m}}\n* Old English: {{t|ang|steall|n}}, {{t|ang|horsærn|n}}\n* Portuguese: {{t+|pt|cavalariça|f}}, {{t+|pt|cocheira|f}}, {{t+|pt|estrebaria|f}}\n* Romanian: {{t|ro|grajd de cai|n}}\n* Russian: {{t+|ru|коню́шня|f}}\n* Scottish Gaelic: {{t|gd|stàball|m}}\n* Serbo-Croatian:\n*: Cyrillic: {{t|sh|ста̏ја|f}}, {{t|sh|шта̏ла|f}}\n*: Latin: {{t+|sh|stȁja|f}}, {{t+|sh|štȁla|f}}\n* Sikkimese: {{t|sip|རྟ་ར}}\n* Slovak: {{t|sk|koniareň|f}}, {{t|sk|stajňa|f}}\n* Spanish: {{t+|es|establo|m}}, {{t+|es|cuadra|f}}, {{t+|es|caballeriza|f}}, {{t|es|establía|f}}, {{t|es|caballericero|m}}\n* Swahili: {{t+|sw|imarika}}\n* Swedish: {{t+|sv|stall|n}}\n* Tagalog: {{t|tl|kuwadra}}\n* Telugu: {{t+|te|అశ్వశాల}}\n* Tok Pisin: {{t|tpi|haus bilong hos}}, {{t|tpi|haus bilong ol hos}}, {{t|tpi|haus bilong putim ol hos}}, {{t|tpi|haus slip bilong ol hos}}\n* Udmurt: {{t|udm|вал гид}}\n* Unami: {{t|unm|stèpël}}\n* Venetan: {{t|vec|scudarìa|f}}\n* Volapük: {{t+|vo|lecek}}, {{qualifier|horse}} {{t+|vo|jevodalecek}}, {{qualifier|horse}} {{t|vo|rönajevodalecek}}, {{qualifier|riding}} {{t|vo|monitajevodalecek}}\n{{trans-bottom}}\n\n{{trans-top-see|stable for oxen, cows, cattle|corral}}\n* Arabic: {{t|ar|زَرِيبَة|f}}\n*: Egyptian Arabic: {{t|arz|زريبة|f|tr=zerība}}\n* Armenian: {{t+|hy|գոմ}}\n* Bulgarian: {{t+|bg|обо́р|m}}\n* Chinese:\n*: Mandarin: {{t+|cmn|牛棚|tr=niúpéng}}, {{t+|cmn|牛舍|tr=niúshè}}\n* Esperanto: {{t+|eo|bovejo}}\n* Finnish: {{t+|fi|navetta}}\n* French: {{t+|fr|étable|f}}\n* Friulian: {{t|fur|vacjarìe|f}}, {{t|fur|stale|f}}\n* Galician: {{t+|gl|corte|f}}, {{t+|gl|busto|m}}, {{t|gl|boedo|m}}, {{t+|gl|boil|m}}, {{t|gl|bostal|m}}\n* German: {{t|de|Ochsenstall|m}}, {{t+|de|Kuhstall|m}}\n* Hebrew: {{t+|he|רֶפֶת|f|tr=réfet}}\n* Hindi: {{t+|hi|गोष्ठ|m}}, {{t+|hi|गौशाला|f}}\n* Icelandic: {{t+|is|fjós|n}}\n* Irish: {{t|ga|stábla|m}}\n* Italian: {{t+|it|stalla|f}}\n* Macedonian: {{t|mk|о́бор|m}}, {{t|mk|шта́ла|f}}\n* Norwegian:\n*: Bokmål: {{t+|nb|fjøs|n}}\n* Portuguese: {{t+|pt|estábulo|m}}\n* Romanian: {{t+|ro|grajd}}\n* Romansh: {{t|rm|stalla|f}}, {{t|rm|stala|f}}\n* Sanskrit: {{t+|sa|गोष्ठ|m}}\n* Serbo-Croatian:\n*: Cyrillic: {{t|sh|воларница|f}}\n*: Latin: {{t+|sh|volarnica|f}}\n* Sicilian: {{t|scn|stadda|f}}\n* Slovak: {{t|sk|maštaľ|f}}\n* Spanish: {{t+|es|establo|m}}, {{t|es|establía|f}}, {{t|es|boyera|f}}, {{t+|es|cija|f}}, {{t|es|boíl|m}}\n* Swahili: {{t+|sw|imarika}}\n* Tok Pisin: {{t|tpi|haus bulmakau}}\n* Venetan: {{t|vec|vacarìa|f}}, {{t|vec|stała|f}}\n* Volapük: {{qualifier|ox}} {{t|vo|jobubalecek}}, {{qualifier|cattle}} {{t|vo|bubalecek}}, {{qualifier|cattle}} {{t+|vo|veteralecek}}, {{qualifier|cow}} {{t|vo|kunalecek}}, {{qualifier|bull}} {{t|vo|toralecek}}\n{{trans-bottom}}\n\n====Verb====\n{{en-verb}}\n\n# {{lb|en|transitive}} To put or keep (an animal) in a stable.\n#* {{quote-journal|en|author=R. H. Lundie|title=Licensed Victuallers and Sunday-Closing|journal=w:Liverpool Daily Post|issue=8807|date=25 September 1883|year_published=26 September 1883|page=5|pageurl=https://www.newspapers.com/newspage/796704283/|column=7|passage=It is not difficult for the wealthy brewer or pluralist publican, while he takes his ease in his comfortable dwelling on the Lord’s Day, or rolls in his chariot to the house of prayer, to denounce the agitation in favour of Sunday-closing, while his weary barmen and barmaidens “work from early morn to midnight” to carpet his ample halls and '''stable''' his well-fed horses.}}\n#* {{quote-book|en|year=1954|author=w:C. S. Lewis|title=w:The Horse and His Boy|publisher=Collins|year_published=1998|chapter=7\n|passage=\"I hope your have been quite comfortable.\" ¶ \"Never better '''stabled''' in my life,\" said Bree.}}\n# {{lb|en|intransitive}} To dwell in a stable.\n# {{lb|en|rail transport|transitive}} To park (a rail vehicle).\n#* {{quote-journal|en|year=1960|month=July|title=|journal=Trains Illustrated|page=385, photo caption|text=S.R. Pacific No. 34010 ''Sidmouth'' leaves Wembley Central to '''stable''' the stock of its excursion from the S.R. at North Wembley; the train was run in connection with a Wembley football event on April 30, 1960.}}\n#* {{quote-journal|en|date=2020 April 22|title=Fleet News: Passenger operators put parts of fleet into warm storage...|journal=Rail|page=25|text=Great Western Railway has placed its Class 143 Pacer fleet into [[warm storage]], with the majority '''stabled''' at [[Exeter]].}}\n\n=====Derived terms=====\n* {{sense|rail transport}} {{l|en|outstable}}\n\n=====Related terms=====\n{{col|en\n|restable\n|stabled\n|stabler\n|stabling siding<qq:rail>\n}}\n\n=====Translations=====\n{{trans-top|put or keep in a stable}}\n* Breton: {{t+|br|kraouiañ}}\n* Catalan: {{t+|ca|establar}}\n* Danish: {{t+|da|stalde}}\n* Dutch: {{t+|nl|stallen}}\n* Finnish: {{t|fi|[[pitää]] [[talli|tallissa]]}} {{qualifier|keep in a stable}}\n* French: {{t+|fr|établer}}\n* German: {{t+|de|stallen}}\n* Greek: {{t+|el|σταβλίζω}}\n* Italian: {{t|it|stallare}}\n* Kurdish:\n*: Northern Kurdish: {{t+|kmr|xweragir}}\n{{trans-bottom}}\n\n{{trans-top|rail transport: park}}\n* German: {{t+|de|ausrangieren}}\n* Swahili: {{t+|sw|imarika}}\n{{trans-bottom}}",
+    "ipa": {
+      "uk": "/ˈsteɪ.bəl/",
+      "us": "/ˈsteɪ.bəl/"
+    }
+  },
+  "station": {
+    "url": "https://en.wiktionary.org/wiki/station",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*steh₂-}}\nFrom {{inh|en|enm|stacioun}}, borrowed from {{der|en|xno|estation}}, from {{der|en|la|statiōnem}}, accusative of {{m|la|statiō||standing, post, job, position}}, whence also Italian {{m|it|stazione}}. {{doublet|en|stagione}}. Cognate with {{cog|grc|ἵστημι}}, {{m|grc|στάσις}}, {{cog|ang|standan}} (whence {{cog|en|stand}}).",
+    "ipa": {
+      "uk": "/ˈsteɪʃən/",
+      "us": "/(ɪ)ʂʈeːʃən/"
+    }
+  },
+  "state": {
+    "url": "https://en.wiktionary.org/wiki/state",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*steh₂-}}\n{{etymon|en|id=polity|:inh|enm:stat<id:condition>|tree=1}}\nFrom {{inh|en|enm|stat}} (as a noun); adopted c. 1200 from both {{der|en|fro|estat}} and {{der|en|la|stātus||manner of standing, attitude, position, carriage, manner, dress, apparel; and other senses}}, from {{m|la|stō|stāre|to stand}}. {{doublet|en|estate|status}}. The sense of \"polity\" develops in the 14th century. Compare {{cog|fr|être}}, {{cog|el|στέω}}, {{cog|it|stare}}, {{cog|pt|estar}}, {{cog|ro|sta}}, and {{cog|es|estar}}. The verb is first attested around the beginning of the 16th century. Related to {{cog|en|stand}}. Displaced native {{noncog|ang|hād||state, condition}} and {{noncog|ang|cynewīse||state, nation}}.",
+    "ipa": {
+      "uk": "/steɪt/",
+      "us": "/steɪt/"
+    }
+  },
+  "statue": {
+    "url": "https://en.wiktionary.org/wiki/statue",
+    "etymology": "===Etymology===\nFrom {{der|en|fro|statue}}, from {{der|en|la|statua}}, derived from {{m|la|statuō||set up or erect}}. {{doublet|en|statua}}.",
+    "ipa": {
+      "uk": "/ˈstæt͡ʃ.uː/",
+      "us": "/ˈstæt͡ʃu/"
+    }
+  },
+  "establish": {
+    "url": "https://en.wiktionary.org/wiki/establish",
+    "etymology": "===Etymology===\n{{ety|en|tree=1|:inh|enm:establissen<ety:bor<fro:establir>>}}\n{{inh+|en|enm|establissen}}, from {{der|en|fro||establiss-}}, stem of some of the conjugated forms of {{m|fro|establir}} (modern {{cog|fr|établir}}), from {{der|en|la|stabilio|stabiliō, stabilīre}}, from {{m|la|stabilis||firm, steady, stable}}.",
+    "ipa": {
+      "uk": "/ɪˈstæb.lɪʃ/",
+      "us": "/ɪˈstæb.lɪʃ/"
+    }
+  },
+  "cascade": {
+    "url": "https://en.wiktionary.org/wiki/cascade",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*ḱh₂d-}}\nFrom {{der|en|fr|cascade}}, from {{der|en|it|cascata}}, from {{m|it|cascare||to fall}}, from {{der|en|la-vul|*cāsicāre}}, derived from {{der|en|la|cadō|cadere}}, ultimately from {{der|en|ine-pro|*ḱh₂d-}}.",
+    "ipa": {
+      "uk": "/kæsˈkeɪd/",
+      "us": "/kæsˈkeɪd/"
+    }
+  },
+  "cadence": {
+    "url": "https://en.wiktionary.org/wiki/cadence",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*ḱh₂d-}}\n{{bor+|en|frm|cadence}}, from {{der|en|roa-oit|cadenza|t=conclusion of a phrase of music}}, from {{der|en|la|*cadentia|lit=a falling}}, form of {{m|la|cadēns}}, the present participle of {{m|la|cadō|t=to fall, to cease}}. The Latin verb is inherited, via {{der|en|itc-pro|*kadō}}, from {{der|en|ine-pro|*ḱad-|alt=*ḱad-e-|t=to fall|pos=thematic present}}. {{dbt|en|cadenza|chance}}.",
+    "ipa": {
+      "uk": "/ˈkeɪ̯dəns/",
+      "us": "/ˈkeɪ̯dəns/"
+    }
+  },
+  "cadenza": {
+    "url": "https://en.wiktionary.org/wiki/cadenza",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*ḱh₂d-}}\n{{bor+|en|it|cadenza}}, from {{der|en|la|cadentia}}. {{dbt|en|cadence|chance}}.",
+    "ipa": {
+      "uk": "/kəˈdɛnzə/",
+      "us": "/kəˈdɪnzə/"
+    }
+  },
+  "decadence": {
+    "url": "https://en.wiktionary.org/wiki/decadence",
+    "etymology": "===Etymology===\n{{word|en|ine|de}}{{root|en|ine-pro|*ḱad-|*ḱeh₂d-}}\n{{etymon|en|:ubor|fr:décadence|text=+|tree=1|nodot=1}}, from {{der|en|la-med|decadentia|t=act of decaying, decay}}, from {{der|en|la|*decadens|t=decaying}} + {{m|la|-ia|pos={{lg|suffix}} forming {{lg|abstract noun}}s}}. {{m|la||*Decadens}} is the {{lg|present}} {{lg|participle}} of {{m|la|*decadere}}, from {{m|la|dē-|pos={{lg|prefix}} meaning ‘down; from, of’}} + {{m|la|cadere}}<ref>{{R:OED Online|pos=n|id=9917799144|date=March 2025|nodot=1}}; {{R:Lexico|pos=n}}</ref> (the present {{lg|active}} {{lg|infinitive}} of {{m|la|cadō|t=to fall, fall out; to decay; etc.}}, ultimately from {{der|en|ine-pro|*ḱad-|t=to fall}}, possibly related to {{m|ine-pro|*ḱeh₂d-|t=anger; hatred}}).",
+    "ipa": {
+      "uk": "/ˈdɛkəd(ə)n(t)s/",
+      "us": "/ˈdɛkəd(ə)n(t)s/"
+    }
+  },
+  "cadaver": {
+    "url": "https://en.wiktionary.org/wiki/cadaver",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*ḱh₂d-}}\nFrom {{inh|en|enm|cadaver}}, from {{der|en|la|cadāver}}.<ref name=\"Lexico\">{{R:Lexico|pos=n}}</ref><ref>{{R:MED Online|entry=cadāver|pos=n|id=MED6452}}</ref><ref name=\"Online Etymology Dictionary\">{{R:Online Etymology Dictionary|pos=n}}</ref>",
+    "ipa": {
+      "uk": "/kəˈdæv.ə(ɹ)/",
+      "us": "/kəˈdævɚ/"
+    }
+  },
+  "salient": {
+    "url": "https://en.wiktionary.org/wiki/salient",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*sel-}}\nThe heraldic sense “leaping” and the sense “projecting outward” are borrowed from {{bor|en|la|salientem}}, the accusative form of {{m|la|saliēns|t=springing, leaping}} (whence {{suf|en|-ent}}), present participle of {{m|la|saliō|t=leap, spring|pos=verb}}. The senses “prominent” and “pertinent” are relatively recent, and derive from the phrase {{m|en|salient point}}, which is a calque of the {{calque|en|la|punctum saliēns|notext=1}}, a translation of Aristotle's term for the embryonal heart visible in (opened) eggs, which he thought seemed to move already. Compare also the German calque {{m|de|der springende Punkt}}.",
+    "ipa": {
+      "uk": "/ˈseɪ.li.ənt/",
+      "us": "/ˈseɪ.li.ənt/"
+    }
+  },
+  "salience": {
+    "url": "https://en.wiktionary.org/wiki/salience",
+    "etymology": "===Etymology===\nFrom {{der|en|la|saliēns|alt=saliēns, salientis}} (whence {{suf|en|-ence}}), from {{m|la|saliō}}.",
+    "ipa": {
+      "uk": "/ˈseɪ.li.əns/",
+      "us": "/ˈseɪ.li.əns/"
+    }
+  },
+  "resilient": {
+    "url": "https://en.wiktionary.org/wiki/resilient",
+    "etymology": "===Etymology===\n{{etymon|en|:der|la:resiliēns<id:rebounding>|id=flexible|tree=1}}\nFrom {{der|en|la|resiliēns|alt=resiliēns, resilientem|t=rebounding|pos=present {{lg|active}} {{lg|participle}} of {{m|la|resiliō}}}} (whence {{suf|en|-ent}}), from {{m|la|saliō||leap, jump}}.",
+    "ipa": {
+      "uk": "/ɹɪˈzɪl.jənt/",
+      "us": "/ɹɪˈzɪli.ənt/"
+    }
+  },
+  "exult": {
+    "url": "https://en.wiktionary.org/wiki/exult",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*sel-}}\nFrom {{uder|en|frm|exulter}}, from {{uder|en|la|exsultō}}, frequentative of {{m|la|exsiliō||jump up}}, from {{m|la|ex-}} + {{m|la|saliō||jump, leap}}.",
+    "ipa": {
+      "uk": "/ɪɡˈzʌlt/",
+      "us": "/ɪɡˈzʌlt/"
+    }
+  },
+  "assault": {
+    "url": "https://en.wiktionary.org/wiki/assault",
+    "etymology": "===Etymology===\n{{ety|en|:inh|enm:assaut|:influence|la:assaliō|tree=1}}\n{{root|en|ine-pro|*sel-}}\nFrom {{inh|en|enm|assaut}}, from {{der|en|fro|-}} noun {{m|fro|assaut}},<ref>{{R:Etymonline}}</ref><ref name=\"MW\">{{R:Merriam-Webster}}</ref> derived from the past participle of the verb {{m|fro|assalir}}, from {{der|en|la-lat|assalio|assalīre}},<ref name=\"MW\" /> from {{der|en|la|ad|t=at, towards}} + {{m|la|saliō|salīre|t=jump}}. See also {{m|en|assail}}. Spelling Latinized around 1530 to add an ''l''.",
+    "ipa": {
+      "uk": "/əˈsɒlt/",
+      "us": "/əˈsɔlt/"
+    }
+  },
+  "rotate": {
+    "url": "https://en.wiktionary.org/wiki/rotate",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*Hreth₂-}}\n{{bor+|en|la|rotātus}}, {{glossary|perfect}} {{glossary|passive}} {{glossary|participle}} of {{m|la|rotō||revolve}} (see {{af|en|-ate|id1=verb|pos1=verb-forming suffix}} and {{af|en|-ate|id1=adjective|pos1=adjective-forming suffix}}), from {{m|la|rota||wheel}} + {{m|la|-ō|id=denominative|pos=verb-forming suffix}}.",
+    "ipa": {
+      "uk": "/ɹəʊˈteɪt/",
+      "us": "/ˈɹoʊ.teɪt/"
+    }
+  },
+  "rotation": {
+    "url": "https://en.wiktionary.org/wiki/rotation",
+    "etymology": "===Etymology===\n{{ety|en|:bor|la:rotātiō|tree=1}}\nBorrowed from {{bor|en|la|rotātiō}}. {{surf|en|rotate|-ion}}.",
+    "ipa": {
+      "uk": "/ɹoʊˈteɪʃən/",
+      "us": "/ɹoʊˈteɪʃən/"
+    }
+  },
+  "rotary": {
+    "url": "https://en.wiktionary.org/wiki/rotary",
+    "etymology": "===Etymology===\nAttested mid 18th century, from {{der|en|la-med|rotarius}}, from {{der|en|la|rota||wheel}}.",
+    "ipa": {
+      "uk": "/ˈɹəʊ.tə.ɹi/",
+      "us": "/ˈɹoʊ.tə.ɹi/"
+    }
+  },
+  "rotifer": {
+    "url": "https://en.wiktionary.org/wiki/rotifer",
+    "etymology": "===Etymology===\nFrom {{der|en|la|rota||wheel}} + {{m|la|-fer||-bearing}}, after {{der|en|it|rotifero}}. {{rfe|mul|Likely derived from {{cog|mul|Rotifera}}?}}",
+    "ipa": {
+      "uk": "/ˈɹəʊtɪfə/",
+      "us": "/ˈɹoʊtɪfɚ/"
+    }
+  },
+  "rotunda": {
+    "url": "https://en.wiktionary.org/wiki/rotunda",
+    "etymology": "===Etymology===\n{{lbor|en|la|rotunda}}, from {{m|la|rotundus|t=round}}. In the architectural sense, from ''Sancta Maria Rotunda'' (the name for a church in the {{w|Pantheon, Rome|Pantheon}}).",
+    "ipa": {
+      "uk": "/ɹə(ʊ)ˈtʌndə/",
+      "us": "/ɹoʊˈtʌndə/"
+    }
+  },
+  "octosyllabic": {
+    "url": "https://en.wiktionary.org/wiki/octosyllabic",
+    "etymology": "===Etymology===\n{{ety|en|:af|octo-|syllabic|text=+|tree=1}}",
+    "ipa": {
+      "uk": "/ˌɒk.təʊ.sɪˈlæb.ɪk/",
+      "us": "/ˌɑk.toʊ.sɪˈlæb.ɪk/"
+    }
+  },
+  "syllabogram": {
+    "url": "https://en.wiktionary.org/wiki/syllabogram",
+    "etymology": null,
+    "ipa": {},
+    "error": "no IPA extracted"
+  },
+  "polysyllabic": {
+    "url": "https://en.wiktionary.org/wiki/polysyllabic",
+    "etymology": "===Etymology===\n{{ety|en|:af|poly-|syllabic|text=+|tree=1}}",
+    "ipa": {
+      "uk": "/ˌpɒl.ɪ.sɪˈlæb.ɪk/",
+      "us": "/ˌpɑ.li.sɪˈlæb.ɪk/"
+    }
+  },
+  "syllabary": {
+    "url": "https://en.wiktionary.org/wiki/syllabary",
+    "etymology": "===Etymology===\n{{ety|en|:der|la-new:syllabārium|tree=1}}\nFrom {{der|en|la-new|syllabārium}}, from {{m|la|syllaba}}.",
+    "ipa": {
+      "uk": "/ˈsɪləb(ə)ɹi/",
+      "us": "/ˈsɪləˌbɛɹi/"
+    }
+  },
+  "syllabify": {
+    "url": "https://en.wiktionary.org/wiki/syllabify",
+    "etymology": "===Etymology===\nFirst attested in 1799–1802; back-formation from {{m|en|syllabification}}; compare the {{cog|fro|sillabifier}}.",
+    "ipa": {
+      "uk": "/sɪˈlæbɪfaɪ/",
+      "us": "/sɪˈlæbɪfaɪ/"
+    }
+  },
+  "truncal": {
+    "url": "https://en.wiktionary.org/wiki/truncal",
+    "etymology": "===Etymology===\nFrom {{af|en|truncus|-al}}",
+    "ipa": {},
+    "error": "no IPA extracted"
+  },
+  "obtruncate": {
+    "url": "https://en.wiktionary.org/wiki/obtruncate",
+    "etymology": "===Etymology===\n{{bor+|en|la|obtruncātus}}, {{lg|perfect}} {{lg|passive}} {{lg|participle}} of {{m|la|obtruncō}}, see {{af|en|-ate|id1=verb|pos1=verb-forming suffix}}.",
+    "ipa": {},
+    "error": "no IPA extracted"
+  },
+  "detruncation": {
+    "url": "https://en.wiktionary.org/wiki/detruncation",
+    "etymology": "===Etymology===\nFrom {{bor|en|la|detruncatio}}; compare {{cog|fr|détroncation}}.",
+    "ipa": {},
+    "error": "no IPA extracted"
+  },
+  "tactical": {
+    "url": "https://en.wiktionary.org/wiki/tactical",
+    "etymology": "===Etymology===\n{{ety|en|:af|tactic|-al<id:adjectival suffix>|text=+|tree=1}}",
+    "ipa": {
+      "uk": "/ˈtæktɪk(ə)l/",
+      "us": "/ˈtæktɪk(ə)l/"
+    }
+  },
+  "paratactic": {
+    "url": "https://en.wiktionary.org/wiki/paratactic",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*teh₂g-|id=order}}\n{{rfe|en}}",
+    "ipa": {},
+    "error": "no IPA extracted"
+  },
+  "demagogic": {
+    "url": "https://en.wiktionary.org/wiki/demagogic",
+    "etymology": "===Etymology===\n{{bor+|en|fr|démagogique}}, equivalent to {{af|en|demagogue|-ic}}.",
+    "ipa": {},
+    "error": "no IPA extracted"
+  },
+  "pedagogical": {
+    "url": "https://en.wiktionary.org/wiki/pedagogical",
+    "etymology": "===Etymology===\n{{ety|en|:af|pedagogic|-al<id:adjectival suffix>|text=+|tree=1}}",
+    "ipa": {
+      "uk": "/ˌpɛdəˈɡɒd͡ʒɪkəl/",
+      "us": "/ˌpɛdəˈɡɑd͡ʒɪkəl/"
+    }
+  },
+  "agogic": {
+    "url": "https://en.wiktionary.org/wiki/agogic",
+    "etymology": "===Etymology===\nApparently from {{der|en|de|Agoge|t=tempo}}, from {{der|en|grc|ἀγωγή|t=carrying, leading, reduplicated formation; tempo}}, {{suffix|en||ic}}, after {{der|en|de|agogisch}}.<ref>{{R:OED Online|pos=''adj.''{{sup|2}}|noformat=1|id=7799466408}}</ref> {{surf|en|agoge|-ic}}.",
+    "ipa": {},
+    "error": "no IPA extracted"
+  },
+  "hegemonize": {
+    "url": "https://en.wiktionary.org/wiki/hegemonize",
+    "etymology": "===Etymology===\n{{ety|en|:af|hegemony|-ize|text=+|tree=1}}",
+    "ipa": {},
+    "error": "no IPA extracted"
+  },
+  "hegemonial": {
+    "url": "https://en.wiktionary.org/wiki/hegemonial",
+    "etymology": null,
+    "ipa": {},
+    "error": "no IPA extracted"
+  },
+  "hegemonist": {
+    "url": "https://en.wiktionary.org/wiki/hegemonist",
+    "etymology": "===Etymology===\n{{ety|en|:af|hegemony|-ist<id:person>|text=+|tree=1}}",
+    "ipa": {},
+    "error": "no IPA extracted"
+  },
+  "hegumene": {
+    "url": "https://en.wiktionary.org/wiki/hegumene",
+    "etymology": "===Etymology===\nFrom {{der|en|grc|ἡγουμένη}}.",
+    "ipa": {
+      "uk": "/ˈhɛɡjəˌmiːn/",
+      "us": "/ˈhɛɡjəˌmiːn/"
+    }
+  },
+  "promote": {
+    "url": "https://en.wiktionary.org/wiki/promote",
+    "etymology": "===Etymology===\n{{etymon|en|:bor|la:prōmōtus|tree=1}}\nFrom {{bor|en|la|prōmōtus}}, perfect passive participle of {{m|la|prōmoveō||move forward, advance}}.",
+    "ipa": {
+      "uk": "/pɹəˈməʊt/",
+      "us": "/pɹəˈmoʊt/"
+    }
+  },
+  "motive": {
+    "url": "https://en.wiktionary.org/wiki/motive",
+    "etymology": "===Etymology===\n{{etymon|en|:inh|enm:motif<ety:der<xno:motif><frm:motif><la-lat:mōtīvus<alt:mōtīvum>>>|tree=1}}\nFrom {{inh|en|enm|motif}}, from {{der|en|xno|motif}}, {{der|en|frm|motif}}, and their source, {{der|en|la-lat|motivum|t=motive, moving cause}}, neuter of {{m|la|motivus}}.",
+    "ipa": {
+      "uk": "/ˈməʊtɪv/",
+      "us": "/ˈmoʊtɪv/"
+    }
+  },
+  "movable": {
+    "url": "https://en.wiktionary.org/wiki/movable",
+    "etymology": "===Etymology===\n{{etymon|en|:uder|fro:movable|:af<surf>|move|-able|tree=1}}\nFrom {{uder|en|fro|movable}}. {{surf|en|move|-able}}.",
+    "ipa": {
+      "uk": "/ˈmuːvəbəl/",
+      "us": "/ˈmuːvəbəl/"
+    }
+  },
+  "superjacent": {
+    "url": "https://en.wiktionary.org/wiki/superjacent",
+    "etymology": "===Etymology===\nFrom (the stem of) {{der|en|la|superjacēns}}, present participle of {{m|la|superjacēre}}, from {{m|la|super-}} + {{m|la|jacēre|t=to lie}}.",
+    "ipa": {
+      "uk": "/s(j)uːpəˈdʒeɪsənt/",
+      "us": "/s(j)uːpəˈdʒeɪsənt/"
+    }
+  },
+  "nonadjacent": {
+    "url": "https://en.wiktionary.org/wiki/nonadjacent",
+    "etymology": "===Etymology===\n{{ety|en|:af|non-<id:not>|adjacent|text=+|tree=1}}",
+    "ipa": {},
+    "error": "no IPA extracted"
+  },
+  "adjacence": {
+    "url": "https://en.wiktionary.org/wiki/adjacence",
+    "etymology": null,
+    "ipa": {},
+    "error": "no IPA extracted"
+  },
+  "subjacency": {
+    "url": "https://en.wiktionary.org/wiki/subjacency",
+    "etymology": "===Etymology===\nFrom {{af|en|subjacent|-cy}}.",
+    "ipa": {
+      "uk": "/səbˈd͡ʒeɪsənsi/",
+      "us": "/səbˈd͡ʒeɪsənsi/"
+    }
+  },
+  "problem": {
+    "url": "https://en.wiktionary.org/wiki/problem",
+    "etymology": "===Etymology===\n{{ety|en|:inh|enm:probleme|tree=1}}\nFrom {{inh|en|enm|probleme}}, from {{der|en|frm|probleme}}, from {{der|en|la|problēma}}, from {{der|en|grc|πρόβλημα|t=anything thrown forward, hindrance, obstacle, anything projecting, a headland, promontory}}, from {{m|grc|προβάλλω|t=to throw or lay something in front of someone, to put forward}}, from {{m|grc|προ-|t=in front of}} + {{m|grc|βάλλω|t=to throw, to cast, to hurl}}. {{doublet|en|problema}}.",
+    "ipa": {
+      "uk": "/ˈpɹɒbləm/",
+      "us": "/ˈpɹɑbləm/"
+    }
+  },
+  "emblem": {
+    "url": "https://en.wiktionary.org/wiki/emblem",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*gʷelH-|id=throw}}\nFrom {{der|en|fro|embleme}}, from {{der|en|la|emblēma||raised ornaments on vessels, tessellated work, mosaic}}, from {{der|en|grc|ἔμβλημα||an insertion}}, from {{m|grc|[[ἐμβάλλω|ἐμβάλλειν]]||to put in, to lay on}}. {{doublet|en|emblema}}.",
+    "ipa": {
+      "uk": "/ˈɛmbləm/",
+      "us": "/ˈɛmbləm/"
+    }
+  },
+  "parabolic": {
+    "url": "https://en.wiktionary.org/wiki/parabolic",
+    "etymology": "===Etymology===\nFrom {{der|en|grc|παραβολικός}}.",
+    "ipa": {},
+    "error": "no IPA extracted"
+  },
+  "syntax": {
+    "url": "https://en.wiktionary.org/wiki/syntax",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*teh₂g-|id=order}}\nPartly from {{bor|en|la-lat|syntaxis}} and partly from its etymon, {{bor|en|grc|σύνταξις}}, from {{m|grc|σύν||together}} + {{m|grc|τάξις||arrangement}}, from {{m|grc|τάσσω||to arrange}}.<ref>{{R:OED Online|pos=n|id=1603449563}}</ref> {{doublet|en|syntaxis}}.",
+    "ipa": {
+      "uk": "/ˈsɪn.tæks/",
+      "us": "/ˈsɪn.tæks/"
+    }
+  },
+  "truncated": {
+    "url": "https://en.wiktionary.org/wiki/truncated",
+    "etymology": null,
+    "ipa": {
+      "uk": "/tɹʌŋˈkeɪtɪd/",
+      "us": "/ˈtɹʌŋˌkeɪtɪd/"
+    }
+  },
+  "truncature": {
+    "url": "https://en.wiktionary.org/wiki/truncature",
+    "etymology": null,
+    "ipa": {},
+    "error": "no IPA extracted"
+  },
+  "troncature": {
+    "url": "https://en.wiktionary.org/wiki/troncature",
+    "etymology": null,
+    "ipa": {},
+    "error": "no IPA extracted"
+  },
+  "exegesis": {
+    "url": "https://en.wiktionary.org/wiki/exegesis",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*h₂eǵ-|id=drive|*seh₂g-}}\n{{etymon|en|id=|:lbor|la-lat:exēgēsĭs<ety:der<grc:ἐξήγησῐς>>|grc:ἐξήγησῐς|tree=1|}}\n{{lbor|en|la-lat|exēgēsĭs|t=exposition}}, or from its {{lg|etymon}} {{lbor|en|grc|ἐξήγησῐς|t=explanation, interpretation; narration|notext=1}}, from {{m|grc|ἐξηγέομαι|t=to guide, lead; to expound, interpret; to explain, relate}} + {{m|grc|-σῐς|pos={{lg|suffix}} forming {{lg|abstract noun}}s or {{lg|noun}}s of action, process, or result}}.<ref>{{R:OED Online|pos=n|id=2115135948|date=June 2026|nodot=1}}; {{R:Lexico|pos=n}}</ref> {{m|grc||Ἐξηγέομαι}} is derived from {{m|grc|ἐξ-}} (a variant of {{m|grc|ἐκ-|pos={{lg|prefix}} meaning ‘away; off; out’}}) + {{m|grc|ἡγέομαι|t=to guide, lead}} (possibly ultimately from {{der|en|ine-pro|*h₂eǵ-|t=to drive}} or {{m|ine-pro|*seh₂g-|t=to follow; to seek out, trace}}).\n\nThe {{lg|plural}} form is a {{lbor|en|la-lat|exēgēsēs|nocap=1}} or its etymon {{lbor|en|grc|ἐξηγήσεις|notext=1}}.",
+    "ipa": {
+      "uk": "/ˌɛksɪˈd͡ʒiːsiːz/",
+      "us": "/ˌɛksəˈd͡ʒisɪs/"
+    }
+  },
+  "exegete": {
+    "url": "https://en.wiktionary.org/wiki/exegete",
+    "etymology": "===Etymology===\nFrom {{uder|en|grc|ἐξηγητής||t=expounder, interpreter}}.",
+    "ipa": {
+      "uk": "/ˈɛksɪˌdʒiːt/",
+      "us": "/ˈɛksəˌd͡ʒit/"
+    }
+  },
+  "hegemone": {
+    "url": "https://en.wiktionary.org/wiki/hegemone",
+    "etymology": null,
+    "ipa": {},
+    "error": "no wikitext in response"
+  },
+  "truncus": {
+    "url": "https://en.wiktionary.org/wiki/truncus",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*twerḱ-}}\nFrom {{uder|en|la|truncus}}. {{doublet|en|tronk|trunk}}.",
+    "ipa": {},
+    "error": "no IPA extracted"
+  },
+  "trunkfish": {
+    "url": "https://en.wiktionary.org/wiki/trunkfish",
+    "etymology": "===Etymology===\nFrom {{compound|en|trunk|fish}}.",
+    "ipa": {},
+    "error": "no IPA extracted"
+  },
+  "trunkless": {
+    "url": "https://en.wiktionary.org/wiki/trunkless",
+    "etymology": "===Etymology===\nFrom {{suffix|en|trunk|less}}.",
+    "ipa": {},
+    "error": "no IPA extracted"
+  },
+  "trunkful": {
+    "url": "https://en.wiktionary.org/wiki/trunkful",
+    "etymology": "===Etymology===\nFrom {{suffix|en|trunk|ful|pos=noun}}.",
+    "ipa": {},
+    "error": "no IPA extracted"
+  },
+  "tronc": {
+    "url": "https://en.wiktionary.org/wiki/tronc",
+    "etymology": "===Etymology===\n{{ety|en|:bor|fr:tronc des pauvres<t:[[poor box]]>|text=+|tree=1}}",
+    "ipa": {},
+    "error": "no IPA extracted"
+  },
+  "troncation": {
+    "url": "https://en.wiktionary.org/wiki/troncation",
+    "etymology": null,
+    "ipa": {},
+    "error": "no IPA extracted"
+  },
+  "anabasis": {
+    "url": "https://en.wiktionary.org/wiki/anabasis",
+    "etymology": "===Etymology===\n{{etymon|en|id=military advance|:lbor|grc:ᾰ̓νᾰ́βᾰσῐς<t:ascent>|text=+|tree=1|nodot=1}}, from {{m|grc|ᾰ̓νᾰβαίνω|t=to go up}} + {{m|grc|-σῐς|pos={{lg|suffix}} forming {{lg|abstract noun}}s or {{lg|noun}}s of action, process, or result}}.<ref>{{R:OED Online|pos=n|id=6012990162|date=December 2024|nodot=1}}; {{R:Lexico|pos=n}}</ref> {{m|grc||Ᾰ̓νᾰβαίνω}} is derived from {{m|grc|ᾰ̓νᾰ-|pos={{lg|prefix}}|t=up, upwards}} (possibly ultimately from {{der|en|ine-pro||*áno|t=along; over; up}}) + {{m|grc|βαίνω|t=to go; to step}} (ultimately from {{der|en|ine-pro|*gʷem-|t=to come; to step}}). (Compare typologically {{m+|gmw-pro|*raisu|t=journey|pos=n}} (akin to {{m+|gem-pro|*raizijaną|t=to cause (someone, something) to rise, to raise}}, ultimately from {{m+|ine-pro|*h₁rey-|t=to arise, rise}}.)\n\nThe {{lg|plural}} form is a {{lbor|en|grc|ᾰ̓νᾰβᾰ́σεις|nocap=1}}.",
+    "ipa": {
+      "uk": "/əˈnæbəsɪs/",
+      "us": "/əˈnæbəsɪs/"
+    }
+  },
+  "basal": {
+    "url": "https://en.wiktionary.org/wiki/basal",
+    "etymology": "===Etymology===\n{{ety|en|id=basic|:af|base<id:basis>|-al<id:adjectival suffix>|text=+|tree=1}}",
+    "ipa": {},
+    "error": "no IPA extracted"
+  },
+  "basion": {
+    "url": "https://en.wiktionary.org/wiki/basion",
+    "etymology": "===Etymology===\nFrom {{bor|en|la-new|-}}, equivalent to {{af|en|basi-|t1=base|-ion|id2=craniometry|t2=cephalometric reference point}}.<ref>{{R:OED Online|pos=n|id=1581154609}}</ref><ref>{{R:Dictionary.com|pos=n}}</ref>",
+    "ipa": {},
+    "error": "no IPA extracted"
+  },
+  "base": {
+    "url": "https://en.wiktionary.org/wiki/base",
+    "etymology": "===Etymology 1===\n{{ety|en|id=basis|:inh|enm:base|tree=1}}\nFrom {{inh|en|enm|base}}, {{m|enm|bas}}, {{m|enm|baas}}, from {{der|en|fro|base}}, from {{der|en|la|basis}}, from {{der|en|grc|βάσις}}. {{dbt|en|basis|bass}}.\n\n====Noun====\n{{en-noun|~}}\n\n# Something from which other things extend; a [[foundation]].\n## {{senseid|en|Q191360}} A supporting, lower or bottom component of a structure or object.\n##* {{RQ:Allingham China Governess|14|178|Nanny Broome was looking up at the outer wall. Just under the ceiling there were three lunette windows, heavily barred and blacked out in the normal way by centuries of grime. Their '''bases''' were on a level with the pavement outside, a narrow way which was several feet lower than the road behind the house.}}\n# The starting point of a logical [[deduction]] or [[thought]]; [[basis]].\n# {{senseid|en|Q245016}} A site, structure, or both, usually durable and often permanent, for housing [[military]] [[personnel]] and [[materiel]].\n# The place where [[decision]]s for an organization are made; [[headquarters]].\n# {{lb|en|cooking|painting|pharmacy}} A [[basic]] but [[essential]] component or ingredient.\n# A substance used as a [[mordant]] in [[dye]]ing.<ref>{{R:Ure DAMM}},</ref>\n# {{lb|en|cosmetics}} {{1|foundation}}: a cosmetic cream to make the face appear uniform.\n# {{senseid|en|Q11193}}{{lb|en|chemistry}} Any of a class of generally water-soluble compounds that turn red [[litmus]] blue and react with [[acid]]s to form [[salt]]s.\n# Important areas in games and sports.\n## A safe zone in the children's games of [[tag]] and [[hide-and-go-seek]].\n## {{senseid|en|baseball}} {{lb|en|baseball}} One of the four places that a runner can stand without being subject to being [[tag]]ged [[out]] when the ball is in play.\n##: {{holo|en|field|diamond}}\n##: {{hypo|en|first base|home base|second base|third base}}\n##: {{cot|en|batter's box|catcher's box|pitcher's mound}}\n# {{lb|en|architecture}} The lowermost part of a [[column]], between the [[shaft]] and the [[pedestal]] or [[pavement]].\n# {{lb|en|biology|biochemistry}} A [[nucleotide]]'s [[nucleobase]] in the context of a [[DNA]] or [[RNA]] [[biopolymer]].\n# {{lb|en|botany}} The [[end]] of a leaf, petal or similar organ where it is attached to its support.\n# {{lb|en|electronics}} The name of the controlling [[terminal]] of a [[bipolar]] [[transistor]] ([[BJT]]).\n# {{lb|en|geometry}} The lowest side of a [[triangle]] or other [[polygon]], or the lowest face of a [[cone]], [[pyramid]] or other [[polyhedron]] laid flat.\n# {{lb|en|heraldry}} The lowest third of a [[shield]] (or [[field]]), or an ordinary occupying this space, the [[champagne]]. {{q|Compare {{m|en|terrace}}.}}\n#* {{quote-journal|en|1956|month=July|Col. H. C. B. Rogers|Railway Heraldry|w:Railway Magazine||479|The shield was silver, charged with a red cross voided (that is, with the centre cut out and only the edges left), between in chief (that is, above the horizontal limb of the cross) two black dragon's wings, and in '''base''' two red daggers, and in the centre of the cross a black winged helmet; on a red chief (a broad band across the top of the shield), a silver pale (a broad vertical band), and thereon eight black arrows crossed X-wise, four and four, and encircled with a black band, between on the dexter three bendlets (narrow bands slanting from dexter chief to sinister '''base''') enhanced (that is, raised above the centre), and on the sinister a ''fleur-de-lis'', all of gold.}}\n# {{lb|en|mathematics}} A [[number]] [[raise]]d to the [[power]] of an [[exponent]].\n#: {{ux|en|The logarithm to '''base''' 2 of 8 is 3.}}\n# {{lb|en|mathematics}} {{synonym of|en|radix}}.\n# {{lb|en|topology}} The [[set]] of sets from which a [[topology]] is [[generate]]d.\n# {{lb|en|topology}} A [[topological space]], looked at in relation to one of its [[covering space]]s, [[fibration]]s, or [[bundle]]s.\n# {{lb|en|group theory}} A [[sequence]] of [[element]]s not [[jointly]] [[stabilize]]d by any [[nontrivial]] group element.\n# {{lb|en|acrobatics|cheerleading}} In hand-to-hand balance, the person who supports the [[flyer]]; the person that remains in contact with the ground.\n# {{lb|en|linguistics}} A [[morpheme]] (or morphemes) that serves as a basic foundation on which [[affix]]es can be attached.\n# {{lb|en|music}} {{dated form of|en|bass}}.\n#* {{RQ:Dryden Mac Flecknoe|passage=The trebles squeak for fear, the '''bases''' roar.}}\n# {{lb|en|military|historical}} The smallest kind of [[cannon]].\n# {{lb|en|archaic}} The [[housing]] of a [[horse]].\n# {{lb|en|historical|sometimes|in the plural}} A kind of skirt (often of velvet or brocade) which hung from the middle to about the knees, or lower.\n#* {{quote-book|en|1842|Joseph Strutt|A Complete View of the Dress and Habits of the People of England||246|{{...}} with flowers of gold, the body lined with velvet, and the '''bases''', or skirts, with satin; also a frock of black satin, lined with sarcenet, having three welts of the same.}}\n# {{lb|en|historical|sometimes|in the plural}} A kind of [[armour]] skirt, of [[mail]] or [[plate]], imitating the preceding civilian skirt.\n#: {{cot|en|tonlet|lamboys}}\n#* {{quote-book|en|1977||Armours of Henry VIII|||The '''base''' (skirt), as opposed to the practical skirt of the tonlet armour, is an affectation in imitation of the civilian fabric garment of the period and may well have been inspired by a similar feature on Maximilian's gift armour.}}\n#* {{quote-book|en|2007|author=AHRC Research Centre for Textile Conservation and Textile Studies. Conference|title=Textiles and Text: Re-establishing the Links Between Archival and Object-based Research : Postprints|pages=47–49\n|text=Both knee-length '''bases''' are made from black velvet [...] There was a second type of metal skirt that could be worn with armour: the tonlet. [...] Unlike the '''base''', however, the tonlet did not have a textile counterpart. [...]}}\n# {{lb|en|obsolete}} The lower part of a robe or petticoat.\n# {{lb|en|obsolete}} An [[apron]].\n#* {{quote-book|en|year=1613|author=w:John Marston|title=The Insatiate Countess\n|passage=bakers in their linen '''bases'''}}\n# A line in a [[survey]] which, being accurately determined in length and position, serves as the origin from which to compute the distances and positions of any points or objects connected with it by a system of triangles.\n#* {{quote-book|en|year=1834|author=w:Mary Somerville|title=w:On the Connexion of the Physical Sciences|passage=Use the globe he inhabits as a '''base''' wherewith to measure the magnitude and distance of the sun and planets.}}\n# {{lb|en|politics}} A group of [[voter]]s who almost always support a single [[party]]'s [[candidate]]s for elected office.\n#: {{syn|en|electoral base|political base}}\n# {{lb|en|Marxism}} The [[force]]s and [[relations of production]] that produce the [[necessities]] and [[amenities]] of life.\n#: {{syn|en|substructure}}\n#: {{ant|en|superstructure}}\n#* {{quote-book|en|year=1978|last=Kołakowski|first=Leszek|authorlink=Leszek Kołakowski|title=w:Main Currents of Marxism|volume=I: The Founders|origlang=pl|original=Główne nurty marksizmu: powstanie|translator=P[aul] S[teven] Falla|origyear=1976|publisher=w:Clarendon Press|location=w:Oxford|isbn=9780198245476|oclc=181789472|page=343|passage=What, then, in the last resort is the determining influence of the '''base''' on the superstructure, and what is the 'relative independence' possessed by the various forms of superstructure according to Engels and most theoretical Marxists?}}\n# A material that holds [[paint]] or other materials together; a [[binder]].\n# {{lb|en|aviation}} {{ellipsis of|en|base leg}}.\n# {{lb|en|slang|uncountable}} [[freebase]] [[cocaine]]\n#* {{quote-av|en|date=2019-01-20|director=Lawrence Gough|writer=Ann Cleeves; Paul Matthew Thompson|actor=Louis Healy|role=Tyler Lennon|medium=TV series|series=9|number=2|title=Vera(Cuckoo)|time=1:26:51|text=TYLER LENNON (played by Louis Healy): Ten grand a week we were clearing: '''base''', white, meth, weed, anything. I can get you anything to get you high.}}\n#* {{quote-song|en|date=11 July 2025|lyricist=Gene Thornton; Pharrel Williams; Stevie Wonder; Terrence Thornton|artist=Clipse; John Legend; Voices of Fire|title=The Birds Don't Sing|album=Let God Sort Em Out|publisher=Roc Nation Distribution|url=https://open.spotify.com/track/6L3i4jdNnk0a9kMT3qIqTG|platform=Spotify|text=Shared you with my friends, the Pops they never had / You lived for our fishing trips, damn I had a dad / [...] / See, mine made sure he had every base covered / So imagine his pain finding '''base''' in the cupboard}}\n\n=====Synonyms=====\n* {{sense|chemical compound that will neutralize an acid}} {{l|en|alkali}}\n* {{sense|a place where something is located or based}} {{l|en|seat}} {{qualifier|formal}}\n\n=====Antonyms=====\n* {{antsense|chemical compound that will neutralize an alkali}} {{l|en|acid}}\n* {{antsense|end of a leaf}} {{l|en|apex}}\n\n=====Hyponyms=====\n{{col4|en\n|air base\n|code base\n|codebase\n|debase\n|first base\n|freebase\n|home base\n|knowledge base\n|military base\n|moonbase\n|naval base\n|power base\n|second base\n|subbase\n|surbase\n|third base\n}}\n\n=====Derived terms=====\n{{col|en|abase|player base|user base\n|acid-base\n|acid-base equilibrium\n|acid-base indicator\n|acid-base pair\n|agawan base\n|all your base are belong to us\n|basal|metallated Schiff base\n|base-2,base 2| base level\n|base address| lawn base\n|base angle|base page\n|base anhydride\n|base bag\n|baseball,base ball,base-ball\n|baseband\n|baseboard\n|baseborn\n|base box\n|baseburner,base-burner\n|base camp\n|base cap\n|base case\n|base censor\n|base character\n|base chief\n|base class|basebuilder|basehearted|baseward|basewards|basyle|floatbase|polybasite|readerbase|unbase\n|base coat\n|basecoat|personal knowledge base\n|base color\n|base colour\n|base communications\n|base course\n|base court\n|base exchange\n|base flashing\n|baseflow\n|base fluid\n|base form\n|base gas\n|base-generate<!--verb-->,base-generated<!--adj-->\n|base hit\n|base hospital\n|base isolation\n|baselayer\n|baseless\n|baselevel\n|baselike\n|baseline\n|baseload\n|base load\n|basely\n|baseman\n|base memory\n|basement\n|base molding\n|base moulding\n|basename\n|base note\n|base off\n|base off of\n|base on balls\n|base-on-balls\n|base out\n|base over apex\n|base pair\n|base-pair breathing\n|base path\n|basepath\n|base pay\n|baseperson\n|baseplate\n|base-player\n|base-playing\n|basepoint\n|base point\n|base price\n|base port\n|base radio\n|base rate\n|base rate fallacy\n|base rent\n|base right\n|base ring\n|baserunner\n|base runner\n|base-running\n|baserunning\n|base sequence\n|base sheet\n|base ship\n|base shoot\n|base squadron\n|base station\n|base station subsystem\n|basestealer\n|base-stealer\n|base-stealing\n|basestock\n|base substitution\n|base table\n|basetender\n|base tunnel\n|base unit\n|base upon\n|base wallah\n|basewide\n|basewise\n|basewoman\n|baseword\n|base year\n|basic\n|basically\n|basics\n|basification\n|basify\n|basilar\n|basogenic\n|Brønsted base\n|Bronsted base\n|Bronsted-Lowry base\n|client base\n|cloud base\n|cocaine base\n|codebase\n|coinbase\n|conjugate acid-base pair\n|conjugate base\n|consumer base\n|contribution base\n|cooking base\n|cost base\n|cover one's bases\n|cranial base\n|customer base\n|data base\n|database\n|data-base\n|deep underground military base\n|disbase\n|double base\n|embase\n|empty base\n|exobase\n|extra base hit\n|fan base\n|fifth base\n|firebase\n|freebase\n|free base\n|get to first base\n|get to second base\n|gigabase\n|gnathobase\n|gynobase\n|helibase\n|Hoogsteen base pair\n|Hünig's base\n|imbase\n|installed base\n|isoanabase\n|isobase\n|isocatabase\n|kilobase\n|landbase\n|leafbase\n|leuco base\n|leuco-base\n|Lewis base\n|make first base\n|megabase\n|moon base\n|multibase\n|Navy Base\n|nonbase\n|off-base\n|off base\n|on base\n|on-base percentage\n|on-base plus slugging\n|outbase\n|panabase\n|petabase\n|phallobase\n|playerbase\n|polybase\n|postbase\n|prison base\n|[[prisoner's base|prisoner's]]\n|prisoners' base\n|product base\n|pseudobase\n|rheobase\n|ribobase\n|rimbase\n|roadbase\n|Schiff base\n|Scott Base\n|seabase\n|skull base disease\n|snowbase\n|soup base\n|speaker base\n|stanbase\n|starbase\n|star base\n|Starbase\n|stolen base\n|subbase\n|superbase\n|surbase\n|tax base\n|terabase\n|timebase\n|time base\n|times on base\n|total base number\n|touch base\n|userbase\n|versioned object base\n|viewerbase\n|wave base\n|wheelbase\n|wingbase\n}}\n\n=====Translations=====\n{{trans-top-see|1. something from which other things extend|plinth}}\n* Akkadian: {{t|akk|išdum|m}}\n* Arabic: {{t+|ar|أَسَاس|m}}, {{t+|ar|قَاعِدَة|f}}\n* Armenian: {{t+|hy|հիմք}}\n* Asturian: {{t|ast|base|f}}\n* Azerbaijani: {{t+|az|bünövrə}}, {{t+|az|özül}}\n* Belarusian: {{t+|be|падста́ва|f}}, {{t|be|аснава́нне|n}}, {{t|be|асно́ва|f}}, {{t+|be|ба́за|f}}, {{t|be|фунда́мент|m}}\n* Bulgarian: {{t+|bg|осно́ва|m}}, {{t+|bg|фундаме́нт|m}}\n* Catalan: {{t+|ca|base|f}}, {{t+|ca|fonament|m}}\n* Chinese:\n*: Mandarin: {{t+|cmn|基礎|tr=jīchǔ}}\n* Crimean Tatar: {{t|crh|baza}}\n* Czech: {{t+|cs|kořen|m}}, {{t+|cs|základ|m}}\n* Dutch: {{t+|nl|basis|f}}\n* Esperanto: {{t+|eo|fundo}}\n* Finnish: {{t+|fi|perustus}}, {{t+|fi|pohja}} {{qualifier|concrete}}, {{t+|fi|perusta}} {{qualifier|figuratively}}\n* French: {{t+|fr|base}}\n* Galician: {{t+|gl|base|f}}\n* Georgian: {{t|ka|საფუძველი}}, {{t|ka|საძირკველი}}\n* German: {{t+|de|Basis|f}}, {{t+|de|Grundlage|f}}\n* Greek: {{t+|el|βάση|f}}, {{t+|el|θεμέλιο|n}}\n*: Ancient Greek: {{t|grc|βάσις|f}}\n* Hebrew: {{t+|he|בָּסִיס|m|tr=basis}}\n* Hindi: {{t+|hi|आधार|m}}\n* Hungarian: {{t+|hu|alap}}\n* Indonesian: {{t+|id|dasar}}\n* Irish: {{t|ga|ceap|m|id=block}}\n* Italian: {{t+|it|basi|f-p}}, {{t+|it|basamento|m}}, {{t+|it|fondamenta|f-p}}\n* Japanese: {{t+|ja|基礎|tr=きそ, kiso}}, {{t+|ja|基|tr=もと, moto}}\n* Javanese: {{t+|jv|dhasar}}\n* Kabuverdianu: {{t|kea|bazi}}, {{t|kea|baze}}\n* Khmer: {{t|km|មូលដ្ឋាន}}\n* Korean: {{t+|ko|기초(基礎)}}\n* Kurdish:\n*: Central Kurdish: {{t|ckb|بنکە}}\n* Kyrgyz: {{t+|ky|негиз}}, {{t+|ky|түп}}, {{t+|ky|база}}, {{t+|ky|себеп}}, {{t+|ky|базис}}, {{t+|ky|байыр}}, {{t+|ky|цоколь}}, {{t+|ky|фундамент}}, {{t+|ky|таман}}, {{t+|ky|негиздөө}}, {{t+|ky|негизделүү}}, {{t+|ky|негиз салуу}}, {{t+|ky|жайлашуу}}, {{t+|ky|таянуу}}\n* Lao: {{t+|lo|ກະທູ້}}, {{t+|lo|ຕີນ}}, {{t|lo|ມູນ}}\n* Latin: {{t+|la|solum|n}}\n* Macedonian: {{t|mk|основа|f}}\n* Malay: {{t+|ms|asas}}\n* Malayalam: {{t+|ml|അടിസ്ഥാനം}}\n* Māori: {{t|mi|take}}, {{t|mi|taketake}}, {{t|mi|tatūnga}} {{qualifier|of a hill or mountain}}\n* Occitan: {{t+|oc|basa|f}}, {{t+|oc|fondament|m}}\n* Persian:\n*: Iranian Persian: {{t|fa-ira|بُنْیاد}}, {{t|fa-ira|بُن}}, {{t|fa-ira|پایِه}}, {{t|fa-ira|شالودِه}}, {{t|fa-ira|اَساس}}\n* Plautdietsch: {{t|pdt|Grunt|m}}\n* Polish: {{t+|pl|podstawa|f}}, {{t+|pl|fundament|m}}, {{t+|pl|baza|f}}\n* Portuguese: {{t+|pt|base|f}}\n* Quechua: {{t+|qu|tiksi}}\n* Romanian: {{t+|ro|bază|f}}, {{t+|ro|fundament|n}}\n* Russian: {{t+|ru|осно́ва|f}}, {{t+|ru|фунда́мент|m}}, {{t+|ru|ба́за|f}}, {{t+|ru|основа́ние|n}}, {{t+|ru|ба́зис|m}}\n* Serbo-Croatian:\n*: Cyrillic: {{t|sh|тѐмељ|m}}\n*: Latin: {{t+|sh|tèmelj|m}}\n* Slovak: {{t|sk|základ|m}}, {{t|sk|základy|m-p}}\n* Slovene: {{t+|sl|temelj|m}}\n* Southern Altai: {{t|alt|тӧс}}, {{t|alt|тӧӧс}}, {{t|alt|база}}, {{t|alt|фундамент}}\n* Spanish: {{t+|es|base|f}}, {{t+|es|orlo|m}} {{q|square|short}}\n* Swahili: {{t|sw|uanzishaji}}, {{t|sw|uanzishaji}}\n* Swedish: {{t+|sv|grund}}, {{t+|sv|bas|c}}\n* Tajik: {{t|tg|бунёд}}, {{t|tg|асос}}\n* Telugu: {{t+|te|పీఠం}}\n* Tetum: {{t|tet|hun}}\n* Thai: {{t+|th|ฐาน}}, {{t+|th|โคน}}, {{t+|th|พื้นฐาน}}\n* Tibetan: {{t|bo|རྨང་གཞི}}, {{t|bo|མཐིལ}}\n* Turkish: {{t+|tr|temel}}[[esas]], {{t+|tr|kaide}}\n*: Ottoman Turkish: {{t|ota|قاعده|tr=kaʿide}}, {{t|ota|تمل|tr=temel}}\n* Ukrainian: {{t|uk|осно́ва|f}}, {{t|uk|підста́ва|f}}, {{t+|uk|ба́за|f}}, {{t|uk|фунда́мент|m}}\n* Ulithian: {{t|uli|chaep}}\n* Urdu: {{t|ur|بُنِیاد|f}}, {{t|ur|بُنْیاد|f}}\n* Welsh: {{t+|cy|gwaelod|m}}\n{{trans-bottom}}\n\n{{trans-top|2. starting point of thought}}\n* Bulgarian: {{t|bg|старт|m}}\n* Catalan: {{t+|ca|base|f}}, {{t+|ca|principi|m}}, {{t+|ca|fonament|m}}\n* Chinese:\n*: Mandarin: {{t+|cmn|基礎|tr=jīchǔ}}\n* Czech: {{t+|cs|základ|m}}\n* Dutch: {{t+|nl|basis|f}}, {{t+|nl|vertrekpunt|n}}\n* Estonian: {{t|et|alguspunkt}}, {{t+|et|põhi}}\n* Finnish: {{t+|fi|lähtökohta}}\n* French: {{t+|fr|base}}\n* Galician: {{t+|gl|base|f}}\n* German: {{t+|de|Basis|f}}, {{t+|de|Grundlage|f}}\n* Greek: {{t+|el|βάση|f}}\n* Hebrew: {{t|he|נקודת מוצא|tr=nequdat motza|f}}\n* Hindi: {{t+|hi|मूल}}\n* Indonesian: {{t|id|dasar pemikiran}}, {{t|id|landasan pemikiran}}\n* Italian: {{t+|it|base|f}}\n* Kabuverdianu: {{t|kea|baze}}, {{t|kea|bazi}}\n* Persian:\n*: Iranian Persian: {{t|fa-ira|ریشِه}}, {{t|fa-ira|پایِه}}\n* Polish: {{t+|pl|baza|f}}\n* Portuguese: {{t+|pt|base|f}}\n* Romanian: {{t+|ro|bază|f}}\n* Russian: {{t+|ru|старт|m}}, {{t+|ru|ба́за|f}}, {{t+|ru|ба́зис|m}}\n* Serbo-Croatian:\n*: Cyrillic: {{t|sh|ба́за|f}}, {{t|sh|тѐмељ|m}}\n*: Latin: {{t+|sh|báza|f}}, {{t+|sh|tèmelj|m}}\n* Spanish: {{t+|es|base|f}}\n* Swedish: {{t+|sv|början}}\n* Tibetan: {{t|bo|གཞི་རྟེན}}, {{t|bo|གཞི་རྩ}}\n* Turkish: {{t+|tr|temel}}, {{t+|tr|asıl}}, {{t+|tr|dayanak}}, {{t+|tr|kaide}}, {{t+|tr|esas}}\n*: Ottoman Turkish: {{t|ota|تمل|tr=temel}}\n{{trans-bottom}}\n\n{{trans-top|3. permanent structure for housing military}}\n* Albanian: {{t+|sq|bazë|f}}\n* Arabic: {{t+|ar|قَاعِدَة|f}}\n* Armenian: {{t+|hy|բազա}}, {{t+|hy|ռազմակայան}}\n* Asturian: {{t|ast|base|f}}\n* Azerbaijani: {{t|az|baza}}\n* Belarusian: {{t+|be|ба́за|f}}\n* Bulgarian: {{t+|bg|ба́за|f}}\n* Catalan: {{t+|ca|base|f}}, {{t|ca|caserna|f}}\n* Chinese:\n*: Mandarin: {{t+|cmn|基地}}\n* Crimean Tatar: {{t|crh|baza}}\n* Czech: {{t+|cs|základna|f}}\n* Danish: {{t+|da|base|c}}\n* Dutch: {{t+|nl|basis|f}}, {{t+|nl|kazerne|f}}\n* Estonian: {{t+|et|baas}}\n* Finnish: {{t+|fi|tukikohta}}\n* French: {{t+|fr|base}}, {{t+|fr|caserne|f}}\n* Galician: {{t+|gl|base|f}}\n* Georgian: {{t|ka|ბაზა}}\n* German: {{t+|de|Kaserne|f}}, {{t+|de|Basis|f}}, {{t+|de|Stützpunkt|m}}\n* Greek: {{t+|el|βάση|f}}\n* Hebrew: {{t+|he|בָּסִיס|m|tr=basis}}\n* Hindi: {{t|hi|अड्डा|m}}\n* Hungarian: {{t+|hu|támaszpont}}, {{t+|hu|bázis}}\n* Icelandic: {{t+|is|herstöð|f}}\n* Ido: {{t+|io|kazerno}}\n* Indonesian: {{t+|id|pangkalan}}, {{t+|id|markas}}\n* Italian: {{t+|it|base|f}}, {{t+|it|caserma|f}}\n* Japanese: {{t+|ja|基地|tr=きち, kichi}}\n* Kazakh: {{t|kk|база}}\n* Khmer: {{t+|km|អង្គ}}, {{t+|km|ស្ថាន}}, {{t|km|មូលដ្ឋាន}}\n* Korean: {{t+|ko|기지(基地)}}\n* Kyrgyz: {{t+|ky|база}}\n* Macedonian: {{t+|mk|база|f}}\n* Malay: {{t+|ms|pangkalan}}\n* Mongolian:\n*: Cyrillic: {{t+|mn|бааз}}, {{t|mn|суурин газар}} {{qual|China}}\n* Norwegian:\n*: Bokmål: {{t+|nb|base|m}}\n*: Nynorsk: {{t|nn|base|m}}\n* Persian:\n*: Iranian Persian: {{t|fa-ira|پایْگاه}}\n* Polish: {{t+|pl|baza|f}}\n* Portuguese: {{t+|pt|base|f}}\n* Romanian: {{t+|ro|bază|f}}\n* Russian: {{t+|ru|ба́за|f}}, {{t+|ru|опо́рный пункт|m}}\n* Serbo-Croatian:\n*: Cyrillic: {{t|sh|ба́за|f}}\n*: Latin: {{t+|sh|báza|f}}\n* Slovak: {{t|sk|základňa|f}}\n* Slovene: {{t+|sl|baza|f}}, {{t|sl|oporišče|n}}\n* Spanish: {{t+|es|base|f}}\n* Swedish: {{t+|sv|bas}}, {{t+|sv|kasern}}\n* Tagalog: {{t|tl|takad}}, {{t|tl|hukbuhing takad}}\n* Tajik: {{t|tg|база}}, {{t|tg|пойгоҳ}}\n* Telugu: {{t|te|స్థావరం}}\n* Thai: {{t+|th|ฐานทัพ}}\n* Tibetan: {{t|bo|དམག་སྒར}}\n* Turkish: {{t+|tr|üs}}, {{t+|tr|kaide}}, {{t+|tr|karargâh}}\n* Turkmen: {{t+|tk|baza}}\n* Ukrainian: {{t+|uk|ба́за|f}}\n* Urdu: {{t|ur|اڈا|m|tr=aḍḍā}}\n* Uzbek: {{t+|uz|baza}}\n* Vietnamese: {{t+|vi|căn cứ}}\n{{trans-bottom}}\n\n{{trans-top-see|4. headquarters|headquarters}}\n* Arabic: {{t+|ar|قَاعِدَة|f}}, {{t+|ar|مَرْكَز|m}}\n* Asturian: {{t|ast|base|f}}, {{t+|ast|sede|f}}\n* Bulgarian: {{t|bg|централа|f}}, {{t+|bg|щаб|m}}\n* Catalan: {{t+|ca|seu|f}}\n* Chinese:\n*: Mandarin: {{t+|cmn|總部}}\n* Danish: {{t|da|hovedkvarter|n}}\n* Dutch: {{t+|nl|basis|f}}, {{t+|nl|hoofdkwartier|n}}\n* Estonian: {{t+|et|peakorter}}\n* Finnish: {{t+|fi|päämaja}}\n* French: {{t+|fr|base|f}}, {{t+|fr|quartier général|m}}\n* Galician: {{t+|gl|base|f}}, {{t+|gl|sede|f}}\n* Georgian: {{t|ka|შტაბი}}\n* German: {{t+|de|Basis|f}}\n* Greek: {{t+|el|βάση|f}}, {{t+|el|έδρα|f}}\n* Hindi: {{t+|hi|मुख्यालय|m}}\n* Icelandic: {{t|is|bækistöðvar|f-p}}, {{t|is|höfuðstöðvar|f-p}}\n* Indonesian: {{t+|id|kantor pusat}}\n* Italian: {{t+|it|sede|f}}, {{t+|it|quartier generale|m}}\n* Japanese: {{t+|ja|司令部|tr=しれいぶ, shireibu}}\n* Korean: {{t+|ko|사령부(司令部)}}\n* Malayalam: {{t+|ml|താവളം}}\n* Manx: {{t|gv|bun-ynnyd|m}}\n* Māori: {{t|mi|papa taunga}}, {{t|mi|papataunga}}\n* Norwegian:\n*: Bokmål: {{t|nb|hovedkvarter|n}}\n* Persian:\n*: Iranian Persian: {{t|fa-ira|سِتاد|tr=setâd}}, {{t|fa-ira|پایْگاه}}\n* Polish: {{t+|pl|baza|f}}, {{t+|pl|sztab|m}}\n* Portuguese: {{t+|pt|base|f}}, {{t+|pt|sede|f}}\n* Russian: {{t+|ru|штаб|m}}, {{t+|ru|штаб-кварти́ра|f}}\n* Spanish: {{t+|es|base|f}}\n* Swedish: {{t+|sv|högkvarter|n}}\n* Telugu: {{t|te|స్థావరం}}\n* Thai: {{t+|th|ฐานทัพ}}\n* Turkish: {{t+|tr|karargâh}}, {{t+|tr|merkez}}, {{t+|tr|üs}}\n{{trans-bottom}}\n\n{{trans-top|5. cooking, painting, pharmacy: basic but essential component or ingredient}}\n* Bulgarian: {{t+|bg|основа|f}}\n* Finnish: {{t|fi|perusraaka-aine}}\n* Indonesian: {{t+|id|bahan}}, {{t+|id|bahan dasar}}\n* Italian: {{t+|it|ingrediente|m}}, {{t+|it|basilare}}\n* Japanese: {{t+|ja|ベース|tr=bēsu}}\n* Slovak: {{t|sk|základ|m}}\n{{trans-bottom}}\n\n{{trans-top|6. substance used as mordant in dyeing}}\n* Bulgarian: {{t+|bg|байц|m}}\n* Finnish: {{t|fi|puretin}}\n* Italian: {{t+|it|mordente|m}}\n{{trans-bottom}}\n\n{{trans-top|7. cosmetics: a cosmetic cream to make the face appear uniform}}\n* Bulgarian: {{t+|bg|основа|f}}\n* Finnish: {{t+|fi|perusvoide}}\n* Italian: {{t|it|sottofondo|m}}\n{{trans-bottom}}\n\n{{trans-top|8. chemical compound that will neutralize an acid}}\n* Afrikaans: {{t+|af|basis}}\n* Arabic: {{t+|ar|قَاعِدَة|f}}\n* Armenian: {{t+|hy|հիմք}}\n* Asturian: {{t|ast|base|f}}\n* Azerbaijani: {{t+|az|əsas}}\n* Belarusian: {{t|be|асно́ва|f}}, {{t|be|аснава́нне|n}}\n* Bulgarian: {{t+|bg|осно́ва|f}}\n* Burmese: {{t|my|ဘေ့စ်}}, {{t|my|ဗေ့စ်}}\n* Catalan: {{t+|ca|base|f}}\n* Chinese:\n*: Mandarin: {{t+|cmn|鹼性|tr=jiǎnxìng}}\n* Crimean Tatar: {{t|crh|baza}}\n* Czech: {{t+|cs|zásada|f}}, {{t+|cs|báze|f}}, {{t|cs|alkálie|f}}\n* Danish: {{t+|da|base|c}}\n* Dutch: {{t+|nl|base|f}}\n* Estonian: {{t+|et|alus}}\n* Finnish: {{t+|fi|emäs}}\n* French: {{t+|fr|base|f}}\n* Galician: {{t+|gl|base|f}}\n* Georgian: {{t|ka|ფუძე}}\n* German: {{t+|de|Base|f}}\n* Greek: {{t+|el|βάση|f}}\n* Hebrew: {{t+|he|בָּסִיס|m|tr=basís}}\n* Hungarian: {{t+|hu|bázis}}, {{t+|hu|lúg}}\n* Indonesian: {{t+|id|alkali}}, {{t+|id|basa}}\n* Italian: {{t+|it|base|f}}, {{t+|it|alcali|m-p}}\n* Japanese: {{t+|ja|塩基|tr=え​んき, enki}}\n* Khmer: {{t+|km|បាស}}\n* Korean: {{t+|ko|염기(鹽基)}}\n* Malay: {{t+|ms|bes}}\n* Malayalam: {{t+|ml|ക്ഷാരം}}\n* Māori: {{t|mi|pāpāhua}}\n* Norwegian:\n*: Bokmål: {{t+|nb|base|m}}\n*: Nynorsk: {{t|nn|base|m}}\n* Persian:\n*: Dari: {{t+|prs|اساس|tr=asās}}\n*: Iranian Persian: {{t+|fa-ira|باز}}\n* Polish: {{t+|pl|zasada|f}}\n* Portuguese: {{t+|pt|base|f}}\n* Punjabi:\n*: Western Punjabi: {{t|pnb|اساس}}\n* Russian: {{t+|ru|основа́ние|n}}\n* Serbo-Croatian:\n*: Cyrillic: {{t|sh|ба́за|f}}, {{t|sh|лу̀жина|f}}\n*: Latin: {{t+|sh|báza|f}}, {{t+|sh|lùžina|f}}\n* Slovak: {{t|sk|zásada|f}}\n* Slovene: {{t+|sl|baza|f}}\n* Spanish: {{t+|es|base|f}}\n* Swedish: {{t+|sv|bas}}\n* Tagalog: {{t|tl|tangkap}}\n* Tajik: {{t|tg|асос}}\n* Telugu: {{t+|te|క్షారం}}\n* Thai: {{t+|th|เบส}}, {{t+|th|ด่าง}}\n* Turkish: {{t+|tr|baz}}\n* Ukrainian: {{t|uk|осно́ва}}\n* Urdu: {{t|ur|اساس|tr=asās}}\n* Vietnamese: {{t+|vi|bazơ}}\n* Volapük: {{t+|vo|bäd}}\n* Welsh: {{t+|cy|bas|mf}}, {{t|cy|sawd|mf}}\n{{trans-bottom}}\n\n{{trans-top|9.1. safe zone in children's game}}\n* Bulgarian: {{t+check|bg|къща|f}}\n* Chinese:\n*: Mandarin: {{t+|cmn|壘|tr=lěi}}\n* Czech: {{t+|cs|pikola|f}}\n* Estonian: {{t+|et|kodu}}\n* Finnish: {{t+|fi|koti}}, {{t+|fi|pesä}}\n* Greek: {{t+|el|μάνα|f}}\n* Hungarian: {{t+|hu|ház}}\n* Icelandic: {{t|is|stikkfrí}}\n* Norwegian: {{t|no|frie}}\n* Portuguese: {{t+|pt|pique|m}}\n{{trans-bottom}}\n\n{{trans-top|9.2. baseball: one of the three places that a runner can stand in safety}}\n* Bulgarian: {{t+|bg|ба́за|f}}\n* Catalan: {{t+|ca|base|f}}\n* Chinese:\n*: Mandarin: {{t+|cmn|壘|tr=lěi}}\n* Czech: {{t+|cs|meta|f}}\n* Danish: {{t+|da|base|c}}\n* Dutch: {{t+|nl|honk|n}}\n* Finnish: {{t+|fi|pesä}}\n* French: {{t+|fr|base|f}}, {{t+|fr|but|m}}, {{t+|fr|coussin|m}}\n* Galician: {{t+|gl|base|f}}\n* Greek: {{t+|el|βάση|f}}\n* Japanese: {{t+|ja|塁|tr=るい, rui}}\n* Korean: {{t+|ko|루(壘)}}\n* Māori: {{t|mi|pūrei}}\n* Polish: {{t+|pl|baza|f}}\n* Portuguese: {{t+|pt|base|f}}\n* Russian: {{t+|ru|ба́за|f}}\n* Spanish: {{t+|es|base|f}}\n* Swedish: {{t+|sv|bas|c}}\n{{trans-bottom}}\n\n{{trans-top|10. lowermost part of a column}}\n* Bulgarian: {{t+|bg|осно́ва|f}}\n* Catalan: {{t|ca|basament|m}}\n* Czech: {{t|cs|patka|f}}\n* Danish: {{t|da|basis|c}}\n* Finnish: {{t+|fi|kanta}}\n* German: {{t+|de|Sockel|m}}\n* Greek: {{t+|el|βάση|f}}\n* Hindi: {{t|hi|नींव|f}}\n* Hungarian: {{t+|hu|lábazat}}\n* Italian: {{t+|it|base|f}}, {{t+|it|zoccolo|m}}, {{t+|it|basamento|m}}, {{t+|it|piedistallo|m}}\n* Persian:\n*: Iranian Persian: {{t|fa-ira|پِیْ|tr=pey}}\n* Polish: {{t+|pl|baza|f}}\n* Portuguese: {{t+|pt|base|f}}\n* Russian: {{t+|ru|осно́ва|f}}\n* Serbo-Croatian:\n*: Cyrillic: {{t|sh|о̏снова|f}}, {{t|sh|ба́за|f}}\n*: Latin: {{t+|sh|ȍsnova|f}}, {{t+|sh|báza|f}}\n* Spanish: {{t+|es|basamento|m}}\n* Thai: {{t+|th|โคน}}\n* Turkish: {{t+|tr|temel}}\n{{trans-bottom}}\n\n{{trans-top|11. biology: nucleobase in the context of DNA or RNA}}\n* Bulgarian: {{t+|bg|база|f}}\n* Czech: {{t+|cs|báze|f}}\n* Danish: {{t+|da|base|c}}\n* Finnish: {{t+|fi|emäs}}\n* Indonesian: {{t+|id|basa}}\n* Russian: {{t+|ru|ба́за|f}}\n* Serbo-Croatian:\n*: Cyrillic: {{t|sh|ба́за|f}}\n*: Latin: {{t+|sh|báza|f}}\n{{trans-bottom}}\n\n{{trans-top|12. botany: end of a leaf, petal or similar organ where it is attached to its support}}\n* Bulgarian: {{t+|bg|основа|f}}\n* Czech: {{t+|cs|báze|f}}\n* Finnish: {{t+|fi|kanta}}, {{t|fi|lehtikanta}} {{qualifier|leaf base}}\n* Greek: {{t+|el|βάση|f}}\n* Tagalog: {{t|tl|takad}}\n{{trans-bottom}}\n\n{{trans-top|13. electronics: controlling terminal of a transistor}}\n* Bulgarian: {{t+|bg|ба́за|f}}\n* Crimean Tatar: {{t|crh|baza}}\n* Czech: {{t+|cs|báze|f}}\n* Danish: {{t|da|basis}}\n* Finnish: {{t+|fi|kanta}}\n* French: {{t+|fr|base|f}}\n* Georgian: {{t|ka|ბაზა}}\n* Polish: {{t+|pl|baza|f}}\n* Portuguese: {{t+|pt|base|f}}\n* Russian: {{t+|ru|ба́за|f}}\n* Slovak: {{t|sk|báza|f}}\n* Swedish: {{t+|sv|bas|c}}\n* Turkish: {{t+|tr|baz}}\n{{trans-bottom}}\n\n{{trans-top|14. geometry: lowest side or face}}\n* Arabic: {{t+|ar|قَاعِدَة|f}}\n* Armenian: {{t+|hy|հիմք}}\n* Azerbaijani: {{t+|az|oturacaq}}\n* Bulgarian: {{t+|bg|осно́ва|f}}\n* Catalan: {{t+|ca|base|f}}\n* Czech: {{t+|cs|základna|f}}\n* Dutch: {{t+|nl|basis|f}}\n* Finnish: {{t+|fi|kanta}}\n* French: {{t+|fr|base}}\n* German: {{t+|de|Basis|f}}\n* Greek: {{t+|el|βάση|f}}\n* Hebrew: {{t+|he|בסיס|m|tr=basys}}\n* Icelandic: {{t|is|grunnflötur|m}}\n* Ido: {{t+|io|bazo}}\n* Italian: {{t+|it|base|f}}\n* Korean: {{t|ko|밑변}}, {{t|ko|밑면}}\n* Māori: {{t|mi|pūtake}}\n* Marathi: {{t|mr|पाया|m}}\n* Persian:\n*: Iranian Persian: {{t|fa-ira|قاعِدِه}}\n* Polish: {{t+|pl|podstawa|f}}\n* Portuguese: {{t+|pt|base|f}}\n* Russian: {{t+|ru|основа́ние|n}}, {{t+|ru|осно́ва|f}}\n* Slovene: {{t|sl|osnovnica|f}} (triangle)\n* Swedish: {{t+|sv|bas}}\n* Tagalog: {{t|tl|takad}}\n* Telugu: {{t+|te|భూమి}} (త్రిభుజం వైశాల్యం = అర*భూమి*ఎత్తు)\n* Turkish: {{t+|tr|taban}}\n{{trans-bottom}}\n\n{{trans-top|15. heraldic charge: lowest third of a shield or field}}\n* Bulgarian: {{t-needed|bg}}\n* Danish: {{t|da|skjoldfod|c}}\n* Dutch: {{t|nl|schildvoet|m}}\n* Finnish: {{t|fi|tyviö}}, {{t+|fi|tyvi}}\n* French: {{t+|fr|champagne|f}}\n* German: {{t|de|Schildfuß|m}}\n* Italian: {{t+|it|campagna|f}}\n* Spanish: {{t+|es|campaña|f}}\n* Swedish: {{t+|sv|stam|c}}, {{t|sv|sköldfot|c}}\n{{trans-bottom}}\n\n{{trans-top|16. math: number raised to the power of an exponent}}\n* Asturian: {{t|ast|base|f}}\n* Bulgarian: {{t+|bg|основа|f}}\n* Catalan: {{t+|ca|base|f}}\n* Czech: {{t+|cs|základ|m}}\n* Danish: {{t|da|grundtal|n}}\n* Estonian: {{t+|et|aste}}\n* Finnish: {{t+|fi|kantaluku}}, {{t+|fi|kanta}}\n* French: {{t+|fr|base|f}}\n* Galician: {{t+|gl|base|f}}\n* Greek: {{t+|el|βάση|f}}\n* Hungarian: {{t+|hu|alap}}\n* Icelandic: {{t|is|veldisstofn|m}}\n* Italian: {{t+|it|base|f}}\n* Japanese: {{t+|ja|底|tr=てい, tei}}\n* Korean: {{t+|ko|밑}}\n* Māori: {{t|mi|pūtake}}\n* Persian:\n*: Iranian Persian: {{t|fa-ira|مَبْنا}}\n* Polish: {{t+|pl|podstawa|f}}\n* Portuguese: {{t+|pt|base|f}}\n* Romanian: {{t+|ro|bază|f}}\n* Russian: {{t+|ru|основа́ние|n}}\n* Serbo-Croatian:\n*: Cyrillic: {{t|sh|ба́за|f}}\n*: Latin: {{t+|sh|báza|f}}\n* Spanish: {{t+|es|base|f}}\n* Swedish: {{t+|sv|bas|c}}\n* Tagalog: {{t|tl|takad}}\n{{trans-bottom}}\n\n{{trans-top-see|17. radix|radix}}\n* Spanish: {{t+|es|base|f}}\n{{trans-bottom}}\n\n{{trans-top|18. topology: set of sets from which a topology is derived}}\n* Bulgarian: {{t+|bg|база|f}}\n* Finnish: {{t+|fi|kanta}}\n* Polish: {{t+|pl|baza|f}}\n{{trans-bottom}}\n\n{{trans-top|18. topology: topological space, looked at in relation to one of its covering spaces, fibrations, or bundles}}\n* Bulgarian: {{t-needed|bg}}\n* Finnish: {{t+|fi|kanta}}\n{{trans-bottom}}\n\n{{trans-top|21. acrobatics, cheerleading: person who supports the flyer}}\n* Bulgarian: {{t-needed|bg}}\n* Finnish: {{t|fi|alamies}}\n{{trans-bottom}}\n\n{{trans-top|22. linguistics: morpheme that serves as foundation on which affixes can be attached}}\n* Bulgarian: {{t+|bg|основа|f}}\n* Finnish: {{t+|fi|kanta}}\n* Indonesian: {{t+|id|kata dasar}}, {{t|id|kata baku}}\n* Māori: {{t|mi|tumu}}, {{t|mi|kupu kiko}}\n* Polish: {{t+|pl|baza|f}}\n* Turkish: {{t+|tr|kök}}\n{{trans-bottom}}\n\n{{trans-see|23. bass|bass}}\n\n{{trans-top|24. historical: smallest kind of cannon}}\n* Bulgarian: {{t-needed|bg}}\n{{trans-bottom}}\n\n{{trans-see|25. housing of a horse|housing}}\n\n{{trans-top|26. historical: kind of skirt}}\n* Bulgarian: {{t-needed|bg}}\n{{trans-bottom}}\n\n{{trans-top|28. lower part of a robe or petticoat}}\n* Bulgarian: {{t+|bg|поли|f-p}}\n* Finnish: {{t+|fi|helma}}\n* Ingrian: {{t|izh|helma}}\n{{trans-bottom}}\n\n{{trans-see|29. apron|apron}}\n\n{{trans-top|30. surveying: line that serves as the origin for measurements}}\n* Bulgarian: {{t-needed|bg}}\n* Finnish: {{t|fi|perusviiva}}\n{{trans-bottom}}\n\n{{trans-top|31. group of voters who almost always support a single party's candidates}}\n* Chinese:\n*: Mandarin: {{t|cmn|基本盤|tr=jīběnpán}}\n{{trans-bottom}}\n\n{{checktrans-top}}\n* Esperanto: {{t-check|eo|bazo}}\n* Indonesian: {{t+check|id|dasar}}, {{t+check|id|alas}}\n* Interlingua: {{t-check|ia|base}}\n* Volapük: {{t+check|vo|stab}}\n{{trans-bottom}}\n\n=====See also=====\n{{arithmetic operations}}\n\n====Verb====\n{{wikidata lexeme|L19}}\n{{en-verb}}\n\n# {{lb|en|transitive}} To give as its [[foundation]] or starting point; to lay the foundation of.\n#: {{syn|en|ground}}\n#* {{RQ:Schuster Hepaticae|volume=V|page=vii|text=Firstly, I continue to '''base''' most species treatments on personally collected material, rather than on herbarium plants.}}\n# {{lb|en|transitive}} To be [[located]] (at a particular place).\n#: {{ux|en|Troops have been '''base'''d in Munich since the end of [[World War II]].}}\n#: {{ux|en|Top management decided to '''base''' our new Spanish subsidiary in [[Arévalo]] ([[Ávila]]).}}\n#* {{quote-av|en|author=Grian|title=Hermitcraft 10: Episode 1 - THE START|url=https://youtu.be/gzKb-JxjyWQ?&t=1420|time=23:40|date=4 February 2024|passage=Take a look at that. This is where we are going to be '''basing''' this season.}}\n# {{lb|en|acrobatics|cheerleading}} To act as a [[base#Noun|base]]; to be the person supporting the [[flyer]].\n#* {{quote-book|en|2005|John T. Warren; Laura B. Lengel|Casting Gender: Women and Performance in Intercultural Context|isbn=0820474193||73|Apart from time taken out during radio- and chemotherapy, Maurs continued to participate in POW. She would '''base''' a flyer in a double balance and make the audience laugh with her clowning antics for two more shows.}}\n# {{lb|en|slang}} To [[freebase]].\n#* {{quote-song|en|year=1984|album=Ego Trip|title=8 Million Stories|artist=w:Kurtis Blow|feat=w:Run-DMC|passage=You know he started to '''base''' at a hell of a pace / And now it's a disgrace, he's got the pipe in his face}}\n\n=====Derived terms=====\n* {{l|en|base off}}\n* {{l|en|base on}}\n* {{l|en|rebase}}\n\n=====Translations=====\n{{trans-top|have as its foundation or starting point}}\n* Arabic: {{t|ar|يُبْنَى عَلَى}}, {{t|ar|يَسْتَنِدُ إِلَى}}\n* Armenian: {{t+|hy|հիմնվել}}\n* Asturian: {{t|ast|basar}}\n* Bulgarian: {{t|bg|основавам се}}\n* Catalan: {{t+|ca|basar}}\n* Comorian:\n*: Ngazidja Comorian: {{t|zdj|tegemea|alt=utegemea}}\n* Danish: {{t|da|basere}}\n* Dutch: {{t+|nl|baseren}}, {{t|nl|zich [[baseren op]]}}\n* Esperanto: {{t|eo|bazi}}\n* Estonian: {{t|et|lähtuma}}\n* Finnish: {{t+|fi|perustaa}}\n* French: {{t+|fr|baser}}\n* Galician: {{t+|gl|basear}}\n* German: {{t+|de|basieren}}\n* Greek: {{t+|el|βασίζω}}\n* Haitian Creole: {{t|ht|baze}}\n* Ido: {{t+|io|apogar}}\n* Indonesian: {{t+|id|dasar}}, {{t+|id|didasarkan}}, {{t|id|bedasarkan}}\n* Interlingua: {{t|ia|basar}}\n* Italian: {{t+|it|basare}}, {{t+|it|erigere}}, {{t+|it|edificare}}\n* Polish: {{t+|pl|bazować|impf}}\n* Portuguese: {{t|pt|[[basear]]-[[se]] [[em]]}}\n* Slovak: {{t|sk|zakladať}}, {{t|sk|opierať}}\n* Spanish: {{t+|es|basar}}, {{t+|es|fundamentar}}\n* Swedish: {{t+|sv|basera}}, {{t+|sv|grunda}}\n* Tagalog: {{t|tl|ibase}}\n* Volapük: {{t+|vo|stabön}}\n{{trans-bottom}}\n\n{{trans-top|be located}}\n* Bulgarian: {{t|bg|базирам се}}\n* Finnish: {{t+|fi|sijaita}}\n* Greek: {{t+|el|εδρεύω}}\n* Indonesian: {{t+|id|terletak}}, {{t+|id|berpusat}}\n* Persian: {{t|fa|بنیانگذاری|tr=bonyângozâri}}, {{t|fa|پایه‌گذاری|tr=pâye-gozâri}}, {{t|fa|پی‌ریزی|tr=pey-rizi}}\n* Polish: {{t+|pl|bazować|impf}}\n* Portuguese: {{t|pt|[[basear]]-[[se]] [[em]]}}, {{t|pt|[[ficar]] [[em]]}}\n{{trans-bottom}}",
+    "ipa": {
+      "uk": "/beɪs/",
+      "us": "/beɪs/"
+    }
+  },
+  "basic": {
+    "url": "https://en.wiktionary.org/wiki/basic",
+    "etymology": "===Etymology===\n{{ety|en|id=essential|:af<ref:{{R:OED Online|||8027722715.}}>|base<id:basis>|-ic|tree=1|text=+}}<ref>{{R:MWO}}</ref>",
+    "ipa": {
+      "uk": "/ˈbeɪsɪk/",
+      "us": "/ˈbeɪsɪk/"
+    }
+  },
+  "basis": {
+    "url": "https://en.wiktionary.org/wiki/basis",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*gʷem-}}\nFrom {{der|en|la|basis}}, from {{der|en|grc|βάσις}},<ref name=\"OED\">“[http://dictionary.oed.com/cgi/entry/50018109 basis]” listed in the '''Oxford English Dictionary''' [2<sup>nd</sup> Ed.; 1989]</ref> from {{der|en|ine-pro|*gʷémtis}}, derived from {{der|en|ine-pro|*gʷem-}} (whence also {{m|en|come}}). {{doublet|en|base}}. Displaced native {{noncog|ang|stapol}}.",
+    "ipa": {
+      "uk": "/ˈbeɪ.sɪs/",
+      "us": "/ˈbæɪ.sɪs/"
+    }
+  },
+  "acrobat": {
+    "url": "https://en.wiktionary.org/wiki/acrobat",
+    "etymology": "===Etymology===\n{{etymon|en|:der|fr:acrobate|tree=1}}\n{{root|en|ine-pro|*h₂eḱ-|*gʷem-}}\nFrom {{derived|en|fr|acrobate}}, from {{derived|en|grc|ἀκροβάτης||walking on tiptoe, climbing aloft}}, from {{m|grc|ἀκροβατέω||to walk on tiptoe}}, from {{m|grc|ἄκρον||highest or farthest point, mountain top, peak}} + {{m|grc|βαίνω||to walk, step}}.",
+    "ipa": {
+      "uk": "/ˈæk.ɹə.bæt/",
+      "us": "/ˈæk.ɹə.bæt/"
+    }
   }
 }
