@@ -2308,7 +2308,7 @@ export const QUESTIONS: Question[] =
     "correctWordId": "equivocal",
     "options": [
       "revocation",
-      "notice",
+      "theology",
       "advocate",
       "equivocal"
     ]
@@ -2401,7 +2401,7 @@ export const QUESTIONS: Question[] =
     "requiredPos": "adj",
     "correctWordId": "evocative",
     "options": [
-      "verdict",
+      "phenotype",
       "advocate",
       "evocative",
       "revocation"
@@ -2592,7 +2592,7 @@ export const QUESTIONS: Question[] =
       "advocate",
       "vociferous",
       "revocation",
-      "rescind"
+      "scribe"
     ]
   },
   {
@@ -2902,7 +2902,7 @@ export const QUESTIONS: Question[] =
       "nominate",
       "nomenclature",
       "nominal",
-      "circumspect"
+      "oppress"
     ]
   },
   {
@@ -2994,7 +2994,7 @@ export const QUESTIONS: Question[] =
     "correctWordId": "ignominy",
     "options": [
       "ignominy",
-      "innocent",
+      "anonymous",
       "nominate",
       "nominal"
     ]
@@ -3089,7 +3089,7 @@ export const QUESTIONS: Question[] =
     "options": [
       "misnomer",
       "nominal",
-      "notify",
+      "adjudicate",
       "nominate"
     ]
   },
@@ -3209,10 +3209,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "autonomy",
     "options": [
-      "homogeneous",
+      "oppress",
       "autonomy",
       "nomothetic",
-      "innate"
+      "legible"
     ]
   },
   {
@@ -3303,9 +3303,9 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "antinomy",
     "options": [
-      "circumspect",
+      "contend",
       "antinomy",
-      "scissile",
+      "cognizant",
       "nomothetic"
     ]
   },
@@ -3399,8 +3399,8 @@ export const QUESTIONS: Question[] =
     "options": [
       "anomie",
       "nomothetic",
-      "cognate",
-      "orthographic"
+      "terrify",
+      "corporate"
     ]
   },
   {
@@ -3493,8 +3493,8 @@ export const QUESTIONS: Question[] =
     "options": [
       "nomothetic",
       "taxonomy",
-      "videlicet",
-      "dement"
+      "circumspect",
+      "obliterate"
     ]
   },
   {
@@ -3708,9 +3708,9 @@ export const QUESTIONS: Question[] =
     "correctWordId": "oracle",
     "options": [
       "oracle",
-      "innocuous",
+      "improvident",
       "inexorable",
-      "degenerate"
+      "conscious"
     ]
   },
   {
@@ -3803,8 +3803,8 @@ export const QUESTIONS: Question[] =
     "options": [
       "inexorable",
       "oration",
-      "verbatim",
-      "innovative"
+      "relegate",
+      "virulent"
     ]
   },
   {
@@ -3896,8 +3896,8 @@ export const QUESTIONS: Question[] =
     "correctWordId": "orator",
     "options": [
       "inexorable",
-      "incognito",
-      "orthotic",
+      "nascent",
+      "conduct",
       "orator"
     ]
   },
@@ -4084,8 +4084,8 @@ export const QUESTIONS: Question[] =
     "correctWordId": "oratory",
     "options": [
       "inexorable",
-      "verisimilar",
-      "prescient",
+      "prenatal",
+      "chronic",
       "oratory"
     ]
   },
@@ -4395,7 +4395,7 @@ export const QUESTIONS: Question[] =
     "options": [
       "loquacious",
       "eloquent",
-      "verbal",
+      "lucid",
       "elocution"
     ]
   },
@@ -4488,7 +4488,7 @@ export const QUESTIONS: Question[] =
     "correctWordId": "circumlocution",
     "options": [
       "circumlocution",
-      "circumspect",
+      "colorful",
       "eloquent",
       "loquacious"
     ]
@@ -4582,7 +4582,7 @@ export const QUESTIONS: Question[] =
     "correctWordId": "interlocutor",
     "options": [
       "loquacious",
-      "orthographic",
+      "notorious",
       "eloquent",
       "interlocutor"
     ]

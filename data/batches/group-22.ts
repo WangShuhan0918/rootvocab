@@ -2113,9 +2113,9 @@ export const QUESTIONS: Question[] =
     "correctWordId": "crypt",
     "options": [
       "cryptic",
-      "scissile",
+      "nominal",
       "crypt",
-      "compel"
+      "propel"
     ]
   },
   {
@@ -2301,8 +2301,8 @@ export const QUESTIONS: Question[] =
     "correctWordId": "cryptography",
     "options": [
       "cryptography",
-      "regress",
-      "volitional",
+      "ad hominem",
+      "scissile",
       "cryptic"
     ]
   },
@@ -2394,10 +2394,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "cryptomnesia",
     "options": [
-      "purport",
+      "malevolent",
       "cryptic",
       "cryptomnesia",
-      "dement"
+      "agile"
     ]
   },
   {
@@ -2489,8 +2489,8 @@ export const QUESTIONS: Question[] =
     "correctWordId": "cryptology",
     "options": [
       "cryptology",
-      "xanthic",
-      "lucid",
+      "elapse",
+      "viridescent",
       "cryptic"
     ]
   },
@@ -2706,7 +2706,7 @@ export const QUESTIONS: Question[] =
     "options": [
       "multicolor",
       "discolor",
-      "progress",
+      "umbrella",
       "color"
     ]
   },
@@ -2893,7 +2893,7 @@ export const QUESTIONS: Question[] =
     "correctWordId": "colorful",
     "options": [
       "discolor",
-      "phonology",
+      "melanism",
       "color",
       "colorful"
     ]
@@ -2986,7 +2986,7 @@ export const QUESTIONS: Question[] =
     "requiredPos": "adj",
     "correctWordId": "colorless",
     "options": [
-      "verbatim",
+      "phagocyte",
       "colorless",
       "color",
       "discolor"
@@ -3108,8 +3108,8 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "gyroscope",
     "options": [
-      "eloquent",
-      "psychedelic",
+      "judicious",
+      "dominant",
       "gyrate",
       "gyroscope"
     ]
@@ -3202,10 +3202,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "gyre",
     "options": [
-      "prolific",
+      "scissile",
       "gyre",
       "gyrate",
-      "lucid"
+      "phrenic"
     ]
   },
   {
@@ -3390,9 +3390,9 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "gyrus",
     "options": [
-      "translucent",
+      "adulterate",
       "gyrus",
-      "transport",
+      "voluntary",
       "gyrate"
     ]
   },
@@ -3484,8 +3484,8 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "gyration",
     "options": [
-      "reverse",
-      "prescient",
+      "enunciate",
+      "impressive",
       "gyration",
       "gyrate"
     ]
@@ -4106,8 +4106,8 @@ export const QUESTIONS: Question[] =
     "options": [
       "semaphore",
       "aposematic",
-      "innate",
-      "terrestrial"
+      "unique",
+      "literal"
     ]
   },
   {
@@ -4200,8 +4200,8 @@ export const QUESTIONS: Question[] =
     "options": [
       "aposematic",
       "semantics",
-      "disrupt",
-      "innumerate"
+      "construct",
+      "adulterate"
     ]
   },
   {
@@ -4292,10 +4292,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "semiotics",
     "options": [
-      "purport",
+      "demonstrate",
       "semiotics",
       "aposematic",
-      "oval"
+      "prepare"
     ]
   },
   {
@@ -4483,7 +4483,7 @@ export const QUESTIONS: Question[] =
       "aposematic",
       "semasiology",
       "retract",
-      "degenerate"
+      "move"
     ]
   },
   {

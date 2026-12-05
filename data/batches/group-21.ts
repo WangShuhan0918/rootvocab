@@ -2089,7 +2089,7 @@ export const QUESTIONS: Question[] =
       "obumbrate",
       "adumbrate",
       "umbrella",
-      "noble"
+      "purport"
     ]
   },
   {
@@ -2181,7 +2181,7 @@ export const QUESTIONS: Question[] =
     "correctWordId": "penumbra",
     "options": [
       "adumbrate",
-      "diaphanous",
+      "deduct",
       "penumbra",
       "obumbrate"
     ]
@@ -2369,7 +2369,7 @@ export const QUESTIONS: Question[] =
     "correctWordId": "umbrage",
     "options": [
       "adumbrate",
-      "orthopedic",
+      "admit",
       "obumbrate",
       "umbrage"
     ]
@@ -2584,8 +2584,8 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "synopsis",
     "options": [
-      "viral",
-      "primary",
+      "adjacent",
+      "anonymous",
       "synopsis",
       "optical"
     ]
@@ -2680,8 +2680,8 @@ export const QUESTIONS: Question[] =
     "options": [
       "autopsy",
       "optical",
-      "converse",
-      "immanent"
+      "oval",
+      "unique"
     ]
   },
   {
@@ -2772,9 +2772,9 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "biopsy",
     "options": [
-      "transgress",
+      "conspire",
       "biopsy",
-      "portable",
+      "resonate",
       "optical"
     ]
   },
@@ -2866,10 +2866,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "cyclops",
     "options": [
-      "degenerate",
+      "manifest",
       "optical",
       "cyclops",
-      "suppress"
+      "accurate"
     ]
   },
   {
@@ -3083,7 +3083,7 @@ export const QUESTIONS: Question[] =
     "correctWordId": "xanthine",
     "options": [
       "xanthic",
-      "synchronize",
+      "rotate",
       "xanthous",
       "xanthine"
     ]
@@ -3364,7 +3364,7 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "xanthoma",
     "options": [
-      "nominate",
+      "oneiric",
       "xanthic",
       "xanthoma",
       "xanthous"
@@ -3461,7 +3461,7 @@ export const QUESTIONS: Question[] =
       "xanthous",
       "xanthosis",
       "xanthic",
-      "congenital"
+      "disparate"
     ]
   },
   {
@@ -3676,7 +3676,7 @@ export const QUESTIONS: Question[] =
     "options": [
       "demonstration",
       "demonstrate",
-      "coplanar",
+      "phrenic",
       "remonstrate"
     ]
   },
@@ -3865,7 +3865,7 @@ export const QUESTIONS: Question[] =
       "demonstrate",
       "remonstrate",
       "remonstrance",
-      "dispense"
+      "concise"
     ]
   },
   {
@@ -3959,7 +3959,7 @@ export const QUESTIONS: Question[] =
       "remonstrate",
       "demonstrate",
       "monstrance",
-      "incognito"
+      "rescind"
     ]
   },
   {
@@ -4078,8 +4078,8 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "melanin",
     "options": [
-      "oval",
-      "equivocal",
+      "oppress",
+      "verisimilar",
       "melanin",
       "melanic"
     ]
@@ -4173,8 +4173,8 @@ export const QUESTIONS: Question[] =
     "correctWordId": "melanoma",
     "options": [
       "melanic",
-      "elucidate",
-      "corporeal",
+      "preparatory",
+      "digest",
       "melanoma"
     ]
   },
@@ -4266,10 +4266,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "melancholy",
     "options": [
-      "pellucid",
+      "rescind",
       "melancholy",
       "melanic",
-      "nutritional"
+      "append"
     ]
   },
   {
@@ -4360,10 +4360,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "melanism",
     "options": [
-      "reverse",
+      "heterogeneous",
       "melanism",
       "melanic",
-      "corporate"
+      "deter"
     ]
   },
   {

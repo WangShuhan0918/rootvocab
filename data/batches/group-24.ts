@@ -2156,7 +2156,7 @@ export const QUESTIONS: Question[] =
     "correctWordId": "credible",
     "options": [
       "credit",
-      "oneiromancy",
+      "videlicet",
       "credible",
       "credence"
     ]
@@ -2345,7 +2345,7 @@ export const QUESTIONS: Question[] =
     "options": [
       "credit",
       "credence",
-      "liberate",
+      "nuncio",
       "credulous"
     ]
   },
@@ -2438,7 +2438,7 @@ export const QUESTIONS: Question[] =
     "correctWordId": "incredible",
     "options": [
       "credence",
-      "rupture",
+      "homicide",
       "credit",
       "incredible"
     ]
@@ -2560,9 +2560,9 @@ export const QUESTIONS: Question[] =
     "correctWordId": "cantata",
     "options": [
       "cantata",
-      "intranasal",
+      "prescient",
       "recant",
-      "diploid"
+      "reject"
     ]
   },
   {
@@ -2655,8 +2655,8 @@ export const QUESTIONS: Question[] =
     "options": [
       "incantation",
       "recant",
-      "virescent",
-      "innocent"
+      "transgress",
+      "orthodox"
     ]
   },
   {
@@ -2841,9 +2841,9 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "canto",
     "options": [
-      "converse",
+      "optical",
       "recant",
-      "planar",
+      "orthographic",
       "canto"
     ]
   },
@@ -2936,8 +2936,8 @@ export const QUESTIONS: Question[] =
     "correctWordId": "canticle",
     "options": [
       "recant",
-      "rescind",
-      "suppress",
+      "evocative",
+      "interplanetary",
       "canticle"
     ]
   },
@@ -3151,9 +3151,9 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "canary",
     "options": [
-      "nutritious",
+      "collegial",
       "canine",
-      "spermatic",
+      "reject",
       "canary"
     ]
   },
@@ -3246,9 +3246,9 @@ export const QUESTIONS: Question[] =
     "correctWordId": "canicule",
     "options": [
       "canine",
-      "adumbrate",
+      "mental",
       "canicule",
-      "maneuver"
+      "preparatory"
     ]
   },
   {
@@ -3341,8 +3341,8 @@ export const QUESTIONS: Question[] =
     "options": [
       "canine",
       "canid",
-      "prescient",
-      "colorful"
+      "advocate",
+      "repel"
     ]
   },
   {
@@ -3433,10 +3433,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "canaille",
     "options": [
-      "morphological",
+      "diploid",
       "canine",
       "canaille",
-      "prenatal"
+      "verbatim"
     ]
   },
   {
@@ -3556,9 +3556,9 @@ export const QUESTIONS: Question[] =
     "correctWordId": "cane",
     "options": [
       "cane",
-      "despond",
-      "oval",
-      "aposematic"
+      "circumspect",
+      "suspend",
+      "literal"
     ]
   },
   {
@@ -3649,10 +3649,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "canon",
     "options": [
-      "converse",
+      "respond",
       "canon",
-      "unique",
-      "planetary"
+      "dominant",
+      "denature"
     ]
   },
   {
@@ -3743,9 +3743,9 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "canister",
     "options": [
-      "veracious",
-      "admit",
-      "translucent",
+      "labile",
+      "exult",
+      "equivocal",
       "canister"
     ]
   },
@@ -3838,9 +3838,9 @@ export const QUESTIONS: Question[] =
     "correctWordId": "cannon",
     "options": [
       "cannon",
-      "coplanar",
-      "remonstrate",
-      "monogamous"
+      "virescent",
+      "expansive",
+      "verbose"
     ]
   },
   {
@@ -3931,10 +3931,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "canna",
     "options": [
-      "nocuous",
+      "dissimilate",
       "canna",
-      "manifest",
-      "export"
+      "mandatory",
+      "denature"
     ]
   },
   {
@@ -4053,10 +4053,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "synonym",
     "options": [
-      "unanimous",
+      "subjacent",
       "synonym",
       "anonymous",
-      "malevolent"
+      "disparage"
     ]
   },
   {
@@ -4147,9 +4147,9 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "acronym",
     "options": [
-      "expel",
+      "factitious",
       "acronym",
-      "videlicet",
+      "innate",
       "anonymous"
     ]
   },
@@ -4335,8 +4335,8 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "pseudonym",
     "options": [
-      "gyrate",
-      "portable",
+      "spermatic",
+      "adverse",
       "anonymous",
       "pseudonym"
     ]
@@ -4429,8 +4429,8 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "eponym",
     "options": [
-      "omniscient",
-      "adverse",
+      "ejaculate",
+      "manic",
       "eponym",
       "anonymous"
     ]

@@ -2178,9 +2178,9 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "procession",
     "options": [
-      "collegial",
-      "trophic",
-      "verbose",
+      "sophisticate",
+      "apathetic",
+      "paternal",
       "procession"
     ]
   },
@@ -2272,10 +2272,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "success",
     "options": [
-      "corporeal",
-      "immanent",
+      "innocuous",
+      "unanimous",
       "success",
-      "malevolent"
+      "inject"
     ]
   },
   {
@@ -2366,10 +2366,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "access",
     "options": [
-      "mental",
+      "optical",
       "access",
-      "evocative",
-      "apathetic"
+      "alternate",
+      "incredible"
     ]
   },
   {
@@ -2461,9 +2461,9 @@ export const QUESTIONS: Question[] =
     "correctWordId": "succession",
     "options": [
       "succession",
-      "digest",
-      "omniscient",
-      "depend"
+      "verify",
+      "volplane",
+      "prejudicial"
     ]
   },
   {
@@ -2555,9 +2555,9 @@ export const QUESTIONS: Question[] =
     "correctWordId": "concession",
     "options": [
       "concession",
-      "schizophrenic",
-      "lexical",
-      "transport"
+      "innocuous",
+      "evocative",
+      "volplane"
     ]
   },
   {
@@ -2678,8 +2678,8 @@ export const QUESTIONS: Question[] =
     "options": [
       "describe",
       "scribe",
-      "collegial",
-      "verisimilitude"
+      "heterogeneous",
+      "uniformity"
     ]
   },
   {
@@ -2864,10 +2864,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "v",
     "correctWordId": "prescribe",
     "options": [
-      "nasal",
+      "prospect",
       "scribe",
       "prescribe",
-      "primacy"
+      "nasalance"
     ]
   },
   {
@@ -2960,8 +2960,8 @@ export const QUESTIONS: Question[] =
     "options": [
       "subscribe",
       "scribe",
-      "spermatozoon",
-      "gynecomastia"
+      "anatomy",
+      "project"
     ]
   },
   {
@@ -3053,9 +3053,9 @@ export const QUESTIONS: Question[] =
     "correctWordId": "scribble",
     "options": [
       "scribble",
-      "pendant",
+      "prejudice",
       "scribe",
-      "primogeniture"
+      "opponent"
     ]
   },
   {
@@ -3174,7 +3174,7 @@ export const QUESTIONS: Question[] =
     "requiredPos": "v",
     "correctWordId": "aspire",
     "options": [
-      "blastula",
+      "telescope",
       "respiration",
       "aspire",
       "spirit"
@@ -3268,7 +3268,7 @@ export const QUESTIONS: Question[] =
     "requiredPos": "v",
     "correctWordId": "inspire",
     "options": [
-      "sophomore",
+      "removal",
       "spirit",
       "respiration",
       "inspire"
@@ -3363,7 +3363,7 @@ export const QUESTIONS: Question[] =
     "correctWordId": "conspire",
     "options": [
       "spirit",
-      "hominid",
+      "sacrifice",
       "conspire",
       "respiration"
     ]
@@ -3674,8 +3674,8 @@ export const QUESTIONS: Question[] =
     "options": [
       "expense",
       "spend",
-      "terrific",
-      "primordial"
+      "semantics",
+      "basis"
     ]
   },
   {
@@ -3862,8 +3862,8 @@ export const QUESTIONS: Question[] =
     "options": [
       "expend",
       "expense",
-      "manic",
-      "nascent"
+      "operator",
+      "sympathy"
     ]
   },
   {
@@ -3956,8 +3956,8 @@ export const QUESTIONS: Question[] =
     "options": [
       "compensate",
       "expense",
-      "sperm",
-      "opera"
+      "physiognomy",
+      "oratory"
     ]
   },
   {
@@ -4048,10 +4048,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "v",
     "correctWordId": "dispense",
     "options": [
-      "unanimous",
+      "hegemony",
       "dispense",
       "expense",
-      "orthotic"
+      "verisimilar"
     ]
   },
   {
@@ -4264,9 +4264,9 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "cardiology",
     "options": [
-      "orthographic",
+      "abduct",
       "cardiac",
-      "curative",
+      "planetary",
       "cardiology"
     ]
   },
@@ -4358,8 +4358,8 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "electrocardiogram",
     "options": [
-      "attract",
-      "corporate",
+      "announce",
+      "virulent",
       "electrocardiogram",
       "cardiac"
     ]
@@ -4452,10 +4452,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "pericardium",
     "options": [
-      "formal",
+      "assimilate",
       "pericardium",
       "cardiac",
-      "nasal"
+      "adjacent"
     ]
   },
   {
@@ -4546,10 +4546,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "tachycardia",
     "options": [
-      "contradict",
+      "pellucid",
       "cardiac",
       "tachycardia",
-      "loquacious"
+      "deplane"
     ]
   },
   {

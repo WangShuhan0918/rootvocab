@@ -2288,7 +2288,7 @@ export const QUESTIONS: Question[] =
       "facilitate",
       "factitious",
       "artifact",
-      "verisimilar"
+      "resilient"
     ]
   },
   {
@@ -2380,7 +2380,7 @@ export const QUESTIONS: Question[] =
     "correctWordId": "facsimile",
     "options": [
       "facilitate",
-      "nocuous",
+      "nomothetic",
       "factitious",
       "facsimile"
     ]
@@ -2568,7 +2568,7 @@ export const QUESTIONS: Question[] =
     "correctWordId": "benefactor",
     "options": [
       "facilitate",
-      "innocent",
+      "propel",
       "benefactor",
       "factitious"
     ]
@@ -2689,7 +2689,7 @@ export const QUESTIONS: Question[] =
     "requiredPos": "adj",
     "correctWordId": "efficient",
     "options": [
-      "proverb",
+      "paternity",
       "efficacy",
       "efficient",
       "sacrifice"
@@ -2783,7 +2783,7 @@ export const QUESTIONS: Question[] =
     "requiredPos": "adj",
     "correctWordId": "proficient",
     "options": [
-      "suspect",
+      "opponent",
       "sacrifice",
       "efficacy",
       "proficient"
@@ -2877,7 +2877,7 @@ export const QUESTIONS: Question[] =
     "requiredPos": "adj",
     "correctWordId": "prolific",
     "options": [
-      "denature",
+      "verisimilitude",
       "sacrifice",
       "prolific",
       "efficacy"
@@ -3190,7 +3190,7 @@ export const QUESTIONS: Question[] =
       "structure",
       "construction",
       "construct",
-      "diaphanous"
+      "curative"
     ]
   },
   {
@@ -3378,7 +3378,7 @@ export const QUESTIONS: Question[] =
       "structure",
       "construction",
       "instruct",
-      "taxonomy"
+      "novice"
     ]
   },
   {
@@ -3471,7 +3471,7 @@ export const QUESTIONS: Question[] =
     "options": [
       "structure",
       "construction",
-      "circumlocution",
+      "virago",
       "obstruct"
     ]
   },
@@ -3780,7 +3780,7 @@ export const QUESTIONS: Question[] =
     "correctWordId": "emancipate",
     "options": [
       "manifest",
-      "orator",
+      "idioglossia",
       "manuscript",
       "emancipate"
     ]
@@ -3876,7 +3876,7 @@ export const QUESTIONS: Question[] =
       "manufacture",
       "manuscript",
       "manifest",
-      "dimension"
+      "subterranean"
     ]
   },
   {
@@ -4064,7 +4064,7 @@ export const QUESTIONS: Question[] =
       "maneuver",
       "manuscript",
       "manifest",
-      "nominal"
+      "blastoma"
     ]
   },
   {
@@ -4372,7 +4372,7 @@ export const QUESTIONS: Question[] =
     "correctWordId": "permanence",
     "options": [
       "permanence",
-      "invidious",
+      "sporadic",
       "immanent",
       "permanent"
     ]
@@ -4467,7 +4467,7 @@ export const QUESTIONS: Question[] =
     "options": [
       "permanent",
       "manor",
-      "immense",
+      "primitive",
       "immanent"
     ]
   },
@@ -4559,7 +4559,7 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "mansion",
     "options": [
-      "innocent",
+      "oppress",
       "immanent",
       "permanent",
       "mansion"

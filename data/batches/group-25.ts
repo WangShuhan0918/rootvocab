@@ -2627,7 +2627,7 @@ export const QUESTIONS: Question[] =
       "resonance",
       "ultrasonic",
       "resonate",
-      "abduct"
+      "programmatic"
     ]
   },
   {
@@ -2815,7 +2815,7 @@ export const QUESTIONS: Question[] =
       "ultrasonic",
       "consonant",
       "resonate",
-      "interplanetary"
+      "verbal"
     ]
   },
   {
@@ -2908,7 +2908,7 @@ export const QUESTIONS: Question[] =
     "options": [
       "resonate",
       "ultrasonic",
-      "suspend",
+      "depend",
       "sonata"
     ]
   },
@@ -3122,7 +3122,7 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "pronunciation",
     "options": [
-      "pangrammatic",
+      "prejudicial",
       "announce",
       "pronunciation",
       "enunciate"
@@ -3312,7 +3312,7 @@ export const QUESTIONS: Question[] =
     "options": [
       "announce",
       "enunciate",
-      "nomothetic",
+      "mandatory",
       "enunciation"
     ]
   },
@@ -3499,7 +3499,7 @@ export const QUESTIONS: Question[] =
     "correctWordId": "nuncio",
     "options": [
       "nuncio",
-      "terrestrial",
+      "omniscient",
       "announce",
       "enunciate"
     ]
@@ -4119,9 +4119,9 @@ export const QUESTIONS: Question[] =
     "correctWordId": "bilingual",
     "options": [
       "bilingual",
-      "melanin",
+      "subscribe",
       "linguine",
-      "verisimilitude"
+      "autotroph"
     ]
   },
   {
@@ -4213,8 +4213,8 @@ export const QUESTIONS: Question[] =
     "correctWordId": "multilingual",
     "options": [
       "multilingual",
-      "liberate",
-      "gynoid",
+      "episteme",
+      "diglossia",
       "linguine"
     ]
   },
@@ -4307,8 +4307,8 @@ export const QUESTIONS: Question[] =
     "correctWordId": "lingual",
     "options": [
       "lingual",
-      "biology",
-      "similitude",
+      "hominid",
+      "parabola",
       "linguine"
     ]
   },
@@ -4494,8 +4494,8 @@ export const QUESTIONS: Question[] =
     "requiredPos": "adj",
     "correctWordId": "sublingual",
     "options": [
-      "microbiology",
-      "innovation",
+      "expansion",
+      "androphobia",
       "sublingual",
       "linguine"
     ]

@@ -30,6 +30,15 @@ import type {
  * provenance 诚实标注：surface/pos/cefr 沿用 M1 台账（Claude 估计，ai-draft）；
  * gloss / 例句 / 搭配 / 助记 / 解析 / 记忆为 Claude 教学语义起草；
  * frequencyRank / difficulty 按词频常识估填，**无权威源**。
+ *
+ * 修订（2026-12-05，用户指定）：rescind 与 rescission 原 gloss 仅词序/括注微差
+ * （'废除，撤销（法令、合同、决定）' / '撤销，废除（合同、法令）'），含义上无法
+ * 区分动词与名词，且在 mcq-scissors 中并排互为字面不同、语义相同的重复释义干扰项；
+ * 现订正为 rescind(v) '撤销，废除（法令、合同、决定等），使其失去效力（动词）' 与
+ * rescission(n) '撤销，废除（法令、合同、决定等）的行为或结果（名词）'——同域前缀
+ * 保留同根对照，尾部分别为使役动作与行为/结果实体并带显式词性标；已落盘组经
+ * assemble-all --rebuild-from=group-02 级联重装（含组内 MCQ options / spell clueZh
+ * 共 10 处同步更新）。
  */
 
 /** sci / scind / ment / ment-measure / vid 五根同组，cognates 可跨根对照 */
@@ -328,7 +337,7 @@ const SCIND_WORDS: DraftWord[] = [
     surface: 'rescind',
     pos: 'v',
     cefr: 'C1',
-    gloss: '废除，撤销（法令、合同、决定）',
+    gloss: '撤销，废除（法令、合同、决定等），使其失去效力（动词）',
     decomposition: [
       { form: 're', lemma: 're-', type: 'prefix', lang: 'latin', coreImage: '回·反' },
       { form: 'scind', lemma: 'scindo', type: 'root', lang: 'latin', coreImage: '劈开·切分' },
@@ -395,7 +404,7 @@ const SCIND_WORDS: DraftWord[] = [
     surface: 'rescission',
     pos: 'n',
     cefr: 'C1',
-    gloss: '撤销，废除（合同、法令）',
+    gloss: '撤销，废除（法令、合同、决定等）的行为或结果（名词）',
     decomposition: [
       { form: 're', lemma: 're-', type: 'prefix', lang: 'latin', coreImage: '回·反' },
       {

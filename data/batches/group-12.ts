@@ -2146,9 +2146,9 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "paternity",
     "options": [
-      "innovative",
+      "psychedelic",
       "paternal",
-      "inexorable",
+      "repel",
       "paternity"
     ]
   },
@@ -2240,8 +2240,8 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "patrimony",
     "options": [
-      "deter",
-      "verdant",
+      "salient",
+      "benevolent",
       "patrimony",
       "paternal"
     ]
@@ -2336,8 +2336,8 @@ export const QUESTIONS: Question[] =
     "options": [
       "patriarch",
       "paternal",
-      "suspend",
-      "innocent"
+      "hegemonic",
+      "nocuous"
     ]
   },
   {
@@ -2430,8 +2430,8 @@ export const QUESTIONS: Question[] =
     "options": [
       "paternal",
       "paternoster",
-      "adulterate",
-      "contradict"
+      "interjacent",
+      "digest"
     ]
   },
   {
@@ -2550,10 +2550,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "monogamy",
     "options": [
-      "verisimilar",
+      "elucidate",
       "monogamous",
       "monogamy",
-      "voluntary"
+      "intermittent"
     ]
   },
   {
@@ -2645,8 +2645,8 @@ export const QUESTIONS: Question[] =
     "correctWordId": "polygamy",
     "options": [
       "polygamy",
-      "reverse",
-      "corporate",
+      "resilient",
+      "pellucid",
       "monogamous"
     ]
   },
@@ -2738,9 +2738,9 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "gamete",
     "options": [
-      "conquer",
+      "repel",
       "monogamous",
-      "manufacture",
+      "coplanar",
       "gamete"
     ]
   },
@@ -2834,8 +2834,8 @@ export const QUESTIONS: Question[] =
     "options": [
       "monogamous",
       "exogamy",
-      "interrupt",
-      "expend"
+      "equivocal",
+      "xanthic"
     ]
   },
   {
@@ -3048,7 +3048,7 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "sperm",
     "options": [
-      "accrescent",
+      "terrify",
       "spermatic",
       "sperm",
       "sporadic"
@@ -3143,7 +3143,7 @@ export const QUESTIONS: Question[] =
     "correctWordId": "spore",
     "options": [
       "sporadic",
-      "detract",
+      "orthodox",
       "spermatic",
       "spore"
     ]
@@ -3333,7 +3333,7 @@ export const QUESTIONS: Question[] =
       "spermatic",
       "sporadic",
       "spermatozoon",
-      "innate"
+      "exult"
     ]
   },
   {
@@ -3427,7 +3427,7 @@ export const QUESTIONS: Question[] =
       "spermatozoon",
       "spermatic",
       "spore",
-      "transgress"
+      "portcullis"
     ]
   },
   {
@@ -3546,8 +3546,8 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "atrophy",
     "options": [
-      "belligerent",
-      "deter",
+      "evocative",
+      "digest",
       "trophic",
       "atrophy"
     ]
@@ -3736,8 +3736,8 @@ export const QUESTIONS: Question[] =
     "options": [
       "trophic",
       "autotroph",
-      "suspend",
-      "prenatal"
+      "anonymous",
+      "purport"
     ]
   },
   {
@@ -3828,8 +3828,8 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "heterotroph",
     "options": [
-      "orthographic",
-      "curative",
+      "liberal",
+      "accurate",
       "trophic",
       "heterotroph"
     ]
@@ -3922,8 +3922,8 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "trophoblast",
     "options": [
-      "instruct",
-      "remit",
+      "mitochondrial",
+      "maneuver",
       "trophic",
       "trophoblast"
     ]
@@ -4044,9 +4044,9 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "gynecology",
     "options": [
-      "accresce",
+      "volatile",
       "androgynous",
-      "transgress",
+      "verbatim",
       "gynecology"
     ]
   },
@@ -4138,8 +4138,8 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "misogynist",
     "options": [
-      "conduct",
-      "expend",
+      "primordial",
+      "literal",
       "misogynist",
       "androgynous"
     ]
@@ -4232,10 +4232,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "gynoid",
     "options": [
-      "oval",
+      "synchronize",
       "androgynous",
       "gynoid",
-      "innocent"
+      "remonstrate"
     ]
   },
   {
@@ -4327,8 +4327,8 @@ export const QUESTIONS: Question[] =
     "correctWordId": "gynecomastia",
     "options": [
       "androgynous",
-      "express",
-      "planar",
+      "immense",
+      "nominate",
       "gynecomastia"
     ]
   },

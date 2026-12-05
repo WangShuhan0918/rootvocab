@@ -439,7 +439,7 @@ export const WORDS: WordCard[] =
     "cefr": "C1",
     "frequencyRank": 12000,
     "difficulty": 2,
-    "gloss": "废除，撤销（法令、合同、决定）",
+    "gloss": "撤销，废除（法令、合同、决定等），使其失去效力（动词）",
     "decomposition": [
       {
         "form": "re",
@@ -595,7 +595,7 @@ export const WORDS: WordCard[] =
     "cefr": "C1",
     "frequencyRank": 16000,
     "difficulty": 2,
-    "gloss": "撤销，废除（合同、法令）",
+    "gloss": "撤销，废除（法令、合同、决定等）的行为或结果（名词）",
     "decomposition": [
       {
         "form": "re",
@@ -2198,8 +2198,8 @@ export const QUESTIONS: Question[] =
     "requiredPos": "adj",
     "correctWordId": "conscious",
     "options": [
-      "scope",
-      "progeny",
+      "formulate",
+      "emancipate",
       "conscious",
       "conscience"
     ]
@@ -2293,8 +2293,8 @@ export const QUESTIONS: Question[] =
     "correctWordId": "conscientious",
     "options": [
       "conscientious",
-      "introspection",
-      "orthodontist",
+      "pabulum",
+      "alibi",
       "conscience"
     ]
   },
@@ -2387,8 +2387,8 @@ export const QUESTIONS: Question[] =
     "correctWordId": "omniscient",
     "options": [
       "omniscient",
-      "innovation",
-      "orthodontist",
+      "phone",
+      "lapse",
       "conscience"
     ]
   },
@@ -2482,8 +2482,8 @@ export const QUESTIONS: Question[] =
     "options": [
       "prescient",
       "conscience",
-      "retrospect",
-      "prospect"
+      "canister",
+      "nasalance"
     ]
   },
   {
@@ -2537,7 +2537,7 @@ export const QUESTIONS: Question[] =
     "reviewStatus": "verified",
     "stem": "rescind",
     "options": [
-      "废除，撤销（法令、合同、决定）",
+      "撤销，废除（法令、合同、决定等），使其失去效力（动词）",
       "可劈开的，可剪切的",
       "剪刀",
       "裂缝，裂口（解剖 / 地质）"
@@ -2571,7 +2571,7 @@ export const QUESTIONS: Question[] =
       "reviewedAt": "2026-12-01"
     },
     "reviewStatus": "verified",
-    "clueZh": "废除，撤销（法令、合同、决定）",
+    "clueZh": "撤销，废除（法令、合同、决定等），使其失去效力（动词）",
     "rootHint": "scind = 劈开·切分",
     "accepted": [
       "rescind"
@@ -2631,9 +2631,9 @@ export const QUESTIONS: Question[] =
     "reviewStatus": "verified",
     "stem": "scissors",
     "options": [
-      "撤销，废除（合同、法令）",
+      "撤销，废除（法令、合同、决定等）的行为或结果（名词）",
       "可劈开的，可剪切的",
-      "废除，撤销（法令、合同、决定）",
+      "撤销，废除（法令、合同、决定等），使其失去效力（动词）",
       "剪刀"
     ],
     "optionWordIds": [
@@ -2697,7 +2697,7 @@ export const QUESTIONS: Question[] =
     "correctWordId": "scissors",
     "options": [
       "rescind",
-      "noble",
+      "nasal",
       "scissors",
       "scissile"
     ]
@@ -2725,7 +2725,7 @@ export const QUESTIONS: Question[] =
     "reviewStatus": "verified",
     "stem": "rescission",
     "options": [
-      "撤销，废除（合同、法令）",
+      "撤销，废除（法令、合同、决定等）的行为或结果（名词）",
       "剪刀",
       "可劈开的，可剪切的",
       "裂缝，裂口（解剖 / 地质）"
@@ -2759,7 +2759,7 @@ export const QUESTIONS: Question[] =
       "reviewedAt": "2026-12-01"
     },
     "reviewStatus": "verified",
-    "clueZh": "撤销，废除（合同、法令）",
+    "clueZh": "撤销，废除（法令、合同、决定等）的行为或结果（名词）",
     "rootHint": "scind = 劈开·切分",
     "accepted": [
       "rescission"
@@ -2792,7 +2792,7 @@ export const QUESTIONS: Question[] =
     "options": [
       "scissile",
       "rescission",
-      "orthopedic",
+      "labile",
       "rescind"
     ]
   },
@@ -2821,7 +2821,7 @@ export const QUESTIONS: Question[] =
     "options": [
       "裂缝，裂口（解剖 / 地质）",
       "可劈开的，可剪切的",
-      "撤销，废除（合同、法令）",
+      "撤销，废除（法令、合同、决定等）的行为或结果（名词）",
       "剪刀"
     ],
     "optionWordIds": [
@@ -2914,7 +2914,7 @@ export const QUESTIONS: Question[] =
     "stem": "scissure",
     "options": [
       "可劈开的，可剪切的",
-      "废除，撤销（法令、合同、决定）",
+      "撤销，废除（法令、合同、决定等），使其失去效力（动词）",
       "裂缝，裂口（解剖 / 地质）",
       "剪刀"
     ],
@@ -2981,7 +2981,7 @@ export const QUESTIONS: Question[] =
       "scissile",
       "scissure",
       "rescind",
-      "suspect"
+      "cooperative"
     ]
   },
   {
@@ -3196,7 +3196,7 @@ export const QUESTIONS: Question[] =
     "options": [
       "dement",
       "mental",
-      "nascent",
+      "abnormal",
       "mentality"
     ]
   },
@@ -3291,7 +3291,7 @@ export const QUESTIONS: Question[] =
       "dement",
       "mental",
       "dementia",
-      "innocuous"
+      "relegate"
     ]
   },
   {
@@ -3384,7 +3384,7 @@ export const QUESTIONS: Question[] =
     "options": [
       "memento",
       "mental",
-      "cognate",
+      "resilient",
       "dement"
     ]
   },
@@ -3599,7 +3599,7 @@ export const QUESTIONS: Question[] =
     "correctWordId": "measurement",
     "options": [
       "measurement",
-      "denature",
+      "legislative",
       "immense",
       "commensurate"
     ]
@@ -3694,7 +3694,7 @@ export const QUESTIONS: Question[] =
     "options": [
       "immense",
       "commensurate",
-      "notorious",
+      "abrupt",
       "dimension"
     ]
   },
@@ -3974,7 +3974,7 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "mensuration",
     "options": [
-      "innocent",
+      "pandiculate",
       "mensuration",
       "commensurate",
       "immense"
@@ -4096,7 +4096,7 @@ export const QUESTIONS: Question[] =
     "requiredPos": "adj",
     "correctWordId": "evident",
     "options": [
-      "microscope",
+      "terrify",
       "videlicet",
       "evident",
       "providence"
@@ -4286,7 +4286,7 @@ export const QUESTIONS: Question[] =
     "options": [
       "providence",
       "invidious",
-      "telescope",
+      "enunciate",
       "videlicet"
     ]
   },
@@ -4380,7 +4380,7 @@ export const QUESTIONS: Question[] =
     "options": [
       "videlicet",
       "providence",
-      "orthodontist",
+      "novice",
       "improvident"
     ]
   },

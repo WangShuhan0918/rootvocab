@@ -2127,7 +2127,7 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "planet",
     "options": [
-      "phonetic",
+      "manifest",
       "planet",
       "planetary",
       "interplanetary"
@@ -2223,7 +2223,7 @@ export const QUESTIONS: Question[] =
     "options": [
       "interplanetary",
       "planetary",
-      "import",
+      "deter",
       "exoplanet"
     ]
   },
@@ -2410,7 +2410,7 @@ export const QUESTIONS: Question[] =
     "correctWordId": "planetarium",
     "options": [
       "interplanetary",
-      "conduct",
+      "prejudicial",
       "planetarium",
       "planetary"
     ]
@@ -3126,7 +3126,7 @@ export const QUESTIONS: Question[] =
       "legible",
       "college",
       "collegial",
-      "sophisticate"
+      "innumerate"
     ]
   },
   {
@@ -3406,7 +3406,7 @@ export const QUESTIONS: Question[] =
     "correctWordId": "legend",
     "options": [
       "collegial",
-      "aquatic",
+      "nutritious",
       "legible",
       "legend"
     ]
@@ -3499,7 +3499,7 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "legion",
     "options": [
-      "verbose",
+      "colorless",
       "legible",
       "legion",
       "collegial"
@@ -3622,7 +3622,7 @@ export const QUESTIONS: Question[] =
     "correctWordId": "legislation",
     "options": [
       "legislative",
-      "obstruct",
+      "conform",
       "legislation",
       "legitimate"
     ]
@@ -3715,7 +3715,7 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "legislator",
     "options": [
-      "amorphous",
+      "disparate",
       "legislator",
       "legitimate",
       "legislative"
@@ -4000,7 +4000,7 @@ export const QUESTIONS: Question[] =
       "legality",
       "legitimate",
       "legislative",
-      "abduct"
+      "describe"
     ]
   },
   {
@@ -4119,8 +4119,8 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "lexicon",
     "options": [
-      "terrible",
-      "export",
+      "rotate",
+      "normative",
       "lexicon",
       "lexical"
     ]
@@ -4215,8 +4215,8 @@ export const QUESTIONS: Question[] =
     "options": [
       "lexical",
       "prolegomenon",
-      "veracious",
-      "evocative"
+      "annotate",
+      "verisimilar"
     ]
   },
   {
@@ -4309,8 +4309,8 @@ export const QUESTIONS: Question[] =
     "options": [
       "lexical",
       "dialect",
-      "spermatic",
-      "diplomatic"
+      "labile",
+      "efficient"
     ]
   },
   {
@@ -4402,8 +4402,8 @@ export const QUESTIONS: Question[] =
     "correctWordId": "prologue",
     "options": [
       "lexical",
-      "primordial",
-      "alternate",
+      "corporate",
+      "scissile",
       "prologue"
     ]
   },

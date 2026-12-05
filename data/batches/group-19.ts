@@ -2098,7 +2098,7 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "diploma",
     "options": [
-      "phonetic",
+      "corporeal",
       "diplomatic",
       "diploma",
       "diploid"
@@ -2193,7 +2193,7 @@ export const QUESTIONS: Question[] =
     "correctWordId": "diplomacy",
     "options": [
       "diplomatic",
-      "androgynous",
+      "verbal",
       "diploid",
       "diplomacy"
     ]
@@ -2474,7 +2474,7 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "diplopia",
     "options": [
-      "evocative",
+      "legislative",
       "diploid",
       "diplomatic",
       "diplopia"
@@ -2690,7 +2690,7 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "phrenology",
     "options": [
-      "verbal",
+      "judicial",
       "phrenic",
       "schizophrenic",
       "phrenology"
@@ -2785,7 +2785,7 @@ export const QUESTIONS: Question[] =
     "correctWordId": "phrenitis",
     "options": [
       "phrenitis",
-      "manic",
+      "export",
       "schizophrenic",
       "phrenic"
     ]
@@ -2880,7 +2880,7 @@ export const QUESTIONS: Question[] =
     "options": [
       "phrenic",
       "schizophrenia",
-      "transgress",
+      "proficient",
       "schizophrenic"
     ]
   },
@@ -3094,8 +3094,8 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "sophism",
     "options": [
-      "unique",
-      "relegate",
+      "obstruct",
+      "innumerable",
       "sophism",
       "sophisticate"
     ]
@@ -3189,8 +3189,8 @@ export const QUESTIONS: Question[] =
     "correctWordId": "sophistry",
     "options": [
       "sophistry",
-      "proficient",
-      "permanent",
+      "domineer",
+      "circumspect",
       "sophisticate"
     ]
   },
@@ -3282,8 +3282,8 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "sophist",
     "options": [
-      "belligerent",
-      "videlicet",
+      "countermand",
+      "manic",
       "sophist",
       "sophisticate"
     ]
@@ -3471,9 +3471,9 @@ export const QUESTIONS: Question[] =
     "correctWordId": "sophomore",
     "options": [
       "sophisticate",
-      "permanent",
+      "innate",
       "sophomore",
-      "innumerable"
+      "symbiotic"
     ]
   },
   {
@@ -3687,9 +3687,9 @@ export const QUESTIONS: Question[] =
     "correctWordId": "diagnosis",
     "options": [
       "agnostic",
-      "suspend",
+      "lexical",
       "diagnosis",
-      "commensurate"
+      "prescribe"
     ]
   },
   {
@@ -3780,9 +3780,9 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "prognosis",
     "options": [
-      "unanimous",
+      "factitious",
       "prognosis",
-      "advocate",
+      "prescient",
       "agnostic"
     ]
   },
@@ -3874,9 +3874,9 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "physiognomy",
     "options": [
-      "deplane",
+      "hieroglyphic",
       "physiognomy",
-      "volplane",
+      "lucid",
       "agnostic"
     ]
   },
@@ -3968,9 +3968,9 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "anagnorisis",
     "options": [
-      "volatile",
+      "subscribe",
       "agnostic",
-      "innumerable",
+      "primary",
       "anagnorisis"
     ]
   },
@@ -4091,9 +4091,9 @@ export const QUESTIONS: Question[] =
     "correctWordId": "heptagon",
     "options": [
       "heptagon",
-      "loquacious",
-      "lucid",
-      "import"
+      "transport",
+      "nomothetic",
+      "lingual"
     ]
   },
   {
@@ -4184,10 +4184,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "heptathlon",
     "options": [
-      "sporadic",
-      "dispense",
+      "respond",
+      "omniscient",
       "heptathlon",
-      "verbatim"
+      "deplane"
     ]
   },
   {
@@ -4279,9 +4279,9 @@ export const QUESTIONS: Question[] =
     "correctWordId": "heptathlete",
     "options": [
       "heptathlete",
-      "phonetic",
-      "spend",
-      "innocent"
+      "elucidate",
+      "innate",
+      "rehabilitate"
     ]
   },
   {
@@ -4372,9 +4372,9 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "heptode",
     "options": [
-      "collegial",
-      "immense",
-      "noble",
+      "multicolor",
+      "purport",
+      "improvident",
       "heptode"
     ]
   },
@@ -4466,10 +4466,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "heptane",
     "options": [
-      "benevolent",
-      "conform",
+      "abnormal",
+      "diaphanous",
       "heptane",
-      "elucidate"
+      "notify"
     ]
   },
   {

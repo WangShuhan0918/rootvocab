@@ -2115,7 +2115,7 @@ export const QUESTIONS: Question[] =
     "options": [
       "sponsor",
       "correspondence",
-      "legion",
+      "note",
       "respond"
     ]
   },
@@ -2208,7 +2208,7 @@ export const QUESTIONS: Question[] =
     "correctWordId": "correspond",
     "options": [
       "sponsor",
-      "legality",
+      "lucid",
       "correspond",
       "correspondence"
     ]
@@ -2492,7 +2492,7 @@ export const QUESTIONS: Question[] =
       "correspondence",
       "despond",
       "sponsor",
-      "morphological"
+      "proverb"
     ]
   },
   {
@@ -2612,9 +2612,9 @@ export const QUESTIONS: Question[] =
     "correctWordId": "photograph",
     "options": [
       "photograph",
-      "terrify",
-      "transport",
-      "loquacious"
+      "dispense",
+      "suggest",
+      "express"
     ]
   },
   {
@@ -2705,10 +2705,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "paragraph",
     "options": [
-      "terrific",
-      "diaphanous",
+      "sophisticate",
+      "androgynous",
       "paragraph",
-      "dispense"
+      "adulterate"
     ]
   },
   {
@@ -2799,9 +2799,9 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "autograph",
     "options": [
-      "expel",
-      "optical",
-      "conscientious",
+      "propel",
+      "credulous",
+      "pellucid",
       "autograph"
     ]
   },
@@ -2893,10 +2893,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "telegraph",
     "options": [
-      "omniscient",
+      "collapse",
       "telegraph",
-      "portable",
-      "veracious"
+      "commit",
+      "terrestrial"
     ]
   },
   {
@@ -2987,10 +2987,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "orthography",
     "options": [
-      "volatile",
+      "syllabic",
       "orthography",
-      "describe",
-      "humane"
+      "propel",
+      "formal"
     ]
   },
   {
@@ -3112,7 +3112,7 @@ export const QUESTIONS: Question[] =
       "judicial",
       "adjudicate",
       "prejudice",
-      "volition"
+      "compensate"
     ]
   },
   {
@@ -3206,7 +3206,7 @@ export const QUESTIONS: Question[] =
       "judicious",
       "adjudicate",
       "prejudice",
-      "diploma"
+      "hominid"
     ]
   },
   {
@@ -3393,7 +3393,7 @@ export const QUESTIONS: Question[] =
     "options": [
       "prejudice",
       "adjudicate",
-      "alternate",
+      "criterion",
       "prejudicial"
     ]
   },
@@ -3609,7 +3609,7 @@ export const QUESTIONS: Question[] =
     "options": [
       "programmatic",
       "pangrammatic",
-      "incognito",
+      "malevolent",
       "grammar"
     ]
   },
@@ -3892,7 +3892,7 @@ export const QUESTIONS: Question[] =
       "telegram",
       "programmatic",
       "pangrammatic",
-      "androgynous"
+      "anonymous"
     ]
   },
   {
@@ -3984,7 +3984,7 @@ export const QUESTIONS: Question[] =
     "correctWordId": "program",
     "options": [
       "program",
-      "maneuver",
+      "corporate",
       "pangrammatic",
       "programmatic"
     ]
@@ -4296,7 +4296,7 @@ export const QUESTIONS: Question[] =
       "liberate",
       "liberal",
       "liberty",
-      "heterogeneous"
+      "xanthous"
     ]
   },
   {
@@ -4389,7 +4389,7 @@ export const QUESTIONS: Question[] =
     "options": [
       "liberation",
       "liberate",
-      "agnostic",
+      "mandatory",
       "liberal"
     ]
   },
@@ -4484,7 +4484,7 @@ export const QUESTIONS: Question[] =
       "liberal",
       "liberate",
       "libertine",
-      "dictate"
+      "suppress"
     ]
   },
   {

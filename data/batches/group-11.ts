@@ -2171,8 +2171,8 @@ export const QUESTIONS: Question[] =
     "options": [
       "phonetic",
       "phone",
-      "suggest",
-      "corrupt"
+      "contradict",
+      "resonate"
     ]
   },
   {
@@ -2358,9 +2358,9 @@ export const QUESTIONS: Question[] =
     "correctWordId": "phonetics",
     "options": [
       "phonetic",
-      "virulent",
+      "proficient",
       "phonetics",
-      "corporal"
+      "cyclic"
     ]
   },
   {
@@ -2451,10 +2451,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "phonology",
     "options": [
-      "innate",
+      "ballistic",
       "phonology",
       "phonetic",
-      "contradict"
+      "viral"
     ]
   },
   {
@@ -2545,9 +2545,9 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "symphony",
     "options": [
-      "cognizant",
+      "permanent",
       "phonetic",
-      "improvident",
+      "adduct",
       "symphony"
     ]
   },
@@ -3165,10 +3165,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "empathy",
     "options": [
-      "permanent",
+      "notify",
       "empathy",
       "apathetic",
-      "contradict"
+      "commit"
     ]
   },
   {
@@ -3261,8 +3261,8 @@ export const QUESTIONS: Question[] =
     "options": [
       "sympathy",
       "apathetic",
-      "coplanar",
-      "impressive"
+      "repel",
+      "virulent"
     ]
   },
   {
@@ -3354,9 +3354,9 @@ export const QUESTIONS: Question[] =
     "correctWordId": "antipathy",
     "options": [
       "apathetic",
-      "manufacture",
+      "trophic",
       "antipathy",
-      "commit"
+      "supernumerary"
     ]
   },
   {
@@ -3543,8 +3543,8 @@ export const QUESTIONS: Question[] =
     "options": [
       "apathetic",
       "pathology",
-      "normative",
-      "innocuous"
+      "oval",
+      "precise"
     ]
   },
   {
@@ -3663,7 +3663,7 @@ export const QUESTIONS: Question[] =
     "requiredPos": "adj",
     "correctWordId": "lucid",
     "options": [
-      "verbatim",
+      "similarity",
       "lucidity",
       "lucid",
       "elucidate"
@@ -3758,7 +3758,7 @@ export const QUESTIONS: Question[] =
     "correctWordId": "translucent",
     "options": [
       "elucidate",
-      "quadrangle",
+      "allegation",
       "translucent",
       "lucidity"
     ]
@@ -3947,7 +3947,7 @@ export const QUESTIONS: Question[] =
     "options": [
       "elucidate",
       "lucidity",
-      "alias",
+      "suspect",
       "pellucid"
     ]
   },
@@ -4161,9 +4161,9 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "biology",
     "options": [
-      "oval",
+      "efficient",
       "symbiotic",
-      "maneuver",
+      "habitual",
       "biology"
     ]
   },
@@ -4255,9 +4255,9 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "biography",
     "options": [
-      "conscious",
+      "pandiculate",
       "biography",
-      "invidious",
+      "diaphanous",
       "symbiotic"
     ]
   },
@@ -4349,9 +4349,9 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "antibiotic",
     "options": [
-      "import",
+      "pangrammatic",
       "symbiotic",
-      "evident",
+      "lexical",
       "antibiotic"
     ]
   },
@@ -4443,9 +4443,9 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "microbiology",
     "options": [
-      "immense",
+      "mental",
       "symbiotic",
-      "procure",
+      "aquatic",
       "microbiology"
     ]
   },

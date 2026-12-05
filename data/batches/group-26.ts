@@ -2124,9 +2124,9 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "gloss",
     "options": [
-      "obstruct",
-      "evocative",
-      "abnormal",
+      "retract",
+      "hieroglyphic",
+      "viridescent",
       "gloss"
     ]
   },
@@ -2218,9 +2218,9 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "glossary",
     "options": [
-      "bilingual",
-      "nominal",
-      "liberal",
+      "prescribe",
+      "gyrate",
+      "adverse",
       "glossary"
     ]
   },
@@ -2312,9 +2312,9 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "diglossia",
     "options": [
-      "noble",
-      "expend",
-      "improvident",
+      "oval",
+      "trophic",
+      "maneuver",
       "diglossia"
     ]
   },
@@ -2406,10 +2406,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "isogloss",
     "options": [
-      "diplomatic",
+      "immanent",
       "isogloss",
-      "enumerate",
-      "diploid"
+      "remove",
+      "prescient"
     ]
   },
   {
@@ -2500,10 +2500,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "idioglossia",
     "options": [
-      "corrupt",
-      "monogamous",
+      "disrupt",
+      "regress",
       "idioglossia",
-      "nasal"
+      "amorphous"
     ]
   },
   {
@@ -3214,7 +3214,7 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "preparation",
     "options": [
-      "corporate",
+      "verbatim",
       "prepare",
       "preparatory",
       "preparation"
@@ -3309,7 +3309,7 @@ export const QUESTIONS: Question[] =
     "correctWordId": "apparatus",
     "options": [
       "prepare",
-      "cognizant",
+      "decide",
       "preparatory",
       "apparatus"
     ]
@@ -3405,7 +3405,7 @@ export const QUESTIONS: Question[] =
       "prepare",
       "parade",
       "preparatory",
-      "import"
+      "amorphous"
     ]
   },
   {
@@ -4116,10 +4116,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "energy",
     "options": [
-      "commit",
+      "establish",
       "energy",
       "energetic",
-      "permanent"
+      "innocuous"
     ]
   },
   {
@@ -4304,9 +4304,9 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "allergy",
     "options": [
-      "normative",
+      "salient",
       "allergy",
-      "evocative",
+      "suspect",
       "energetic"
     ]
   },
@@ -4399,8 +4399,8 @@ export const QUESTIONS: Question[] =
     "correctWordId": "ergonomics",
     "options": [
       "energetic",
-      "assimilate",
-      "virescent",
+      "accresce",
+      "psychedelic",
       "ergonomics"
     ]
   },
@@ -4492,10 +4492,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "synergy",
     "options": [
-      "cyclic",
+      "accresce",
       "energetic",
       "synergy",
-      "supernumerary"
+      "resonate"
     ]
   },
   {

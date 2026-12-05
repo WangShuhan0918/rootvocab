@@ -2115,8 +2115,8 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "quadrilateral",
     "options": [
-      "mental",
-      "emancipate",
+      "rehabilitate",
+      "expel",
       "quadrilateral",
       "quadrennial"
     ]
@@ -2210,8 +2210,8 @@ export const QUESTIONS: Question[] =
     "correctWordId": "quadrangle",
     "options": [
       "quadrangle",
-      "orthotic",
-      "circumspect",
+      "disparate",
+      "paternal",
       "quadrennial"
     ]
   },
@@ -2303,9 +2303,9 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "quadrillion",
     "options": [
-      "propel",
+      "rescind",
       "quadrillion",
-      "asynchronous",
+      "depend",
       "quadrennial"
     ]
   },
@@ -2492,9 +2492,9 @@ export const QUESTIONS: Question[] =
     "correctWordId": "quadruped",
     "options": [
       "quadrennial",
-      "evident",
+      "sublingual",
       "quadruped",
-      "legislative"
+      "terrestrial"
     ]
   },
   {
@@ -2614,9 +2614,9 @@ export const QUESTIONS: Question[] =
     "correctWordId": "criterion",
     "options": [
       "diacritic",
-      "corrupt",
+      "volitional",
       "criterion",
-      "facilitate"
+      "synchronize"
     ]
   },
   {
@@ -2707,9 +2707,9 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "critique",
     "options": [
-      "dispense",
+      "intranasal",
       "critique",
-      "phonetic",
+      "rotary",
       "diacritic"
     ]
   },
@@ -2801,9 +2801,9 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "criticism",
     "options": [
-      "planar",
+      "inexorable",
       "criticism",
-      "interplanetary",
+      "terrestrial",
       "diacritic"
     ]
   },
@@ -2991,8 +2991,8 @@ export const QUESTIONS: Question[] =
     "options": [
       "critic",
       "diacritic",
-      "innovative",
-      "innocuous"
+      "propel",
+      "formulate"
     ]
   },
   {
@@ -3111,7 +3111,7 @@ export const QUESTIONS: Question[] =
     "requiredPos": "adj",
     "correctWordId": "unanimous",
     "options": [
-      "lucidity",
+      "interlocutor",
       "uniformity",
       "unanimous",
       "unification"
@@ -3208,7 +3208,7 @@ export const QUESTIONS: Question[] =
       "unique",
       "uniformity",
       "unification",
-      "chronology"
+      "kleptomania"
     ]
   },
   {
@@ -3490,7 +3490,7 @@ export const QUESTIONS: Question[] =
       "triune",
       "uniformity",
       "unification",
-      "decemvir"
+      "opera"
     ]
   },
   {
@@ -3609,7 +3609,7 @@ export const QUESTIONS: Question[] =
     "requiredPos": "adj",
     "correctWordId": "normative",
     "options": [
-      "expel",
+      "oneiromancy",
       "normality",
       "normative",
       "abnormality"
@@ -3703,7 +3703,7 @@ export const QUESTIONS: Question[] =
     "requiredPos": "adj",
     "correctWordId": "abnormal",
     "options": [
-      "transport",
+      "consonant",
       "abnormality",
       "normality",
       "abnormal"
@@ -3986,7 +3986,7 @@ export const QUESTIONS: Question[] =
     "correctWordId": "enormous",
     "options": [
       "abnormality",
-      "portico",
+      "symbol",
       "enormous",
       "normality"
     ]
@@ -4109,7 +4109,7 @@ export const QUESTIONS: Question[] =
     "options": [
       "primacy",
       "primogeniture",
-      "cyclone",
+      "regress",
       "primary"
     ]
   },
@@ -4296,7 +4296,7 @@ export const QUESTIONS: Question[] =
     "correctWordId": "primitive",
     "options": [
       "primitive",
-      "paternity",
+      "scissors",
       "primacy",
       "primogeniture"
     ]
@@ -4391,7 +4391,7 @@ export const QUESTIONS: Question[] =
     "options": [
       "primordial",
       "primogeniture",
-      "access",
+      "pandiculate",
       "primacy"
     ]
   },

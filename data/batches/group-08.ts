@@ -2084,9 +2084,9 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "mitosis",
     "options": [
-      "improvident",
+      "cognate",
       "mitochondrial",
-      "nutritional",
+      "spermatic",
       "mitosis"
     ]
   },
@@ -2180,8 +2180,8 @@ export const QUESTIONS: Question[] =
     "options": [
       "mitochondrial",
       "mitochondrion",
-      "improvident",
-      "evident"
+      "hegemonic",
+      "rotate"
     ]
   },
   {
@@ -2272,10 +2272,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "mitosome",
     "options": [
-      "orthographic",
+      "innovative",
       "mitochondrial",
       "mitosome",
-      "intermittent"
+      "invidious"
     ]
   },
   {
@@ -2367,9 +2367,9 @@ export const QUESTIONS: Question[] =
     "correctWordId": "samite",
     "options": [
       "samite",
-      "cognizant",
+      "adjudicate",
       "mitochondrial",
-      "verdant"
+      "establish"
     ]
   },
   {
@@ -3081,7 +3081,7 @@ export const QUESTIONS: Question[] =
     "correctWordId": "corrupt",
     "options": [
       "corrupt",
-      "proficient",
+      "virulence",
       "rupture",
       "abrupt"
     ]
@@ -3174,7 +3174,7 @@ export const QUESTIONS: Question[] =
     "requiredPos": "v",
     "correctWordId": "interrupt",
     "options": [
-      "anomie",
+      "planetarium",
       "rupture",
       "abrupt",
       "interrupt"
@@ -3364,7 +3364,7 @@ export const QUESTIONS: Question[] =
     "options": [
       "disrupt",
       "abrupt",
-      "legislator",
+      "scissors",
       "rupture"
     ]
   },
@@ -4076,7 +4076,7 @@ export const QUESTIONS: Question[] =
     "requiredPos": "v",
     "correctWordId": "express",
     "options": [
-      "permanence",
+      "ignominy",
       "express",
       "impressive",
       "impression"
@@ -4359,7 +4359,7 @@ export const QUESTIONS: Question[] =
     "correctWordId": "suppress",
     "options": [
       "impressive",
-      "viral",
+      "acronym",
       "impression",
       "suppress"
     ]
@@ -4454,7 +4454,7 @@ export const QUESTIONS: Question[] =
     "options": [
       "impressive",
       "impression",
-      "opera",
+      "achromatic",
       "oppress"
     ]
   },

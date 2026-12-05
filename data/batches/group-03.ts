@@ -2108,9 +2108,9 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "phenomenon",
     "options": [
-      "orthopedic",
+      "diplomatic",
       "phenomenon",
-      "cognizant",
+      "nocuous",
       "diaphanous"
     ]
   },
@@ -2203,8 +2203,8 @@ export const QUESTIONS: Question[] =
     "correctWordId": "epiphany",
     "options": [
       "epiphany",
-      "innovative",
-      "nascent",
+      "denote",
+      "immanent",
       "diaphanous"
     ]
   },
@@ -2296,10 +2296,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "phantom",
     "options": [
-      "improvident",
+      "symbiotic",
       "diaphanous",
       "phantom",
-      "commensurate"
+      "multilingual"
     ]
   },
   {
@@ -2485,8 +2485,8 @@ export const QUESTIONS: Question[] =
     "correctWordId": "theophany",
     "options": [
       "diaphanous",
-      "omniscient",
-      "dement",
+      "ultrasonic",
+      "suspect",
       "theophany"
     ]
   },
@@ -3293,7 +3293,7 @@ export const QUESTIONS: Question[] =
     "correctWordId": "verdict",
     "options": [
       "contradict",
-      "videlicet",
+      "suspend",
       "dictate",
       "verdict"
     ]
@@ -3389,7 +3389,7 @@ export const QUESTIONS: Question[] =
       "contradict",
       "dictate",
       "edict",
-      "congenital"
+      "compensate"
     ]
   },
   {
@@ -3483,7 +3483,7 @@ export const QUESTIONS: Question[] =
       "indictment",
       "dictate",
       "contradict",
-      "prescient"
+      "triune"
     ]
   },
   {
@@ -4100,10 +4100,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "logic",
     "options": [
-      "commensurate",
+      "amorphous",
       "morphological",
       "logic",
-      "nocuous"
+      "canine"
     ]
   },
   {
@@ -4194,9 +4194,9 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "etymology",
     "options": [
-      "nocuous",
+      "normative",
       "morphological",
-      "dement",
+      "collapse",
       "etymology"
     ]
   },
@@ -4288,9 +4288,9 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "neologism",
     "options": [
-      "innovative",
+      "cognate",
       "morphological",
-      "videlicet",
+      "deduct",
       "neologism"
     ]
   },
@@ -4382,9 +4382,9 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "monologue",
     "options": [
-      "mental",
+      "disrupt",
       "morphological",
-      "invidious",
+      "impressive",
       "monologue"
     ]
   },

@@ -2114,9 +2114,9 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "delegation",
     "options": [
-      "verify",
+      "versatile",
       "delegation",
-      "equivocal",
+      "subterranean",
       "relegate"
     ]
   },
@@ -2210,8 +2210,8 @@ export const QUESTIONS: Question[] =
     "options": [
       "relegate",
       "delegate",
-      "innocuous",
-      "verdant"
+      "retract",
+      "purport"
     ]
   },
   {
@@ -2398,8 +2398,8 @@ export const QUESTIONS: Question[] =
     "options": [
       "allegation",
       "relegate",
-      "deter",
-      "accrescent"
+      "correspond",
+      "reject"
     ]
   },
   {
@@ -2491,9 +2491,9 @@ export const QUESTIONS: Question[] =
     "correctWordId": "legate",
     "options": [
       "relegate",
-      "interrupt",
+      "retract",
       "legate",
-      "verisimilar"
+      "virile"
     ]
   },
   {
@@ -3110,9 +3110,9 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "query",
     "options": [
-      "accrescent",
+      "emancipate",
       "conquer",
-      "describe",
+      "resilient",
       "query"
     ]
   },
@@ -3298,9 +3298,9 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "question",
     "options": [
-      "verdant",
+      "import",
       "question",
-      "depend",
+      "conspire",
       "conquer"
     ]
   },
@@ -3393,9 +3393,9 @@ export const QUESTIONS: Question[] =
     "correctWordId": "inquisition",
     "options": [
       "conquer",
-      "legitimate",
+      "achromatic",
       "inquisition",
-      "elucidate"
+      "innate"
     ]
   },
   {
@@ -3487,9 +3487,9 @@ export const QUESTIONS: Question[] =
     "correctWordId": "requisition",
     "options": [
       "conquer",
-      "trophic",
+      "verbose",
       "requisition",
-      "androgynous"
+      "obumbrate"
     ]
   },
   {
@@ -3608,10 +3608,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "diameter",
     "options": [
-      "innocuous",
+      "prescient",
       "diameter",
-      "purport",
-      "enormous"
+      "elapse",
+      "proficient"
     ]
   },
   {
@@ -3702,10 +3702,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "perimeter",
     "options": [
-      "dictate",
+      "synchronize",
       "perimeter",
-      "apathetic",
-      "nutritious"
+      "exult",
+      "prescribe"
     ]
   },
   {
@@ -3797,9 +3797,9 @@ export const QUESTIONS: Question[] =
     "correctWordId": "parameter",
     "options": [
       "parameter",
-      "legible",
-      "formal",
-      "abstract"
+      "sporadic",
+      "oppress",
+      "literate"
     ]
   },
   {
@@ -3890,9 +3890,9 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "chronometer",
     "options": [
-      "loquacious",
-      "transmit",
-      "depend",
+      "preparatory",
+      "virescent",
+      "diplomatic",
       "chronometer"
     ]
   },
@@ -3984,10 +3984,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "hexameter",
     "options": [
-      "maneuver",
+      "nominate",
       "hexameter",
-      "compensate",
-      "virescent"
+      "conscientious",
+      "coplanar"
     ]
   },
   {
@@ -4200,7 +4200,7 @@ export const QUESTIONS: Question[] =
     "requiredPos": "adj",
     "correctWordId": "innumerable",
     "options": [
-      "prognosis",
+      "aggression",
       "numeracy",
       "enumerate",
       "innumerable"
@@ -4296,7 +4296,7 @@ export const QUESTIONS: Question[] =
     "options": [
       "innumerate",
       "enumerate",
-      "pendulum",
+      "rupture",
       "numeracy"
     ]
   },
@@ -4389,7 +4389,7 @@ export const QUESTIONS: Question[] =
     "correctWordId": "supernumerary",
     "options": [
       "numeracy",
-      "biology",
+      "maneuver",
       "supernumerary",
       "enumerate"
     ]

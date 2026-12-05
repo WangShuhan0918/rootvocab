@@ -2213,7 +2213,7 @@ export const QUESTIONS: Question[] =
     "options": [
       "dissimilate",
       "assimilate",
-      "express",
+      "viridescent",
       "simile"
     ]
   },
@@ -2307,7 +2307,7 @@ export const QUESTIONS: Question[] =
     "options": [
       "similitude",
       "assimilate",
-      "viral",
+      "nomothetic",
       "dissimilate"
     ]
   },
@@ -2496,7 +2496,7 @@ export const QUESTIONS: Question[] =
       "dissimilate",
       "similarity",
       "assimilate",
-      "evocative"
+      "deter"
     ]
   },
   {
@@ -2709,8 +2709,8 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "oneiromancy",
     "options": [
-      "conscious",
-      "nutritional",
+      "accurate",
+      "relegate",
       "oneiric",
       "oneiromancy"
     ]
@@ -2803,8 +2803,8 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "oneironaut",
     "options": [
-      "conspire",
-      "veracious",
+      "oppress",
+      "immanent",
       "oneiric",
       "oneironaut"
     ]
@@ -2898,8 +2898,8 @@ export const QUESTIONS: Question[] =
     "correctWordId": "oneirism",
     "options": [
       "oneirism",
-      "orthotic",
-      "cyclic",
+      "symbiotic",
+      "trophic",
       "oneiric"
     ]
   },
@@ -2991,9 +2991,9 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "oneirocritic",
     "options": [
-      "cardiac",
+      "promote",
       "oneiric",
-      "formal",
+      "abstract",
       "oneirocritic"
     ]
   },
@@ -3113,8 +3113,8 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "psyche",
     "options": [
-      "manic",
-      "virile",
+      "nascent",
+      "proficient",
       "psychedelic",
       "psyche"
     ]
@@ -3207,8 +3207,8 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "psychosis",
     "options": [
-      "asynchronous",
-      "append",
+      "innumerable",
+      "formal",
       "psychedelic",
       "psychosis"
     ]
@@ -3301,8 +3301,8 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "psychopathy",
     "options": [
-      "commensurate",
-      "suspect",
+      "conscientious",
+      "anonymous",
       "psychedelic",
       "psychopathy"
     ]
@@ -3489,10 +3489,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "panpsychism",
     "options": [
-      "purport",
+      "expend",
       "psychedelic",
       "panpsychism",
-      "expel"
+      "interrupt"
     ]
   },
   {
@@ -3707,8 +3707,8 @@ export const QUESTIONS: Question[] =
     "options": [
       "volitional",
       "volition",
-      "transmit",
-      "exoplanet"
+      "delegation",
+      "rescission"
     ]
   },
   {
@@ -3799,10 +3799,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "adj",
     "correctWordId": "benevolent",
     "options": [
-      "circumlocution",
+      "rehabilitate",
       "volition",
       "benevolent",
-      "ingress"
+      "adjudicate"
     ]
   },
   {
@@ -3895,8 +3895,8 @@ export const QUESTIONS: Question[] =
     "options": [
       "volition",
       "malevolent",
-      "empathy",
-      "formula"
+      "unification",
+      "diatom"
     ]
   },
   {
@@ -3987,8 +3987,8 @@ export const QUESTIONS: Question[] =
     "requiredPos": "adj",
     "correctWordId": "voluntary",
     "options": [
-      "quadruped",
-      "diagnosis",
+      "exponent",
+      "interlocutor",
       "voluntary",
       "volition"
     ]

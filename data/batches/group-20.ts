@@ -2161,7 +2161,7 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "alias",
     "options": [
-      "unanimous",
+      "formulate",
       "alternate",
       "alias",
       "adulterate"
@@ -2257,7 +2257,7 @@ export const QUESTIONS: Question[] =
     "options": [
       "adulterate",
       "alibi",
-      "primordial",
+      "prescribe",
       "alternate"
     ]
   },
@@ -2350,7 +2350,7 @@ export const QUESTIONS: Question[] =
     "correctWordId": "alien",
     "options": [
       "adulterate",
-      "immense",
+      "aspire",
       "alternate",
       "alien"
     ]
@@ -2754,9 +2754,9 @@ export const QUESTIONS: Question[] =
     "correctWordId": "metamorphosis",
     "options": [
       "amorphous",
-      "pellucid",
+      "construct",
       "metamorphosis",
-      "regress"
+      "evident"
     ]
   },
   {
@@ -2848,9 +2848,9 @@ export const QUESTIONS: Question[] =
     "correctWordId": "morphology",
     "options": [
       "morphology",
-      "manufacture",
+      "proficient",
       "amorphous",
-      "degenerate"
+      "interjacent"
     ]
   },
   {
@@ -2943,8 +2943,8 @@ export const QUESTIONS: Question[] =
     "options": [
       "amorphous",
       "morpheme",
-      "detract",
-      "homogeneous"
+      "symbiotic",
+      "immense"
     ]
   },
   {
@@ -3036,8 +3036,8 @@ export const QUESTIONS: Question[] =
     "correctWordId": "anthropomorphism",
     "options": [
       "anthropomorphism",
-      "compel",
-      "detract",
+      "subpar",
+      "move",
       "amorphous"
     ]
   },
@@ -3160,7 +3160,7 @@ export const QUESTIONS: Question[] =
       "chrome",
       "chromium",
       "chromatic",
-      "pericardium"
+      "formula"
     ]
   },
   {
@@ -3253,7 +3253,7 @@ export const QUESTIONS: Question[] =
     "options": [
       "monochrome",
       "chromium",
-      "blastula",
+      "canary",
       "chrome"
     ]
   },
@@ -3534,7 +3534,7 @@ export const QUESTIONS: Question[] =
     "correctWordId": "achromatic",
     "options": [
       "achromatic",
-      "virago",
+      "nuncio",
       "chrome",
       "chromium"
     ]
@@ -3749,8 +3749,8 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "cycle",
     "options": [
-      "eloquent",
-      "monogamous",
+      "judicial",
+      "prescient",
       "cycle",
       "cyclic"
     ]
@@ -3843,10 +3843,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "epicycle",
     "options": [
-      "impressive",
+      "planetary",
       "cyclic",
       "epicycle",
-      "compensate"
+      "volatile"
     ]
   },
   {
@@ -3939,8 +3939,8 @@ export const QUESTIONS: Question[] =
     "options": [
       "cyclic",
       "cycloid",
-      "oppress",
-      "prolific"
+      "deduct",
+      "incredible"
     ]
   },
   {
@@ -4031,9 +4031,9 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "cyclone",
     "options": [
-      "express",
+      "agile",
       "cyclone",
-      "diploid",
+      "legitimate",
       "cyclic"
     ]
   },

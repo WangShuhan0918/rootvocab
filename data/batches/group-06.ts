@@ -2057,8 +2057,8 @@ export const QUESTIONS: Question[] =
     "correctWordId": "mania",
     "options": [
       "mania",
-      "abduct",
-      "immense",
+      "psychedelic",
+      "degenerate",
       "manic"
     ]
   },
@@ -2151,8 +2151,8 @@ export const QUESTIONS: Question[] =
     "correctWordId": "maniac",
     "options": [
       "manic",
-      "accrescent",
-      "construct",
+      "subscribe",
+      "lingual",
       "maniac"
     ]
   },
@@ -2338,8 +2338,8 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "megalomania",
     "options": [
-      "interplanetary",
-      "volplane",
+      "cryptic",
+      "liberal",
       "manic",
       "megalomania"
     ]
@@ -2434,8 +2434,8 @@ export const QUESTIONS: Question[] =
     "options": [
       "kleptomania",
       "manic",
-      "accresce",
-      "normative"
+      "commit",
+      "conscious"
     ]
   },
   {
@@ -2556,7 +2556,7 @@ export const QUESTIONS: Question[] =
     "options": [
       "cooperate",
       "cooperative",
-      "suspect",
+      "elapse",
       "opera"
     ]
   },
@@ -2837,7 +2837,7 @@ export const QUESTIONS: Question[] =
     "correctWordId": "operator",
     "options": [
       "cooperative",
-      "paternal",
+      "degenerate",
       "cooperate",
       "operator"
     ]
@@ -2930,7 +2930,7 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "operetta",
     "options": [
-      "primary",
+      "cryptic",
       "operetta",
       "cooperate",
       "cooperative"
@@ -3052,9 +3052,9 @@ export const QUESTIONS: Question[] =
     "requiredPos": "v",
     "correctWordId": "export",
     "options": [
-      "dementia",
+      "literature",
       "portable",
-      "construction",
+      "efficacy",
       "export"
     ]
   },
@@ -3146,9 +3146,9 @@ export const QUESTIONS: Question[] =
     "requiredPos": "v",
     "correctWordId": "import",
     "options": [
-      "structure",
+      "rotavirus",
       "import",
-      "scope",
+      "oology",
       "portable"
     ]
   },
@@ -3241,8 +3241,8 @@ export const QUESTIONS: Question[] =
     "correctWordId": "transport",
     "options": [
       "transport",
-      "supernumerary",
-      "antibiotic",
+      "allegation",
+      "apostasy",
       "portable"
     ]
   },
@@ -3429,8 +3429,8 @@ export const QUESTIONS: Question[] =
     "correctWordId": "purport",
     "options": [
       "portable",
-      "orthographic",
-      "sinecure",
+      "antipathy",
+      "anagnorisis",
       "purport"
     ]
   },
@@ -3550,10 +3550,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "portal",
     "options": [
-      "ad hominem",
+      "videlicet",
       "portal",
-      "trophic",
-      "circumspect"
+      "prescient",
+      "adumbrate"
     ]
   },
   {
@@ -3644,10 +3644,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "porter",
     "options": [
-      "primary",
+      "prolific",
       "porter",
-      "loquacious",
-      "formulate"
+      "salient",
+      "remit"
     ]
   },
   {
@@ -3738,10 +3738,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "porch",
     "options": [
-      "versatile",
+      "obstruct",
       "porch",
-      "noble",
-      "orthotic"
+      "liberal",
+      "mental"
     ]
   },
   {
@@ -3832,10 +3832,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "portcullis",
     "options": [
-      "conduct",
+      "synchronize",
       "portcullis",
-      "suspect",
-      "terrific"
+      "aquatic",
+      "lingual"
     ]
   },
   {
@@ -3926,10 +3926,10 @@ export const QUESTIONS: Question[] =
     "requiredPos": "n",
     "correctWordId": "portico",
     "options": [
-      "conduct",
-      "cognizant",
+      "diacritic",
+      "cyclic",
       "portico",
-      "maneuver"
+      "terrible"
     ]
   },
   {
@@ -4049,7 +4049,7 @@ export const QUESTIONS: Question[] =
     "correctWordId": "append",
     "options": [
       "append",
-      "nominal",
+      "chromatic",
       "pendant",
       "pendulum"
     ]
@@ -4236,7 +4236,7 @@ export const QUESTIONS: Question[] =
     "requiredPos": "v",
     "correctWordId": "depend",
     "options": [
-      "immanent",
+      "evident",
       "pendant",
       "pendulum",
       "depend"
@@ -4424,7 +4424,7 @@ export const QUESTIONS: Question[] =
     "requiredPos": "v",
     "correctWordId": "suspend",
     "options": [
-      "fibroblast",
+      "theocracy",
       "suspend",
       "pendant",
       "pendulum"
