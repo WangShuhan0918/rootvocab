@@ -505,6 +505,27 @@ describe('batch-lib：validateDraftGroupQuality（M2）', () => {
     expect(report.errors.some((e) => e.path.endsWith('.cefr') && e.message.includes('root-teaching-required'))).toBe(true);
   });
 
+  it('difficulty 非法（∉ {1,2,3}，模拟 tsx 擦除类型后的 4/5）→ error', () => {
+    const four = validGroup();
+    four.drafts[0].words[0] = {
+      ...four.drafts[0].words[0],
+      difficulty: 4 as unknown as DraftWord['difficulty'],
+    };
+    const r4 = validateDraftGroupQuality(four, qualityCtx());
+    expect(r4.errors.some((e) => e.path.endsWith('.difficulty') && e.message.includes('非法难度'))).toBe(true);
+
+    const five = validGroup();
+    five.drafts[1].words[2] = {
+      ...five.drafts[1].words[2],
+      difficulty: 5 as unknown as DraftWord['difficulty'],
+    };
+    const r5 = validateDraftGroupQuality(five, qualityCtx());
+    expect(r5.errors.some((e) => e.path.endsWith('.difficulty') && e.message.includes('5'))).toBe(true);
+
+    // 合法值不误报（与「合法组：零 error」互证）
+    expect(validateDraftGroupQuality(validGroup(), qualityCtx()).errors).toEqual([]);
+  });
+
   it('cognate 越池 → error', () => {
     const group = validGroup();
     group.drafts[0].words[0] = { ...group.drafts[0].words[0], cognates: ['ghostword'] };

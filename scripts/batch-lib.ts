@@ -652,7 +652,8 @@ function hasWholeWord(haystack: string, needle: string): boolean {
  * 组草稿质量闸门（D15 M2，validate-drafts CLI 的纯核）。
  *
  * error（阻断）：覆盖缺口（根/词/cloze/解析/记忆）、拆解无 root 词素、
- *   CEFR 违规（≤B2 无 root-teaching-required）、cognate 越池、重复 surface。
+ *   CEFR 违规（≤B2 无 root-teaching-required）、difficulty 非法（∉ {1,2,3}）、
+ *   cognate 越池、重复 surface。
  * warning（进审核队列）：例句搭配缺目标词、重复助记、词性单一、句长、解析过短。
  */
 export function validateDraftGroupQuality(
@@ -714,7 +715,7 @@ export function validateDraftGroupQuality(
       }
     }
 
-    // 逐词：拆解 root 词素、CEFR、cognate 池、例句/搭配、助记
+    // 逐词：拆解 root 词素、CEFR、difficulty、cognate 池、例句/搭配、助记
     const mnemonics = new Map<string, string>();
     for (const w of draft.words) {
       const wpath = `${base}.words.${w.surface.toLowerCase()}`;
@@ -737,6 +738,14 @@ export function validateDraftGroupQuality(
         if (!marked) {
           err(`${wpath}.cefr`, `CEFR ${w.cefr} 词必须标注 root-teaching-required：<教学理由>`);
         }
+      }
+
+      // difficulty 前移拦截（D20 后置硬化，wave-5 实测教训）：tsx 擦除类型、validate-drafts
+      // 不做类型检查，worker 写 4/5 会 0 error 放行直到末尾 tsc 才暴露——彼时批次已装配落盘，
+      // 改草稿令 inputsHash 失效、被迫 --rebuild-from 级联。故在此以运行时值硬检。
+      const d = w.difficulty as number;
+      if (d !== 1 && d !== 2 && d !== 3) {
+        err(`${wpath}.difficulty`, `非法难度：${String(w.difficulty)}（须 1 | 2 | 3）`);
       }
 
       for (const c of w.cognates) {
