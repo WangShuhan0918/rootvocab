@@ -1,50 +1,16 @@
 import { openDatabaseAsync, type SQLiteDatabase } from 'expo-sqlite';
 import type { Grade } from './grading';
+import {
+  cardToRow,
+  seedCard,
+  seedRatingForWordStatus,
+  type FsrsRating,
+  type ReviewCardRow,
+} from './fsrs';
 import { normalizeSessionState, type SessionState } from './session';
+import { SCHEMA_SQL } from './storage-schema';
 
 const DB_NAME = 'rootvocab.db';
-
-const SCHEMA_SQL = `
-CREATE TABLE IF NOT EXISTS sessions (
-  id TEXT PRIMARY KEY,
-  root_id TEXT NOT NULL,
-  status TEXT NOT NULL CHECK (status IN ('active','finished')),
-  level INTEGER NOT NULL,
-  phase TEXT NOT NULL,
-  state_json TEXT NOT NULL,
-  started_at TEXT NOT NULL,
-  finished_at TEXT,
-  updated_at TEXT NOT NULL
-);
-CREATE INDEX IF NOT EXISTS idx_sessions_status ON sessions(status);
-
-CREATE TABLE IF NOT EXISTS response_events (
-  id TEXT PRIMARY KEY,
-  session_id TEXT NOT NULL,
-  question_id TEXT NOT NULL,
-  word_id TEXT,
-  root_id TEXT,
-  type TEXT,
-  grade REAL NOT NULL,
-  response TEXT,
-  is_correct INTEGER NOT NULL,
-  response_time_ms INTEGER NOT NULL,
-  mode TEXT,
-  level INTEGER,
-  hint_used INTEGER NOT NULL DEFAULT 0,
-  flags TEXT,
-  confusion_word_id TEXT,
-  attempt_count INTEGER,
-  created_at TEXT NOT NULL
-);
-CREATE INDEX IF NOT EXISTS idx_events_session ON response_events(session_id);
-CREATE INDEX IF NOT EXISTS idx_events_created ON response_events(created_at);
-
-CREATE TABLE IF NOT EXISTS meta (
-  key TEXT PRIMARY KEY,
-  value TEXT NOT NULL
-);
-`;
 
 let dbPromise: Promise<SQLiteDatabase> | null = null;
 let schemaReady: Promise<void> | null = null;
@@ -105,6 +71,40 @@ async function recordRootCompletedTx(
   );
 }
 
+/**
+ * D22 3a：学习会话通关 → 为通过裁决的词播种 FSRS 卡（幂等）。
+ * - 评分折算见 fsrs.ts `seedRatingForWordStatus`（clean→Good / drilled→Again /
+ *   skipped→Good / hard、pending 不播，失败词留「待学」走重学根路径）
+ * - 时间源 = `state.finishedAt`（会话收口时刻），不读墙钟 → 排期可复现
+ * - **seed-if-absent**：已存在卡片绝不重播种（FSRS 唯一调度器；重学根不重置排期），
+ *   故总结页重存、重复完成均安全
+ * - 与完成登记同事务：「根已完成」与「词已播种」原子一致
+ */
+async function seedReviewCardsForCompletedSessionTx(
+  db: SQLiteDatabase,
+  state: SessionState,
+): Promise<void> {
+  if (!state.finishedAt) return;
+  const seeds: Array<{ wordId: string; rating: FsrsRating }> = [];
+  for (const [wordId, status] of Object.entries(state.wordStatuses)) {
+    const rating = seedRatingForWordStatus(status);
+    if (rating !== null) seeds.push({ wordId, rating });
+  }
+  if (seeds.length === 0) return;
+
+  const existing = await db.getAllAsync<{ word_id: string }>(
+    `SELECT word_id FROM review_cards WHERE word_id IN (${seeds.map(() => '?').join(',')})`,
+    ...seeds.map((s) => s.wordId),
+  );
+  const have = new Set(existing.map((r) => r.word_id));
+  const seededAt = new Date(state.finishedAt);
+  for (const seed of seeds) {
+    if (have.has(seed.wordId)) continue;
+    const card = await seedCard(seed.wordId, seed.rating, seededAt);
+    await upsertReviewCardRowTx(db, cardToRow(card, seededAt));
+  }
+}
+
 async function saveSessionTx(db: SQLiteDatabase, state: SessionState): Promise<void> {
   await db.runAsync(
     `INSERT INTO sessions
@@ -133,6 +133,7 @@ async function saveSessionTx(db: SQLiteDatabase, state: SessionState): Promise<v
   // 不带 phase=summary/finishedAt）天然不会被算作完成。
   if (isFinished(state) && state.finishedAt) {
     await recordRootCompletedTx(db, state.rootId, state.finishedAt);
+    await seedReviewCardsForCompletedSessionTx(db, state); // D22 3a：通关词播种 FSRS（幂等）
   }
 }
 
@@ -212,6 +213,105 @@ export async function getCompletedRoots(): Promise<Record<string, string>> {
   return readCompletedRootsTx(db);
 }
 
+// ─────────────────────── D22 3a：复习卡片（review_cards） ───────────────────────
+
+interface ReviewCardDbRow {
+  word_id: string;
+  stability: number;
+  difficulty: number;
+  state: number;
+  schedule_status: string;
+  due_at: string;
+  last_review_at: string | null;
+  reps: number;
+  lapses: number;
+  scheduled_days: number;
+  learning_step: number;
+  updated_at: string;
+}
+
+function rowFromDb(r: ReviewCardDbRow): ReviewCardRow {
+  return {
+    wordId: r.word_id,
+    stability: r.stability,
+    difficulty: r.difficulty,
+    state: r.state,
+    scheduleStatus: r.schedule_status as ReviewCardRow['scheduleStatus'],
+    dueAt: r.due_at,
+    lastReviewAt: r.last_review_at,
+    reps: r.reps,
+    lapses: r.lapses,
+    scheduledDays: r.scheduled_days,
+    learningStep: r.learning_step,
+    updatedAt: r.updated_at,
+  };
+}
+
+const REVIEW_CARD_COLUMNS = `word_id, stability, difficulty, state, schedule_status, due_at,
+  last_review_at, reps, lapses, scheduled_days, learning_step, updated_at`;
+
+async function upsertReviewCardRowTx(db: SQLiteDatabase, row: ReviewCardRow): Promise<void> {
+  await db.runAsync(
+    `INSERT INTO review_cards (${REVIEW_CARD_COLUMNS})
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+     ON CONFLICT(word_id) DO UPDATE SET
+       stability = excluded.stability,
+       difficulty = excluded.difficulty,
+       state = excluded.state,
+       schedule_status = excluded.schedule_status,
+       due_at = excluded.due_at,
+       last_review_at = excluded.last_review_at,
+       reps = excluded.reps,
+       lapses = excluded.lapses,
+       scheduled_days = excluded.scheduled_days,
+       learning_step = excluded.learning_step,
+       updated_at = excluded.updated_at`,
+    row.wordId,
+    row.stability,
+    row.difficulty,
+    row.state,
+    row.scheduleStatus,
+    row.dueAt,
+    row.lastReviewAt,
+    row.reps,
+    row.lapses,
+    row.scheduledDays,
+    row.learningStep,
+    row.updatedAt,
+  );
+}
+
+/** 全量复习卡（按 word_id 稳定序；首页计划装配用，规模 ≤ 词库量级） */
+export async function listReviewCards(): Promise<ReviewCardRow[]> {
+  await initStorage();
+  const db = await getDb();
+  const rows = await db.getAllAsync<ReviewCardDbRow>(
+    `SELECT ${REVIEW_CARD_COLUMNS} FROM review_cards ORDER BY word_id`,
+  );
+  return rows.map(rowFromDb);
+}
+
+/** 单卡查询（不存在返回 null） */
+export async function getReviewCard(wordId: string): Promise<ReviewCardRow | null> {
+  await initStorage();
+  const db = await getDb();
+  const row = await db.getFirstAsync<ReviewCardDbRow>(
+    `SELECT ${REVIEW_CARD_COLUMNS} FROM review_cards WHERE word_id = ?`,
+    wordId,
+  );
+  return row ? rowFromDb(row) : null;
+}
+
+/** 批量 upsert（3b 复习会话收口用；单写者事务） */
+export async function upsertReviewCards(rows: ReviewCardRow[]): Promise<void> {
+  if (rows.length === 0) return;
+  await initStorage();
+  const db = await getDb();
+  await db.withTransactionAsync(async () => {
+    for (const row of rows) await upsertReviewCardRowTx(db, row);
+  });
+}
+
 export interface RecentEvent {
   id: string;
   sessionId: string;
@@ -288,6 +388,7 @@ export async function clearAllData(): Promise<void> {
   await db.withTransactionAsync(async () => {
     await db.runAsync('DELETE FROM response_events');
     await db.runAsync('DELETE FROM sessions');
+    await db.runAsync('DELETE FROM review_cards'); // D22 3a：复习调度状态一并清空
     await db.runAsync('DELETE FROM meta WHERE key = ?', COMPLETED_ROOTS_KEY);
   });
 }

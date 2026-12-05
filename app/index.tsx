@@ -10,6 +10,12 @@ import {
 } from '@/lib/data';
 import type { StartLevel } from '@/lib/session';
 import { partitionRootsByLearned } from '@/lib/progress';
+import {
+  buildDailyReviewPlan,
+  DAILY_REVIEW_CAP,
+  type DailyReviewPlan,
+} from '@/lib/review';
+import { planDisplay } from '@/lib/review-plan';
 import { finishActiveSessions, getAnyActiveSession, getCompletedRoots, initStorage } from '@/lib/storage';
 import type { RootDefinition } from '@/types/schema';
 
@@ -43,6 +49,49 @@ const CATEGORIES: Array<{ key: Category; label: string }> = [
   { key: 'learned', label: '已学习' },
 ];
 
+/**
+ * D22 3a 首页「今日复习」状态卡：配额计数 + 预计耗时。
+ * - `dueCount/100`、`新词数/15` 为 §2.5 展示口径；backlog>0 整行标红并注明新词暂停
+ * - 无 due 且无新词 → 「已全部完成」静默态
+ * - 开始按钮与 /review 会话由 3b 接入（3a 只交付计数与播种闭环）
+ */
+function TodayReviewPanel({ plan }: { plan: DailyReviewPlan }) {
+  const { reviewText, newText, hasBacklog } = planDisplay(plan);
+  const idle = plan.dueCount === 0 && plan.newCount === 0;
+  return (
+    <View style={styles.todayCard}>
+      <View style={styles.todayHeader}>
+        <Text style={styles.todayTitle}>今日复习</Text>
+        {idle ? <Text style={styles.todayIdle}>已全部完成</Text> : null}
+      </View>
+      {idle ? null : (
+        <>
+          <View style={styles.todayStats}>
+            <Text style={[styles.todayStat, hasBacklog ? styles.todayStatAlert : null]}>
+              复习 {reviewText}
+            </Text>
+            <Text style={[styles.todayStat, hasBacklog ? styles.todayStatAlert : null]}>
+              新词 {newText}
+            </Text>
+            <Text style={styles.todayStat}>预计 {plan.estimatedMinutes} 分钟</Text>
+            {/* 词库剩余量：展示学习进度（学完一个根 → 立减 5），不参与调度 */}
+            <Text style={styles.todayStat}>余 {plan.newCount} 词</Text>
+          </View>
+          {hasBacklog ? (
+            <Text style={styles.todayAlert}>
+              积压 {plan.backlog} 条超出配额将顺延（到期时刻不变，FSRS 排期不受影响）；新词已暂停发放
+            </Text>
+          ) : (
+            <Text style={styles.todayHint}>
+              到期取满 {DAILY_REVIEW_CAP} 条即止，余者顺延；新词配额 {plan.newCap}/日
+            </Text>
+          )}
+        </>
+      )}
+    </View>
+  );
+}
+
 export default function HomeScreen() {
   const router = useRouter();
   const [bundle, setBundle] = useState<DataBundle | null>(null);
@@ -54,6 +103,8 @@ export default function HomeScreen() {
   const [completedAtByRoot, setCompletedAtByRoot] = useState<Record<string, string>>({});
   // D16 顶部分类筛选：全部（默认，两段分区同显）/ 仅未学习 / 仅已学习
   const [category, setCategory] = useState<Category>('all');
+  // D22 3a：今日复习计划（配额计数卡；复习会话与开始按钮 3b 接入）
+  const [plan, setPlan] = useState<DailyReviewPlan | null>(null);
 
   useEffect(() => {
     try {
@@ -87,6 +138,23 @@ export default function HomeScreen() {
       };
     }, []),
   );
+
+  // D22 3a：构建今日复习计划。completedAtByRoot 每次 focus 换新对象 → 计划随之刷新；
+  // SQLite 不可用时置空降级，与首页既有容错口径一致（不阻断浏览）。
+  useEffect(() => {
+    if (!bundle) return;
+    let cancelled = false;
+    buildDailyReviewPlan(bundle, completedAtByRoot, new Date())
+      .then((p) => {
+        if (!cancelled) setPlan(p);
+      })
+      .catch(() => {
+        if (!cancelled) setPlan(null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [bundle, completedAtByRoot]);
 
   const startRoot = useCallback(
     async (rootId: string, restart: boolean, level: StartLevel) => {
@@ -152,6 +220,9 @@ export default function HomeScreen() {
       </View>
 
       <WarningBanner warnings={warnings} onPress={() => router.push('/debug')} />
+
+      {/* D22 3a：今日复习状态卡（配额计数；/review 复习会话与开始按钮由 3b 接入） */}
+      {plan ? <TodayReviewPanel plan={plan} /> : null}
 
       {/* D16 顶部分类选择键（用户 2026-12-03 指定）：全部 / 未学习 / 已学习，带实时计数 */}
       <View style={styles.categoryPicker}>
@@ -439,6 +510,23 @@ const styles = StyleSheet.create({
   },
   secondaryText: { color: '#374151', fontWeight: '600', fontSize: 15 },
   pressed: { opacity: 0.7 },
+  // D22 3a：首页「今日复习」状态卡
+  todayCard: {
+    backgroundColor: '#EFF6FF',
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: '#BFDBFE',
+    padding: 14,
+    marginBottom: 14,
+  },
+  todayHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  todayTitle: { fontSize: 16, fontWeight: '800', color: '#1E3A8A' },
+  todayIdle: { fontSize: 12, fontWeight: '700', color: '#15803D' },
+  todayStats: { flexDirection: 'row', gap: 14, marginTop: 10, flexWrap: 'wrap' },
+  todayStat: { fontSize: 13, fontWeight: '700', color: '#1E40AF' },
+  todayStatAlert: { color: '#B91C1C' },
+  todayHint: { marginTop: 8, fontSize: 11, color: '#60A5FA' },
+  todayAlert: { marginTop: 8, fontSize: 11, color: '#B91C1C', lineHeight: 16 },
   debugLink: { marginTop: 24, alignItems: 'center', padding: 10 },
   debugText: { fontSize: 13, color: '#6B7280' },
   errorWrap: { padding: 20 },

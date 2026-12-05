@@ -156,8 +156,8 @@ export default function SummaryScreen() {
 
       <Text style={styles.bookBoundary}>
         方法边界：联想记忆、对比辨析、渐进遮蔽、模块化组合的依据来自《科学之路》（LeCun，2019
-        截面）；L1→L2→L3、重试上限与三遍拼写是本项目工程裁决，不归因于该书。间隔重复/遗忘曲线（FSRS
-        一系）尚未实现，后续再补。
+        截面）；L1→L2→L3、重试上限与三遍拼写是本项目工程裁决，不归因于该书。间隔重复与遗忘曲线
+        归 Ebbinghaus→FSRS 一系（D22 裁决），现由 FSRS-6 调度内核负责每日复习计划。
       </Text>
     </ScrollView>
   );

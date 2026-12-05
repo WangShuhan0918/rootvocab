@@ -1,0 +1,187 @@
+/**
+ * 每日复习计划装配——纯函数核（D22 · 3a）。
+ *
+ * 为什么与 storage 分离：expo-sqlite 在 node/vitest 不可 import；
+ * 本模块只吃「已加载的 review_cards 行 + 首页已有数据」，无 native/DB 依赖，
+ * 单测可完整覆盖配额、排序、积压、新词口径。storage 胶水在 src/lib/review.ts。
+ *
+ * D22 裁决落点：
+ *  - ② 固定配额 默认标准档：新词 15 / 复习 100；到期取满即停、余者顺延（`due` 不改）；
+ *    有积压次日新词 = 0；连续 7 天积压的提示逻辑归 UI（3c），此处只产出 backlog。
+ *  - 排序：超期最久优先 → 今日到期按 root.order 升序 → 同根组内按日期洗牌
+ *    （落实艾宾浩斯 Ch.9：裸复读顺序会使重学节省率虚高至 33%）。
+ *  - 新词口径：root 学习会话发放，故按「未完成根的词」计数（D15/D16 同源）；
+ *    已有 review_cards 的词防御性剔除（正常不会相交：播种与根完成同事务）。
+ *    已完成根里的无卡词（L3 连败的 hard 词）不计入新词——走「重学该根」路径，
+ *    3c 可另立「待补学」段。
+ */
+import { isDue, type ReviewCardRow } from './fsrs';
+
+/** D22 标准档（裁决 ②）：每日新词配额（= 3 个 5 词根） */
+export const DAILY_NEW_CAP = 15;
+/** D22 标准档（裁决 ②）：每日复习配额（到期取满即停） */
+export const DAILY_REVIEW_CAP = 100;
+/** 单次词级回忆成本估计：cloze 主测约 12 s（§2.5 展示用） */
+export const SECONDS_PER_REVIEW = 12;
+/** 单个新词成本估计：root 学习会话 L1/L2/L3 全程约 90 s（§2.2 展示用） */
+export const SECONDS_PER_NEW_WORD = 90;
+
+export interface DueReviewItem {
+  wordId: string;
+  rootId: string | null;
+  /** 卡片 due 时刻（ISO） */
+  dueAt: string;
+  /** 是否超期（due < 本地自然日零点）：UI 用来区分「清旧债」与「今日新鲜到期」 */
+  overdue: boolean;
+}
+
+export interface NewWordItem {
+  wordId: string;
+  rootId: string;
+}
+
+export interface DailyReviewPlan {
+  /** 实际纳入今日队列的复习词（≤ reviewCap） */
+  review: DueReviewItem[];
+  /** 全部已到期词数（含被配额截下的顺延部分） */
+  dueCount: number;
+  /** 顺延积压 = max(0, dueCount - reviewCap)；>0 时首页按 §2.5 标红并暂停新词 */
+  backlog: number;
+  /** 今日可学新词（backlog>0 时恒为空） */
+  newWords: NewWordItem[];
+  /** 未完成根下的全部可学新词数（展示「15/820」这类总量时用） */
+  newCount: number;
+  /** 生效新词配额：正常 15，积压时 0 */
+  newCap: number;
+  /** 预计耗时（分钟，四舍五入；纯展示，不参与调度） */
+  estimatedMinutes: number;
+}
+
+export interface AssembleDailyPlanInput {
+  rows: ReadonlyArray<ReviewCardRow>;
+  /** 当前时刻（首页 focus 时注入；调度判定只依赖它，不读模块内墙钟） */
+  now: Date;
+  /** rootId → 该根词条（数组序 = 台账词序），来自 DataBundle.wordsByRoot */
+  wordsByRoot: ReadonlyMap<string, ReadonlyArray<{ id: string }>>;
+  /** rootId → root.order（DataBundle.roots） */
+  rootOrderById: ReadonlyMap<string, number>;
+  /** D15 已完成根表：rootId → 完成时间（空串 = 未完成） */
+  completedRoots: Readonly<Record<string, string>>;
+  /** 覆盖默认配额（设置页三档 3c 接入；测试亦用） */
+  newCap?: number;
+  reviewCap?: number;
+}
+
+/** 本地自然日零点：划分「超期 / 今日到期」的边界（与 Anki 收集日口径同类） */
+export function startOfLocalDay(d: Date): Date {
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+}
+
+/** FNV-1a 32 位：确定性洗牌键（禁 Math.random——同日同输入必须同序） */
+function hash32(s: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+/** YYYY-MM-DD（本地时区）：洗牌种子随日期变化 → 每天打乱方式不同 */
+function localDateKey(d: Date): string {
+  const p = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
+
+export function assembleDailyPlan(input: AssembleDailyPlanInput): DailyReviewPlan {
+  const newCap = input.newCap ?? DAILY_NEW_CAP;
+  const reviewCap = input.reviewCap ?? DAILY_REVIEW_CAP;
+  const dayStartMs = startOfLocalDay(input.now).getTime();
+  const dateKey = localDateKey(input.now);
+  const rootOrder = (rootId: string | null): number =>
+    rootId ? (input.rootOrderById.get(rootId) ?? Number.MAX_SAFE_INTEGER) : Number.MAX_SAFE_INTEGER;
+
+  // ── 到期复习：超期桶（最久优先） + 今日桶（root.order + 组内日期洗牌） ──
+  const overdue: DueReviewItem[] = [];
+  const today: DueReviewItem[] = [];
+  for (const row of input.rows) {
+    if (!isDue(row, input.now)) continue;
+    const rootId = findRootOfWord(input, row.wordId);
+    const item: DueReviewItem = {
+      wordId: row.wordId,
+      rootId,
+      dueAt: row.dueAt,
+      overdue: new Date(row.dueAt).getTime() < dayStartMs,
+    };
+    (item.overdue ? overdue : today).push(item);
+  }
+  // 超期最久优先；同刻按根序、词名稳定兜底
+  overdue.sort(
+    (a, b) =>
+      new Date(a.dueAt).getTime() - new Date(b.dueAt).getTime() ||
+      rootOrder(a.rootId) - rootOrder(b.rootId) ||
+      a.wordId.localeCompare(b.wordId),
+  );
+  // 今日到期：根序分组，组内按 (日期, 词) 哈希洗牌（艾翁 Ch.9 反裸复读）
+  today.sort((a, b) => {
+    const ro = rootOrder(a.rootId) - rootOrder(b.rootId);
+    if (ro !== 0) return ro;
+    const ha = hash32(`${dateKey}:${a.wordId}`);
+    const hb = hash32(`${dateKey}:${b.wordId}`);
+    return ha - hb || a.wordId.localeCompare(b.wordId);
+  });
+
+  const dueCount = overdue.length + today.length;
+  const review = [...overdue, ...today].slice(0, reviewCap);
+  const backlog = Math.max(0, dueCount - reviewCap);
+
+  // ── 新词：未完成根的词（root 会话发放，按 root.order 推进） ──
+  const cardWordIds = new Set(input.rows.map((r) => r.wordId));
+  const newCapEffective = backlog > 0 ? 0 : newCap;
+  const newWords: NewWordItem[] = [];
+  let newCount = 0;
+  const rootEntries = [...input.wordsByRoot.entries()].sort(
+    (a, b) => rootOrder(a[0]) - rootOrder(b[0]),
+  );
+  for (const [rootId, words] of rootEntries) {
+    if (input.completedRoots[rootId]) continue; // 空串/缺失 = 未完成（与 D16 口径一致）
+    for (const w of words) {
+      if (cardWordIds.has(w.id)) continue; // 防御：正常播种与根完成同事务，不应相交
+      newCount += 1;
+      if (newWords.length < newCapEffective) newWords.push({ wordId: w.id, rootId });
+    }
+  }
+
+  const estimatedMinutes =
+    review.length === 0 && newWords.length === 0
+      ? 0
+      : Math.round(
+          (review.length * SECONDS_PER_REVIEW + newWords.length * SECONDS_PER_NEW_WORD) / 60,
+        );
+
+  return { review, dueCount, backlog, newWords, newCount, newCap: newCapEffective, estimatedMinutes };
+}
+
+/** 反查词所属根：优先 wordsByRoot（含根信息），退化 null（不阻断队列） */
+function findRootOfWord(
+  input: AssembleDailyPlanInput,
+  wordId: string,
+): string | null {
+  for (const [rootId, words] of input.wordsByRoot) {
+    if (words.some((w) => w.id === wordId)) return rootId;
+  }
+  return null;
+}
+
+/** 首页展示分子：实际可复习/可学数（§2.5「42/100 · 12/15」） */
+export function planDisplay(plan: DailyReviewPlan): {
+  reviewText: string;
+  newText: string;
+  hasBacklog: boolean;
+} {
+  return {
+    reviewText: `${plan.dueCount}/${DAILY_REVIEW_CAP}`,
+    newText: `${plan.newWords.length}/${DAILY_NEW_CAP}`,
+    hasBacklog: plan.backlog > 0,
+  };
+}

@@ -196,7 +196,7 @@ I(r, S) = 9S · (1/r − 1)
 
 ## 4. 实施分期（裁决后执行）
 
-1. **3a · 调度内核**：装 ts-fsrs；`review_cards` 迁移；fsrs 封装 + 队列装配 + 首页静态卡片（计数）；学习流通关时播种 FSRS。验收：假时钟下单测绿；学 1 个根 → 首页出现到期卡片。
+1. ✅ **3a · 调度内核（已落地）**：`ts-fsrs@^6.0.1`；`review_cards` 迁移（DDL 独立模块，12 列 + due 索引）；fsrs 封装（FSRS-6、cardId=wordId、评分折算）+ review-plan 纯函数核（配额 15/100、排序与洗牌、积压规则）+ 首页状态卡；学习流 `saveSessionTx` 同事务播种（seed-if-absent、无墙钟）。**验收证据**：typecheck 0 / **212 测试** / validate 绿 / Chrome DevTools E2E 实测（orth 根：4 clean + 1 drilled → 播种 5 卡 → 首页 `余 820→815`、`已学习 0→1`，控制台零错；09:06 UTC 复验 `复习 1/100`（orthodox 的 Again 播种卡 finishedAt+10min 如期到期入队，**播种→到期→计划闭环**）——详见 MVP D22 条。
 2. **3b · 复习会话**：`app/review.tsx`；cloze 主测 + 渐进遮蔽；易混对辨析辅测；2.4 评分状态机（Again → 10 min relearn）。验收：错词当日回流；连用 7 天队列准时。
 3. **3c · 计划可视化与调优**：r 三档设置；7 日 forecast；`R(t)` 衰减条；≥1000 次评分后 optimize。验收：连续使用 7 天，forecast 与实际到期误差可解释；优化前后保持率对比可查。
 
