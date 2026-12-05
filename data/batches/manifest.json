@@ -788,6 +788,180 @@
       ],
       "inputsHash": "d4d671b6e8332e153356a449fc36c35d5914049fd463f3ef34defd9fc84f941a",
       "note": "D15 M2 试点组：gloss / hab / par / par-equal / erg；草稿 data/drafts/group-26.draft.ts"
+    },
+    {
+      "id": "group-27",
+      "kind": "group",
+      "words": {
+        "module": "data/batches/group-27",
+        "export": "WORDS"
+      },
+      "questions": {
+        "module": "data/batches/group-27",
+        "export": "QUESTIONS"
+      },
+      "clozeNotes": {
+        "module": "data/batches/group-27",
+        "export": "CLOZE_NOTES"
+      },
+      "rootMemories": {
+        "module": "data/batches/group-27",
+        "export": "ROOT_MEMORIES"
+      },
+      "reviewSample": [
+        "domination",
+        "spell-theogony",
+        "mcq-monarchy",
+        "spell-concise",
+        "cloze-the-thesis"
+      ],
+      "inputsHash": "6254ff4dd5454e1c1d9f0938117f193d8e0326c1106d5c506399ef12b0839b15",
+      "note": "D15 M2 试点组：caed / the / the-god / domin / arch；草稿 data/drafts/group-27.draft.ts"
+    },
+    {
+      "id": "group-28",
+      "kind": "group",
+      "words": {
+        "module": "data/batches/group-28",
+        "export": "WORDS"
+      },
+      "questions": {
+        "module": "data/batches/group-28",
+        "export": "QUESTIONS"
+      },
+      "clozeNotes": {
+        "module": "data/batches/group-28",
+        "export": "CLOZE_NOTES"
+      },
+      "rootMemories": {
+        "module": "data/batches/group-28",
+        "export": "ROOT_MEMORIES"
+      },
+      "reviewSample": [
+        "spell-type",
+        "cloze-mand-mandate",
+        "lapse",
+        "anatomy",
+        "octosyllabic"
+      ],
+      "inputsHash": "7d7017c3a8d98b25d52e54fa2999ac3228ad04faa83b9d6172b5b3e206752861",
+      "note": "D15 M2 试点组：lab / lab-slip / typ / mand / tem；草稿 data/drafts/group-28.draft.ts"
+    },
+    {
+      "id": "group-29",
+      "kind": "group",
+      "words": {
+        "module": "data/batches/group-29",
+        "export": "WORDS"
+      },
+      "questions": {
+        "module": "data/batches/group-29",
+        "export": "QUESTIONS"
+      },
+      "clozeNotes": {
+        "module": "data/batches/group-29",
+        "export": "CLOZE_NOTES"
+      },
+      "rootMemories": {
+        "module": "data/batches/group-29",
+        "export": "ROOT_MEMORIES"
+      },
+      "reviewSample": [
+        "cloze-pon-postpone",
+        "cloze-pasc-pastoral",
+        "cloze-cracy-bureaucracy",
+        "mm-tag",
+        "mcq-aristocracy"
+      ],
+      "inputsHash": "4b97888edc6c1e372883d39a556b83b68e9e042f39367d7f29f031fcaf96803d",
+      "note": "D15 M2 试点组：phag / cracy / pon / pasc / tag；草稿 data/drafts/group-29.draft.ts"
+    },
+    {
+      "id": "group-30",
+      "kind": "group",
+      "words": {
+        "module": "data/batches/group-30",
+        "export": "WORDS"
+      },
+      "questions": {
+        "module": "data/batches/group-30",
+        "export": "QUESTIONS"
+      },
+      "clozeNotes": {
+        "module": "data/batches/group-30",
+        "export": "CLOZE_NOTES"
+      },
+      "rootMemories": {
+        "module": "data/batches/group-30",
+        "export": "ROOT_MEMORIES"
+      },
+      "reviewSample": [
+        "cloze-ag-agitate",
+        "exegesis",
+        "spell-agency",
+        "cloze-ag-agency",
+        "cloze-ag-lead-demagogue"
+      ],
+      "inputsHash": "c8d167820d245af9396e8d01a424361231d49f1258611e4bf8e1e947801b7819",
+      "note": "D15 M2 试点组：glyph / ag / ag-lead / heg / mov；草稿 data/drafts/group-30.draft.ts"
+    },
+    {
+      "id": "group-31",
+      "kind": "group",
+      "words": {
+        "module": "data/batches/group-31",
+        "export": "WORDS"
+      },
+      "questions": {
+        "module": "data/batches/group-31",
+        "export": "QUESTIONS"
+      },
+      "clozeNotes": {
+        "module": "data/batches/group-31",
+        "export": "CLOZE_NOTES"
+      },
+      "rootMemories": {
+        "module": "data/batches/group-31",
+        "export": "ROOT_MEMORIES"
+      },
+      "reviewSample": [
+        "spell-project",
+        "mcq-problem",
+        "cloze-tend-contend",
+        "cloze-jac-ejaculate",
+        "apostasy"
+      ],
+      "inputsHash": "a1c3644811b4b2f462086965ff34f437cc95874cbe2e4d99d3012afd465cb44f",
+      "note": "D15 M2 试点组：tend / jac / jac-lie / bal / st；草稿 data/drafts/group-31.draft.ts"
+    },
+    {
+      "id": "group-32",
+      "kind": "group",
+      "words": {
+        "module": "data/batches/group-32",
+        "export": "WORDS"
+      },
+      "questions": {
+        "module": "data/batches/group-32",
+        "export": "QUESTIONS"
+      },
+      "clozeNotes": {
+        "module": "data/batches/group-32",
+        "export": "CLOZE_NOTES"
+      },
+      "rootMemories": {
+        "module": "data/batches/group-32",
+        "export": "ROOT_MEMORIES"
+      },
+      "reviewSample": [
+        "station",
+        "mcq-salient",
+        "mm-st-stand",
+        "spell-rotate",
+        "cloze-rot-rotate"
+      ],
+      "inputsHash": "e5c6099e8fc3458d8a37879ddd4f95a5c78b9abeed3497ce032c67ff333247ca",
+      "note": "D15 M2 试点组：st-stand / cad / sali / rot / ba；草稿 data/drafts/group-32.draft.ts"
     }
   ]
 }
