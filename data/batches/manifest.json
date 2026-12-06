@@ -962,6 +962,180 @@
       ],
       "inputsHash": "e5c6099e8fc3458d8a37879ddd4f95a5c78b9abeed3497ce032c67ff333247ca",
       "note": "D15 M2 试点组：st-stand / cad / sali / rot / ba；草稿 data/drafts/group-32.draft.ts"
+    },
+    {
+      "id": "group-33",
+      "kind": "group",
+      "words": {
+        "module": "data/batches/group-33",
+        "export": "WORDS"
+      },
+      "questions": {
+        "module": "data/batches/group-33",
+        "export": "QUESTIONS"
+      },
+      "clozeNotes": {
+        "module": "data/batches/group-33",
+        "export": "CLOZE_NOTES"
+      },
+      "rootMemories": {
+        "module": "data/batches/group-33",
+        "export": "ROOT_MEMORIES"
+      },
+      "reviewSample": [
+        "mcq-coherence",
+        "mcq-cohere",
+        "spell-gravid",
+        "mcq-adherent",
+        "mcq-kinematics"
+      ],
+      "inputsHash": "20be5ef77641a7d92b16b410e0fa488f4f8ff327c8c3a8560a113d5e06b01207",
+      "note": "D15 M2 试点组：trud / grav / kine / quati / here；草稿 data/drafts/group-33.draft.ts"
+    },
+    {
+      "id": "group-34",
+      "kind": "group",
+      "words": {
+        "module": "data/batches/group-34",
+        "export": "WORDS"
+      },
+      "questions": {
+        "module": "data/batches/group-34",
+        "export": "QUESTIONS"
+      },
+      "clozeNotes": {
+        "module": "data/batches/group-34",
+        "export": "CLOZE_NOTES"
+      },
+      "rootMemories": {
+        "module": "data/batches/group-34",
+        "export": "ROOT_MEMORIES"
+      },
+      "reviewSample": [
+        "cloze-pter-helicopter",
+        "spell-barometric",
+        "cloze-bar-baryon",
+        "spell-merge",
+        "cloze-rhe-rheumatism"
+      ],
+      "inputsHash": "1a1e36266039c94cf9adf6e50245894726c6142e1c88cb70c24671fa0e259f82",
+      "note": "D15 M2 试点组：merge / bar / hod / pter / rhe；草稿 data/drafts/group-34.draft.ts"
+    },
+    {
+      "id": "group-35",
+      "kind": "group",
+      "words": {
+        "module": "data/batches/group-35",
+        "export": "WORDS"
+      },
+      "questions": {
+        "module": "data/batches/group-35",
+        "export": "QUESTIONS"
+      },
+      "clozeNotes": {
+        "module": "data/batches/group-35",
+        "export": "CLOZE_NOTES"
+      },
+      "rootMemories": {
+        "module": "data/batches/group-35",
+        "export": "ROOT_MEMORIES"
+      },
+      "reviewSample": [
+        "mcq-undulate",
+        "sparge",
+        "disperse",
+        "mcq-intersperse",
+        "spell-devolve"
+      ],
+      "inputsHash": "406d5e1865ece47e7d01ff857cb650bf14efc169608e54ea4260cffaa763c0ee",
+      "note": "D15 M2 试点组：migr / ori / und / sparg / volv；草稿 data/drafts/group-35.draft.ts"
+    },
+    {
+      "id": "group-36",
+      "kind": "group",
+      "words": {
+        "module": "data/batches/group-36",
+        "export": "WORDS"
+      },
+      "questions": {
+        "module": "data/batches/group-36",
+        "export": "QUESTIONS"
+      },
+      "clozeNotes": {
+        "module": "data/batches/group-36",
+        "export": "CLOZE_NOTES"
+      },
+      "rootMemories": {
+        "module": "data/batches/group-36",
+        "export": "ROOT_MEMORIES"
+      },
+      "reviewSample": [
+        "cloze-lev-alleviate",
+        "spell-hedonist",
+        "spell-adsorb",
+        "mcq-dodecahedron",
+        "cloze-hed-sweet-hedonist"
+      ],
+      "inputsHash": "458ee8c1320a94922b79006893e528397a16c3574104a865a3f718e5f3848edd",
+      "note": "D15 M2 试点组：hed-sweet / hed / lev / sorb / scand；草稿 data/drafts/group-36.draft.ts"
+    },
+    {
+      "id": "group-37",
+      "kind": "group",
+      "words": {
+        "module": "data/batches/group-37",
+        "export": "WORDS"
+      },
+      "questions": {
+        "module": "data/batches/group-37",
+        "export": "QUESTIONS"
+      },
+      "clozeNotes": {
+        "module": "data/batches/group-37",
+        "export": "CLOZE_NOTES"
+      },
+      "rootMemories": {
+        "module": "data/batches/group-37",
+        "export": "ROOT_MEMORIES"
+      },
+      "reviewSample": [
+        "settle",
+        "spell-settle",
+        "mcq-stelliferous",
+        "spell-sedulous",
+        "mcq-neoteny"
+      ],
+      "inputsHash": "ec221cd96ecdc13d85fca7d99ec96ac1c343bdcc719d1cff8ac650118295d0fd",
+      "note": "D15 M2 试点组：sed / sed-calm / stell / stell-star / ten-stretch；草稿 data/drafts/group-37.draft.ts"
+    },
+    {
+      "id": "group-38",
+      "kind": "group",
+      "words": {
+        "module": "data/batches/group-38",
+        "export": "WORDS"
+      },
+      "questions": {
+        "module": "data/batches/group-38",
+        "export": "QUESTIONS"
+      },
+      "clozeNotes": {
+        "module": "data/batches/group-38",
+        "export": "CLOZE_NOTES"
+      },
+      "rootMemories": {
+        "module": "data/batches/group-38",
+        "export": "ROOT_MEMORIES"
+      },
+      "reviewSample": [
+        "tenet",
+        "spell-maintenance",
+        "cloze-ten-tenet",
+        "cloze-ly-electrolyte",
+        "cloze-mod-modicum"
+      ],
+      "inputsHash": "ff6c6283249d5c62a716d52dd1ba8bf72f881d2af5955e6753bf872716ed7e7b",
+      "note": "D15 M2 试点组：ten / mod / plic / pati / ly；草稿 data/drafts/group-38.draft.ts"
     }
   ]
 }

@@ -1,4 +1,6 @@
 /**
+ * M4 wave-6（2026-12-06）追加 30 根 / 150 词（ledger 单写者）。
+ * M4 wave-6（2026-12-06）证据前置审计完成：150 词 batch:fetch（6s 间隔，1 次瞬时 fetch 失败复抓即清），16 词缺英语 Etymology/IPA 或页无 Pronunciation → 换词 15 处（14 根）+ 1 词复抓（moderate）；15 换入词逐一探测首个 Etymology 属 English、English Pronunciation 有 uk+us IPA：PASS 15/15；新增 fallback 登记 5 根（trud/hod/pter/hed/sorb，wave-6 累计 15 根）。
  * M4 wave-5（2026-12-04）追加 30 根 / 150 词（ledger 单写者）。
  * M4 wave-3（2026-12-03）追加 30 根 / 150 词（ledger 单写者）。
  * M4 wave-2（2026-12-02）追加 30 根 / 150 词（ledger 单写者）。
@@ -1193,6 +1195,218 @@ export const SELECTED_CANDIDATES: SelectedCandidate[] = [
   { rootId: 'ba', surface: 'basis', pos: 'n', cefr: 'B2', origin: 'harvest' },
   { rootId: 'ba', surface: 'acrobat', pos: 'n', cefr: 'B2', origin: 'harvest' },
   { rootId: 'ba', surface: 'anabasis', pos: 'n', cefr: 'C2', origin: 'harvest' },
+
+  // ── M4 wave-6（2026-12-06）追加 30 根 / 150 词 ──
+
+  // ── trud（order 147，推挤·闯入（Latin trudo / trusus））池 8，4 harvest + 1 fallback ──
+  { rootId: 'trud', surface: 'intrude', pos: 'v', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'trud', surface: 'extrude', pos: 'v', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'trud', surface: 'protrude', pos: 'v', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'trud', surface: 'obtrude', pos: 'v', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'trud', surface: 'abstruse', pos: 'adj', cefr: 'C1', origin: 'claude-fallback' },
+
+  // ── grav（order 148，沉重·负重（Latin gravis））池 24，5 harvest ──
+  { rootId: 'grav', surface: 'gravity', pos: 'n', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'grav', surface: 'aggravate', pos: 'v', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'grav', surface: 'gravitas', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'grav', surface: 'gravitate', pos: 'v', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'grav', surface: 'gravid', pos: 'adj', cefr: 'C2', origin: 'harvest' },
+
+  // ── kine（order 149，运动·启动（Ancient Greek κινέω / κίνησις / κίνημα））池 26，5 harvest ──
+  { rootId: 'kine', surface: 'kinetic', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'kine', surface: 'kinetics', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'kine', surface: 'kinematics', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'kine', surface: 'kinesiology', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'kine', surface: 'telekinesis', pos: 'n', cefr: 'C2', origin: 'harvest' },
+
+  // ── quati（order 150，摇动·震动（Latin quatio））池 0，5 fallback ──
+  { rootId: 'quati', surface: 'quash', pos: 'v', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'quati', surface: 'concussion', pos: 'n', cefr: 'B2', origin: 'claude-fallback' },
+  { rootId: 'quati', surface: 'percussion', pos: 'n', cefr: 'B2', origin: 'claude-fallback' },
+  { rootId: 'quati', surface: 'repercussion', pos: 'n', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'quati', surface: 'discuss', pos: 'v', cefr: 'B1', origin: 'claude-fallback' },
+
+  // ── here（order 151，黏附·胶着（Latin haereo / haesus））池 14，5 harvest ──
+  { rootId: 'here', surface: 'adhere', pos: 'v', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'here', surface: 'adherent', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'here', surface: 'cohere', pos: 'v', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'here', surface: 'coherence', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'here', surface: 'inherent', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+
+  // ── merge（order 152，浸入·沉没（Latin mergo））池 12，5 harvest ──
+  { rootId: 'merge', surface: 'merge', pos: 'v', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'merge', surface: 'emerge', pos: 'v', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'merge', surface: 'emergency', pos: 'n', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'merge', surface: 'submerge', pos: 'v', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'merge', surface: 'emergent', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+
+  // ── bar（order 153，重压·秤砣（Ancient Greek βαρύς / βάρος））池 23，5 harvest ──
+  { rootId: 'bar', surface: 'baritone', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'bar', surface: 'barometer', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'bar', surface: 'bariatric', pos: 'adj', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'bar', surface: 'baryon', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'bar', surface: 'barometric', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+
+  // ── hod（order 154，道路·行程（Ancient Greek ὁδός））池 14，3 harvest + 2 fallback ──
+  { rootId: 'hod', surface: 'method', pos: 'n', cefr: 'A2', origin: 'harvest' },
+  { rootId: 'hod', surface: 'methodology', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'hod', surface: 'episode', pos: 'n', cefr: 'B1', origin: 'claude-fallback' },
+  { rootId: 'hod', surface: 'cathode', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'hod', surface: 'period', pos: 'n', cefr: 'B1', origin: 'claude-fallback' },
+
+  // ── pter（order 155，翅膀·羽翼（Ancient Greek πτερόν / πτέρυξ / πτερίσκος））池 22，4 harvest + 1 fallback ──
+  { rootId: 'pter', surface: 'helicopter', pos: 'n', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'pter', surface: 'pterodactyl', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'pter', surface: 'pterosaur', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'pter', surface: 'pterygoid', pos: 'adj', cefr: 'C2', origin: 'claude-fallback' },
+  { rootId: 'pter', surface: 'apterous', pos: 'adj', cefr: 'C2', origin: 'harvest' },
+
+  // ── rhe（order 156，流动·流淌（Ancient Greek ῥέω / ῥυτός / ῥύσις））池 11，5 harvest ──
+  { rootId: 'rhe', surface: 'rheumatism', pos: 'n', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'rhe', surface: 'rheumatic', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'rhe', surface: 'rheum', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'rhe', surface: 'rheology', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'rhe', surface: 'logorrhea', pos: 'n', cefr: 'C2', origin: 'harvest' },
+
+  // ── migr（order 157，迁徙·漂泊（Latin migro））池 20，5 harvest ──
+  { rootId: 'migr', surface: 'migrate', pos: 'v', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'migr', surface: 'emigrate', pos: 'v', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'migr', surface: 'immigrate', pos: 'v', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'migr', surface: 'migration', pos: 'n', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'migr', surface: 'migrant', pos: 'n', cefr: 'B1', origin: 'harvest' },
+
+  // ── ori（order 158，升起·发端（Latin orior / ortus））池 18，5 harvest ──
+  { rootId: 'ori', surface: 'origin', pos: 'n', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'ori', surface: 'originate', pos: 'v', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'ori', surface: 'orient', pos: 'v', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'ori', surface: 'disorient', pos: 'v', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'ori', surface: 'aboriginal', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+
+  // ── und（order 159，波浪·起伏（Latin unda））池 20，5 harvest ──
+  { rootId: 'und', surface: 'abound', pos: 'v', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'und', surface: 'abundant', pos: 'adj', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'und', surface: 'inundate', pos: 'v', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'und', surface: 'undulate', pos: 'v', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'und', surface: 'redundant', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+
+  // ── sparg（order 160，撒播·飞溅（Latin spargo））池 2，1 harvest + 4 fallback ──
+  { rootId: 'sparg', surface: 'sparge', pos: 'v', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'sparg', surface: 'sparse', pos: 'adj', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'sparg', surface: 'dispersion', pos: 'n', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'sparg', surface: 'disperse', pos: 'v', cefr: 'B1', origin: 'claude-fallback' },
+  { rootId: 'sparg', surface: 'intersperse', pos: 'v', cefr: 'C1', origin: 'claude-fallback' },
+
+  // ── volv（order 161，滚动·旋绕（Latin volvo / volutus））池 9，5 harvest ──
+  { rootId: 'volv', surface: 'evolve', pos: 'v', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'volv', surface: 'involve', pos: 'v', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'volv', surface: 'revolve', pos: 'v', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'volv', surface: 'devolve', pos: 'v', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'volv', surface: 'volvulus', pos: 'n', cefr: 'C2', origin: 'harvest' },
+
+  // ── hed-sweet（order 162，甘甜·惬意（Ancient Greek ἥδομαι / ἡδόμενον, ἡδύς / ἡδύτης, σϝηδύς））池 25，5 harvest ──
+  { rootId: 'hed-sweet', surface: 'hedonism', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'hed-sweet', surface: 'hedonist', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'hed-sweet', surface: 'hedonistic', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'hed-sweet', surface: 'anhedonia', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'hed-sweet', surface: 'anhedonic', pos: 'adj', cefr: 'C2', origin: 'harvest' },
+
+  // ── hed（order 162，坐席·安坐（Ancient Greek ἕδος / ἕδρα / ἕζομαι））池 25，4 harvest + 1 fallback ──
+  { rootId: 'hed', surface: 'cathedra', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'hed', surface: 'polyhedron', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'hed', surface: 'dodecahedron', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'hed', surface: 'hexahedron', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'hed', surface: 'chair', pos: 'n', cefr: 'A2', origin: 'claude-fallback' },
+
+  // ── lev（order 163，举起·减轻（Latin levare / levis））池 18，5 harvest ──
+  { rootId: 'lev', surface: 'elevate', pos: 'v', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'lev', surface: 'alleviate', pos: 'v', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'lev', surface: 'lever', pos: 'n', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'lev', surface: 'leverage', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'lev', surface: 'levitate', pos: 'v', cefr: 'C1', origin: 'harvest' },
+
+  // ── sorb（order 164，吸入·啜饮（Latin sorbeo））池 9，4 harvest + 1 fallback ──
+  { rootId: 'sorb', surface: 'absorb', pos: 'v', cefr: 'A2', origin: 'harvest' },
+  { rootId: 'sorb', surface: 'absorbent', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'sorb', surface: 'absorbency', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'sorb', surface: 'adsorb', pos: 'v', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'sorb', surface: 'absorption', pos: 'n', cefr: 'B1', origin: 'claude-fallback' },
+
+  // ── scand（order 165，攀登·登爬（Latin scando））池 0，5 fallback ──
+  { rootId: 'scand', surface: 'scan', pos: 'v', cefr: 'B1', origin: 'claude-fallback' },
+  { rootId: 'scand', surface: 'ascend', pos: 'v', cefr: 'B2', origin: 'claude-fallback' },
+  { rootId: 'scand', surface: 'descend', pos: 'v', cefr: 'B1', origin: 'claude-fallback' },
+  { rootId: 'scand', surface: 'transcend', pos: 'v', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'scand', surface: 'condescend', pos: 'v', cefr: 'C1', origin: 'claude-fallback' },
+
+  // ── sed（order 166，坐·安坐（Latin sedeo / sessus））池 10，3 harvest + 2 fallback ──
+  { rootId: 'sed', surface: 'sedentary', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'sed', surface: 'supersede', pos: 'v', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'sed', surface: 'sedulous', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'sed', surface: 'reside', pos: 'v', cefr: 'B1', origin: 'claude-fallback' },
+  { rootId: 'sed', surface: 'session', pos: 'n', cefr: 'A2', origin: 'claude-fallback' },
+
+  // ── sed-calm（order 166，安定·镇静（Latin sedo / sedatus））池 10，3 harvest + 2 fallback ──
+  { rootId: 'sed-calm', surface: 'sedative', pos: 'n', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'sed-calm', surface: 'sediment', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'sed-calm', surface: 'sedimentary', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'sed-calm', surface: 'settle', pos: 'v', cefr: 'B1', origin: 'claude-fallback' },
+  { rootId: 'sed-calm', surface: 'sedate', pos: 'adj', cefr: 'C1', origin: 'claude-fallback' },
+
+  // ── stell（order 167，派遣·整备（Ancient Greek στέλλω / στάλσις / στολή））池 3，5 fallback ──
+  { rootId: 'stell', surface: 'apostle', pos: 'n', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'stell', surface: 'epistle', pos: 'n', cefr: 'C2', origin: 'claude-fallback' },
+  { rootId: 'stell', surface: 'apostolic', pos: 'adj', cefr: 'C2', origin: 'claude-fallback' },
+  { rootId: 'stell', surface: 'epistolary', pos: 'adj', cefr: 'C2', origin: 'claude-fallback' },
+  { rootId: 'stell', surface: 'stole', pos: 'n', cefr: 'B2', origin: 'claude-fallback' },
+
+  // ── stell-star（order 167，星辰·星光（Latin stella））池 3，3 harvest + 2 fallback ──
+  { rootId: 'stell-star', surface: 'constellation', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'stell-star', surface: 'stellar', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'stell-star', surface: 'constellate', pos: 'v', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'stell-star', surface: 'stelliferous', pos: 'adj', cefr: 'C2', origin: 'claude-fallback' },
+  { rootId: 'stell-star', surface: 'stellate', pos: 'adj', cefr: 'C2', origin: 'claude-fallback' },
+
+  // ── ten-stretch（order 168，拉伸·绷长（Ancient Greek τείνω / τόνος / τονικός））池 39，2 harvest + 3 fallback ──
+  { rootId: 'ten-stretch', surface: 'hypotenuse', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'ten-stretch', surface: 'neoteny', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'ten-stretch', surface: 'tone', pos: 'n', cefr: 'B1', origin: 'claude-fallback' },
+  { rootId: 'ten-stretch', surface: 'tonic', pos: 'n', cefr: 'B1', origin: 'claude-fallback' },
+  { rootId: 'ten-stretch', surface: 'tetanus', pos: 'n', cefr: 'C1', origin: 'claude-fallback' },
+
+  // ── ten（order 168，握住·守住（Latin teneo / tentus））池 39，5 harvest ──
+  { rootId: 'ten', surface: 'tenant', pos: 'n', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'ten', surface: 'tenable', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'ten', surface: 'tenet', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'ten', surface: 'tenacious', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'ten', surface: 'maintenance', pos: 'n', cefr: 'B1', origin: 'harvest' },
+
+  // ── mod（order 169，尺度·分寸（Latin modus））池 60，5 harvest ──
+  { rootId: 'mod', surface: 'moderate', pos: 'adj', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'mod', surface: 'modest', pos: 'adj', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'mod', surface: 'modicum', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'mod', surface: 'modify', pos: 'v', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'mod', surface: 'accommodate', pos: 'v', cefr: 'B2', origin: 'harvest' },
+
+  // ── plic（order 170，折叠·层叠（Latin plico / plicatus））池 34，4 harvest + 1 fallback ──
+  { rootId: 'plic', surface: 'complicate', pos: 'v', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'plic', surface: 'duplicate', pos: 'v', cefr: 'B2', origin: 'claude-fallback' },
+  { rootId: 'plic', surface: 'replicate', pos: 'v', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'plic', surface: 'implicit', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'plic', surface: 'explicit', pos: 'adj', cefr: 'B1', origin: 'harvest' },
+
+  // ── pati（order 171，受苦·隐忍（Latin patior / passus））池 13，4 harvest + 1 fallback ──
+  { rootId: 'pati', surface: 'patient', pos: 'n', cefr: 'A2', origin: 'harvest' },
+  { rootId: 'pati', surface: 'patience', pos: 'n', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'pati', surface: 'compatible', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'pati', surface: 'incompatible', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'pati', surface: 'passion', pos: 'n', cefr: 'B1', origin: 'claude-fallback' },
+
+  // ── ly（order 172，溶解·松解（Ancient Greek λύω / λυτός / λυτικός））池 29，5 harvest ──
+  { rootId: 'ly', surface: 'electrolyte', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'ly', surface: 'analysis', pos: 'n', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'ly', surface: 'catalyst', pos: 'n', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'ly', surface: 'paralysis', pos: 'n', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'ly', surface: 'hydrolysis', pos: 'n', cefr: 'C2', origin: 'harvest' },
 ];
 
 /** Claude fallback 登记（根枯竭或同形异义语义错位，附证据级理由） */
@@ -1488,5 +1702,81 @@ export const FALLBACK_ROOTS: FallbackRootEntry[] = [
     rootId: 'sali',
     reason:
       '机械池 2（salience/salient），腾跃义池枯竭 → 缺口 3 词 Claude 依 originForm salio/saltus「腾跃」补 resilient（re+salire 弹回→坚韧）、exult（exsultare 跃起→狂喜）、assault（ad+saltus 扑上→袭击），英语读音 + 英文 Etymology 审计 PASS',
+  },
+  // ── M4 wave-6（2026-12-06）追加 15 根 ───────────────────────────
+  {
+    rootId: 'trud',
+    reason:
+      '池 8 中 detrude/retrude/protrudent 证据前审无 English Etymology+IPA 废弃；池内 intrude/extrude/protrude/obtrude/abstrude 5 词可读，但 abstrude 为罕用 C2 动词、教学价值低 → Claude 另选同族更常用词 abstruse（abstrūsus ab+trudere 向内推藏→深奥难解的；机械池未收录该词），英语读音 + 英文 Etymology 审计 PASS',
+  },
+  {
+    rootId: 'quati',
+    reason:
+      "机械池 0/5（冻结拼写 'quati' 无候选行命中）→ 5 词全部 Claude 依 originForm quatio/quatere「摇·震」补：quash（quassāre 震落→驳回）、concussion（concutere 猛摇→脑震荡）、percussion（percutere 击打→打击乐·敲击）、repercussion（repercussus 回震→波及·后果）、discuss（discutere 抖散问题→讨论），英语读音 + 英文 Etymology 审计 PASS",
+  },
+  {
+    rootId: 'hod',
+    reason:
+      '池 14 中 method/methodology/cathode 3 词可用（methodic/hodophobia/hodometer/hodonym 证据前审无 English IPA 废弃）→ 缺口 2 词 Claude 依 originForm hodos「道路·行程」补 episode（ἐπεισόδιον epi+eisodos 走入其间→情节·插曲）、period（περίοδος peri+hodos 绕行一周→周期·句期），英语读音 + 英文 Etymology 审计 PASS',
+  },
+  {
+    rootId: 'pter',
+    reason:
+      '池 22 中 pteropod/pterygote/pterygium 证据前审无 English IPA、archaeopteryx 无 Etymology 废弃，池内可用 helicopter/pterodactyl/pterosaur/apterous 4 词 → 缺口 1 词 Claude 依 originForm pteron「翅膀」补 pterygoid（πτερυγοειδής pteryx+eides 翼状的·解剖学术语），英语读音 + 英文 Etymology 审计 PASS',
+  },
+  {
+    rootId: 'sparg',
+    reason:
+      '共享池 2 中 sparge/spargefaction 均为技术·罕用词（sparge 化学喷淋、spargefaction 旧词撒布），可用仅 sparge 1 词 → 缺口 4 词 Claude 依 originForm spargo/sparse「撒播」补：sparse（sparsus 撒开→稀疏的）、disperse（dispergere 撒开→驱散）、intersperse（interspergere 撒在其间→散布）、dispersion（dispersiō 驱散·散布，证据前审换入顶替无 English IPA 的 aspersion），英语读音 + 英文 Etymology 审计 PASS',
+  },
+  {
+    rootId: 'hed',
+    reason:
+      '共享池 25 按 coreImage 分流（hedon- 系归 hed-sweet），坐·安坐义池内 cathedra/polyhedron/dodecahedron/hexahedron 4 词（octahedron/sanhedrin 证据前审无 English Etymology+IPA 废弃）→ 缺口 1 词 Claude 依 originForm hedra「坐席」补 chair（chayere ← Old French ← Latin cathedra ← Greek καθέδρα κατά+ἕδρα 座椅），英语读音 + 英文 Etymology 审计 PASS',
+  },
+  {
+    rootId: 'sorb',
+    reason:
+      '池 9 中 resorb/sorbent/sorbile/sorbition 证据前审无 English Etymology+IPA 废弃，池内可用 absorb/absorbent/absorbency/adsorb 4 词 → 缺口 1 词 Claude 依 originForm sorbeo「吸入」补 absorption（absorptiō ab+sorbere 吸入·吸收），英语读音 + 英文 Etymology 审计 PASS',
+  },
+  {
+    rootId: 'scand',
+    reason:
+      "机械池 0/5（冻结拼写 'scand' 无候选行命中）→ 5 词全部 Claude 依 originForm scando/scansus「攀登」补：scan（scandere 攀读→扫描）、ascend（ascendere 攀上）、descend（descendere 攀下）、transcend（transcendere 攀越）、condescend（condescendere 俯身屈就），英语读音 + 英文 Etymology 审计 PASS",
+  },
+  {
+    rootId: 'sed',
+    reason:
+      '共享池 10 按 coreImage 分流，坐·安坐义池内 sedentary/supersede/sedulous 3 词（sedition/seditious←se-+ire「离异」、seduce←se-+ducere「引离」语义错位不收）→ 缺口 2 词 Claude 依 originForm sedeo/sessus「坐」补 session（sessiō 坐席→会期·场次）、reside（residēre re+sedēre 退回坐定→居住；原池内 sedulity 证据前审无 English IPA 废弃），英语读音 + 英文 Etymology 审计 PASS',
+  },
+  {
+    rootId: 'sed-calm',
+    reason:
+      '共享池 10 按 coreImage 分流，安定·镇静义池内 sedative/sediment/sedimentary 3 词（sedition/seditious/seduce 语义错位不收）→ 缺口 2 词 Claude 依 originForm sedo/sedatus/sedatio「安定·镇静」补 sedate（sedātus 使镇静·镇静的）、settle（日耳曼同源使役 *sed-「使坐定」→安定·沉淀，与拉丁 sedāre 同出 PIE *sed-；原池内 sedation 证据前审无 Etymology+IPA 废弃），英语读音 + 英文 Etymology 审计 PASS',
+  },
+  {
+    rootId: 'stell',
+    reason:
+      '池 3（constellate/constellation/stellar）经 coreImage 审全为 stella「星辰」义词，στέλλω「派遣·整备」义零命中（共享拼写 harvest 噪声）→ 5 词全部 Claude 依 originForm στέλλω/στολή 补：apostle（ἀπόστολος 差遣出去→使徒）、epistle（ἐπιστολή 寄出的信→书信）、apostolic（ἀποστολικός 使徒的）、epistolary（ἐπιστολικός 书信体的）、stole（στολή 披挂→法衣·披肩），英语读音 + 英文 Etymology 审计 PASS',
+  },
+  {
+    rootId: 'stell-star',
+    reason:
+      '共享池 3 全命中（constellation/stellar/constellate）→ 缺口 2 词 Claude 依 originForm stella「星辰」补：stellate（stellātus 星状的）、stelliferous（stella+ferous 星之承载→多星的；原候选 interstellar 证据前审无 English IPA 废弃），英语读音 + 英文 Etymology 审计 PASS',
+  },
+  {
+    rootId: 'ten-stretch',
+    reason:
+      '共享池 39 混池（拉丁 teneo「握住」系占绝大多数），τείνω/τόνος「拉伸」希腊义仅 hypotenuse/neoteny 2 词命中 → 缺口 3 词 Claude 依 originForm τείνω/τόνος 补：tone（τόνος 绷紧→音调）、tonic（τονικός 绷紧的→主音·滋补）、tetanus（τετανός 持续绷紧→破伤风），英语读音 + 英文 Etymology 审计 PASS',
+  },
+  {
+    rootId: 'plic',
+    reason:
+      '池 34 中 dupl- 系仅 centuplicate/centuplication/duplication/subduplicate，duplicate 本词机械全池（1690 候选行）均未命中 → Claude 依 originForm plico/duplex「折叠」补 duplicate（du+plicāre 对折→复制），英语读音 + 英文 Etymology 审计 PASS',
+  },
+  {
+    rootId: 'pati',
+    reason:
+      '池 13 中 patient/patience/compatible/incompatible 4 词入选（impatible/patile/interpatient/patientive 等罕用构词不收）→ 第 5 词 Claude 依 originForm patior/passus「受苦」补 passion（passiō 受苦→激情·受难），英语读音 + 英文 Etymology 审计 PASS',
   },
 ];

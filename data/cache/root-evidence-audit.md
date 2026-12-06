@@ -5,8 +5,8 @@
 
 ## 摘要
 
-- 词条 **820** · 命中 **782** · no-hit **38** · no-hit 率 **4.6%**
-- 命中来源：form 760 · lemma 22
+- 词条 **970** · 命中 **922** · no-hit **48** · no-hit 率 **4.9%**
+- 命中来源：form 898 · lemma 24
 
 ## 按根统计
 
@@ -176,6 +176,36 @@
 | sali | 5 | 0 |
 | rot | 5 | 0 |
 | ba | 4 | 1 |
+| trud | 5 | 0 |
+| grav | 5 | 0 |
+| kine | 3 | 2 |
+| quati | 5 | 0 |
+| here | 5 | 0 |
+| merge | 5 | 0 |
+| bar | 4 | 1 |
+| hod | 2 | 3 |
+| pter | 5 | 0 |
+| rhe | 5 | 0 |
+| migr | 5 | 0 |
+| ori | 5 | 0 |
+| und | 5 | 0 |
+| sparg | 5 | 0 |
+| volv | 5 | 0 |
+| hed-sweet | 3 | 2 |
+| hed | 4 | 1 |
+| lev | 5 | 0 |
+| sorb | 5 | 0 |
+| scand | 5 | 0 |
+| sed | 5 | 0 |
+| sed-calm | 5 | 0 |
+| stell | 4 | 1 |
+| stell-star | 5 | 0 |
+| ten-stretch | 5 | 0 |
+| ten | 5 | 0 |
+| mod | 5 | 0 |
+| plic | 5 | 0 |
+| pati | 5 | 0 |
+| ly | 5 | 0 |
 
 ## no-hit 清单（进人工审核队列）
 
@@ -219,6 +249,16 @@
 | subjacent | jac-lie | jac | jaceo | ❌ no-hit | ===Etymology=== From {{der\|en\|la\|subiaceō\|\|lie beneath}}. |
 | episteme | st | sta | ἵστημι | ❌ no-hit | ===Etymology=== {{ety\|en\|:bor\|grc:ἐπιστήμη<t:knowledge>\|text=+\|tree=1}} |
 | anabasis | ba | bas | βαίνω / βατός / βάσις | ❌ no-hit | ===Etymology=== {{etymon\|en\|id=military advance\|:lbor\|grc:ᾰ̓νᾰ́βᾰσῐς<t:ascent>\|text=+\|tree=1\|nodot=1}}, from {{m\|grc\|ᾰ̓νᾰβαίνω\|t=to go up}} + {{m\|grc\|-σῐς\|pos={ |
+| kinetic | kine | kinet | κινέω / κίνησις / κίνημα | ❌ no-hit | ===Etymology=== {{ety\|en\|:der\|grc:κινητικός\|tree=1}} From {{der\|en\|grc\|κινητικός\|\|puts in motion}}, from {{m\|grc\|κινέω\|\|I move, put in motion}}. |
+| kinematics | kine | kinemat | κινέω / κίνησις / κίνημα | ❌ no-hit | ===Etymology=== {{ety\|en\|:uder\|fr:cinématique}} {{uder\|en\|fr\|cinématique}}, from {{uder\|en\|grc\|κίνημα\|\|motion}}{{suffix\|en\|\|ics}}. |
+| bariatric | bar | bari | βαρύς / βάρος | ❌ no-hit | ===Etymology=== {{root\|en\|ine-pro\|*gʷreh₂-}} From {{bor\|en\|grc\|βαρύς\|t=heavy}} + {{m\|grc\|ἰατρός\|t=doctor}} + {{m\|en\|-ic}}. |
+| method | hod | od | ὁδός | ❌ no-hit | ===Etymology 1=== {{etymon\|en\|:bor\|frm:methode\|tree=1}} {{root\|en\|ine-pro\|*sed-}} From {{bor\|en\|frm\|methode}}, from {{der\|en\|la\|methodus}}, from {{der\|en\|grc\|μέ |
+| methodology | hod | od | ὁδός | ❌ no-hit | ===Etymology=== From {{bor\|en\|fr\|méthodologie}}. {{surf\|en\|method\|-ology}}. |
+| period | hod | od | ὁδός | ❌ no-hit | ===Etymology=== {{ety\|en\|:inh\|enm:periode<ety:bor<frm:periode<ety:bor<la-med:periodus>>>>\|tree=1}} From {{der\|en\|enm\|periode}}, from {{der\|en\|frm\|periode}}, fro |
+| hedonism | hed-sweet | hedon | ἡδύς / ἡδονή | ❌ no-hit | ===Etymology=== {{ety\|en\|:af\|grc:ἡδονή<t:pleasure>\|-ism\|etydate=1856\|text=+\|tree=1}} |
+| hedonist | hed-sweet | hedon | ἡδύς / ἡδονή | ❌ no-hit | ===Etymology=== {{ety\|en\|:af\|grc:ἡδονή<t:pleasure>\|-ist<id:person>\|text=+\|tree=1}} |
+| chair | hed | chair | καθέδρα / ἕδρα | ❌ no-hit | ===Etymology=== {{etymon\|en\|:inh\|enm:chayere\|tree=1}} {{root\|en\|ine-pro\|*sed-}} From {{inh\|en\|enm\|chayere}}, {{m\|enm\|chayer}}, {{m\|enm\|chayre}}, from {{der\|en\|f |
+| epistle | stell | st | στέλλω / στάλσις / στολή | ❌ no-hit | ===Etymology=== {{PIE word\|en\|h₁epi}}{{root\|en\|ine-pro\|*stel-}} The {{glossary\|noun}} is derived from {{inh\|en\|enm\|epistel}}, {{m\|enm\|epistole}}, {{m\|enm\|pistel |
 
 ## 方法边界（必须保留）
 
@@ -1050,3 +1090,153 @@
 | basis | ba | bas | βαίνω / βατός / βάσις | ✅ form `bas` | ===Etymology=== {{root\|en\|ine-pro\|*gʷem-}} From {{der\|en\|la\|basis}}, from {{der\|en\|grc\|βάσις}},<ref name="OED">“[http://dictionary.oed.com/cgi/entry/50018109 ba |
 | acrobat | ba | bat | βαίνω / βατός / βάσις | ✅ form `bat` | ===Etymology=== {{etymon\|en\|:der\|fr:acrobate\|tree=1}} {{root\|en\|ine-pro\|*h₂eḱ-\|*gʷem-}} From {{derived\|en\|fr\|acrobate}}, from {{derived\|en\|grc\|ἀκροβάτης\|\|walkin |
 | anabasis | ba | bas | βαίνω / βατός / βάσις | ❌ no-hit | ===Etymology=== {{etymon\|en\|id=military advance\|:lbor\|grc:ᾰ̓νᾰ́βᾰσῐς<t:ascent>\|text=+\|tree=1\|nodot=1}}, from {{m\|grc\|ᾰ̓νᾰβαίνω\|t=to go up}} + {{m\|grc\|-σῐς\|pos={ |
+| intrude | trud | trud | trudo / trusus | ✅ form `trud` | ===Etymology=== {{root\|en\|ine-pro\|*trewd-}} From {{uder\|en\|la\|intrudere}}, from {{m\|la\|[[in-]] + [[trudere]]\|gloss=to thrust}}. |
+| extrude | trud | trud | trudo / trusus | ✅ form `trud` | ===Etymology=== {{ety\|en\|:bor\|la:extrūdō<alt:extrūdere>\|text=+\|tree=1}} |
+| protrude | trud | trud | trudo / trusus | ✅ form `trud` | ===Etymology=== {{root\|en\|ine-pro\|*pro-\|*trewd-}} {{lbor\|en\|la\|prōtrūdere}}, the {{lg\|present}} {{lg\|active}} {{lg\|infinitive}} of {{m\|la\|prōtrūdō\|t=to push or  |
+| obtrude | trud | trud | trudo / trusus | ✅ form `trud` | ===Etymology=== {{root\|en\|ine-pro\|*trewd-}} From {{der\|en\|la\|obtrūdō\|\|thrust off or against}}, from {{m\|la\|ob-\|\|[[ob-]]}} + {{m\|la\|trudo\|trūdō\|thrust}}. |
+| abstruse | trud | trus | trudo / trusus | ✅ form `trus` | ===Etymology=== {{PIE word\|en\|h₂epó}}{{root\|en\|ine-pro\|*trewd-}} {{lbor\|en\|la\|abstrūsus\|t=concealed, hidden; having been concealed}}, an {{glossary\|adjective}}  |
+| gravity | grav | grav | gravis | ✅ form `grav` | ===Etymology=== {{ety\|en\|:bor\|fr:gravité\|:lbor\|la:gravitās\|:afeq\|grave<id:heavy>\|-ity\|tree=1}} {{bor+\|en\|fr\|gravité\|t=seriousness, solemnity; severity; (''physi |
+| aggravate | grav | grav | gravis | ✅ form `grav` | ===Etymology=== {{root\|en\|ine-pro\|*gʷreh₂-}} The {{glossary\|adjective}} is {{etydate\|1471\|nocap=1}} in {{w\|Middle English}}, the {{glossary\|verb}} in 1530; from |
+| gravitas | grav | grav | gravis | ✅ form `grav` | ===Etymology=== {{root\|en\|ine-pro\|*gʷreh₂-}} {{ety\|en\|:bor\|la:gravitās\|tree=1}} {{bor+\|en\|la\|gravitās\|t=weight, heaviness}}. {{doublet\|en\|gravity}}. |
+| gravitate | grav | grav | gravis | ✅ form `grav` | ===Etymology=== {{root\|en\|ine-pro\|*gʷreh₂-}} Borrowed from {{bor\|en\|la-new\|\|gravitāt-}}, {{glossary\|past participle\|past participial}} {{glossary\|stem}} of {{m\| |
+| gravid | grav | grav | gravis | ✅ form `grav` | ===Etymology=== {{etymon\|en\|:der\|la:gravidus\|tree=1}} {{root\|en\|ine-pro\|*gʷreh₂-}} From {{der\|en\|la\|gravidus\|\|laden, pregnant}}, from {{m\|la\|gravis\|\|heavy}}. |
+| kinetic | kine | kinet | κινέω / κίνησις / κίνημα | ❌ no-hit | ===Etymology=== {{ety\|en\|:der\|grc:κινητικός\|tree=1}} From {{der\|en\|grc\|κινητικός\|\|puts in motion}}, from {{m\|grc\|κινέω\|\|I move, put in motion}}. |
+| kinetics | kine | kinet | κινέω / κίνησις / κίνημα | ✅ form `kinet` | ===Etymology=== From {{der\|en\|grc\|κινητικός\|\|kinetic}}. |
+| kinematics | kine | kinemat | κινέω / κίνησις / κίνημα | ❌ no-hit | ===Etymology=== {{ety\|en\|:uder\|fr:cinématique}} {{uder\|en\|fr\|cinématique}}, from {{uder\|en\|grc\|κίνημα\|\|motion}}{{suffix\|en\|\|ics}}. |
+| kinesiology | kine | kinesi | κινέω / κίνησις / κίνημα | ✅ form `kinesi` | ===Etymology=== {{ety\|en\|:af\|kinesi-\|-ology\|text=+\|tree=1}} |
+| telekinesis | kine | kinesis | κινέω / κίνησις / κίνημα | ✅ form `kinesis` | ===Etymology=== From {{confix\|en\|tele\|kinesis}}. |
+| quash | quati | quash | quatio | ✅ form `quash` | ===Etymology=== {{etymon\|en\|:inh\|enm:quaschen}} From {{inh\|en\|enm\|quaschen}}, {{m\|enm\|quasshen}}, {{m\|enm\|cwessen}}, {{m\|enm\|quassen}}, from {{der\|en\|fro\|quasse |
+| concussion | quati | cuss | quatio | ✅ form `cuss` | ===Etymology=== From {{uder\|en\|la\|concussiō}}. Equivalent to {{suf\|en\|concuss\|ion}}. |
+| percussion | quati | cuss | quatio | ✅ form `cuss` | ===Etymology=== From {{inh\|en\|enm\|percussioun}}, from {{der\|en\|frm\|-}}, {{der\|en\|fro\|percussion}}, from {{der\|en\|la\|percussiō\|\|striking}}, from {{m\|la\|percutiō\| |
+| repercussion | quati | percuss | quatio | ✅ form `percuss` | ===Etymology=== From {{uder\|en\|frm\|répercussion}}, from {{uder\|en\|la\|repercussio\|\|rebounding; repercussion}}, from {{m\|la\|repercutio\|\|cause to rebound, reflect, |
+| discuss | quati | cuss | quatio | ✅ form `cuss` | ===Etymology=== From {{inh\|en\|enm\|discussen}}, from {{der\|en\|frm\|-}} and {{der\|en\|xno\|discusser}} ({{cog\|fr\|discuter}}), from {{der\|en\|la\|discussus}}, past part |
+| adhere | here | haer | haereo / haesus | ✅ form `haer` | ===Etymology=== {{etymon\|en\|:inh\|enm:*adheren<ety:der<la:adhaereō>>\|tree=1}} From {{inh\|en\|enm\|*adheren}} (suggested by {{cog\|enm\|adherande\|t=adhering, adherent |
+| adherent | here | haer | haereo / haesus | ✅ form `haer` | ===Etymology=== {{etymon\|en\|:inh\|enm:adherent<ety:bor<fro:adherent<ety:der<la:adhaerēns>>>>\|tree=1}} From {{inh\|en\|enm\|adherent}}, from {{der\|en\|fro\|adherent}}, |
+| cohere | here | haer | haereo / haesus | ✅ form `haer` | ===Etymology=== {{ety\|en\|:bor\|la:cohaereō<t:cohere, cling (closely) together, harmonise, be consistent (with), be in agreement with>\|text=+\|tree=1}} |
+| coherence | here | haer | haereo / haesus | ✅ form `haer` | ===Etymology=== {{etymon\|en\|:der\|frm:coherence<ety:der<la:cohaerentia>>\|tree=1}} From {{der\|en\|frm\|coherence}}, from {{der\|en\|la\|cohaerentia}}. {{surf\|en\|cohere |
+| inherent | here | haer | haereo / haesus | ✅ form `haer` | ===Etymology=== {{etymon\|en\|:bor\|la:inhaerēns<alt:inhaerentem>\|tree=1}} From {{bor\|en\|la\|inhaerentem}}, accusative singular of {{m\|la\|inhaerēns}}, present activ |
+| merge | merge | merge | mergo | ✅ lemma `merg` | ===Etymology=== Borrowed from {{bor\|en\|la\|mergō\|t=to dip; dip in; plunge; sink down into; immerse; overwhelm}}. |
+| emerge | merge | merg | mergo | ✅ form `merg` | ===Etymology=== {{etydate\|late 16th century}}. Borrowed from {{bor\|en\|frm\|emerger}}, from {{der\|en\|la\|ēmergō\|t=to rise up or out}}, from {{m\|la\|ē-}} (a variant  |
+| emergency | merge | merg | mergo | ✅ form `merg` | ===Etymology=== {{etymon\|en\|id=urgent situation\|:bor\|la:emergens<id:emerging>}} Borrowed from {{bor\|en\|la-med\|emergentia}}, from {{der\|en\|la\|emergens}}, present |
+| submerge | merge | merge | mergo | ✅ form `merge` | ===Etymology=== {{bor+\|en\|la\|submergere}}, from {{m\|la\|sub\|\|under}} + {{m\|la\|mergere\|\|to plunge}}. {{surf\|en\|sub-\|merge}}. |
+| emergent | merge | merg | mergo | ✅ form `merg` | ===Etymology=== From {{der\|en\|la\|ēmergēns}}, present participle of {{m\|la\|ēmergō}}. The medical sense is a {{back-formation\|en\|emergency\|nocap=1}}. |
+| baritone | bar | bari | βαρύς / βάρος | ✅ form `bari` | ===Etymology=== From {{der\|en\|it\|baritono}}, from {{der\|en\|grc\|βαρύτονος}}, from {{m\|grc\|βαρύς\|\|heavy}} + {{m\|grc\|τόνος\|\|tone}}. {{doublet\|en\|baryton\|barytone}} |
+| barometer | bar | baro | βαρύς / βάρος | ✅ form `baro` | ===Etymology=== {{root\|en\|ine-pro\|*gʷreh₂-}} {{dercat\|en\|grc}} From {{af\|en\|baro-\|-meter}}. Coined in 1665 by {{w\|Robert Boyle}} as a name for the instrument in |
+| bariatric | bar | bari | βαρύς / βάρος | ❌ no-hit | ===Etymology=== {{root\|en\|ine-pro\|*gʷreh₂-}} From {{bor\|en\|grc\|βαρύς\|t=heavy}} + {{m\|grc\|ἰατρός\|t=doctor}} + {{m\|en\|-ic}}. |
+| baryon | bar | bary | βαρύς / βάρος | ✅ form `bary` | ===Etymology=== {{etymon\|en\|:af\|grc:βαρύς<t:heavy>\|-on<id:particle or quantum>\|tree=1\|text=+}} {{coin\|en\|Abraham Pais\|nat=Dutch-American\|occ=physicist\|in=1953}} |
+| barometric | bar | baro | βαρύς / βάρος | ✅ form `baro` | ===Etymology=== {{ety\|en\|:af\|baro-\|-metric\|text=+\|tree=1}} |
+| method | hod | od | ὁδός | ❌ no-hit | ===Etymology 1=== {{etymon\|en\|:bor\|frm:methode\|tree=1}} {{root\|en\|ine-pro\|*sed-}} From {{bor\|en\|frm\|methode}}, from {{der\|en\|la\|methodus}}, from {{der\|en\|grc\|μέ |
+| methodology | hod | od | ὁδός | ❌ no-hit | ===Etymology=== From {{bor\|en\|fr\|méthodologie}}. {{surf\|en\|method\|-ology}}. |
+| episode | hod | sod | ὁδός | ✅ form `sod` | ===Etymology=== From {{bor\|en\|fr\|épisode}}, from {{der\|en\|la-new\|*epīsodium}}, from {{der\|en\|grc\|ἐπεισόδιον\|\|a parenthetic addition, episode}}, neuter of {{m\|gr |
+| cathode | hod | ode | ὁδός | ✅ form `ode` | ===Etymology=== {{root\|en\|ine-pro\|*sed-}} From {{uder\|en\|grc\|κατα-\|\|down}} and {{m\|grc\|ὁδός\|\|journey, way}}, equivalent to [[Ancient Greek]] {{m\|grc\|κάθοδος\|\|wa |
+| period | hod | od | ὁδός | ❌ no-hit | ===Etymology=== {{ety\|en\|:inh\|enm:periode<ety:bor<frm:periode<ety:bor<la-med:periodus>>>>\|tree=1}} From {{der\|en\|enm\|periode}}, from {{der\|en\|frm\|periode}}, fro |
+| helicopter | pter | pter | πτερόν / πτέρυξ / πτερίσκος | ✅ form `pter` | ===Etymology=== {{etymon\|en\|:bor\|fr:hélicoptère\|tree=1}} {{bor+\|en\|fr\|hélicoptère}}, from {{uder\|en\|grc\|-}} {{af\|grc\|ἕλιξ\|t1=spiral\|πτερόν\|t2=wing\|nocat=1}}. {{ |
+| pterodactyl | pter | ptero | πτερόν / πτέρυξ / πτερίσκος | ✅ form `ptero` | ===Etymology=== From {{bor\|en\|fr\|ptérodactyle}}, a term coined by {{w\|Georges Cuvier\|Cuvier}} from {{der\|en\|grc\|πτερόν\|\|wing}} + {{m\|grc\|δάκτυλος\|\|finger}}. {{s |
+| pterosaur | pter | ptero | πτερόν / πτέρυξ / πτερίσκος | ✅ form `ptero` | ===Etymology=== {{root\|en\|ine-pro\|*peth₂-}} From {{af\|en\|ptero-\|-saur\|lit=wing lizard}}, from {{der\|en\|grc\|πτερόν\|t=feather, wing}} and {{m\|grc\|σαῦρος\|t=lizard, |
+| pterygoid | pter | pteryg | πτερόν / πτέρυξ / πτερίσκος | ✅ form `pteryg` | ===Etymology=== Borrowed from {{bor\|en\|la-new\|pterygoīdēs}}, from {{der\|en\|grc\|πτερῠγοειδής\|\|like a wing}}, from {{af\|grc\|πτέρῠξ\|-ο-\|-ειδής\|t1=a wing\|t3=-like,  |
+| apterous | pter | pter | πτερόν / πτέρυξ / πτερίσκος | ✅ form `pter` | ===Etymology=== {{surf\|en\|a\|-pterous}}, or {{surf\|en\|aptery\|-ous\|nocap=1}}. |
+| rheumatism | rhe | rheumat | ῥέω / ῥυτός / ῥύσις | ✅ form `rheumat` | ===Etymology=== {{root\|en\|ine-pro\|*srew-}} First attested [[w:1601\|1601]], from {{uder\|en\|la\|rheumatismus\|\|rheum}}, from {{uder\|en\|grc\|ῥευματισμός\|\|humour, disc |
+| rheumatic | rhe | rheumat | ῥέω / ῥυτός / ῥύσις | ✅ form `rheumat` | ===Etymology=== {{root\|en\|ine-pro\|*srew-}} From {{inh\|en\|enm\|reumatic,reumatik,rewmatik,rewmetike}}, from {{der\|en\|frm\|reumatique}} and its etymon {{der\|en\|la\|r |
+| rheum | rhe | rheum | ῥέω / ῥυτός / ῥύσις | ✅ form `rheum` | ===Etymology 1=== {{wp}} {{root\|en\|ine-pro\|*srew-}} From {{inh\|en\|enm\|reume}}, {{m\|enm\|rewme}}, from {{der\|en\|xno\|reume}}, from {{der\|en\|la-lat\|rheuma}}, from { |
+| rheology | rhe | rheo | ῥέω / ῥυτός / ῥύσις | ✅ form `rheo` | ===Etymology=== {{coin\|en\|Eugene C. Bingham\|in=1920\|w=y\|nat=American\|occ=scientist\|nobycat=1}}, following a suggestion by a colleague, {{w\|Markus Reiner}};<ref> |
+| logorrhea | rhe | rrhea | ῥέω / ῥυτός / ῥύσις | ✅ form `rrhea` | ===Etymology=== {{etymon\|en\|id=talkativeness\|:af\|logo-<id:speech>\|-rrhea<id:flowing>\|tree=1}} From {{confix\|en\|logo\|pos1=prefix meaning ‘word; speech’\|rrhea\|pos |
+| migrate | migr | migr | migro | ✅ form `migr` | ===Etymology=== {{etydate\|1623}}; {{bor+\|en\|la\|migrātus\|nocap=1}}, {{glossary\|perfect}} {{glossary\|passive}} {{glossary\|participle}} of {{m\|la\|migrō\|\|to migrate |
+| emigrate | migr | migr | migro | ✅ form `migr` | ===Etymology=== From {{uder\|en\|la\|emigratus}}, perfect passive participle of {{m\|la\|emigro\|\|to move away, remove, depart from a place}}, from {{m\|la\|ex-\|\|out of |
+| immigrate | migr | migr | migro | ✅ form `migr` | ===Etymology=== From {{uder\|en\|la\|immigratus}}, past participle of {{m\|la\|immigro\|\|remove, move into}}. |
+| migration | migr | migr | migro | ✅ form `migr` | ===Etymology=== From {{der\|en\|frm\|migration}} and its source, {{der\|en\|la\|migrātiō}}, from the participle stem of {{m\|la\|migrō\|t=to migrate}}. Morphologically { |
+| migrant | migr | migr | migro | ✅ form `migr` | ===Etymology=== {{ety\|en\|:bor\|fr:migrant\|text=+\|tree=1}} |
+| origin | ori | ori | orior / ortus | ✅ form `ori` | ===Etymology=== {{root\|en\|ine-pro\|*h₃er-}} From {{inh\|en\|enm\|origine}}, {{m\|enm\|origyne}} (early 15th c.), from {{der\|en\|la\|origo\|orīgō, orīginem\|t=beginning, s |
+| originate | ori | origin | orior / ortus | ✅ form `origin` | ===Etymology 1=== From {{bor\|en\|la-med\|orīginātus}}, [[perfect passive participle]] of {{m\|la-med\|orīginō\|\|to begin, give rise to}} (see {{af\|en\|-ate\|id1=verb\|p |
+| orient | ori | ori | orior / ortus | ✅ form `ori` | ===Etymology 1=== {{multiple images \|direction = vertical \|image1 = "Asia Noviter Delineata". Amsterdam, Guglielmus Blaeu, 1635.jpg \|caption1 = A 1635 map of th |
+| disorient | ori | ori | orior / ortus | ✅ form `ori` | ===Etymology=== {{ety\|en\|:bor\|fr:désorienter\|text=+\|tree=1}} |
+| aboriginal | ori | origin | orior / ortus | ✅ form `origin` | ===Etymology=== See {{m\|en\|Aboriginal}}. |
+| abound | und | ound | unda | ✅ form `ound` | ===Etymology=== {{root\|en\|ine-pro\|*wed-}} * First attested around 1325. * From {{inh\|en\|enm\|abounden}}, {{m\|enm\|abounde}}, from {{der\|en\|fro\|abonder}}, {{m\|fro\| |
+| abundant | und | und | unda | ✅ form `und` | ===Etymology=== {{root\|en\|ine-pro\|*wed-}} First attested about 1380. From {{inh\|en\|enm\|abundaunt}},<ref name=AHD>{{R:American Heritage Dictionary\|edition=1971\|p |
+| inundate | und | und | unda | ✅ form `und` | ===Etymology=== {{root\|en\|ine-pro\|*wed-}} {{etydate\|1623}}; {{bor+\|en\|la\|inundātus\|nocap=1}}, the {{glossary\|perfect}} {{glossary\|passive}} {{glossary\|participl |
+| undulate | und | und | unda | ✅ form `und` | ===Etymology 1=== {{root\|en\|ine-pro\|*wed-}} {{etydate\|1664}}; {{bor+\|en\|la-new\|undulātus\|nocap=1}}, the {{glossary\|perfect}} {{glossary\|passive}} {{glossary\|par |
+| redundant | und | und | unda | ✅ form `und` | ===Etymology=== {{root\|en\|ine-pro\|*wed-}} From {{bor\|en\|la\|redundāns}}, present participle of {{m\|la\|redundō\|\|to overflow, redound}}, from {{m\|la\|red-\|\|again, b |
+| sparge | sparg | sparg | spargo | ✅ form `sparg` | ===Etymology=== Borrowed from {{bor\|en\|frm\|espargier}}, from {{der\|en\|la\|spargō}} (whence English {{m\|en\|sparse}}), from {{der\|en\|ine-pro\|*(s)pregʰ-\|\|to scatter |
+| sparse | sparg | spars | spargo | ✅ form `spars` | ===Etymology=== {{ety\|en\|:bor\|la:sparsus\|text=+\|tree=1}} |
+| dispersion | sparg | pers | spargo | ✅ form `pers` | ===Etymology=== From {{suf\|en\|disperse\|-ion}}, from {{inh\|en\|enm\|dispersioun}}, from {{der\|en\|fro\|dispersion}}, from {{der\|en\|la\|dispersiō}}. |
+| disperse | sparg | pers | spargo | ✅ form `pers` | ===Etymology=== From {{bor\|en\|frm\|disperser}}, from {{der\|en\|la\|dispersus}}, past participle of {{m\|la\|dispergō\|t=to scatter abroad, disperse}}, from {{m\|la\|dis |
+| intersperse | sparg | spers | spargo | ✅ form `spers` | ===Etymology=== From {{der\|en\|la\|interspergō\|interspergō, interspersus}}. |
+| evolve | volv | volv | volvo / volutus | ✅ form `volv` | ===Etymology=== Borrowed from {{bor\|en\|la\|ēvolvō\|t=unroll, unfold}}, from {{m\|la\|ē-\|t=out of}} (short form of {{m\|la\|ex}}) + {{m\|la\|volvō\|t=roll}}. |
+| involve | volv | volv | volvo / volutus | ✅ form `volv` | ===Etymology=== {{PIE word\|en\|h₁én}}{{root\|en\|ine-pro\|*welH-}} From Late {{inh\|en\|enm\|involven\|t=to cloud; to encumber; to envelop, surround; to ponder (somethi |
+| revolve | volv | volv | volvo / volutus | ✅ form `volv` | ===Etymology=== {{ety\|en\|:inh\|enm:revolven<ety:bor<fro:revolver<ety:inh<la:revolvō>>>>}} From {{inh\|en\|enm\|revolven\|\|to change direction}}, borrowed from {{der\| |
+| devolve | volv | volv | volvo / volutus | ✅ form `volv` | ===Etymology=== {{etymon\|en\|:bor\|la:dēvolvō<t:roll or tumble off or down>\|tree=1\|text=++}} |
+| volvulus | volv | volv | volvo / volutus | ✅ form `volv` | ===Etymology=== {{lbor\|en\|la-lat\|volvulus\|\|tending to roll}}. |
+| hedonism | hed-sweet | hedon | ἡδύς / ἡδονή | ❌ no-hit | ===Etymology=== {{ety\|en\|:af\|grc:ἡδονή<t:pleasure>\|-ism\|etydate=1856\|text=+\|tree=1}} |
+| hedonist | hed-sweet | hedon | ἡδύς / ἡδονή | ❌ no-hit | ===Etymology=== {{ety\|en\|:af\|grc:ἡδονή<t:pleasure>\|-ist<id:person>\|text=+\|tree=1}} |
+| hedonistic | hed-sweet | hedon | ἡδύς / ἡδονή | ✅ form `hedon` | ===Etymology=== {{ety\|en\|:af\|hedonist\|-ic\|text=+\|tree=1}} |
+| anhedonia | hed-sweet | hedon | ἡδύς / ἡδονή | ✅ form `hedon` | ===Etymology=== {{root\|en\|ine-pro\|*sweh₂d-}} From {{bor\|en\|fr\|anhédonie}} (coined by [[w:Théodule-Armand Ribot\|Ribot]], 1896), from {{der\|en\|grc\|ἀν-}} + {{m\|grc |
+| anhedonic | hed-sweet | hedon | ἡδύς / ἡδονή | ✅ form `hedon` | ===Etymology=== From {{suffix\|en\|anhedonia\|alt1=anhedon(ia)\|ic}}.<ref>Compare {{R:OED Online\|entry=anhedonia\|pos=n\|id=7689\|date=1972}}</ref> |
+| cathedra | hed | hedr | ἕδος / ἕδρα | ✅ form `hedr` | ===Etymology=== {{root\|en\|ine-pro\|*sed-}} Borrowed from {{bor\|en\|la\|cathedra\|\|seat}}, from {{der\|en\|grc\|καθέδρα\|\|chair of a teacher, throne}}, from {{m\|grc\|κατά |
+| polyhedron | hed | hedr | ἕδος / ἕδρα | ✅ form `hedr` | ===Etymology=== From {{bor\|en\|la-new\|polyedron}}, from {{der\|en\|grc\|πολύεδρος\|t=having many seats}}, from {{m\|grc\|πολυ-\|\|many}} + {{m\|grc\|ἕδρα\|\|seat}}; compare  |
+| dodecahedron | hed | hedr | ἕδος / ἕδρα | ✅ form `hedr` | ===Etymology=== From {{der\|en\|grc\|δωδεκάεδρον}}. Equivalent to {{af\|en\|dodeca-\|-hedron}}. |
+| hexahedron | hed | hedr | ἕδος / ἕδρα | ✅ form `hedr` | ===Etymology=== From {{confix\|en\|hexa\|hedron}}. {{piecewise doublet\|en\|sexahedron}}. |
+| chair | hed | chair | καθέδρα / ἕδρα | ❌ no-hit | ===Etymology=== {{etymon\|en\|:inh\|enm:chayere\|tree=1}} {{root\|en\|ine-pro\|*sed-}} From {{inh\|en\|enm\|chayere}}, {{m\|enm\|chayer}}, {{m\|enm\|chayre}}, from {{der\|en\|f |
+| elevate | lev | lev | levare / levis | ✅ form `lev` | ===Etymology 1=== {{etymon\|en\|id=verb\|:inh\|enm:elevaten<ety:af<elevat<ety:der<la:ēlevātus>>><-en<id:infinitival>>>\|tree=1}} From {{inh\|en\|enm\|elevaten\|\|to raise |
+| alleviate | lev | lev | levare / levis | ✅ form `lev` | ===Etymology=== {{bor+\|en\|la-lat\|alleviatus}}, past participle of {{m\|la\|allevio\|alleviāre\|t=to lighten; to alleviate}}. {{surf\|en\|al-#Etymology_2\|la:levis\|alt2 |
+| lever | lev | lev | levare / levis | ✅ form `lev` | ===Etymology 1=== {{root\|en\|ine-pro\|*h₁lengʷʰ-}} From {{inh\|en\|enm\|lever}}, {{m\|enm\|levore}}, {{m\|enm\|levour}}, from {{der\|en\|fro\|leveor}}, {{m\|fro\|leveur\|t=a l |
+| leverage | lev | lev | levare / levis | ✅ form `lev` | ===Etymology=== From {{af\|en\|lever\|-age}}. The verb likely comes from martial arts/judo usage, where one would "use an opponent's ''leverage'' (i.e. their weigh |
+| levitate | lev | lev | levare / levis | ✅ form `lev` | ===Etymology=== {{etydate\|1673}}; {{bor+\|en\|la-new\|levitātus\|nocap=1}}, {{glossary\|perfect}} {{glossary\|passive}} {{glossary\|participle}} of {{m\|la-new\|levitō\|\| |
+| absorb | sorb | sorb | sorbeo | ✅ form `sorb` | ===Etymology=== {{etymon\|en\|:der\|frm:absorber<ety:inh<fro:assorbir<ety:inh<la:absorbeō>>>>}} From {{der\|en\|frm\|absorber}}, from {{der\|en\|fro\|assorbir}}, from {{ |
+| absorbent | sorb | sorb | sorbeo | ✅ form `sorb` | ===Etymology=== {{ety\|en\|:der\|la:absorbēns\|tree=+}} From {{der\|en\|la\|absorbēns}}, present active participle of {{m\|la\|absorbeō\|\|absorb}}. {{surf\|en\|absorb\|-ent} |
+| absorbency | sorb | sorb | sorbeo | ✅ form `sorb` | ===Etymology=== {{ety\|en\|:af\|absorbance\|-y<id:abstract noun>\|text=+\|tree=1}} |
+| adsorb | sorb | sorb | sorbeo | ✅ form `sorb` | ===Etymology=== From {{der\|en\|fr\|adsorber}}, from {{der\|en\|la\|ad-\|t=to}} + {{m\|la\|sorbeō\|t=suck in}}. |
+| absorption | sorb | sorb | sorbeo | ✅ form `sorb` | ===Etymology=== {{etymon\|en\|:der\|la:absorptiō\|:afeq\|absorb\|-tion\|tree=1}} First attested in 1597. From {{der\|en\|la\|absorptiō\|\|a sucking in}}, from {{m\|la\|absorb |
+| scan | scand | scan | scando（scansus 分词词干 scans-） | ✅ form `scan` | ===Etymology=== {{etymon\|en\|:inh\|enm:scanne\|tree=1}} From late {{inh\|en\|enm\|scanne\|t=to mark off verse to show metrical structure}}, from earlier {{m\|enm\|scande |
+| ascend | scand | scend | scando | ✅ form `scend` | ===Etymology=== From {{inh\|en\|enm\|ascenden}}, borrowed from {{der\|en\|fro\|ascendre}}, from {{der\|en\|la\|ascendō\|\|to go up, climb up to}}, from {{m\|la\|ad\|\|to}} + { |
+| descend | scand | scend | scando | ✅ form `scend` | ===Etymology=== {{word\|en\|ine\|dé}}{{root\|en\|ine-pro\|*skend-}} The {{glossary\|verb}} is derived from {{inh\|en\|enm\|descenden\|t=to move downwards, fall, descend; t |
+| transcend | scand | scend | scando | ✅ form `scend` | ===Etymology=== From {{inh\|en\|enm\|transcenden}}, from {{der\|en\|fro\|transcender}}, from {{der\|en\|la\|transcendō\|\|to climb over, step over, surpass, transcend}}, f |
+| condescend | scand | scend | scando | ✅ form `scend` | ===Etymology=== {{word\|en\|ine\|ḱóm}}{{word\|en\|ine\|dé}} {{root\|en\|ine-pro\|*skend-}} From {{inh\|en\|enm\|condescenden}}, {{m\|enm\|condescendre\|t=to deign, condescend; |
+| sedentary | sed | sed | sedeo / sessus | ✅ form `sed` | ===Etymology=== {{root\|en\|ine-pro\|*sed-}} From {{uder\|en\|frm\|sédentaire}}, from {{uder\|en\|la\|sedentārius\|\|sitting}}, from {{m\|la\|sedeō\|\|to sit, to be seated}}. |
+| supersede | sed | sed | sedeo / sessus | ✅ form `sed` | ===Etymology=== {{etymon\|en\|:bor\|frm:superseder\|tree=1}} {{root\|en\|ine-pro\|*sed-}} From {{der\|en\|frm\|superseder\|\|postpone, defer}}, from {{der\|en\|la\|supersedeo\| |
+| sedulous | sed | sed | sedeo / sessus | ✅ form `sed` | ===Etymology=== {{root\|en\|ine-pro\|*del-}} From {{der\|en\|la\|sēdulus\|t=diligent, industrious, sedulous; solicitous; unremitting; zealous}} + {{m+\|en\|-ous\|w=1}}. { |
+| reside | sed | resid | sedeo / sessus | ✅ form `resid` | ===Etymology=== {{root\|en\|ine-pro\|*sed-}} From {{inh\|en\|enm\|residen}}, from {{der\|en\|fro\|resider}}, from {{der\|en\|la\|resideō\|\|remain behind, reside, dwell}}, fr |
+| session | sed | sess | sedeo / sessus | ✅ form `sess` | ===Etymology=== {{root\|en\|ine-pro\|*sed-}} From {{inh\|en\|enm\|session}}, from {{der\|en\|fro\|session}}, from {{der\|en\|la\|sessiō\|\|a sitting}}, from {{m\|la\|sedeō\|\|sit |
+| sedative | sed-calm | sedat | sedo / sedatus | ✅ form `sedat` | ===Etymology=== {{inh+\|en\|enm\|sedatif}}, from {{der\|en\|xno\|sedatif}}, from {{der\|en\|la-med\|sēdātīvus}}, which itself likely influenced the modern spelling. {{su |
+| sediment | sed-calm | sed | sedo / sedatus | ✅ form `sed` | ===Etymology=== {{ety\|en\|:der\|frm:sédiment<ety:bor<la:sedimentum>>\|tree=1}} {{root\|en\|ine-pro\|*sed-}} From {{der\|en\|frm\|sédiment}}, from {{der\|en\|la\|sedimentum} |
+| sedimentary | sed-calm | sediment | sedo / sedatus | ✅ form `sediment` | ===Etymology=== {{ety\|en\|:af\|sediment\|-ary\|text=+\|tree=1}} |
+| settle | sed-calm | setl | sed- | ✅ form `setl` | ===Etymology 1=== From a merger of two verbs: * {{inh\|en\|enm\|setlen}}, from {{inh\|en\|ang\|setlan\|t=to settle, seat, put to rest}}, from {{der\|en\|ang\|setl\|\|seat}} |
+| sedate | sed-calm | sedat | sedo / sedatus | ✅ form `sedat` | ===Etymology=== {{root\|en\|ine-pro\|*sed-}} The {{lg\|adjective}} is derived from Late {{inh\|en\|enm\|sedate\|t=not painful or sore}},<ref>{{R:MED Online\|entry=sēdāte |
+| apostle | stell | stol | στέλλω / στάλσις / στολή | ✅ form `stol` | ===Etymology 1=== {{root\|en\|ine-pro\|*stel-}} From {{inh\|en\|enm\|apostle}}, from {{der\|en\|fro\|apostle}}, from {{der\|en\|la-lat\|apostolus}}, from {{der\|en\|grc\|ἀπόστ |
+| epistle | stell | st | στέλλω / στάλσις / στολή | ❌ no-hit | ===Etymology=== {{PIE word\|en\|h₁epi}}{{root\|en\|ine-pro\|*stel-}} The {{glossary\|noun}} is derived from {{inh\|en\|enm\|epistel}}, {{m\|enm\|epistole}}, {{m\|enm\|pistel |
+| apostolic | stell | stol | στέλλω / στάλσις / στολή | ✅ form `stol` | ===Etymology=== {{etymon\|en\|:lbor\|la:apostolicus\|tree=1}} {{lbor\|en\|la\|apostolicus\|\|apostolic}}, from {{der\|en\|grc\|ἀποστολικός\|\|apostolic}}. |
+| epistolary | stell | stol | στέλλω / στάλσις / στολή | ✅ form `stol` | ===Etymology=== 1627, from {{bor\|en\|la\|epistolārius}},<ref>{{R:OED Online\|pos=''adj.'' and ''n.''\|noformat=1\|id=4442588924}}</ref> from {{m\|la\|epistola\|\|letter} |
+| stole | stell | stol | στέλλω / στάλσις / στολή | ✅ form `stol` | ===Etymology 1=== {{nonlemma}} ====Verb==== {{head\|en\|verb form}} # {{infl of\|en\|steal\|\|spast}} #* {{quote-journal\|en\|date=2023 December 13\|title=Network News:  |
+| constellation | stell-star | stell | stella | ✅ form `stell` | ===Etymology=== {{PIE word\|en\|ḱóm}}{{root\|en\|ine-pro\|*h₂eHs-}} {{multiple images \|total_width = 338 \|image1 = Orion1~.jpg \|image2 = Orion (constellation) Art.pn |
+| stellar | stell-star | stell | stella | ✅ form `stell` | ===Etymology=== {{ety\|en\|:bor\|la:stēllāris\|text=+\|tree=1}} |
+| constellate | stell-star | stell | stella | ✅ form `stell` | ===Etymology=== From {{bor\|en\|la\|constēllātus\|\|starred}}, past participle of {{m\|la\|constēllō}}. Equivalent to {{af\|en\|constēllō\|-ate\|lang1=la\|id2=verb\|pos2=ver |
+| stelliferous | stell-star | stell | stella | ✅ form `stell` | ===Etymology=== From {{af\|en\|lang1=la\|stēlla\|t1=star\|-i-\|-ferous}}. |
+| stellate | stell-star | stell | stella | ✅ form `stell` | ===Etymology 1=== {{root\|en\|ine-pro\|*h₂eHs-}} {{bor+\|en\|la\|stēllātus\|\|starry}}, from {{af\|la\|stēlla\|-ātus\|t1=star\|t2=-ate\|pos2=adjectival suffix\|nocat=1}}; equi |
+| hypotenuse | ten-stretch | ten | τείνω / τόνος / τονικός | ✅ form `ten` | ===Etymology=== {{root\|en\|ine-pro\|*ten-}} From {{uder\|en\|la\|hypotenusa}}, from {{uder\|en\|grc\|ὑποτείνουσα πλευρά\|\|side subtending [the right angle]}}, from {{m\|g |
+| neoteny | ten-stretch | ten | τείνω / τόνος / τονικός | ✅ form `ten` | ===Etymology=== From {{bor\|en\|de\|Neotenie}}, coined in 1884 by anatomist {{w\|Julius Kollmann}} from {{der\|en\|grc\|νέος\|\|young}} + {{m\|grc\|τείνειν\|\|to extend, spr |
+| tone | ten-stretch | ton | τείνω / τόνος / τονικός | ✅ form `ton` | ===Etymology 1=== {{root\|en\|ine-pro\|*ten-}} {{etymon\|en\|:inh\|enm:tone<ety:der<la:tonus>>\|tree=1}} From {{inh\|en\|enm\|ton}}, {{m\|enm\|tone}}, from {{der\|en\|la\|tonu |
+| tonic | ten-stretch | ton | τείνω / τόνος / τονικός | ✅ form `ton` | ===Etymology 1=== {{etymon\|en\|id=tension\|:uder\|grc:τονῐκός\|tree=1}} From {{uder\|en\|grc\|τονικός}}, from {{m\|grc\|τόνος}}. 17th century writers believed health to  |
+| tetanus | ten-stretch | tetan | τείνω / τόνος / τονικός | ✅ form `tetan` | ===Etymology=== From {{bor\|en\|la\|tetanus}}, from {{der\|en\|grc\|τέτανος}}, from {{m\|grc\|τείνω\|\|to stretch}}. |
+| tenant | ten | ten | teneo / tentus | ✅ form `ten` | ===Etymology 1=== {{root\|en\|ine-pro\|*ten-}} From {{inh\|en\|enm\|tenaunt}}, from {{der\|en\|xno\|tenaunt}} and {{der\|en\|fro\|tenant}}, present participle of {{m\|fro\|te |
+| tenable | ten | ten | teneo / tentus | ✅ form `ten` | ===Etymology=== From the {{uder\|en\|fr\|tenable}}, from {{m\|fr\|tenir\|\|to hold}}; compare {{m\|en\|tenible}}. |
+| tenet | ten | ten | teneo / tentus | ✅ form `ten` | ===Etymology=== {{root\|en\|ine-pro\|*ten-}} {{bor+\|en\|la\|tenet\|t=he, she, or it holds}}, from {{m\|la\|teneō\|t=hold; have}}. Compare obsolete {{m\|en\|tenent}}. See [ |
+| tenacious | ten | tenac | teneo / tentus | ✅ lemma `tene` | ===Etymology=== {{root\|en\|ine-pro\|*ten-}} From {{uder\|en\|la\|tenāx\|\|holding fast, clinging}}, from {{m\|la\|teneo\|tenēre\|to hold}}, {{suffix\|en\|\|ious}}. |
+| maintenance | ten | ten | teneo / tentus | ✅ form `ten` | ===Etymology=== {{root\|en\|ine-pro\|*ten-}} From {{inh\|en\|enm\|mayntenaunce}}, from {{der\|en\|fro\|maintenance}}, from {{m\|fro\|maintenir}}, from {{der\|en\|la\|\|[[manus |
+| moderate | mod | moder | modus | ✅ form `moder` | ===Etymology 1=== {{root\|en\|ine-pro\|*med-}} From {{inh\|en\|enm\|moderat\|alt=moderat(e)\|\|moderate, temperate}}, {{bor+\|en\|la\|moderātus\|nocap=1}}, {{glossary\|perfec |
+| modest | mod | mod | modus | ✅ form `mod` | ===Etymology=== {{root\|en\|ine-pro\|*med-}} From {{uder\|en\|frm\|modeste}}, from {{uder\|en\|la\|modestus}}. |
+| modicum | mod | modic | modus | ✅ form `modic` | ===Etymology=== {{root\|en\|ine-pro\|*med-}} From {{inh\|en\|enm\|modicum}}, from {{der\|en\|la\|modicum\|t=a little, a small amount}}, a {{glossary\|noun}} use of the {{g |
+| modify | mod | mod | modus | ✅ form `mod` | ===Etymology=== From {{inh\|en\|enm\|modifien}}, from {{der\|en\|frm\|modifier}}, from {{der\|en\|la\|modificare\|\|to limit, control, regulate, deponent}}, from {{m\|la\|mo |
+| accommodate | mod | commod | modus | ✅ form `commod` | ===Etymology=== {{etymon\|en\|:bor\|la:accommodātus\|tree=1}} First use appears c. the 1530s, {{bor+\|en\|la\|accommodātus\|nocap=1}}, {{glossary\|perfect}} {{glossary\|p |
+| complicate | plic | plic | plico / plicatus | ✅ form `plic` | ===Etymology=== {{ety\|en\|:lbor\|la:complicātus<ety:from<complicō>>}} {{root\|en\|ine-pro\|*pleḱ-}} {{etydate\|early 17th century}}; {{bor+\|en\|la\|complicātus\|nocap=1} |
+| duplicate | plic | plic | plico / plicatus | ✅ form `plic` | ===Etymology=== {{PIE word\|en\|dwóh₁}} {{etymon\|en\|:bor\|la:duplicō<alt:duplicātus>\|tree=1}} Borrowed from {{bor\|en\|la\|duplicātus}}, {{glossary\|perfect}} {{glossa |
+| replicate | plic | plic | plico / plicatus | ✅ form `plic` | ===Etymology=== {{root\|en\|ine-pro\|*pleḱ-}} From {{der\|en\|la\|replicātus}}, past participle of {{m\|la\|replicāre\|\|to fold or bend back; reply}}, from {{m\|la\|re\|\|ba |
+| implicit | plic | plic | plico / plicatus | ✅ form `plic` | ===Etymology=== From {{uder\|en\|frm\|implicite}}, from {{uder\|en\|la\|implicitus}}, past participle of {{m\|la\|implico\|\|to infold, involve, entangle}}; see [[implica |
+| explicit | plic | plic | plico / plicatus | ✅ form `plic` | ===Etymology 1=== {{root\|en\|ine-pro\|*pleḱ-}} {{bor+\|en\|fr\|explicite\|}}, from {{der\|en\|la\|explicitus\|t=disentangled, easy}}, variant of {{m\|la\|explicātus}}. ==== |
+| patient | pati | pati | patior / passus | ✅ form `pati` | ===Etymology=== {{root\|en\|ine-pro\|*peh₁-}} From {{inh\|en\|enm\|pacient}}, from {{der\|en\|frm\|patient}}, from {{der\|en\|fro\|pacient}}, from {{der\|en\|la\|patiens}}, pr |
+| patience | pati | pati | patior / passus | ✅ form `pati` | ===Etymology=== {{root\|en\|ine-pro\|*peh₁-}} {{ety\|en\|:inh\|enm:pacience}} {{inh+\|en\|enm\|pacience}}, from {{der\|en\|fro\|pacience}} (modern {{cog\|fr\|patience}}), fro |
+| compatible | pati | pat | patior / passus | ✅ form `pat` | ===Etymology=== {{inh+\|en\|enm\|compatible}}, fron {{der\|en\|xno\|compatible}}, from {{der\|en\|la-med\|compatibilis\|\|in ''compatibile beneficium'', a benefice which c |
+| incompatible | pati | com | patior / passus | ✅ form `com` | ===Etymology=== {{ety\|en\|:bor\|fr:incompatible\|text=+\|tree=1}} |
+| passion | pati | pass | patior / passus | ✅ form `pass` | ===Etymology=== {{etymon\|en\|id=desire\|:inh\|enm:passioun<id:suffering>\|tree=1}} {{root\|en\|ine-pro\|*peh₁-}} From {{inh\|en\|enm\|passioun}}, {{m\|enm\|passion}}, from  |
+| electrolyte | ly | lyt | λύω / λυτός / λυτικός | ✅ form `lyt` | ===Etymology=== From {{affix\|en\|electro-\|-lyte}}, from {{m\|en\|electrolysis}}. {{coin\|en\|Q8750\|in=1834}}. |
+| analysis | ly | lys | λύω / λυτός / λυτικός | ✅ form `lys` | ===Etymology=== {{etymon\|en\|:bor\|la-med:analysis\|tree=1}} From {{der\|en\|la-med\|analysis}}, from {{der\|en\|grc\|ἀνάλυσις}}, from {{m\|grc\|ἀναλύω\|t=to unravel, inves |
+| catalyst | ly | lys | λύω / λυτός / λυτικός | ✅ form `lys` | ===Etymology=== {{ety\|en\|:af\|catalysis\|-ist\|text=+\|tree=1}} |
+| paralysis | ly | lys | λύω / λυτός / λυτικός | ✅ form `lys` | ===Etymology=== Borrowed from {{bor\|en\|la\|paralysis}}, from {{der\|en\|grc\|παράλυσις\|\|palsy}}, from {{m\|grc\|παραλύω\|\|to disable on one side}}. {{surf\|en\|para-\|-ly |
+| hydrolysis | ly | lys | λύω / λυτός / λυτικός | ✅ form `lys` | ===Etymology=== {{ety\|en\|id=chemical process\|:af\|hydro-\|-lysis\|text=+\|tree=1}} |
