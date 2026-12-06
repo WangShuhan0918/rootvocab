@@ -55,7 +55,13 @@ const CATEGORIES: Array<{ key: Category; label: string }> = [
  * - 无 due 且无新词 → 「已全部完成」静默态
  * - 开始按钮与 /review 会话由 3b 接入（3a 只交付计数与播种闭环）
  */
-function TodayReviewPanel({ plan }: { plan: DailyReviewPlan }) {
+function TodayReviewPanel({
+  plan,
+  onStart,
+}: {
+  plan: DailyReviewPlan;
+  onStart: () => void;
+}) {
   const { reviewText, newText, hasBacklog } = planDisplay(plan);
   const idle = plan.dueCount === 0 && plan.newCount === 0;
   return (
@@ -77,6 +83,16 @@ function TodayReviewPanel({ plan }: { plan: DailyReviewPlan }) {
             {/* 词库剩余量：展示学习进度（学完一个根 → 立减 5），不参与调度 */}
             <Text style={styles.todayStat}>余 {plan.newCount} 词</Text>
           </View>
+          {/* D22 3b：开始复习 → /review 会话（无到期词则不出现） */}
+          {plan.dueCount > 0 ? (
+            <Pressable
+              accessibilityRole="button"
+              style={({ pressed }) => [styles.todayBtn, pressed ? styles.pressed : null]}
+              onPress={onStart}
+            >
+              <Text style={styles.todayBtnText}>开始复习（{plan.review.length} 词）</Text>
+            </Pressable>
+          ) : null}
           {hasBacklog ? (
             <Text style={styles.todayAlert}>
               积压 {plan.backlog} 条超出配额将顺延（到期时刻不变，FSRS 排期不受影响）；新词已暂停发放
@@ -221,8 +237,8 @@ export default function HomeScreen() {
 
       <WarningBanner warnings={warnings} onPress={() => router.push('/debug')} />
 
-      {/* D22 3a：今日复习状态卡（配额计数；/review 复习会话与开始按钮由 3b 接入） */}
-      {plan ? <TodayReviewPanel plan={plan} /> : null}
+      {/* D22 3a/3b：今日复习状态卡（配额计数 + 开始按钮 → /review 会话） */}
+      {plan ? <TodayReviewPanel plan={plan} onStart={() => router.push('/review')} /> : null}
 
       {/* D16 顶部分类选择键（用户 2026-12-03 指定）：全部 / 未学习 / 已学习，带实时计数 */}
       <View style={styles.categoryPicker}>
@@ -527,6 +543,14 @@ const styles = StyleSheet.create({
   todayStatAlert: { color: '#B91C1C' },
   todayHint: { marginTop: 8, fontSize: 11, color: '#60A5FA' },
   todayAlert: { marginTop: 8, fontSize: 11, color: '#B91C1C', lineHeight: 16 },
+  todayBtn: {
+    marginTop: 12,
+    backgroundColor: '#2563EB',
+    borderRadius: 10,
+    paddingVertical: 10,
+    alignItems: 'center',
+  },
+  todayBtnText: { color: '#FFFFFF', fontSize: 14, fontWeight: '700' },
   debugLink: { marginTop: 24, alignItems: 'center', padding: 10 },
   debugText: { fontSize: 13, color: '#6B7280' },
   errorWrap: { padding: 20 },

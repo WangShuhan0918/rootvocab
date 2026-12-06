@@ -4,7 +4,7 @@ import type { SessionState } from './session';
 import { getDb, initStorage, _storageTx } from './storage';
 import { makeId } from './session';
 
-export type EventMode = 'blind' | 'context' | 'targeted';
+export type EventMode = 'blind' | 'context' | 'targeted' | 'review';
 
 export interface RecordContext {
   responseTimeMs: number;
@@ -85,6 +85,59 @@ export async function recordResponse(
     );
     await _storageTx.saveSessionTx(db, state);
   });
+}
+
+/**
+ * 复习会话答题落库（D22 3b）：mode='review'（schema ResponseEvent 已预埋该值）。
+ * 与 recordResponse 的区别：复习不是 SessionState 驱动，无 sessions 行可存——
+ * 复习进度本身就是 review_cards 的到期状态（答完即离开到期队列，天然幂等续接）。
+ * 故此路径只写 response_events，不触 saveSessionTx。
+ * session_id 用当日合成号 review-YYYY-MM-DD（仅作事件分组，非 sessions 外键）。
+ * flags 带 review-main / review-aux 角色标记，供 3c 的 optimize 筛选主测事件。
+ */
+export async function recordReviewResponse(input: {
+  sessionId: string;
+  question: Question;
+  /** 目标词：cloze = correctWordId，mcq = wordIds[0] */
+  wordId: string;
+  rootId: string;
+  result: GradeResult;
+  responseTimeMs: number;
+  hintUsed: boolean;
+  role: 'main' | 'aux';
+  /** 注入时钟（测试/复现用；缺省取当前时刻） */
+  createdAt?: Date;
+}): Promise<void> {
+  await initStorage();
+  const db = await getDb();
+  const flags = [
+    ...input.result.flags,
+    input.role === 'main' ? 'review-main' : 'review-aux',
+  ];
+  await db.runAsync(
+    `INSERT INTO response_events
+       (id, session_id, question_id, word_id, root_id, type, grade, response,
+        is_correct, response_time_ms, mode, level, hint_used, flags,
+        confusion_word_id, attempt_count, created_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    makeId(),
+    input.sessionId,
+    input.question.id,
+    input.wordId,
+    input.rootId,
+    input.question.type,
+    input.result.grade,
+    input.result.response,
+    input.result.isCorrect ? 1 : 0,
+    input.responseTimeMs,
+    'review',
+    null,
+    input.hintUsed ? 1 : 0,
+    flags.join(','),
+    input.result.confusionWordId ?? null,
+    null,
+    (input.createdAt ?? new Date()).toISOString(),
+  );
 }
 
 export { modeForPhase };

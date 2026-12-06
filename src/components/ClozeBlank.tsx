@@ -11,9 +11,16 @@ interface Props {
   sentence: string;
   selected?: string | null;
   requiredPos: string;
+  /** D22 3b 渐进遮蔽：bare 档隐藏词性提示；默认 true（学习流行为不变） */
+  showPosHint?: boolean;
 }
 
-export function ClozeBlank({ sentence, selected, requiredPos }: Props) {
+export function ClozeBlank({
+  sentence,
+  selected,
+  requiredPos,
+  showPosHint = true,
+}: Props) {
   // 数据里 4 位与 5 位下划线并存
   const parts = sentence.split(/_+/);
   return (
@@ -27,7 +34,9 @@ export function ClozeBlank({ sentence, selected, requiredPos }: Props) {
         )}
         {parts.slice(1).join('_____')}
       </Text>
-      <Text style={styles.hint}>所需词性：{POS_LABEL[requiredPos] ?? requiredPos}</Text>
+      {showPosHint ? (
+        <Text style={styles.hint}>所需词性：{POS_LABEL[requiredPos] ?? requiredPos}</Text>
+      ) : null}
     </View>
   );
 }

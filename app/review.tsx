@@ -1,0 +1,696 @@
+/**
+ * 每日复习会话（D22 3b · /review）。
+ *
+ * 形态：一次复习访问处理「今日到期队列」（日计划取前 M 词）。
+ * 每词 = 1 主测（cloze，按 FSRS reps 渐进遮蔽）+ 0–1 辅测（拼写 / 辨析 MCQ，仅练习）。
+ * 主测作答 → mapResponseToRating → 对该词恰好一次 applyRating → 落 review_cards；
+ * 辅测作答只写 response_events（review-aux），不改排期（防拼写弱死循环，见 review-session.ts）。
+ *
+ * **无 sessions 行、无断点状态**：复习进度就是 review_cards 的到期状态——
+ * 任何一次作答都会把卡推出当前到期队列（Good/Hard 前移 due，Again 落 +10min relearn），
+ * 因此中途退出再进 = 自动从剩余到期词续接，天然幂等。
+ *
+ * 红线自检：FSRS 唯一调度器（间隔只由 applyRating 决定）；Mastered 不在此写；
+ * schema.ts 零改动（mode='review' 已预埋）；now 全部注入，无生成物墙钟。
+ */
+import { useEffect, useRef, useState } from 'react';
+import { Link } from 'expo-router';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+
+import { ClozeBlank } from '@/components/ClozeBlank';
+import { OptionGrid } from '@/components/OptionGrid';
+import { SpellInput } from '@/components/SpellInput';
+import { recordReviewResponse } from '@/lib/events';
+import { getDataBundle, type DataBundle } from '@/lib/data';
+import { gradeQuestion, type GradeResult } from '@/lib/grading';
+import {
+  applyRating,
+  cardToRow,
+  mapResponseToRating,
+  Rating,
+  rowToCard,
+  type FsrsRating,
+  type ReviewCardRow,
+} from '@/lib/fsrs';
+import { useHotkeys } from '@/lib/keyboard';
+import { assembleDailyPlan, DAILY_REVIEW_CAP, type DailyReviewPlan } from '@/lib/review-plan';
+import { buildReviewVisit, type ReviewVisitItem } from '@/lib/review-session';
+import {
+  getCompletedRoots,
+  getConfusionPairs,
+  initStorage,
+  listReviewCards,
+  upsertReviewCards,
+} from '@/lib/storage';
+import type { Pos, WordCard } from '@/types/schema';
+
+type Stage = 'loading' | 'main' | 'main-fb' | 'aux' | 'aux-fb' | 'done' | 'error';
+
+function localDateKey(d: Date): string {
+  const p = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
+
+export default function ReviewScreen() {
+  const [bundle, setBundle] = useState<DataBundle | null>(null);
+  const [plan, setPlan] = useState<DailyReviewPlan | null>(null);
+  const [visit, setVisit] = useState<ReviewVisitItem[]>([]);
+  const [cardByWord, setCardByWord] = useState<Map<string, ReviewCardRow>>(new Map());
+  const [wordPosById, setWordPosById] = useState<Record<string, Pos>>({});
+  const [sessionId, setSessionId] = useState('review');
+
+  const [stage, setStage] = useState<Stage>('loading');
+  const [index, setIndex] = useState(0);
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const [inputText, setInputText] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  // 主测作答快照（rating 只由主测裁决）
+  const [mainResult, setMainResult] = useState<GradeResult | null>(null);
+  const [mainMs, setMainMs] = useState(0);
+  const [mainHint, setMainHint] = useState(false);
+  const [mainAt, setMainAt] = useState<Date | null>(null);
+  const [auxResult, setAuxResult] = useState<GradeResult | null>(null);
+
+  const [stats, setStats] = useState({
+    correct: 0,
+    wrong: 0,
+    relearn: 0,
+    aux: 0,
+    auxCorrect: 0,
+  });
+
+  const shownAtRef = useRef(Date.now());
+  const latchRef = useRef(false); // 同步防重：键盘+按钮双触发时只提交一次
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const b = getDataBundle();
+        await initStorage();
+        const [completed, rows, pairs] = await Promise.all([
+          getCompletedRoots(),
+          listReviewCards(),
+          getConfusionPairs(),
+        ]);
+        if (cancelled) return;
+
+        const now = new Date();
+        const assembled = assembleDailyPlan({
+          rows,
+          now,
+          wordsByRoot: b.wordsByRoot,
+          rootOrderById: new Map(b.roots.map((r) => [r.id, r.order])),
+          completedRoots: completed,
+        });
+        const cardMap = new Map(rows.map((r) => [r.wordId, r]));
+
+        const clozeQ = new Map<string, string>();
+        const mcqQ = new Map<string, string>();
+        const spellQ = new Map<string, string>();
+        for (const [wordId, qs] of b.questionsByWord) {
+          for (const q of qs) {
+            if (q.type === 'cloze' && !clozeQ.has(wordId)) clozeQ.set(wordId, q.id);
+            else if (q.type === 'meaning-mcq' && !mcqQ.has(wordId)) mcqQ.set(wordId, q.id);
+            else if (q.type === 'spell' && !spellQ.has(wordId)) spellQ.set(wordId, q.id);
+          }
+        }
+
+        const confused = new Map<string, Set<string>>();
+        for (const p of pairs) {
+          const set = confused.get(p.wordIdA) ?? new Set<string>();
+          set.add(p.wordIdB);
+          confused.set(p.wordIdA, set);
+        }
+
+        const built = buildReviewVisit({
+          wordIds: assembled.review.map((r) => r.wordId),
+          cardByWord: cardMap,
+          clozeQuestionIdByWord: clozeQ,
+          mcqQuestionIdByWord: mcqQ,
+          spellQuestionIdByWord: spellQ,
+          confusedWithByWord: confused,
+        });
+
+        const posMap: Record<string, Pos> = {};
+        for (const w of b.words) posMap[w.id] = w.pos;
+
+        if (cancelled) return;
+        setBundle(b);
+        setPlan(assembled);
+        setVisit(built);
+        setCardByWord(cardMap);
+        setWordPosById(posMap);
+        setSessionId(`review-${localDateKey(now)}`);
+        setStage(built.length > 0 ? 'main' : 'done');
+        shownAtRef.current = Date.now();
+      } catch (e) {
+        if (!cancelled) {
+          setErrorMsg(e instanceof Error ? e.message : String(e));
+          setStage('error');
+        }
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const current = visit[index] ?? null;
+  const word: WordCard | undefined =
+    bundle && current ? bundle.wordById.get(current.wordId) : undefined;
+  const mainQ =
+    bundle && current && current.main.questionId
+      ? bundle.questionById.get(current.main.questionId)
+      : undefined;
+  const auxQ =
+    bundle && current?.aux ? bundle.questionById.get(current.aux.questionId) : undefined;
+  const root =
+    bundle && word && word.rootIds[0] ? bundle.rootById.get(word.rootIds[0]) : undefined;
+  const clozeNote =
+    bundle && mainQ && mainQ.type === 'cloze'
+      ? bundle.clozeNoteById.get(mainQ.id)
+      : undefined;
+
+  const mainOptions: string[] =
+    bundle && mainQ && mainQ.type === 'cloze'
+      ? mainQ.options.map((id) => bundle.wordById.get(id)?.surface ?? id)
+      : [];
+  const auxOptions: string[] =
+    bundle && auxQ && auxQ.type === 'meaning-mcq'
+      ? auxQ.options
+      : [];
+
+  const selectedMainSurface =
+    selectedIndex !== null ? (mainOptions[selectedIndex] ?? null) : null;
+
+  const advance = () => {
+    setSelectedIndex(null);
+    setInputText('');
+    setMainResult(null);
+    setAuxResult(null);
+    setMainAt(null);
+    if (index + 1 >= visit.length) {
+      setStage('done');
+    } else {
+      setIndex((i) => i + 1);
+      setStage('main');
+      shownAtRef.current = Date.now();
+    }
+  };
+
+  const finalizeWord = async () => {
+    if (latchRef.current) return;
+    latchRef.current = true;
+    try {
+      if (!current || !mainResult || !mainAt || !mainQ) {
+        advance();
+        return;
+      }
+      const card = cardByWord.get(current.wordId);
+      if (!card) {
+        advance();
+        return;
+      }
+      // D22 裁决 ④：排期只由主测裁决；辅测作答不影响 rating（见模块头）
+      const rating: FsrsRating = mapResponseToRating({
+        grade: mainResult.grade,
+        hintUsed: mainHint,
+        responseTimeMs: mainMs,
+      });
+      const updated = await applyRating(current.wordId, rowToCard(card), rating, mainAt);
+      const row = cardToRow(updated, mainAt);
+      await upsertReviewCards([row]);
+      setCardByWord((m) => {
+        const n = new Map(m);
+        n.set(current.wordId, row);
+        return n;
+      });
+      if (rating === Rating.Again) {
+        setStats((s) => ({ ...s, relearn: s.relearn + 1 }));
+      }
+      advance();
+    } catch (e) {
+      setErrorMsg(e instanceof Error ? e.message : String(e));
+      setStage('error');
+    } finally {
+      latchRef.current = false;
+    }
+  };
+
+  const submitMain = async () => {
+    if (latchRef.current || selectedIndex === null || !current || !mainQ || !bundle) return;
+    latchRef.current = true;
+    setBusy(true);
+    try {
+      const responseTimeMs = Math.max(0, Date.now() - shownAtRef.current);
+      const hintUsed = false; // 3b 不设显式提示：渐进遮蔽即支架
+      const result = gradeQuestion(mainQ, selectedIndex, {
+        responseTimeMs,
+        hintUsed,
+        wordPosById,
+      });
+      const at = new Date();
+      setMainResult(result);
+      setMainMs(responseTimeMs);
+      setMainHint(hintUsed);
+      setMainAt(at);
+      setStats((s) => ({
+        ...s,
+        correct: s.correct + (result.isCorrect ? 1 : 0),
+        wrong: s.wrong + (result.isCorrect ? 0 : 1),
+      }));
+      try {
+        await recordReviewResponse({
+          sessionId,
+          question: mainQ,
+          wordId: current.wordId,
+          rootId: mainQ.rootIds[0] ?? word?.rootIds[0] ?? '',
+          result,
+          responseTimeMs,
+          hintUsed,
+          role: 'main',
+          createdAt: at,
+        });
+      } catch (e) {
+        console.error('[review] 主测事件落库失败（排期仍按作答继续）', e);
+      }
+      setStage('main-fb');
+    } finally {
+      setBusy(false);
+      latchRef.current = false;
+    }
+  };
+
+  const submitAux = async () => {
+    if (latchRef.current || !current?.aux || !auxQ || !bundle) return;
+    let input: string | number;
+    if (current.aux.kind === 'spell') {
+      if (!inputText.trim()) return;
+      input = inputText;
+    } else {
+      if (selectedIndex === null) return;
+      input = selectedIndex;
+    }
+    latchRef.current = true;
+    setBusy(true);
+    try {
+      const responseTimeMs = Math.max(0, Date.now() - shownAtRef.current);
+      const hintUsed = false;
+      const result = gradeQuestion(auxQ, input, { responseTimeMs, hintUsed, wordPosById });
+      setAuxResult(result);
+      setStats((s) => ({
+        ...s,
+        auxCorrect: s.auxCorrect + (result.isCorrect ? 1 : 0),
+      }));
+      try {
+        await recordReviewResponse({
+          sessionId,
+          question: auxQ,
+          wordId: current.wordId,
+          rootId: auxQ.rootIds[0] ?? word?.rootIds[0] ?? '',
+          result,
+          responseTimeMs,
+          hintUsed,
+          role: 'aux',
+          createdAt: new Date(),
+        });
+      } catch (e) {
+        console.error('[review] 辅测事件落库失败', e);
+      }
+      setStage('aux-fb');
+    } finally {
+      setBusy(false);
+      latchRef.current = false;
+    }
+  };
+
+  const continueAfterMainFb = () => {
+    if (!current || !mainResult) return;
+    if (mainResult.isCorrect && current.aux) {
+      setSelectedIndex(null);
+      setInputText('');
+      setAuxResult(null);
+      setStats((s) => ({ ...s, aux: s.aux + 1 }));
+      shownAtRef.current = Date.now();
+      setStage('aux');
+    } else {
+      void finalizeWord();
+    }
+  };
+
+  useHotkeys({
+    onDigit: (n) => {
+      if (stage === 'main') {
+        if (n >= 1 && n <= mainOptions.length) setSelectedIndex(n - 1);
+      } else if (stage === 'aux' && current?.aux?.kind === 'confusion-mcq') {
+        if (n >= 1 && n <= auxOptions.length) setSelectedIndex(n - 1);
+      }
+    },
+    onEnter: () => {
+      if (stage === 'main') {
+        if (selectedIndex !== null) void submitMain();
+      } else if (stage === 'main-fb') {
+        continueAfterMainFb();
+      } else if (stage === 'aux-fb') {
+        void finalizeWord();
+      } else if (stage === 'aux' && current?.aux?.kind === 'confusion-mcq') {
+        if (selectedIndex !== null) void submitAux();
+      }
+      // 拼写辅测：输入框内 Enter 由 SpellInput.onSubmit 触发，此处不重复提交
+    },
+  });
+
+  if (stage === 'loading') {
+    return (
+      <ScrollView style={styles.container} contentContainerStyle={styles.center}>
+        <Text style={styles.loading}>载入今日复习队列…</Text>
+      </ScrollView>
+    );
+  }
+
+  if (stage === 'error') {
+    return (
+      <ScrollView style={styles.container} contentContainerStyle={styles.center}>
+        <Text style={styles.errorTitle}>复习队列出错</Text>
+        <Text style={styles.errorLine}>{errorMsg ?? '未知错误'}</Text>
+        <Link href="/" asChild>
+          <Pressable style={styles.btnSecondary}>
+            <Text style={styles.btnSecondaryText}>返回首页</Text>
+          </Pressable>
+        </Link>
+      </ScrollView>
+    );
+  }
+
+  if (stage === 'done') {
+    const total = plan?.dueCount ?? visit.length;
+    return (
+      <ScrollView style={styles.container} contentContainerStyle={styles.center}>
+        <Text style={styles.doneTitle}>{visit.length === 0 ? '今日暂无到期复习' : '复习完成'}</Text>
+        {visit.length > 0 ? (
+          <Text style={styles.doneLine}>
+            已复习 {visit.length} 词 · 答对 {stats.correct} · 答错 {stats.wrong}
+            {stats.relearn > 0 ? ` · ${stats.relearn} 词已安排 10 分钟后重测` : ''}
+          </Text>
+        ) : (
+          <Text style={styles.doneLine}>到期 {total} 词中无可语境主测项，稍后再来</Text>
+        )}
+        {stats.relearn > 0 ? (
+          <Text style={styles.doneHint}>返回首页后，这些词会再次出现在「今日复习」中</Text>
+        ) : null}
+        {stats.aux > 0 ? (
+          <Text style={styles.doneHint}>辅测（练习，不影响排期）{stats.aux} 次 · 通过 {stats.auxCorrect}</Text>
+        ) : null}
+        <Link href="/" asChild>
+          <Pressable style={styles.btnPrimary}>
+            <Text style={styles.btnPrimaryText}>返回首页</Text>
+          </Pressable>
+        </Link>
+      </ScrollView>
+    );
+  }
+
+  const at = plan ? `${Math.min(index + 1, visit.length)}/${visit.length}` : '0/0';
+
+  return (
+    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+      <View style={styles.header}>
+        <Text style={styles.title}>今日复习</Text>
+        <Text style={styles.quota}>
+          配额 {plan?.dueCount ?? 0}/{DAILY_REVIEW_CAP}
+        </Text>
+        <Link href="/" asChild>
+          <Pressable accessibilityRole="button">
+            <Text style={styles.exit}>退出</Text>
+          </Pressable>
+        </Link>
+      </View>
+      <Text style={styles.progress}>进度 {at}</Text>
+
+      {stage === 'main' || stage === 'main-fb' ? (
+        <>
+          {stage === 'main' ? (
+            <View>
+              {current?.tier === 'root-hint' && root ? (
+                <View style={styles.rootHint}>
+                  <Text style={styles.rootHintText}>
+                    词根提示：{root.id} · {root.coreImage}
+                  </Text>
+                </View>
+              ) : null}
+              {current?.tier === 'pos-only' ? (
+                <View style={styles.tierBadge}>
+                  <Text style={styles.tierBadgeText}>渐进遮蔽 · 第二档：只给词性</Text>
+                </View>
+              ) : current?.tier === 'bare' ? (
+                <View style={styles.tierBadge}>
+                  <Text style={styles.tierBadgeText}>渐进遮蔽 · 第三档：裸句</Text>
+                </View>
+              ) : null}
+              <Text style={styles.kicker}>语境填空</Text>
+              {mainQ && mainQ.type === 'cloze' ? (
+                <ClozeBlank
+                  sentence={mainQ.sentence}
+                  selected={selectedMainSurface}
+                  requiredPos={mainQ.requiredPos}
+                  showPosHint={current?.tier !== 'bare'}
+                />
+              ) : null}
+              <View style={styles.options}>
+                <OptionGrid
+                  options={mainOptions}
+                  selectedIndex={selectedIndex}
+                  disabled={busy}
+                  onSelect={setSelectedIndex}
+                  columns={2}
+                />
+              </View>
+              <Pressable
+                accessibilityRole="button"
+                disabled={selectedIndex === null || busy}
+                style={({ pressed }) => [
+                  styles.btnPrimary,
+                  selectedIndex === null || busy ? styles.btnDisabled : null,
+                  pressed ? styles.pressed : null,
+                ]}
+                onPress={() => void submitMain()}
+              >
+                <Text style={styles.btnPrimaryText}>提交</Text>
+              </Pressable>
+              <Text style={styles.shortcut}>Web 快捷键：1-{mainOptions.length} 选择 · Enter 提交</Text>
+            </View>
+          ) : (
+            <View style={styles.feedback}>
+              <Text
+                style={[
+                  styles.grade,
+                  { color: mainResult?.isCorrect ? '#15803D' : '#B91C1C' },
+                ]}
+              >
+                {mainResult?.grade ?? 0} 分 · {mainResult?.isCorrect ? '正确' : '错误'}
+              </Text>
+              <Text style={styles.answerLine}>
+                正确答案：
+                {bundle && mainQ && mainQ.type === 'cloze'
+                  ? (bundle.wordById.get(mainQ.correctWordId)?.surface ?? mainQ.correctWordId)
+                  : ''}
+              </Text>
+              {clozeNote ? (
+                <>
+                  <Text style={styles.fbTitle}>句意</Text>
+                  <Text style={styles.fbText}>{clozeNote.translation}</Text>
+                  {!mainResult?.isCorrect ? (
+                    <>
+                      <Text style={styles.fbTitle}>理解</Text>
+                      <Text style={styles.fbText}>{clozeNote.explanation}</Text>
+                    </>
+                  ) : null}
+                </>
+              ) : null}
+              <Pressable
+                accessibilityRole="button"
+                style={({ pressed }) => [styles.btnPrimary, pressed ? styles.pressed : null]}
+                onPress={continueAfterMainFb}
+              >
+                <Text style={styles.btnPrimaryText}>
+                  {mainResult?.isCorrect && current?.aux ? '继续（做辅测）' : '继续'}
+                </Text>
+              </Pressable>
+            </View>
+          )}
+        </>
+      ) : null}
+
+      {stage === 'aux' || stage === 'aux-fb' ? (
+        <>
+          {stage === 'aux' ? (
+            <View>
+              {current?.aux?.kind === 'confusion-mcq' ? (
+                <View style={styles.auxBanner}>
+                  <Text style={styles.auxBannerText}>
+                    辨析辅测：你曾把它误答为{' '}
+                    {current.aux.confusedWith
+                      .map((id) => bundle?.wordById.get(id)?.surface ?? id)
+                      .join('、')}
+                  </Text>
+                </View>
+              ) : (
+                <View style={styles.auxBanner}>
+                  <Text style={styles.auxBannerText}>
+                    拼写辅测：该词曾掉出记忆（lapses），用产出式回忆再确认一次
+                  </Text>
+                </View>
+              )}
+              <Text style={styles.kicker}>
+                {current?.aux?.kind === 'spell' ? '拼写' : '选出正确释义'}
+              </Text>
+              {current?.aux?.kind === 'spell' ? (
+                <>
+                  <Text style={styles.clue}>{auxQ && auxQ.type === 'spell' ? auxQ.clueZh : ''}</Text>
+                  <View style={styles.inputArea}>
+                    <SpellInput
+                      value={inputText}
+                      onChangeText={setInputText}
+                      onSubmit={() => void submitAux()}
+                      disabled={busy}
+                      autoFocus
+                    />
+                  </View>
+                </>
+              ) : (
+                <>
+                  <Text style={styles.stem}>
+                    {auxQ && auxQ.type === 'meaning-mcq' ? auxQ.stem : ''}
+                  </Text>
+                  <View style={styles.options}>
+                    <OptionGrid
+                      options={auxOptions}
+                      selectedIndex={selectedIndex}
+                      disabled={busy}
+                      onSelect={setSelectedIndex}
+                    />
+                  </View>
+                  <Pressable
+                    accessibilityRole="button"
+                    disabled={selectedIndex === null || busy}
+                    style={({ pressed }) => [
+                      styles.btnPrimary,
+                      selectedIndex === null || busy ? styles.btnDisabled : null,
+                      pressed ? styles.pressed : null,
+                    ]}
+                    onPress={() => void submitAux()}
+                  >
+                    <Text style={styles.btnPrimaryText}>提交</Text>
+                  </Pressable>
+                </>
+              )}
+              <Text style={styles.shortcut}>
+                辅测仅作练习，不影响本词排期（排期由主测裁决）
+              </Text>
+            </View>
+          ) : (
+            <View style={styles.feedback}>
+              <Text
+                style={[
+                  styles.grade,
+                  { color: auxResult?.isCorrect ? '#15803D' : '#B91C1C' },
+                ]}
+              >
+                {auxResult?.grade ?? 0} 分 · {auxResult?.isCorrect ? '正确' : '错误'}
+              </Text>
+              {current?.aux?.kind === 'spell' ? (
+                <Text style={styles.answerLine}>
+                  正确拼写：
+                  {auxQ && auxQ.type === 'spell' ? auxQ.accepted[0] : ''}
+                </Text>
+              ) : (
+                <Text style={styles.answerLine}>
+                  正确释义：
+                  {auxQ && auxQ.type === 'meaning-mcq' ? auxQ.options[auxQ.correctIndex] : ''}
+                </Text>
+              )}
+              <Pressable
+                accessibilityRole="button"
+                style={({ pressed }) => [styles.btnPrimary, pressed ? styles.pressed : null]}
+                onPress={() => void finalizeWord()}
+              >
+                <Text style={styles.btnPrimaryText}>继续</Text>
+              </Pressable>
+            </View>
+          )}
+        </>
+      ) : null}
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1, backgroundColor: '#FFFFFF' },
+  content: { padding: 18, paddingBottom: 40 },
+  center: { flexGrow: 1, justifyContent: 'center', alignItems: 'center', padding: 24, gap: 12 },
+  loading: { fontSize: 15, color: '#6B7280' },
+  errorTitle: { fontSize: 18, fontWeight: '800', color: '#B91C1C' },
+  errorLine: { fontSize: 13, color: '#7F1D1D', textAlign: 'center' },
+  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  title: { fontSize: 20, fontWeight: '800', color: '#111827' },
+  quota: { fontSize: 12, fontWeight: '700', color: '#6B7280' },
+  exit: { fontSize: 14, color: '#2563EB', fontWeight: '600' },
+  progress: { marginTop: 4, marginBottom: 14, fontSize: 12, color: '#9CA3AF' },
+  rootHint: {
+    backgroundColor: '#EFF6FF',
+    borderWidth: 1,
+    borderColor: '#BFDBFE',
+    borderRadius: 10,
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    marginBottom: 10,
+  },
+  rootHintText: { fontSize: 13, color: '#1D4ED8', fontWeight: '700' },
+  tierBadge: { marginBottom: 10 },
+  tierBadgeText: { fontSize: 11, color: '#9CA3AF' },
+  kicker: { fontSize: 12, fontWeight: '700', color: '#6B7280', marginBottom: 8 },
+  options: { marginTop: 14 },
+  shortcut: { marginTop: 10, fontSize: 11, color: '#9CA3AF', textAlign: 'center' },
+  btnPrimary: {
+    marginTop: 16,
+    backgroundColor: '#2563EB',
+    borderRadius: 12,
+    paddingVertical: 13,
+    alignItems: 'center',
+  },
+  btnPrimaryText: { color: '#FFFFFF', fontSize: 15, fontWeight: '700' },
+  btnSecondary: {
+    marginTop: 8,
+    borderWidth: 1.5,
+    borderColor: '#D1D5DB',
+    borderRadius: 12,
+    paddingVertical: 12,
+    paddingHorizontal: 22,
+  },
+  btnSecondaryText: { color: '#374151', fontWeight: '600', fontSize: 15 },
+  btnDisabled: { backgroundColor: '#93C5FD' },
+  pressed: { opacity: 0.7 },
+  feedback: { gap: 6 },
+  grade: { fontSize: 17, fontWeight: '800', marginTop: 4 },
+  answerLine: { fontSize: 15, color: '#111827', fontWeight: '600', marginTop: 4 },
+  fbTitle: { fontSize: 12, fontWeight: '700', color: '#6B7280', marginTop: 10 },
+  fbText: { fontSize: 14, color: '#374151', lineHeight: 21 },
+  auxBanner: {
+    backgroundColor: '#FFFBEB',
+    borderWidth: 1,
+    borderColor: '#FDE68A',
+    borderRadius: 10,
+    padding: 10,
+    marginBottom: 12,
+  },
+  auxBannerText: { fontSize: 12, color: '#92400E', lineHeight: 18 },
+  clue: { fontSize: 15, color: '#111827', fontWeight: '600', marginBottom: 12 },
+  stem: { fontSize: 20, fontWeight: '800', color: '#111827', marginBottom: 4 },
+  inputArea: { marginTop: 6 },
+  doneTitle: { fontSize: 20, fontWeight: '800', color: '#111827' },
+  doneLine: { fontSize: 14, color: '#374151', textAlign: 'center' },
+  doneHint: { fontSize: 12, color: '#6B7280', textAlign: 'center' },
+});

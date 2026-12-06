@@ -215,6 +215,37 @@ export async function getCompletedRoots(): Promise<Record<string, string>> {
 
 // ─────────────────────── D22 3a：复习卡片（review_cards） ───────────────────────
 
+/**
+ * 聚合混淆词对（D22 3b）：word_id 被误答成 confusion_word_id 的次数。
+ * 数据源 = response_events（gradeCloze/gradeChoice 在答错时产出 confusionWordId），
+ * 对应 schema「ConfusionPair 从 ResponseEvent 聚合而来」。供复习会话决定是否加辨析辅测。
+ */
+export async function getConfusionPairs(
+  minCount = 1,
+): Promise<import('../types/schema').ConfusionPair[]> {
+  await initStorage();
+  const db = await getDb();
+  const rows = await db.getAllAsync<{
+    word_id: string;
+    confusion_word_id: string;
+    cnt: number;
+    last_seen: string;
+  }>(
+    `SELECT word_id, confusion_word_id, COUNT(*) AS cnt, MAX(created_at) AS last_seen
+     FROM response_events
+     WHERE confusion_word_id IS NOT NULL AND word_id IS NOT NULL
+     GROUP BY word_id, confusion_word_id
+     HAVING COUNT(*) >= ?`,
+    minCount,
+  );
+  return rows.map((r) => ({
+    wordIdA: r.word_id,
+    wordIdB: r.confusion_word_id,
+    count: r.cnt,
+    lastSeen: r.last_seen,
+  }));
+}
+
 interface ReviewCardDbRow {
   word_id: string;
   stability: number;
