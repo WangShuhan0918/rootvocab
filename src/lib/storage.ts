@@ -2,9 +2,14 @@ import { openDatabaseAsync, type SQLiteDatabase } from 'expo-sqlite';
 import type { Grade } from './grading';
 import {
   cardToRow,
+  DESIRED_RETENTION,
+  isValidRetention,
+  isValidWeights,
   seedCard,
   seedRatingForWordStatus,
   type FsrsRating,
+  type FsrsRuntimeConfig,
+  type RetentionStep,
   type ReviewCardRow,
 } from './fsrs';
 import { normalizeSessionState, type SessionState } from './session';
@@ -92,6 +97,10 @@ async function seedReviewCardsForCompletedSessionTx(
   }
   if (seeds.length === 0) return;
 
+  // D22 3c：播种须携带用户当前调度配置（r 档位 / 个性化权重），
+  // 否则设置变更后新播种的卡会用到旧配置
+  const config = await readFsrsConfigTx(db);
+
   const existing = await db.getAllAsync<{ word_id: string }>(
     `SELECT word_id FROM review_cards WHERE word_id IN (${seeds.map(() => '?').join(',')})`,
     ...seeds.map((s) => s.wordId),
@@ -100,7 +109,7 @@ async function seedReviewCardsForCompletedSessionTx(
   const seededAt = new Date(state.finishedAt);
   for (const seed of seeds) {
     if (have.has(seed.wordId)) continue;
-    const card = await seedCard(seed.wordId, seed.rating, seededAt);
+    const card = await seedCard(seed.wordId, seed.rating, seededAt, config);
     await upsertReviewCardRowTx(db, cardToRow(card, seededAt));
   }
 }
@@ -246,6 +255,100 @@ export async function getConfusionPairs(
   }));
 }
 
+// ─────────────────────── D22 3c：用户调度设置 ───────────────────────
+
+const RETENTION_KEY = 'desired_retention';
+const WEIGHTS_KEY = 'optimized_weights';
+
+/** 从 meta 读调度配置；缺失/损坏一律回落官方默认（不阻断学习） */
+async function readFsrsConfigTx(db: SQLiteDatabase): Promise<FsrsRuntimeConfig> {
+  const rows = await db.getAllAsync<{ key: string; value: string }>(
+    `SELECT key, value FROM meta WHERE key IN (?, ?)`,
+    RETENTION_KEY,
+    WEIGHTS_KEY,
+  );
+  let desiredRetention = DESIRED_RETENTION;
+  let weights: number[] | undefined;
+  for (const r of rows) {
+    if (r.key === RETENTION_KEY) {
+      const n = Number(r.value);
+      if (isValidRetention(n)) desiredRetention = n;
+    } else {
+      try {
+        const parsed: unknown = JSON.parse(r.value);
+        if (isValidWeights(parsed)) weights = parsed;
+      } catch {
+        // 损坏按默认处理
+      }
+    }
+  }
+  return { desiredRetention, ...(weights ? { weights } : {}) };
+}
+
+export interface AppSettings {
+  /** 0.85 轻松 / 0.9 标准（默认）/ 0.95 严格 */
+  desiredRetention: RetentionStep;
+  /** 个性化 FSRS-6 权重；null = 官方默认 */
+  optimizedWeights: number[] | null;
+}
+
+/** 用户调度设置（缺省 = D22 默认口径） */
+export async function getSettings(): Promise<AppSettings> {
+  await initStorage();
+  const db = await getDb();
+  const config = await readFsrsConfigTx(db);
+  return {
+    desiredRetention: (isValidRetention(config.desiredRetention)
+      ? config.desiredRetention
+      : DESIRED_RETENTION) as RetentionStep,
+    optimizedWeights: config.weights ? [...config.weights] : null,
+  };
+}
+
+/** 写目标保持率（合法性由调用方 + 此处双闸） */
+export async function setDesiredRetention(r: number): Promise<void> {
+  if (!isValidRetention(r)) throw new Error(`非法目标保持率：${String(r)}`);
+  await initStorage();
+  const db = await getDb();
+  await db.runAsync(
+    `INSERT INTO meta (key, value) VALUES (?, ?)
+     ON CONFLICT(key) DO UPDATE SET value = excluded.value`,
+    RETENTION_KEY,
+    String(r),
+  );
+}
+
+/** 写 / 清个性化权重（null = 恢复官方默认） */
+export async function setOptimizedWeights(weights: number[] | null): Promise<void> {
+  await initStorage();
+  const db = await getDb();
+  if (weights === null) {
+    await db.runAsync(`DELETE FROM meta WHERE key = ?`, WEIGHTS_KEY);
+    return;
+  }
+  if (!isValidWeights(weights)) throw new Error('非法权重：须 21 条有限正数（FSRS-6）');
+  await db.runAsync(
+    `INSERT INTO meta (key, value) VALUES (?, ?)
+     ON CONFLICT(key) DO UPDATE SET value = excluded.value`,
+    WEIGHTS_KEY,
+    JSON.stringify(weights),
+  );
+}
+
+/** 近 N 日答对率（首页展示用；纯读，不反写调度） */
+export async function getRecentAccuracy(
+  since: Date,
+): Promise<{ correct: number; total: number }> {
+  await initStorage();
+  const db = await getDb();
+  const row = await db.getFirstAsync<{ c: number; n: number }>(
+    `SELECT COALESCE(SUM(is_correct), 0) AS c, COUNT(*) AS n
+     FROM response_events WHERE created_at >= ?`,
+    since.toISOString(),
+  );
+  return { correct: row?.c ?? 0, total: row?.n ?? 0 };
+}
+
 interface ReviewCardDbRow {
   word_id: string;
   stability: number;
@@ -341,6 +444,21 @@ export async function upsertReviewCards(rows: ReviewCardRow[]): Promise<void> {
   await db.withTransactionAsync(async () => {
     for (const row of rows) await upsertReviewCardRowTx(db, row);
   });
+}
+
+/**
+ * 有效评分事件数（D22 3c-4 门槛进度分子）。
+ * 口径与 optimize.countRatings 对齐：有词、非辅测；SQL 侧计数（不载入事件行，设置页轻量）。
+ * 与导出路径共享 EXPORT_EVENT_LIMIT 上限，在现实事件量级内两者相等。
+ */
+export async function countValidRatingEvents(): Promise<number> {
+  await initStorage();
+  const db = await getDb();
+  const row = await db.getFirstAsync<{ n: number }>(
+    `SELECT COUNT(*) AS n FROM response_events
+     WHERE word_id IS NOT NULL AND word_id != '' AND flags NOT LIKE '%review-aux%'`,
+  );
+  return row?.n ?? 0;
 }
 
 export interface RecentEvent {

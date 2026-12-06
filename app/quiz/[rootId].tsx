@@ -537,8 +537,13 @@ function Feedback({
       {result.flags.includes('hint-used') ? (
         <Text style={styles.flagLine}>使用了提示，本题封顶 0.5 分</Text>
       ) : null}
-      {willDrill ? (
-        <Text style={styles.drillLine}>该词将进入 L3 靶向强化</Text>
+      {/* queueIndex=0 = 刚由上一层跨入 L3 的过渡反馈（startDrill 重置）；
+          drill 进行中反馈 queueIndex≥1，不再宣称「将进入」 */}
+      {willDrill && state.queueIndex === 0 && state.currentDrillWordId ? (
+        <Text style={styles.drillLine}>
+          {bundle.wordById.get(state.currentDrillWordId)?.surface ?? state.currentDrillWordId}
+          {' '}将进入 L3 靶向强化
+        </Text>
       ) : null}
 
       <Pressable

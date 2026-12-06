@@ -16,7 +16,13 @@ import {
   type DailyReviewPlan,
 } from '@/lib/review';
 import { planDisplay } from '@/lib/review-plan';
-import { finishActiveSessions, getAnyActiveSession, getCompletedRoots, initStorage } from '@/lib/storage';
+import {
+  finishActiveSessions,
+  getAnyActiveSession,
+  getCompletedRoots,
+  getRecentAccuracy,
+  initStorage,
+} from '@/lib/storage';
 import type { RootDefinition } from '@/types/schema';
 
 const POS_LABEL: Record<string, string> = {
@@ -50,25 +56,38 @@ const CATEGORIES: Array<{ key: Category; label: string }> = [
 ];
 
 /**
- * D22 3a 首页「今日复习」状态卡：配额计数 + 预计耗时。
+ * D22 首页「今日复习」状态卡：配额计数 + 7 日 forecast + 近 7 日答对率 + 开始复习。
  * - `dueCount/100`、`新词数/15` 为 §2.5 展示口径；backlog>0 整行标红并注明新词暂停
+ * - forecast = 未来 7 日到期负载柱（Anki forecast 同构；超期归首柱；纯展示）
  * - 无 due 且无新词 → 「已全部完成」静默态
- * - 开始按钮与 /review 会话由 3b 接入（3a 只交付计数与播种闭环）
+ * - 「设置」入口（r 三档 / 调度参数 / 优化器）挂在卡片头（D22 3c-1/4）
  */
 function TodayReviewPanel({
   plan,
+  accuracy,
   onStart,
+  onSettings,
 }: {
   plan: DailyReviewPlan;
+  accuracy: { correct: number; total: number } | null;
   onStart: () => void;
+  onSettings: () => void;
 }) {
   const { reviewText, newText, hasBacklog } = planDisplay(plan);
   const idle = plan.dueCount === 0 && plan.newCount === 0;
+  const fcMax = Math.max(1, ...plan.forecast.map((d) => d.count));
+  const accPct =
+    accuracy && accuracy.total > 0
+      ? Math.round((accuracy.correct / accuracy.total) * 100)
+      : null;
   return (
     <View style={styles.todayCard}>
       <View style={styles.todayHeader}>
         <Text style={styles.todayTitle}>今日复习</Text>
         {idle ? <Text style={styles.todayIdle}>已全部完成</Text> : null}
+        <Pressable accessibilityRole="button" onPress={onSettings}>
+          <Text style={styles.todaySettings}>设置</Text>
+        </Pressable>
       </View>
       {idle ? null : (
         <>
@@ -83,6 +102,32 @@ function TodayReviewPanel({
             {/* 词库剩余量：展示学习进度（学完一个根 → 立减 5），不参与调度 */}
             <Text style={styles.todayStat}>余 {plan.newCount} 词</Text>
           </View>
+
+          {/* D22 3c-2：未来 7 日到期负载柱 */}
+          <View style={styles.forecast}>
+            {plan.forecast.map((d) => (
+              <View key={d.dateKey} style={styles.fcCol}>
+                <Text style={styles.fcCount}>{d.count > 0 ? d.count : ''}</Text>
+                <View
+                  style={[
+                    styles.fcBar,
+                    { height: 4 + Math.round((d.count / fcMax) * 26) },
+                    d.count === 0 ? styles.fcBarEmpty : null,
+                  ]}
+                />
+                <Text style={styles.fcLabel}>{d.label}</Text>
+              </View>
+            ))}
+          </View>
+          <Text style={styles.forecastTitle}>未来 7 日到期</Text>
+
+          {/* D22 3c：近 7 日答对率（含首学作答；数据口径见 getRecentAccuracy） */}
+          {accPct !== null ? (
+            <Text style={styles.todayHint}>
+              近 7 日答对率 {accPct}%（{accuracy!.total} 次作答）
+            </Text>
+          ) : null}
+
           {/* D22 3b：开始复习 → /review 会话（无到期词则不出现） */}
           {plan.dueCount > 0 ? (
             <Pressable
@@ -121,6 +166,8 @@ export default function HomeScreen() {
   const [category, setCategory] = useState<Category>('all');
   // D22 3a：今日复习计划（配额计数卡；复习会话与开始按钮 3b 接入）
   const [plan, setPlan] = useState<DailyReviewPlan | null>(null);
+  // D22 3c：近 7 日答对率（首页展示，纯读不反写调度）
+  const [accuracy, setAccuracy] = useState<{ correct: number; total: number } | null>(null);
 
   useEffect(() => {
     try {
@@ -160,12 +207,22 @@ export default function HomeScreen() {
   useEffect(() => {
     if (!bundle) return;
     let cancelled = false;
-    buildDailyReviewPlan(bundle, completedAtByRoot, new Date())
-      .then((p) => {
-        if (!cancelled) setPlan(p);
+    const now = new Date();
+    const weekAgo = new Date(now.getTime() - 7 * 86_400_000);
+    Promise.all([
+      buildDailyReviewPlan(bundle, completedAtByRoot, now),
+      getRecentAccuracy(weekAgo),
+    ])
+      .then(([p, acc]) => {
+        if (cancelled) return;
+        setPlan(p);
+        setAccuracy(acc);
       })
       .catch(() => {
-        if (!cancelled) setPlan(null);
+        // SQLite 不可用 → 面板降级（与首页既有容错一致，不阻断浏览）
+        if (cancelled) return;
+        setPlan(null);
+        setAccuracy(null);
       });
     return () => {
       cancelled = true;
@@ -237,8 +294,15 @@ export default function HomeScreen() {
 
       <WarningBanner warnings={warnings} onPress={() => router.push('/debug')} />
 
-      {/* D22 3a/3b：今日复习状态卡（配额计数 + 开始按钮 → /review 会话） */}
-      {plan ? <TodayReviewPanel plan={plan} onStart={() => router.push('/review')} /> : null}
+      {/* D22 3a/3b/3c：今日复习状态卡（计数 + 7 日 forecast + 答对率 + 开始复习） */}
+      {plan ? (
+        <TodayReviewPanel
+          plan={plan}
+          accuracy={accuracy}
+          onStart={() => router.push('/review')}
+          onSettings={() => router.push('/settings')}
+        />
+      ) : null}
 
       {/* D16 顶部分类选择键（用户 2026-12-03 指定）：全部 / 未学习 / 已学习，带实时计数 */}
       <View style={styles.categoryPicker}>
@@ -543,6 +607,20 @@ const styles = StyleSheet.create({
   todayStatAlert: { color: '#B91C1C' },
   todayHint: { marginTop: 8, fontSize: 11, color: '#60A5FA' },
   todayAlert: { marginTop: 8, fontSize: 11, color: '#B91C1C', lineHeight: 16 },
+  todaySettings: { fontSize: 12, color: '#2563EB', fontWeight: '600' },
+  forecast: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-end',
+    marginTop: 12,
+    height: 52,
+  },
+  fcCol: { flex: 1, alignItems: 'center', justifyContent: 'flex-end' },
+  fcCount: { fontSize: 9, color: '#6B7280', marginBottom: 2, minHeight: 11 },
+  fcBar: { width: 14, borderRadius: 4, backgroundColor: '#3B82F6' },
+  fcBarEmpty: { backgroundColor: '#E5E7EB' },
+  fcLabel: { fontSize: 9, color: '#9CA3AF', marginTop: 3 },
+  forecastTitle: { fontSize: 10, color: '#9CA3AF', textAlign: 'center', marginTop: 2 },
   todayBtn: {
     marginTop: 12,
     backgroundColor: '#2563EB',

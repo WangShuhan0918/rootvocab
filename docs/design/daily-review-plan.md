@@ -198,7 +198,7 @@ I(r, S) = 9S · (1/r − 1)
 
 1. ✅ **3a · 调度内核（已落地）**：`ts-fsrs@^6.0.1`；`review_cards` 迁移（DDL 独立模块，12 列 + due 索引）；fsrs 封装（FSRS-6、cardId=wordId、评分折算）+ review-plan 纯函数核（配额 15/100、排序与洗牌、积压规则）+ 首页状态卡；学习流 `saveSessionTx` 同事务播种（seed-if-absent、无墙钟）。**验收证据**：typecheck 0 / **212 测试** / validate 绿 / Chrome DevTools E2E 实测（orth 根：4 clean + 1 drilled → 播种 5 卡 → 首页 `余 820→815`、`已学习 0→1`，控制台零错；09:06 UTC 复验 `复习 1/100`（orthodox 的 Again 播种卡 finishedAt+10min 如期到期入队，**播种→到期→计划闭环**）——详见 MVP D22 条。
 2. ✅ **3b · 复习会话（已落地）**：`app/review.tsx` —— 到期队列（日计划前 M 词）→ 每词 cloze 主测（reps 三档渐进遮蔽）+ 0–1 条件辅测（lapses≥1 拼写 / 有混淆对辨析 MCQ）；主测一次性 applyRating 落排期，辅测仅记事件（防拼写死循环）；`recordReviewResponse` mode='review'（schema 预埋，零改动）、无 sessions 行=进度即到期状态（幂等续接）；`getConfusionPairs` 聚合 + `review-session.ts` 纯函数核（9 单测）；首页「开始复习」按钮。**验收**：tsc 0 / 221 测试 / validate 绿 / **Chrome DevTools E2E**（orth 卡：一档遮蔽词根提示 → 主测答对 → 辨析辅测「误答为 orthographic、rescind」答对 → 收口 → 首页 复习 1/100→0/100，控制台零错）——详见 MVP D22 条。
-3. **3c · 计划可视化与调优**：r 三档设置；7 日 forecast；`R(t)` 衰减条；≥1000 次评分后 optimize。验收：连续使用 7 天，forecast 与实际到期误差可解释；优化前后保持率对比可查。
+3. ✅ **3c · 计划可视化与调优（已落地）**：`app/settings.tsx`（r 三档 0.85/0.9/0.95 + 自学习门槛/导出/导入/恢复默认）· `buildForecast` 7 日负载柱（纯函数 + plan 携带 + 首页渲染）· `RetrievabilityBar` R(t) 衰减/回升动画（答题前 100%→R、答对 R→100%）· `optimize.ts` + `scripts/optimize-fsrs.ts` CLI 闭环（1000 评分门槛 → 导出 → binding 训练 21 权重 + LogLoss 对比 → 导入）· 评分映射增 `isCorrect` 修正提示后对语义 · quiz「将进入 L3」文案修正。**验收**：tsc 0 / 235 测试 / validate 绿 / Chrome DevTools E2E（首页三件套 + R 条衰减→回升→辨析辅测→1/100→0/100）/ CLI E2E（1200 事件 → 21 权重，LogLoss 0.4979→0.4456）——详见 MVP D22 条。
 
 ---
 

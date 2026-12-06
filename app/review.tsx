@@ -19,6 +19,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { ClozeBlank } from '@/components/ClozeBlank';
 import { OptionGrid } from '@/components/OptionGrid';
+import { RetrievabilityBar } from '@/components/RetrievabilityBar';
 import { SpellInput } from '@/components/SpellInput';
 import { recordReviewResponse } from '@/lib/events';
 import { getDataBundle, type DataBundle } from '@/lib/data';
@@ -28,8 +29,11 @@ import {
   cardToRow,
   mapResponseToRating,
   Rating,
+  retrievability,
   rowToCard,
+  runtimeConfigFrom,
   type FsrsRating,
+  type FsrsRuntimeConfig,
   type ReviewCardRow,
 } from '@/lib/fsrs';
 import { useHotkeys } from '@/lib/keyboard';
@@ -38,6 +42,7 @@ import { buildReviewVisit, type ReviewVisitItem } from '@/lib/review-session';
 import {
   getCompletedRoots,
   getConfusionPairs,
+  getSettings,
   initStorage,
   listReviewCards,
   upsertReviewCards,
@@ -51,6 +56,18 @@ function localDateKey(d: Date): string {
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
 }
 
+/** 相对时长：X 分钟 / X 小时 / X 天 Y 小时（衰减条 caption 用） */
+function formatElapsed(iso: string, nowMs: number): string {
+  const ms = nowMs - Date.parse(iso);
+  if (!Number.isFinite(ms) || ms < 0) return '刚刚';
+  const mins = Math.floor(ms / 60_000);
+  if (mins < 60) return `${mins} 分钟`;
+  const hrs = Math.floor(mins / 60);
+  if (hrs < 24) return `${hrs} 小时`;
+  const days = Math.floor(hrs / 24);
+  return days < 30 ? `${days} 天 ${hrs % 24} 小时` : `${days} 天`;
+}
+
 export default function ReviewScreen() {
   const [bundle, setBundle] = useState<DataBundle | null>(null);
   const [plan, setPlan] = useState<DailyReviewPlan | null>(null);
@@ -58,6 +75,10 @@ export default function ReviewScreen() {
   const [cardByWord, setCardByWord] = useState<Map<string, ReviewCardRow>>(new Map());
   const [wordPosById, setWordPosById] = useState<Record<string, Pos>>({});
   const [sessionId, setSessionId] = useState('review');
+  /** D22 3c：用户调度配置（r 档位 / 个性化权重）；init 完成后才离开 loading */
+  const [fsrsConfig, setFsrsConfig] = useState<FsrsRuntimeConfig | null>(null);
+  /** 当前词的回忆概率（答题前衰减 / 答对回升的动画基准） */
+  const [currentR, setCurrentR] = useState<number | null>(null);
 
   const [stage, setStage] = useState<Stage>('loading');
   const [index, setIndex] = useState(0);
@@ -90,10 +111,11 @@ export default function ReviewScreen() {
       try {
         const b = getDataBundle();
         await initStorage();
-        const [completed, rows, pairs] = await Promise.all([
+        const [completed, rows, pairs, appSettings] = await Promise.all([
           getCompletedRoots(),
           listReviewCards(),
           getConfusionPairs(),
+          getSettings(),
         ]);
         if (cancelled) return;
 
@@ -144,6 +166,7 @@ export default function ReviewScreen() {
         setCardByWord(cardMap);
         setWordPosById(posMap);
         setSessionId(`review-${localDateKey(now)}`);
+        setFsrsConfig(runtimeConfigFrom(appSettings));
         setStage(built.length > 0 ? 'main' : 'done');
         shownAtRef.current = Date.now();
       } catch (e) {
@@ -185,6 +208,33 @@ export default function ReviewScreen() {
 
   const selectedMainSurface =
     selectedIndex !== null ? (mainOptions[selectedIndex] ?? null) : null;
+  const currentLastReview =
+    current && cardByWord.get(current.wordId)?.lastReviewAt;
+
+  /** 当前词回忆概率（答题前实时算：衰减条与 caption 基准；动画不写状态） */
+  useEffect(() => {
+    if (stage === 'main-fb') return; // 保留答题前算出的 R 作「答对回升」动画基准
+    if (stage !== 'main' || !current || !fsrsConfig) {
+      setCurrentR(null);
+      return;
+    }
+    const row = cardByWord.get(current.wordId);
+    if (!row) {
+      setCurrentR(null);
+      return;
+    }
+    let cancelled = false;
+    retrievability(rowToCard(row), new Date(), fsrsConfig)
+      .then((r) => {
+        if (!cancelled) setCurrentR(r);
+      })
+      .catch(() => {
+        if (!cancelled) setCurrentR(null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [stage, current, fsrsConfig, cardByWord]);
 
   const advance = () => {
     setSelectedIndex(null);
@@ -216,11 +266,18 @@ export default function ReviewScreen() {
       }
       // D22 裁决 ④：排期只由主测裁决；辅测作答不影响 rating（见模块头）
       const rating: FsrsRating = mapResponseToRating({
+        isCorrect: mainResult.isCorrect,
         grade: mainResult.grade,
         hintUsed: mainHint,
         responseTimeMs: mainMs,
       });
-      const updated = await applyRating(current.wordId, rowToCard(card), rating, mainAt);
+      const updated = await applyRating(
+        current.wordId,
+        rowToCard(card),
+        rating,
+        mainAt,
+        fsrsConfig ?? undefined,
+      );
       const row = cardToRow(updated, mainAt);
       await upsertReviewCards([row]);
       setCardByWord((m) => {
@@ -450,6 +507,17 @@ export default function ReviewScreen() {
                   <Text style={styles.tierBadgeText}>渐进遮蔽 · 第三档：裸句</Text>
                 </View>
               ) : null}
+              {currentR !== null ? (
+                <RetrievabilityBar
+                  value={currentR}
+                  from={1}
+                  caption={
+                    currentLastReview
+                      ? `距上次复习 ${formatElapsed(currentLastReview, Date.now())} · 回忆概率 ${Math.round(currentR * 100)}%`
+                      : `当前回忆概率 ${Math.round(currentR * 100)}%`
+                  }
+                />
+              ) : null}
               <Text style={styles.kicker}>语境填空</Text>
               {mainQ && mainQ.type === 'cloze' ? (
                 <ClozeBlank
@@ -484,6 +552,23 @@ export default function ReviewScreen() {
             </View>
           ) : (
             <View style={styles.feedback}>
+              {currentR !== null ? (
+                mainResult?.isCorrect ? (
+                  <RetrievabilityBar
+                    value={1}
+                    from={currentR}
+                    tone="success"
+                    caption="本次回忆成功 → 记忆强度回到峰值"
+                  />
+                ) : (
+                  <RetrievabilityBar
+                    value={currentR}
+                    from={currentR}
+                    tone="alert"
+                    caption="未回忆成功 → 强度停在低谷；本词按 Again 进入 10 分钟后重测"
+                  />
+                )
+              ) : null}
               <Text
                 style={[
                   styles.grade,

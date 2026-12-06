@@ -40,6 +40,15 @@ export interface NewWordItem {
   rootId: string;
 }
 
+export interface ForecastDay {
+  /** 本地日期键 YYYY-MM-DD */
+  dateKey: string;
+  /** 展示短签 M/D */
+  label: string;
+  /** 当日到期卡片数（超期卡归入首桶；7 天外不计） */
+  count: number;
+}
+
 export interface DailyReviewPlan {
   /** 实际纳入今日队列的复习词（≤ reviewCap） */
   review: DueReviewItem[];
@@ -53,6 +62,8 @@ export interface DailyReviewPlan {
   newCount: number;
   /** 生效新词配额：正常 15，积压时 0 */
   newCap: number;
+  /** 未来 7 日到期负载（首页柱状图；基于当前 due 快照，复习后自然前移） */
+  forecast: ForecastDay[];
   /** 预计耗时（分钟，四舍五入；纯展示，不参与调度） */
   estimatedMinutes: number;
 }
@@ -91,6 +102,39 @@ function hash32(s: string): number {
 function localDateKey(d: Date): string {
   const p = (n: number) => String(n).padStart(2, '0');
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
+
+const DAY_MS = 86_400_000;
+
+/**
+ * 未来 N 日到期负载（D22 3c-2；Anki forecast 同构）。
+ * 纯粹把当前 `review_cards.due_at` 落进本地自然日桶——不模拟「答完之后」的再调度
+ * （那需要评分假设；真实到期在复习后由 FSRS 重算，柱子随之前移）。
+ * 超期卡（due < 今日零点）归入首桶，让用户看见「今天的底债」。
+ */
+export function buildForecast(
+  rows: ReadonlyArray<{ dueAt: string }>,
+  now: Date,
+  days = 7,
+): ForecastDay[] {
+  const dayStartMs = startOfLocalDay(now).getTime();
+  const out: ForecastDay[] = [];
+  for (let i = 0; i < days; i++) {
+    const d = new Date(dayStartMs + i * DAY_MS);
+    out.push({
+      dateKey: localDateKey(d),
+      label: `${d.getMonth() + 1}/${d.getDate()}`,
+      count: 0,
+    });
+  }
+  const horizonEnd = dayStartMs + days * DAY_MS;
+  for (const row of rows) {
+    const due = new Date(row.dueAt).getTime();
+    if (!Number.isFinite(due) || due >= horizonEnd) continue;
+    const raw = Math.floor((due - dayStartMs) / DAY_MS);
+    out[Math.max(0, raw)].count += 1;
+  }
+  return out;
 }
 
 export function assembleDailyPlan(input: AssembleDailyPlanInput): DailyReviewPlan {
@@ -159,7 +203,18 @@ export function assembleDailyPlan(input: AssembleDailyPlanInput): DailyReviewPla
           (review.length * SECONDS_PER_REVIEW + newWords.length * SECONDS_PER_NEW_WORD) / 60,
         );
 
-  return { review, dueCount, backlog, newWords, newCount, newCap: newCapEffective, estimatedMinutes };
+  const forecast = buildForecast(input.rows, input.now, 7);
+
+  return {
+    review,
+    dueCount,
+    backlog,
+    newWords,
+    newCount,
+    newCap: newCapEffective,
+    forecast,
+    estimatedMinutes,
+  };
 }
 
 /** 反查词所属根：优先 wordsByRoot（含根信息），退化 null（不阻断队列） */

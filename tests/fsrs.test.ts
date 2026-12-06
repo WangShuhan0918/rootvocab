@@ -1,16 +1,21 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  _resetSchedulerForTests,
   applyRating,
   cardToRow,
   DESIRED_RETENTION,
   FSRS_VERSION,
+  getScheduler,
+  isValidRetention,
+  isValidWeights,
   LEARNING_STEPS,
   mapResponseToRating,
   MAX_INTERVAL_DAYS,
   Rating,
   RELEARNING_STEPS,
   retrievability,
+  RETENTION_STEPS,
   rowToCard,
   seedCard,
   seedRatingForWordStatus,
@@ -104,18 +109,83 @@ describe('fsrs 内核：评分折算（D22 裁决 ④）', () => {
     expect(seedRatingForWordStatus('pending')).toBeNull();
   });
 
-  it('答题映射：错→Again；提示后对→Hard；极快/自评→Easy；普通对→Good', () => {
+  it('答题映射：错→Again；提示后对→Hard；蒙对→Again；极快/自评→Easy；普通对→Good', () => {
     // 首次答错（含部分分）→ Again，即便答得很慢
-    expect(mapResponseToRating({ grade: 0, hintUsed: false, responseTimeMs: 500 })).toBe(Rating.Again);
-    expect(mapResponseToRating({ grade: 0.5, hintUsed: true, responseTimeMs: 5000 })).toBe(Rating.Again);
-    // 答对但看提示 → Hard
-    expect(mapResponseToRating({ grade: 1, hintUsed: true, responseTimeMs: 3000 })).toBe(Rating.Hard);
+    expect(
+      mapResponseToRating({ isCorrect: false, grade: 0, hintUsed: false, responseTimeMs: 500 }),
+    ).toBe(Rating.Again);
+    expect(
+      mapResponseToRating({ isCorrect: false, grade: 0.5, hintUsed: true, responseTimeMs: 5000 }),
+    ).toBe(Rating.Again);
+    // 提示后对：grade 已被 capForHint 压为 0.5，必须先看 isCorrect/hintUsed → Hard
+    expect(
+      mapResponseToRating({ isCorrect: true, grade: 0.5, hintUsed: true, responseTimeMs: 3000 }),
+    ).toBe(Rating.Hard);
+    // 蒙对：无提示但 grade<1（如 MCQ <800ms 快答）→ Again，与 grading「蒙对算错」一致
+    expect(
+      mapResponseToRating({ isCorrect: true, grade: 0.5, hintUsed: false, responseTimeMs: 700 }),
+    ).toBe(Rating.Again);
     // 极快 / 自评太简单 → Easy
-    expect(mapResponseToRating({ grade: 1, hintUsed: false, responseTimeMs: 800 })).toBe(Rating.Easy);
-    expect(mapResponseToRating({ grade: 1, hintUsed: false, responseTimeMs: 4000, selfEasy: true })).toBe(Rating.Easy);
+    expect(
+      mapResponseToRating({ isCorrect: true, grade: 1, hintUsed: false, responseTimeMs: 800 }),
+    ).toBe(Rating.Easy);
+    expect(
+      mapResponseToRating({
+        isCorrect: true,
+        grade: 1,
+        hintUsed: false,
+        responseTimeMs: 4000,
+        selfEasy: true,
+      }),
+    ).toBe(Rating.Easy);
     // 普通一次过 → Good（>=1.5s 不推断 Easy）
-    expect(mapResponseToRating({ grade: 1, hintUsed: false, responseTimeMs: 2500 })).toBe(Rating.Good);
+    expect(
+      mapResponseToRating({ isCorrect: true, grade: 1, hintUsed: false, responseTimeMs: 2500 }),
+    ).toBe(Rating.Good);
     // 阈值可调
-    expect(mapResponseToRating({ grade: 1, hintUsed: false, responseTimeMs: 1400, fastThresholdMs: 1000 })).toBe(Rating.Good);
+    expect(
+      mapResponseToRating({
+        isCorrect: true,
+        grade: 1,
+        hintUsed: false,
+        responseTimeMs: 1400,
+        fastThresholdMs: 1000,
+      }),
+    ).toBe(Rating.Good);
+  });
+
+  it('运行配置：r 三档 / 个性化权重切换会重建调度器（D22 3c）', async () => {
+    _resetSchedulerForTests();
+    const s90 = await getScheduler({ desiredRetention: 0.9 });
+    expect(s90.config.desiredRetention[1]).toBe(0.9);
+
+    const s85 = await getScheduler({ desiredRetention: 0.85 });
+    expect(s85.config.desiredRetention[1]).toBe(0.85);
+    expect(s85).not.toBe(s90); // 配置变更 → 重建单例
+
+    const fakeWeights = Array.from({ length: 21 }, (_, i) => 1 + i * 0.1);
+    const sw = await getScheduler({ desiredRetention: 0.9, weights: fakeWeights });
+    expect(sw.config.weights).toEqual(fakeWeights);
+    expect(sw.config.desiredRetention[1]).toBe(0.9);
+
+    const s90b = await getScheduler({ desiredRetention: 0.9 });
+    expect(s90b.config.desiredRetention[1]).toBe(0.9);
+    expect(s90b.config.weights).not.toEqual(fakeWeights); // 撤掉个性化 → 回默认
+    _resetSchedulerForTests();
+  });
+
+  it('设置合法性闸门：retention ∈ {0.85,0.9,0.95}；weights 须 21 条正有限数', () => {
+    expect([...RETENTION_STEPS]).toEqual([0.85, 0.9, 0.95]);
+    expect(isValidRetention(0.85)).toBe(true);
+    expect(isValidRetention(0.9)).toBe(true);
+    expect(isValidRetention(0.95)).toBe(true);
+    expect(isValidRetention(0.92)).toBe(false);
+    expect(isValidRetention('0.9')).toBe(false);
+
+    expect(isValidWeights(Array.from({ length: 21 }, () => 1.5))).toBe(true);
+    expect(isValidWeights(Array.from({ length: 20 }, () => 1))).toBe(false); // 条数不对
+    expect(isValidWeights([...Array(20).fill(1), 0])).toBe(false); // 非正
+    expect(isValidWeights([...Array(20).fill(1), Number.NaN])).toBe(false);
+    expect(isValidWeights('nope')).toBe(false);
   });
 });

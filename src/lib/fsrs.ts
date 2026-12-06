@@ -28,6 +28,11 @@ import type { WordStatus } from './session';
 export const FSRS_VERSION = 'FSRS-6' as const;
 /** D22 裁决 ③：目标保持率默认值 */
 export const DESIRED_RETENTION = 0.9;
+/** D22 §2.5 / 裁决 ③：设置页三档（宽松 / 标准 / 严格） */
+export const RETENTION_STEPS = [0.85, 0.9, 0.95] as const;
+export type RetentionStep = (typeof RETENTION_STEPS)[number];
+/** FSRS-6 个性化权重条数（binding 训练产物 / ts-fsrs config.weights 实测长度） */
+export const FSRS6_WEIGHT_COUNT = 21;
 /** D22 §2.8：最大间隔（天） */
 export const MAX_INTERVAL_DAYS = 365;
 /** 新卡（重）学习步骤：Again/Hard 当日短步（D22 裁决 ④「Again → 当日 relearn」） */
@@ -58,14 +63,43 @@ export interface ReviewCardRow {
   updatedAt: string;
 }
 
+/**
+ * 调度器运行配置（D22 3c）。DefaultScheduler 的 config 创建后只读，
+ * desiredRetention / weights 一变就重建单例——间隔计算始终用最新设置。
+ * 调用方从 storage 读设置后传入（fsrs 不反向依赖 storage，避免循环 import）。
+ */
+export interface FsrsRuntimeConfig {
+  desiredRetention: number;
+  /** 个性化权重（FSRS-6 须 21 条）；缺省 = 官方默认 */
+  weights?: readonly number[];
+}
+
+const DEFAULT_CONFIG: FsrsRuntimeConfig = { desiredRetention: DESIRED_RETENTION };
+
+function sameConfig(a: FsrsRuntimeConfig, b: FsrsRuntimeConfig): boolean {
+  if (a.desiredRetention !== b.desiredRetention) return false;
+  const aw = a.weights;
+  const bw = b.weights;
+  if (!aw && !bw) return true;
+  if (!aw || !bw || aw.length !== bw.length) return false;
+  return aw.every((x, i) => x === bw[i]);
+}
+
+let activeConfig: FsrsRuntimeConfig = DEFAULT_CONFIG;
 let schedulerPromise: Promise<FsrsScheduler> | null = null;
 
-/** 惰性单例；配置一经创建不可变（改配置须重启会话/显式重建，见 3c 调优流程） */
-export function getScheduler(): Promise<FsrsScheduler> {
+/** 惰性单例；配置变化（r 档位 / 个性化权重）自动重建，配置一经创建不可变 */
+export function getScheduler(config: FsrsRuntimeConfig = DEFAULT_CONFIG): Promise<FsrsScheduler> {
+  if (schedulerPromise && !sameConfig(activeConfig, config)) schedulerPromise = null;
+  activeConfig = {
+    desiredRetention: config.desiredRetention,
+    weights: config.weights ? [...config.weights] : undefined,
+  };
   if (!schedulerPromise) {
     schedulerPromise = DefaultScheduler<'FSRS-6'>({
       version: FSRS_VERSION,
-      desiredRetention: DESIRED_RETENTION,
+      desiredRetention: activeConfig.desiredRetention,
+      ...(activeConfig.weights ? { weights: [...activeConfig.weights] } : {}),
       maximumInterval: MAX_INTERVAL_DAYS,
       learningSteps: [...LEARNING_STEPS],
       relearningSteps: [...RELEARNING_STEPS],
@@ -76,9 +110,37 @@ export function getScheduler(): Promise<FsrsScheduler> {
   return schedulerPromise;
 }
 
-/** 仅供测试重置单例（配置探测/隔离用），生产代码禁止调用 */
+/** 从 AppSettings 构造调度器运行配置（app 各屏统一入口） */
+export function runtimeConfigFrom(settings: {
+  desiredRetention: number;
+  optimizedWeights?: readonly number[] | null;
+}): FsrsRuntimeConfig {
+  return {
+    desiredRetention: settings.desiredRetention,
+    ...(settings.optimizedWeights && settings.optimizedWeights.length > 0
+      ? { weights: settings.optimizedWeights }
+      : {}),
+  };
+}
+
+/** 仅供测试重置单例与配置，生产代码禁止调用 */
 export function _resetSchedulerForTests(): void {
   schedulerPromise = null;
+  activeConfig = DEFAULT_CONFIG;
+}
+
+/** 设置页合法性闸门 */
+export function isValidRetention(r: unknown): r is RetentionStep {
+  return RETENTION_STEPS.includes(r as RetentionStep);
+}
+
+/** 个性化权重合法性闸门（FSRS-6 须 21 条有限正数） */
+export function isValidWeights(w: unknown): w is number[] {
+  return (
+    Array.isArray(w) &&
+    w.length === FSRS6_WEIGHT_COUNT &&
+    w.every((x) => typeof x === 'number' && Number.isFinite(x) && x > 0)
+  );
 }
 
 /** 新卡播种：空卡（cardId=wordId）+ 一次性评分 → 进入 learning/review 态 */
@@ -86,8 +148,9 @@ export async function seedCard(
   wordId: string,
   rating: FsrsRating,
   now: Date,
+  config?: FsrsRuntimeConfig,
 ): Promise<FsrsCard> {
-  const scheduler = await getScheduler();
+  const scheduler = await getScheduler(config);
   const empty = scheduler.newCard({ now, cardId: wordId });
   return scheduler.review({ card: empty, grade: rating, now }).card;
 }
@@ -98,8 +161,9 @@ export async function applyRating(
   card: FsrsCard,
   rating: FsrsRating,
   now: Date,
+  config?: FsrsRuntimeConfig,
 ): Promise<FsrsCard> {
-  const scheduler = await getScheduler();
+  const scheduler = await getScheduler(config);
   const input = card.cardId === wordId ? card : { ...card, cardId: wordId };
   return scheduler.review({ card: input, grade: rating, now }).card;
 }
@@ -108,10 +172,14 @@ export async function applyRating(
  * 当前可提取性 R(t)：自 lastReview 起流逝天数代入 FSRS-6 遗忘曲线。
  * New 态（理论不会出现在 review_cards：播种即施加评分）返回 0，与 ts-fsrs 旧口径一致。
  */
-export async function retrievability(card: FsrsCard, now: Date): Promise<number> {
+export async function retrievability(
+  card: FsrsCard,
+  now: Date,
+  config?: FsrsRuntimeConfig,
+): Promise<number> {
   if (card.state === State.New || !card.lastReviewAt) return 0;
   const elapsedDays = Math.max(0, (now.getTime() - card.lastReviewAt.getTime()) / 86_400_000);
-  const scheduler = await getScheduler();
+  const scheduler = await getScheduler(config);
   return scheduler.model.forgettingCurve(
     { stability: card.stability, difficulty: card.difficulty },
     elapsedDays,
@@ -185,23 +253,27 @@ export function seedRatingForWordStatus(status: WordStatus): FsrsRating | null {
 }
 
 /**
- * 一次答题表现 → FSRS 评分（D22 裁决 ④ 的 1-4 映射，取代 DESIGN §5 旧 0-1 折算）：
- *  - `grade < 1`（首次答错，含部分分）→ **Again**
- *  - 答对但用了提示 → **Hard**
- *  - 答对且 < 1.5s 或自评太简单 → **Easy**（不从普通延迟推断 Easy，防滥用）
- *  - 其余答对 → **Good**
- * 注意：Again 之后的补对是**又一次**独立调用（relearning 毕业 → Good），
- * 不存在「错后合并成一个中间分」的口径。
+ * 一次答题表现 → FSRS 评分（D22 裁决 ④ 的 1-4 映射，取代 DESIGN §5 旧 0-1 折算）。
+ * 判定序（每条对应裁决原话）：
+ *  - `!isCorrect` → **Again**：首次答错（即便随后补对）
+ *  - `hintUsed` → **Hard**：查看提示后对——注意 grade 已被 `capForHint` 压到 0.5，
+ *    故必须先看 isCorrect/hintUsed 再看 grade，否则会把提示后对误判成 Again
+ *  - `grade < 1` → **Again**：无提示但 grade<1 = 蒙对（如 MCQ <800ms 快答），
+ *    与 grading「蒙对算错」口径一致
+ *  - `< 1.5s` 或自评太简单 → **Easy**；其余答对 → **Good**
+ * Again 之后的补对是又一次独立调用（relearning 毕业 → Good），不存在「错后合并中间分」。
  */
 export function mapResponseToRating(input: {
+  isCorrect: boolean;
   grade: Grade;
   hintUsed: boolean;
   responseTimeMs: number;
   selfEasy?: boolean;
   fastThresholdMs?: number;
 }): FsrsRating {
-  if (input.grade < 1) return Rating.Again;
+  if (!input.isCorrect) return Rating.Again;
   if (input.hintUsed) return Rating.Hard;
+  if (input.grade < 1) return Rating.Again;
   if (input.selfEasy || input.responseTimeMs < (input.fastThresholdMs ?? 1500)) {
     return Rating.Easy;
   }

@@ -4,6 +4,7 @@ import { getDataBundle } from '../src/lib/data';
 import type { ReviewCardRow } from '../src/lib/fsrs';
 import {
   assembleDailyPlan,
+  buildForecast,
   DAILY_NEW_CAP,
   DAILY_REVIEW_CAP,
   planDisplay,
@@ -172,6 +173,39 @@ describe('每日计划：到期队列排序与顺延（D22 裁决 ②）', () =>
     const b = assemble(rows).review.map((x) => x.wordId);
     expect(a).toEqual(b);
     expect(new Set(a).size).toBe(5); // 全部入队且无重复
+  });
+});
+
+describe('每日计划：7 日 forecast 负载（D22 3c-2）', () => {
+  it('7 桶、超期归首桶、7 天外不计、日期签递增', () => {
+    const day0 = startOfLocalDay(NOW).getTime();
+    const rows = [
+      row('a', new Date(NOW.getTime() - 3 * DAY)), // 超期 → 桶0
+      row('b', new Date(day0)), // 今日零点 → 桶0
+      row('c', new Date(day0 + 2 * DAY + 3_600_000)), // 桶2
+      row('d', new Date(day0 + 8 * DAY)), // 8 天后 → 忽略
+    ];
+    const fc = buildForecast(rows, NOW, 7);
+    expect(fc).toHaveLength(7);
+    expect(fc.map((d) => d.count)).toEqual([2, 0, 1, 0, 0, 0, 0]);
+    expect(fc[0].label).toBe(`${NOW.getMonth() + 1}/${NOW.getDate()}`);
+    expect(fc[1].dateKey > fc[0].dateKey).toBe(true);
+    expect(new Set(fc.map((d) => d.dateKey)).size).toBe(7);
+  });
+
+  it('空 rows → 7 个零值桶；非法 dueAt 跳过不炸', () => {
+    const empty = buildForecast([], NOW);
+    expect(empty).toHaveLength(7);
+    expect(empty.every((d) => d.count === 0)).toBe(true);
+    const bad = buildForecast([{ dueAt: 'not-a-date' }], NOW);
+    expect(bad.every((d) => d.count === 0)).toBe(true);
+  });
+
+  it('assembleDailyPlan 携带 forecast（当前到期落入首桶）', () => {
+    const plan = assemble([row('a', NOW)]);
+    expect(plan.forecast).toHaveLength(7);
+    expect(plan.forecast[0].count).toBe(1);
+    expect(plan.forecast.slice(1).every((d) => d.count === 0)).toBe(true);
   });
 });
 
