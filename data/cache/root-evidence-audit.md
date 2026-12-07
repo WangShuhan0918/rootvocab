@@ -1,12 +1,12 @@
 # 词源引文 ∩ 词根词素 交集审计
 
 > 生成：round6-D15 · 2026-12-01T00:00:00Z（scripts/audit-root-evidence.ts，确定性）
-> 口径：verification.quote（Wiktionary 词源原文）∩ root 词素 {form, lemma}；归一化 = 小写 / 去变音符 / 去标点空白 / 粗词干 / e-i 交替。warning 级机械代理，非语义裁决。
+> 口径：verification.quote（Wiktionary 词源原文）∩ root 词素 {form, lemma}；归一化 = 跨语系转写（希腊→拉丁，粗气送 h）/ 小写 / 去变音符 / 去标点空白 / 粗词干 / e-i 交替；匹配按引文空白分块（块内标点桥接，空白为词边界）。warning 级机械代理，非语义裁决。
 
 ## 摘要
 
-- 词条 **970** · 命中 **922** · no-hit **48** · no-hit 率 **4.9%**
-- 命中来源：form 898 · lemma 24
+- 词条 **970** · 命中 **962** · no-hit **8** · no-hit 率 **0.8%**
+- 命中来源：form 944 · lemma 18
 
 ## 按根统计
 
@@ -33,8 +33,8 @@
 | log | 5 | 0 |
 | voc | 5 | 0 |
 | nom | 5 | 0 |
-| nom-law | 4 | 1 |
-| ora | 2 | 3 |
+| nom-law | 5 | 0 |
+| ora | 5 | 0 |
 | loq | 5 | 0 |
 | fac | 5 | 0 |
 | fic | 5 | 0 |
@@ -60,7 +60,7 @@
 | scrib | 5 | 0 |
 | spir | 5 | 0 |
 | pend-body | 5 | 0 |
-| card | 4 | 1 |
+| card | 5 | 0 |
 | corp | 5 | 0 |
 | nas | 5 | 0 |
 | aqu | 5 | 0 |
@@ -72,9 +72,9 @@
 | luc | 5 | 0 |
 | bio | 5 | 0 |
 | pater | 5 | 0 |
-| gam | 4 | 1 |
+| gam | 5 | 0 |
 | speir | 5 | 0 |
-| treph | 4 | 1 |
+| treph | 5 | 0 |
 | gyn | 5 | 0 |
 | andr | 5 | 0 |
 | vir | 5 | 0 |
@@ -82,15 +82,15 @@
 | vir-green | 5 | 0 |
 | blast | 5 | 0 |
 | homin | 5 | 0 |
-| oo | 0 | 5 |
+| oo | 5 | 0 |
 | cresc | 5 | 0 |
 | nutri | 5 | 0 |
-| ov | 4 | 1 |
+| ov | 5 | 0 |
 | plan-wander | 5 | 0 |
 | ger-bear | 5 | 0 |
 | leg | 5 | 0 |
 | leg-law | 5 | 0 |
-| leg-say | 2 | 3 |
+| leg-say | 4 | 1 |
 | leg-send | 5 | 0 |
 | cur | 5 | 0 |
 | quer | 3 | 2 |
@@ -98,18 +98,18 @@
 | numer | 5 | 0 |
 | quadr | 5 | 0 |
 | crit | 4 | 1 |
-| un | 2 | 3 |
+| un | 5 | 0 |
 | norm | 5 | 0 |
 | prim | 5 | 0 |
 | simil | 5 | 0 |
-| oneir | 4 | 1 |
+| oneir | 5 | 0 |
 | psych | 5 | 0 |
 | vol | 5 | 0 |
 | vol-fly | 5 | 0 |
 | dipl | 5 | 0 |
 | phren | 5 | 0 |
 | soph | 5 | 0 |
-| gno | 4 | 1 |
+| gno | 5 | 0 |
 | hept | 5 | 0 |
 | ali | 5 | 0 |
 | morph | 5 | 0 |
@@ -125,11 +125,11 @@
 | color | 5 | 0 |
 | gyr | 5 | 0 |
 | pand | 5 | 0 |
-| sema | 3 | 2 |
+| sema | 5 | 0 |
 | spond | 5 | 0 |
 | graph | 5 | 0 |
 | judic | 5 | 0 |
-| gramm | 4 | 1 |
+| gramm | 5 | 0 |
 | liber | 5 | 0 |
 | cred | 5 | 0 |
 | can | 5 | 0 |
@@ -148,7 +148,7 @@
 | erg | 5 | 0 |
 | caed | 5 | 0 |
 | the | 5 | 0 |
-| the-god | 3 | 2 |
+| the-god | 5 | 0 |
 | domin | 5 | 0 |
 | arch | 5 | 0 |
 | lab | 5 | 0 |
@@ -157,14 +157,14 @@
 | mand | 5 | 0 |
 | tem | 5 | 0 |
 | phag | 5 | 0 |
-| cracy | 4 | 1 |
+| cracy | 5 | 0 |
 | pon | 5 | 0 |
 | pasc | 5 | 0 |
-| tag | 4 | 1 |
+| tag | 5 | 0 |
 | glyph | 5 | 0 |
 | ag | 5 | 0 |
 | ag-lead | 5 | 0 |
-| heg | 3 | 2 |
+| heg | 5 | 0 |
 | mov | 5 | 0 |
 | tend | 5 | 0 |
 | jac | 5 | 0 |
@@ -175,15 +175,15 @@
 | cad | 5 | 0 |
 | sali | 5 | 0 |
 | rot | 5 | 0 |
-| ba | 4 | 1 |
+| ba | 5 | 0 |
 | trud | 5 | 0 |
 | grav | 5 | 0 |
-| kine | 3 | 2 |
+| kine | 5 | 0 |
 | quati | 5 | 0 |
 | here | 5 | 0 |
 | merge | 5 | 0 |
-| bar | 4 | 1 |
-| hod | 2 | 3 |
+| bar | 5 | 0 |
+| hod | 5 | 0 |
 | pter | 5 | 0 |
 | rhe | 5 | 0 |
 | migr | 5 | 0 |
@@ -191,14 +191,14 @@
 | und | 5 | 0 |
 | sparg | 5 | 0 |
 | volv | 5 | 0 |
-| hed-sweet | 3 | 2 |
-| hed | 4 | 1 |
+| hed-sweet | 5 | 0 |
+| hed | 5 | 0 |
 | lev | 5 | 0 |
 | sorb | 5 | 0 |
 | scand | 5 | 0 |
 | sed | 5 | 0 |
 | sed-calm | 5 | 0 |
-| stell | 4 | 1 |
+| stell | 5 | 0 |
 | stell-star | 5 | 0 |
 | ten-stretch | 5 | 0 |
 | ten | 5 | 0 |
@@ -212,59 +212,20 @@
 | surface | rootId | form | lemma | 判定 | quote 预览 |
 | --- | --- | --- | --- | --- | --- |
 | phenomenon | phane | phen | phainein（使显现） | ❌ no-hit | ===Etymology=== {{etymon\|en\|:der\|la-lat:phaenomenon\|tree=1}} From {{der\|en\|la-lat\|phaenomenon\|t=appearance}}, from {{der\|en\|grc\|φαινόμενον\|t=thing appearing to  |
-| nomothetic | nom-law | nom | νόμος（nomos） | ❌ no-hit | ===Etymology=== {{ety\|en\|:bor\|grc:νομοθετικός\|text=+\|tree=1}} |
-| oracle | ora | or | ōrāre | ❌ no-hit | ===Etymology=== From {{inh\|en\|enm\|oracle}}, from {{der\|en\|fro\|oracle\|g=m}}, from {{der\|en\|la\|ōrāculum\|g=n}}. |
-| oration | ora | or | ōrāre | ❌ no-hit | ===Etymology=== Borrowed from {{bor\|en\|la\|ōrātiō\|ōrātiō, ōrātiōnem}}, from {{m\|la\|ōrō\|\|to [[orate]]}} + {{m\|la\|-tiō\|\|action (nominalizer)}}. Cognate with and do |
-| orator | ora | or | ōrāre | ❌ no-hit | ===Etymology=== From {{inh\|en\|enm\|oratour}}, from {{der\|en\|xno\|oratour}}, from {{der\|en\|la\|ōrātor}}. |
-| pericardium | card | cardi | kardia（心脏） | ❌ no-hit | ===Etymology=== {{ety\|en\|:lbor\|grc:περικάρδιον\|text=+\|tree=1}} |
-| gamete | gam | gam | γαμέτης（配偶） | ❌ no-hit | ===Etymology=== From {{uder\|en\|grc\|γαμετή\|\|wife}}, {{m\|grc\|γαμέτης\|\|husband}}, ultimately from {{m\|grc\|γάμος\|\|marriage}}. |
-| trophic | treph | troph | τρέφω（哺育·生长） | ❌ no-hit | ===Etymology=== From {{bor\|en\|grc\|τροφικός\|\|pertaining to food or nourishment}}, from {{m\|grc\|τροφή\|\|food}}. |
-| oocyte | oo | oo | ᾠόν（卵） | ❌ no-hit | ===Etymology=== {{ety\|en\|:af\|oo-\|-cyte\|tree=1}} From {{confix\|en\|oo\|cyte}}. |
-| oogenesis | oo | oo | ᾠόν（卵） | ❌ no-hit | ===Etymology=== {{ety\|en\|:af\|oo-\|-genesis\|text=+\|tree=1}} |
-| oocyst | oo | oo | ᾠόν（卵） | ❌ no-hit | ===Etymology=== From {{prefix\|en\|oo\|cyst}}. |
-| oology | oo | oo | ᾠόν（卵） | ❌ no-hit | ===Etymology=== [[File:Shorebird Eggs in a Nest (935a12f0-1dd8-b71c-0754-7f4ee248e1bb).jpg\|thumb\|A [[nest#Noun\|nest]] of [[egg#Noun\|eggs]] [[lay#Verb\|laid]] by  |
-| ootheca | oo | oo | ᾠόν（卵） | ❌ no-hit | ===Etymology=== {{ety\|en\|:af\|oo-<t:egg->\|theca<t:sheath>\|text=+\|tree=1}} |
-| ovulation | ov | ov | ovum（卵） | ❌ no-hit | ===Etymology=== {{ety\|en\|:af\|ovulate\|-ion\|text=+\|tree=1}} |
-| prolegomenon | leg-say | leg | λέγω / λέγεσθαι / λεκτός | ❌ no-hit | ===Etymology=== From the {{uder\|en\|grc\|-}} neuter noun: {{m\|grc\|προλεγόμενον\|\|that which is said beforehand,}} [plural: {{m\|grc\|προλεγόμενα}}, from the verb: {{ |
-| dialect | leg-say | leg | λέγω / λέγεσθαι / λεκτός | ❌ no-hit | ===Etymology=== {{ety\|en\|:bor\|frm:dialecte\|tree=1}} From {{der\|en\|frm\|dialecte}}, from {{der\|en\|la\|dialectos}}, {{m\|la\|dialectus}}, from {{der\|en\|grc\|διάλεκτος\| |
 | lexical | leg-say | leg | λέγω / λέγεσθαι / λεκτός | ❌ no-hit | ===Etymology=== From {{uder\|en\|la\|lexis}}, from {{uder\|en\|grc\|λέξις\|\|word}} + [[-al]]. |
 | inquisition | quer | quer | quaero / quaesītus（追问·搜寻） | ❌ no-hit | ===Etymology=== From {{uder\|en\|fro\|inquisicion}}, from {{uder\|en\|la\|inquisitio}}, from {{m\|la\|inquirere}}. The sense implying persecution is influenced by the n |
 | requisition | quer | quer | quaero / quaesītus（追问·搜寻） | ❌ no-hit | ===Etymology=== From {{inh\|en\|enm\|requisicion}}, from {{der\|en\|fro\|requisicion}}, from {{der\|en\|la-med\|requisitio}}. {{surf\|+suf\|en\|requisite\|ion\|alt1=requisit( |
 | diacritic | crit | crit | krinein（甄别·分辨） | ❌ no-hit | ===Etymology=== {{etymon\|en\|:lbor\|grc:δῐᾰκρῐτῐκός\|tree=1}} {{root\|en\|ine-pro\|*krey-}} {{lbor\|en\|grc\|διακριτικός\|t=distinguishing, separative}}, from {{m\|grc\|δια |
-| unique | un | un | ūnus（单一·合一） | ❌ no-hit | ===Etymology=== Borrowed from {{bor\|en\|fr\|unique}}, from {{der\|en\|la\|unicus}}. |
-| unification | un | un | ūnus（单一·合一） | ❌ no-hit | ===Etymology=== Either:<ref>{{R:OED Online\|pos=n\|id=5571496193\|date=September 2025\|nodot=1}}; {{R:Lexico\|pos=n}}</ref> * from {{affix\|en\|unify\|-ification\|pos2={ |
-| uniformity | un | un | ūnus（单一·合一） | ❌ no-hit | ===Etymology=== {{word\|en\|ine\|h₁óynos}} From Late {{inh\|en\|enm\|uniformite}}, {{m\|enm\|uniformitie\|t=conformity or equality among several parts; similar degree}}, |
-| oneirocritic | oneir | oneir | ὄνειρος（梦） | ❌ no-hit | ===Etymology=== {{root\|en\|ine-pro\|*krey-}} From {{uder\|en\|grc\|ὀνειροκριτικός\|\|fit for interpreting dreams}}, from {{m\|grc\|ὄνειρος\|\|dream}} + {{m\|grc\|κριτικός\|\|f |
-| anagnorisis | gno | gno | γιγνώσκω / γνῶναι, γνωτός / γνωστός | ❌ no-hit | ===Etymology=== {{lbor\|en\|grc\|ἀναγνώρισις}}, from {{m\|grc\|ἀναγνωρίζειν\|t=to recognise, discover}}. |
-| semiotics | sema | semio | σῆμα / σημεῖον | ❌ no-hit | ===Etymology=== {{coinage\|en\|John Locke\|nobycat=1}} from {{der\|en\|grc\|σημειωτικός\|\|fitted for marking, portending}}, from {{m\|grc\|σημειόω\|\|to mark, interpret as |
-| semasiology | sema | sema | σῆμα | ❌ no-hit | ===Etymology=== From {{der\|en\|grc\|σημασία\|\|the meaning of a word}} + {{af\|en\|-ology}}. |
-| telegram | gramm | gramm | γράφω / γράμμα / γραμματικός | ❌ no-hit | ===Etymology=== {{etymon\|en\|id=telegraph message\|:af\|tele-<id:over a distance>\|-gram<id:something recorded>}} From {{af\|en\|tele-\|-gram}}.<ref>{{cite-journal\|dat |
-| atheism | the-god | theo | θεός（神明·神性） | ❌ no-hit | ===Etymology=== 16th century {{der\|en\|frm\|athéisme}}, from {{m\|fr\|athée\|\|atheist}}, a loan from {{der\|en\|grc\|ἄθεος\|\|godless\|pos=from {{af\|grc\|ἀ-\|t1=without\|θεός |
-| monotheism | the-god | theo | θεός（神明·神性） | ❌ no-hit | ===Etymology=== {{etymon\|en\|:af\|mono-<aftype:prefix>\|theism\|tree=1}} A learned 17th-century coinage, {{af\|en\|mono-\|theism}}, from ({{m\|grc\|μόνος\|t=one}}) and ({ |
-| plutocracy | cracy | cracy | κράτος / κρατία | ❌ no-hit | ===Etymology=== From {{der\|en\|grc\|πλουτοκρατία\|t=rule of the wealthy}}, from {{m\|grc\|πλουτοκρατέω\|t=I rule through wealth}}, from {{m\|grc\|πλοῦτος\|t=wealth}} + { |
-| tagma | tag | tag | τάσσω / τακτός / τακτικός | ❌ no-hit | ===Etymology=== {{ety\|en\|:bor\|grc:τάγμα<t:something which has been ordered or arranged>\|text=+\|tree=1}} |
-| hegemon | heg | heg | ἄγω / ἡγέομαι / ἡγούμενος | ❌ no-hit | ===Etymology=== {{root\|en\|ine-pro\|*seh₂g-}} From {{bor\|en\|grc\|ἡγεμών\|\|a leader, guide, commander, chief}}, from {{m\|grc\|ἡγέομαι\|\|to lead}}. |
-| hegumene | heg | heg | ἄγω / ἡγέομαι / ἡγούμενος | ❌ no-hit | ===Etymology=== From {{der\|en\|grc\|ἡγουμένη}}. |
 | adjacent | jac-lie | jac | jaceo | ❌ no-hit | ===Etymology=== {{rfe\|en\|OED says this comes from middle/old French, then from Latin}} {{etymon\|en\|:der\|la:adiacēns\|tree=1}} {{root\|en\|ine-pro\|*(H)yeh₁-}} Borro |
 | subjacent | jac-lie | jac | jaceo | ❌ no-hit | ===Etymology=== From {{der\|en\|la\|subiaceō\|\|lie beneath}}. |
 | episteme | st | sta | ἵστημι | ❌ no-hit | ===Etymology=== {{ety\|en\|:bor\|grc:ἐπιστήμη<t:knowledge>\|text=+\|tree=1}} |
-| anabasis | ba | bas | βαίνω / βατός / βάσις | ❌ no-hit | ===Etymology=== {{etymon\|en\|id=military advance\|:lbor\|grc:ᾰ̓νᾰ́βᾰσῐς<t:ascent>\|text=+\|tree=1\|nodot=1}}, from {{m\|grc\|ᾰ̓νᾰβαίνω\|t=to go up}} + {{m\|grc\|-σῐς\|pos={ |
-| kinetic | kine | kinet | κινέω / κίνησις / κίνημα | ❌ no-hit | ===Etymology=== {{ety\|en\|:der\|grc:κινητικός\|tree=1}} From {{der\|en\|grc\|κινητικός\|\|puts in motion}}, from {{m\|grc\|κινέω\|\|I move, put in motion}}. |
-| kinematics | kine | kinemat | κινέω / κίνησις / κίνημα | ❌ no-hit | ===Etymology=== {{ety\|en\|:uder\|fr:cinématique}} {{uder\|en\|fr\|cinématique}}, from {{uder\|en\|grc\|κίνημα\|\|motion}}{{suffix\|en\|\|ics}}. |
-| bariatric | bar | bari | βαρύς / βάρος | ❌ no-hit | ===Etymology=== {{root\|en\|ine-pro\|*gʷreh₂-}} From {{bor\|en\|grc\|βαρύς\|t=heavy}} + {{m\|grc\|ἰατρός\|t=doctor}} + {{m\|en\|-ic}}. |
-| method | hod | od | ὁδός | ❌ no-hit | ===Etymology 1=== {{etymon\|en\|:bor\|frm:methode\|tree=1}} {{root\|en\|ine-pro\|*sed-}} From {{bor\|en\|frm\|methode}}, from {{der\|en\|la\|methodus}}, from {{der\|en\|grc\|μέ |
-| methodology | hod | od | ὁδός | ❌ no-hit | ===Etymology=== From {{bor\|en\|fr\|méthodologie}}. {{surf\|en\|method\|-ology}}. |
-| period | hod | od | ὁδός | ❌ no-hit | ===Etymology=== {{ety\|en\|:inh\|enm:periode<ety:bor<frm:periode<ety:bor<la-med:periodus>>>>\|tree=1}} From {{der\|en\|enm\|periode}}, from {{der\|en\|frm\|periode}}, fro |
-| hedonism | hed-sweet | hedon | ἡδύς / ἡδονή | ❌ no-hit | ===Etymology=== {{ety\|en\|:af\|grc:ἡδονή<t:pleasure>\|-ism\|etydate=1856\|text=+\|tree=1}} |
-| hedonist | hed-sweet | hedon | ἡδύς / ἡδονή | ❌ no-hit | ===Etymology=== {{ety\|en\|:af\|grc:ἡδονή<t:pleasure>\|-ist<id:person>\|text=+\|tree=1}} |
-| chair | hed | chair | καθέδρα / ἕδρα | ❌ no-hit | ===Etymology=== {{etymon\|en\|:inh\|enm:chayere\|tree=1}} {{root\|en\|ine-pro\|*sed-}} From {{inh\|en\|enm\|chayere}}, {{m\|enm\|chayer}}, {{m\|enm\|chayre}}, from {{der\|en\|f |
-| epistle | stell | st | στέλλω / στάλσις / στολή | ❌ no-hit | ===Etymology=== {{PIE word\|en\|h₁epi}}{{root\|en\|ine-pro\|*stel-}} The {{glossary\|noun}} is derived from {{inh\|en\|enm\|epistel}}, {{m\|enm\|epistole}}, {{m\|enm\|pistel |
 
 ## 方法边界（必须保留）
 
 - 同形异义根（noc-know/noc-harm、ment/ment-measure、pend-body…）：引文与词素表层形有交集，但交集代理**不区分义项**——语义对错仍需人工审核。
 - form 命中只证明词根表层形出现在词源引文里，不证明引文描述的是该根的语义分支。
-- lemma 侧为粗词干 + e/i 元音交替召回，长度下限 3；希腊字母原形不参与（依赖 ASCII 音译）。
+- 归一化含跨语系转写（希腊字母→拉丁，粗糙送气前置 h，ῥ→rh），机械单字母映射、无语义词典；**英文拼写与源语的正字法对应不在转写表内**——phen↔φαιν（αι→e）、crit↔κριτ（c/k）、jac↔iac（i/j）、quaer↔quir（ae/i）命中失败时仍进人工审核队列。
+- form 最短 2 字符、lemma 粗词干最短 3 字符；候选须落在引文某个空白分块内（块内标点桥接同词形态连接，空白为真词边界，防跨词误命中）。
 
 ## 全量明细
 
@@ -379,12 +340,12 @@
 | antinomy | nom-law | nom | νόμος（nomos） | ✅ form `nom` | ===Etymology=== {{etymon\|en\|:lbor\|la:antinomia<ety:der<grc:ἀντῐνομίᾱ>>\|tree=1}} {{lbor\|en\|la\|antinomia}}{{cln\|en\|terms suffixed with -y (abstract noun)}}, from  |
 | anomie | nom-law | nom | νόμος（nomos） | ✅ form `nom` | ===Etymology=== {{ety\|en\|:bor\|fr:anomie\|tree=1}} From {{bor\|en\|fr\|anomie}}, from {{der\|en\|grc\|ἀνομία\|\|lawlessness}}, from {{m\|grc\|ἄνομος\|\|lawless}}, from {{m\|gr |
 | taxonomy | nom-law | nom | νόμος（nomos） | ✅ form `nom` | ===Etymology=== {{root\|en\|ine-pro\|*teh₂g-\|id=order}} Borrowed from {{bor\|en\|fr\|taxonomie}}. {{surf\|+con\|en\|taxo\|nomy}}. |
-| nomothetic | nom-law | nom | νόμος（nomos） | ❌ no-hit | ===Etymology=== {{ety\|en\|:bor\|grc:νομοθετικός\|text=+\|tree=1}} |
-| oracle | ora | or | ōrāre | ❌ no-hit | ===Etymology=== From {{inh\|en\|enm\|oracle}}, from {{der\|en\|fro\|oracle\|g=m}}, from {{der\|en\|la\|ōrāculum\|g=n}}. |
-| oration | ora | or | ōrāre | ❌ no-hit | ===Etymology=== Borrowed from {{bor\|en\|la\|ōrātiō\|ōrātiō, ōrātiōnem}}, from {{m\|la\|ōrō\|\|to [[orate]]}} + {{m\|la\|-tiō\|\|action (nominalizer)}}. Cognate with and do |
-| orator | ora | or | ōrāre | ❌ no-hit | ===Etymology=== From {{inh\|en\|enm\|oratour}}, from {{der\|en\|xno\|oratour}}, from {{der\|en\|la\|ōrātor}}. |
-| inexorable | ora | or | ōrāre | ✅ lemma `orar` | ===Etymology=== From {{der\|en\|frm\|inexorable}}, from {{der\|en\|la\|inexōrābilis\|\|relentless, inexorable}} (or directly from the Latin word), from {{m\|la\|in-\|pos=p |
-| oratory | ora | or | ōrāre | ✅ lemma `orar` | ===Etymology 1=== From {{inh\|en\|enm\|oratorie}}, from {{der\|en\|xno\|oratorie}}, {{der\|en\|frm\|oratoire}}, and their source, {{der\|en\|la-lat\|ōrātōrium}}. {{doublet\| |
+| nomothetic | nom-law | nom | νόμος（nomos） | ✅ form `nom` | ===Etymology=== {{ety\|en\|:bor\|grc:νομοθετικός\|text=+\|tree=1}} |
+| oracle | ora | or | ōrāre | ✅ form `or` | ===Etymology=== From {{inh\|en\|enm\|oracle}}, from {{der\|en\|fro\|oracle\|g=m}}, from {{der\|en\|la\|ōrāculum\|g=n}}. |
+| oration | ora | or | ōrāre | ✅ form `or` | ===Etymology=== Borrowed from {{bor\|en\|la\|ōrātiō\|ōrātiō, ōrātiōnem}}, from {{m\|la\|ōrō\|\|to [[orate]]}} + {{m\|la\|-tiō\|\|action (nominalizer)}}. Cognate with and do |
+| orator | ora | or | ōrāre | ✅ form `or` | ===Etymology=== From {{inh\|en\|enm\|oratour}}, from {{der\|en\|xno\|oratour}}, from {{der\|en\|la\|ōrātor}}. |
+| inexorable | ora | or | ōrāre | ✅ form `or` | ===Etymology=== From {{der\|en\|frm\|inexorable}}, from {{der\|en\|la\|inexōrābilis\|\|relentless, inexorable}} (or directly from the Latin word), from {{m\|la\|in-\|pos=p |
+| oratory | ora | or | ōrāre | ✅ form `or` | ===Etymology 1=== From {{inh\|en\|enm\|oratorie}}, from {{der\|en\|xno\|oratorie}}, {{der\|en\|frm\|oratoire}}, and their source, {{der\|en\|la-lat\|ōrātōrium}}. {{doublet\| |
 | eloquent | loq | loqu | loquī | ✅ form `loqu` | ===Etymology=== {{ety\|en\|:der\|fro:eloquent<ety:lbor<la:ēloquēns>>\|tree=1}} From {{der\|en\|fro\|eloquent}}, from {{der\|en\|la\|eloquens\|\|speaking, having the faculty |
 | loquacious | loq | loqu | loquī | ✅ form `loqu` | ===Etymology=== From {{suf\|en\|loquāx\|t1=talkative\|ous\|lang1=la\|alt1=loquāx, loquācis}} or from {{suf\|en\|loquacity\|-ous}}, ultimately from {{der\|en\|la\|loquor\|noc |
 | elocution | loq | loc | loquī | ✅ form `loc` | ===Etymology=== From {{inh\|en\|enm\|elocucioun}}, {{m\|enm\|ellocucioun}}, from {{der\|en\|la-lat\|elocutio\|ēlocutiōnem}}. {{doublet\|en\|elocutio}}. |
@@ -420,7 +381,7 @@
 | manic | man-crazy | mani | mania | ✅ form `mani` | ===Etymology=== {{ety\|en\|:uder\|grc:μανικός\|:af<surf>\|mania\|-ic\|tree=1}} From {{suffix\|en\|mania\|ic}}; {{uder\|en\|grc\|μανικός}}. Compare {{m\|en\|maniac}}. |
 | megalomania | man-crazy | mania | mania | ✅ form `mania` | ===Etymology=== {{bor+\|en\|fr\|mégalomanie}}; equivalent to {{con\|en\|megalo\|mania}}. |
 | kleptomania | man-crazy | mania | mania | ✅ form `mania` | ===Etymology=== {{root\|en\|ine-pro\|*klep-}} From {{uder\|en\|grc\|κλέπτω\|\|to steal}} + {{m\|en\|-mania}}, analyzed as {{af\|en\|klepto-\|-mania}}. |
-| opera | op | op | opus | ✅ lemma `opus` | ===Etymology 1=== {{root\|en\|ine-pro\|*h₃ep-}} {{wp}} [[File:Palais Garnier.jpg\|thumb\|right\|upright=1.36\|Opéra Garnier in Paris]] Borrowed from {{bor\|en\|it\|opera} |
+| opera | op | op | opus | ✅ form `op` | ===Etymology 1=== {{root\|en\|ine-pro\|*h₃ep-}} {{wp}} [[File:Palais Garnier.jpg\|thumb\|right\|upright=1.36\|Opéra Garnier in Paris]] Borrowed from {{bor\|en\|it\|opera} |
 | cooperate | op | oper | opus | ✅ form `oper` | ===Etymology=== Originated 1595–1605 from {{der\|en\|la-lat\|cooperātus}}, {{glossary\|perfect}} {{glossary\|passive}} {{glossary\|participle}} of {{m\|la-lat\|cooperor |
 | cooperative | op | oper | opus | ✅ form `oper` | ===Etymology=== {{ety\|en\|id=willing to cooperate\|:af\|co-\|operative\|text=+\|tree=1}} |
 | operator | op | oper | opus | ✅ form `oper` | ===Etymology=== {{root\|en\|ine-pro\|*h₃ep-}} Borrowed from {{bor\|en\|la\|operātor}}, from {{m\|la\|operor\|\|work, labour}}. Equivalent to {{suffix\|en\|operate\|-or}}. |
@@ -513,7 +474,7 @@
 | cardiac | card | cardi | kardia（心脏） | ✅ form `cardi` | ===Etymology=== {{etymon\|en\|:der\|frm:cardiaque\|tree=1}} From {{der\|en\|frm\|cardiaque//cardiacque}}, from {{der\|en\|la\|cardiacus}}, from {{der\|en\|grc\|καρδιακός\|\|re |
 | cardiology | card | cardi | kardia（心脏） | ✅ form `cardi` | ===Etymology=== {{root\|en\|ine-pro\|*ḱerd-}} {{ety\|en\|:af\|cardio-\|-logy\|text=+\|tree=1}} |
 | electrocardiogram | card | cardi | kardia（心脏） | ✅ form `cardi` | ===Etymology=== From {{affix\|en\|electro-\|cardio-\|-gram}}, Modelled on German {{m\|de\|Electrocardiogramm}}(modern German {{m\|de\|Elektrokardiogramm}}) <ref>{{R:OED |
-| pericardium | card | cardi | kardia（心脏） | ❌ no-hit | ===Etymology=== {{ety\|en\|:lbor\|grc:περικάρδιον\|text=+\|tree=1}} |
+| pericardium | card | cardi | kardia（心脏） | ✅ lemma `kardi` | ===Etymology=== {{ety\|en\|:lbor\|grc:περικάρδιον\|text=+\|tree=1}} |
 | tachycardia | card | cardi | kardia（心脏） | ✅ form `cardi` | ===Etymology=== {{lbor\|en\|la-new\|tachycardia}}, from {{der\|en\|grc\|ταχύς\|\|[[swift#Adjective\|swift]]}} + {{m\|grc\|καρδία\|\|heart}}. {{surf\|en\|tachy-\|-cardia}}. Comp |
 | corporate | corp | corpor | corpus | ✅ form `corpor` | ===Etymology 1=== {{root\|en\|ine-pro\|*krep-}} The {{glossary\|adjective}} is {{etydate\|1429\|nocap=1}}, the {{glossary\|noun}} in 1849; from {{inh\|en\|enm\|corporat\|c |
 | corporation | corp | corpor | corpus | ✅ form `corpor` | ===Etymology=== {{root\|en\|ine-pro\|*krep-}} From {{inh\|en\|enm\|corporacion}}, {{m\|enm\|corporation}}, from {{der\|en\|la-lat\|corporatio\|\|assumption of a body}}, from |
@@ -572,7 +533,7 @@
 | paternoster | pater | patern | pater / patris | ✅ form `patern` | ===Etymology=== From {{inh\|en\|enm\|paternoster}}, {{m\|enm\|pater noster}}, from {{inh\|en\|ang\|Paternoster}}, from {{der\|en\|la\|Pater noster\|\|our father}} (the first |
 | monogamy | gam | gam | γάμος / γαμέω | ✅ form `gam` | ===Etymology=== {{ety\|en\|:bor\|fr:monogamie\|tree=1}} From {{der\|en\|fr\|monogamie}}, from {{der\|en\|la-lat\|monogamia}}, from {{der\|en\|grc\|μονογαμία}}. {{surf\|en\|mon |
 | polygamy | gam | gam | γάμος / γαμέω | ✅ form `gam` | ===Etymology=== Recorded since 1591, from {{der\|en\|la-lat\|polygamia}}, from {{der\|en\|grc\|πολυγαμία}}, itself from {{m\|grc\|πολύγαμος\|t=married to many}}, from {{ |
-| gamete | gam | gam | γαμέτης（配偶） | ❌ no-hit | ===Etymology=== From {{uder\|en\|grc\|γαμετή\|\|wife}}, {{m\|grc\|γαμέτης\|\|husband}}, ultimately from {{m\|grc\|γάμος\|\|marriage}}. |
+| gamete | gam | gam | γαμέτης（配偶） | ✅ form `gam` | ===Etymology=== From {{uder\|en\|grc\|γαμετή\|\|wife}}, {{m\|grc\|γαμέτης\|\|husband}}, ultimately from {{m\|grc\|γάμος\|\|marriage}}. |
 | exogamy | gam | gam | γάμος / γαμέω | ✅ form `gam` | ===Etymology=== From {{confix\|en\|exo\|gamy}}. {{coinage\|en\|Q3499017}} in his ''Studies in Ancient History'', page 25.<ref>{{cite-book\|author=J. D. Unwin\|section= |
 | monogamous | gam | gam | γάμος / γαμέω | ✅ form `gam` | ===Etymology=== {{ety\|en\|:af\|mono-\|-gamous\|text=+\|tree=1}} |
 | sperm | speir | sperm | σπείρω（播种） | ✅ form `sperm` | ===Etymology=== {{ety\|en\|:inh\|enm:sperme}} From {{inh\|en\|enm\|sperme}}, from {{der\|en\|la\|sperma}}, from {{der\|en\|grc\|σπέρμα\|t=seed, semen}}. Compare also {{cog\|f |
@@ -581,7 +542,7 @@
 | spermatozoon | speir | sperm | σπείρω（播种） | ✅ form `sperm` | ===Etymology=== From {{der\|en\|grc\|-}} {{af\|grc\|σπέρμα\|t1=sperm\|ζῷον\|t2=living thing\|nocat=1}}, equivalent to {{af\|en\|spermato-\|-zoon}}. |
 | spermatic | speir | sperm | σπείρω（播种） | ✅ form `sperm` | ===Etymology=== {{root\|en\|ine-pro\|*sper-}} From {{inh\|en\|enm\|spermatik}}, from {{der\|en\|la\|spermaticus}}, from {{der\|en\|grc\|σπερματικός}}. {{surf\|en\|spermat-\|-i |
 | atrophy | treph | troph | τρέφω（哺育·生长） | ✅ form `troph` | ===Etymology=== Borrowed from {{bor\|en\|fr\|atrophie}}, from {{der\|en\|la\|atrophia}}, from {{der\|en\|grc\|ἀτροφία\|\|a wasting away}}, from {{m\|grc\|ἄτροφος\|\|ill-fed, u |
-| trophic | treph | troph | τρέφω（哺育·生长） | ❌ no-hit | ===Etymology=== From {{bor\|en\|grc\|τροφικός\|\|pertaining to food or nourishment}}, from {{m\|grc\|τροφή\|\|food}}. |
+| trophic | treph | troph | τρέφω（哺育·生长） | ✅ form `troph` | ===Etymology=== From {{bor\|en\|grc\|τροφικός\|\|pertaining to food or nourishment}}, from {{m\|grc\|τροφή\|\|food}}. |
 | autotroph | treph | troph | τρέφω（哺育·生长） | ✅ form `troph` | ===Etymology=== From {{confix\|en\|auto\|troph\|pos1=from {{der\|en\|grc\|αὐτο-\|\|[[self-]]}}\|pos2=from {{der\|en\|grc\|τροφή\|\|nourishment}}}}. |
 | heterotroph | treph | troph | τρέφω（哺育·生长） | ✅ form `troph` | ===Etymology=== {{ety\|en\|:af\|hetero-<t:other>\|-troph<t:nutrition>\|text=+\|tree=1}} |
 | trophoblast | treph | troph | τρέφω（哺育·生长） | ✅ form `troph` | ===Etymology=== From {{confix\|en\|tropho\|blast}}. |
@@ -620,11 +581,11 @@
 | humanity | homin | human | homo / hominis（人） | ✅ form `human` | ===Etymology=== {{dercat\|en\|fro\|la}} {{inh+\|en\|enm\|humanyte}}, {{m\|enm\|humanite}}, {{m\|enm\|humanitye}}, from {{der\|en\|fro\|humanité}}, from {{der\|en\|la\|hūmānitās |
 | humane | homin | human | homo / hominis（人） | ✅ form `human` | ===Etymology=== From {{inh\|en\|enm\|humain}}, {{m\|enm\|humayne}}, from {{der\|en\|fro\|humain}}, {{m\|fro\|umain}}, from {{der\|en\|la\|hūmānus}}, from {{der\|en\|la\|homō\|t= |
 | homicide | homin | homi | homo / hominis（人） | ✅ form `homi` | ===Etymology=== From {{der\|en\|fro\|homicide}}, from {{der\|en\|la\|homicīda\|t=man-slayer}} and {{m\|la\|homicīdium\|t=manslaughter}}. |
-| oocyte | oo | oo | ᾠόν（卵） | ❌ no-hit | ===Etymology=== {{ety\|en\|:af\|oo-\|-cyte\|tree=1}} From {{confix\|en\|oo\|cyte}}. |
-| oogenesis | oo | oo | ᾠόν（卵） | ❌ no-hit | ===Etymology=== {{ety\|en\|:af\|oo-\|-genesis\|text=+\|tree=1}} |
-| oocyst | oo | oo | ᾠόν（卵） | ❌ no-hit | ===Etymology=== From {{prefix\|en\|oo\|cyst}}. |
-| oology | oo | oo | ᾠόν（卵） | ❌ no-hit | ===Etymology=== [[File:Shorebird Eggs in a Nest (935a12f0-1dd8-b71c-0754-7f4ee248e1bb).jpg\|thumb\|A [[nest#Noun\|nest]] of [[egg#Noun\|eggs]] [[lay#Verb\|laid]] by  |
-| ootheca | oo | oo | ᾠόν（卵） | ❌ no-hit | ===Etymology=== {{ety\|en\|:af\|oo-<t:egg->\|theca<t:sheath>\|text=+\|tree=1}} |
+| oocyte | oo | oo | ᾠόν（卵） | ✅ form `oo` | ===Etymology=== {{ety\|en\|:af\|oo-\|-cyte\|tree=1}} From {{confix\|en\|oo\|cyte}}. |
+| oogenesis | oo | oo | ᾠόν（卵） | ✅ form `oo` | ===Etymology=== {{ety\|en\|:af\|oo-\|-genesis\|text=+\|tree=1}} |
+| oocyst | oo | oo | ᾠόν（卵） | ✅ form `oo` | ===Etymology=== From {{prefix\|en\|oo\|cyst}}. |
+| oology | oo | oo | ᾠόν（卵） | ✅ form `oo` | ===Etymology=== [[File:Shorebird Eggs in a Nest (935a12f0-1dd8-b71c-0754-7f4ee248e1bb).jpg\|thumb\|A [[nest#Noun\|nest]] of [[egg#Noun\|eggs]] [[lay#Verb\|laid]] by  |
+| ootheca | oo | oo | ᾠόν（卵） | ✅ form `oo` | ===Etymology=== {{ety\|en\|:af\|oo-<t:egg->\|theca<t:sheath>\|text=+\|tree=1}} |
 | accresce | cresc | cresc | crescere（生长） | ✅ form `cresc` | ===Etymology=== From {{bor\|en\|la\|accrescere}}. {{doublet\|en\|accrease}}. See {{m\|en\|accrue}}. |
 | accrescence | cresc | cresc | crescere（生长） | ✅ form `cresc` | ===Etymology=== From {{der\|en\|la-lat\|accrescentia}}. Compare {{cog\|it\|en\|accrescente}}. |
 | accrescent | cresc | cresc | crescere（生长） | ✅ form `cresc` | ===Etymology=== From {{der\|en\|la\|accrescens}}, {{m\|la\|accrescentis}}, present participle of {{m\|la\|accresco\|accrescere}}, from {{m\|la\|ad}} + {{m\|la\|cresco\|cresc |
@@ -635,10 +596,10 @@
 | nutrient | nutri | nutri | nutrio（养育·滋养） | ✅ form `nutri` | ===Etymology=== {{root\|en\|ine-pro\|*(s)neh₂-}} Borrowed from {{bor\|en\|la\|nūtriēns}}, present participle of {{m\|la\|nūtriō\|\|to suckle, nourish, foster}}. |
 | nutritional | nutri | nutri | nutrio（养育·滋养） | ✅ form `nutri` | ===Etymology=== {{ety\|en\|:af\|nutrition\|-al<id:adjectival suffix>\|text=+\|tree=1}} |
 | malnutrition | nutri | nutri | nutrio（养育·滋养） | ✅ form `nutri` | ===Etymology=== {{ety\|en\|:af\|mal-\|nutrition\|text=+\|tree=1}} |
-| oval | ov | ov | ovum（卵） | ✅ lemma `ovum` | ===Etymology=== {{ety\|en\|:bor\|la-lat:ōvālis<id:egg->\|tree=1}} From {{der\|en\|la-lat\|ōvālis}}, from {{m\|la\|ōvum}}; cognate with French and Italian {{m\|fr\|ovale}}, |
-| ovary | ov | ov | ovum（卵） | ✅ lemma `ovum` | ===Etymology=== From {{bor\|en\|la-new\|ovarium}}, from {{der\|en\|la-med\|ovaria\|\|bird ovary}}, from {{der\|en\|la\|ovum\|\|egg}}. {{doublet\|en\|ovarium}}. |
-| oviduct | ov | ov | ovum（卵） | ✅ lemma `ovum` | ===Etymology=== {{bor+\|en\|la-new\|ōviductus}}. {{surf\|en\|ovi-<id:ovum>\|-duct}}. |
-| ovulation | ov | ov | ovum（卵） | ❌ no-hit | ===Etymology=== {{ety\|en\|:af\|ovulate\|-ion\|text=+\|tree=1}} |
+| oval | ov | ov | ovum（卵） | ✅ form `ov` | ===Etymology=== {{ety\|en\|:bor\|la-lat:ōvālis<id:egg->\|tree=1}} From {{der\|en\|la-lat\|ōvālis}}, from {{m\|la\|ōvum}}; cognate with French and Italian {{m\|fr\|ovale}}, |
+| ovary | ov | ov | ovum（卵） | ✅ form `ov` | ===Etymology=== From {{bor\|en\|la-new\|ovarium}}, from {{der\|en\|la-med\|ovaria\|\|bird ovary}}, from {{der\|en\|la\|ovum\|\|egg}}. {{doublet\|en\|ovarium}}. |
+| oviduct | ov | ov | ovum（卵） | ✅ form `ov` | ===Etymology=== {{bor+\|en\|la-new\|ōviductus}}. {{surf\|en\|ovi-<id:ovum>\|-duct}}. |
+| ovulation | ov | ov | ovum（卵） | ✅ form `ov` | ===Etymology=== {{ety\|en\|:af\|ovulate\|-ion\|text=+\|tree=1}} |
 | ovum | ov | ovum | ovum（卵） | ✅ form `ovum` | ===Etymology=== {{ety\|en\|id=gamete\|:bor\|la:ōvum<id:egg>}} {{bor+\|en\|la\|ōvum\|\|egg}}. {{doublet\|en\|egg\|ey\|huevo\|oeuf}}. |
 | planet | plan-wander | plan | πλάνος, πλανάομαι / πλανάω / πλανητός | ✅ form `plan` | ===Etymology=== From {{inh\|en\|enm\|planete}}, from {{der\|en\|fro\|planete}}, from {{der\|en\|la\|planeta}}, {{m\|la\|planetes}}, from {{der\|en\|grc\|πλανήτης\|t=wanderer}} |
 | exoplanet | plan-wander | plan | πλάνος, πλανάομαι / πλανάω / πλανητός | ✅ form `plan` | ===Etymology=== Constructed from {{der\|en\|grc\|-}}: {{prefix\|en\|exo-\|planet\|gloss1=outside; extrasolar}}. |
@@ -661,8 +622,8 @@
 | legitimate | leg-law | leg | lex / legis | ✅ form `leg` | ===Etymology=== From {{inh\|en\|enm\|legitimat}}, {{m\|enm\|legytymat}}, from {{der\|en\|la-med\|lēgitimātus}}, {{glossary\|perfect}} {{glossary\|passive}} {{glossary\|par |
 | legality | leg-law | leg | lex / legis | ✅ form `leg` | ===Etymology=== {{ety\|en\|:af\|legal\|-ity\|text=+\|tree=1}} |
 | lexicon | leg-say | leg | λέγω / λέγεσθαι / λεκτός | ✅ form `leg` | ===Etymology=== {{root\|en\|ine-pro\|*leǵ-}} Through {{bor\|en\|frm\|-}} or directly from {{bor\|en\|la-new\|lexicon}}, from {{der\|en\|gkm\|λεξικόν\|\|a lexicon, a dictionar |
-| prolegomenon | leg-say | leg | λέγω / λέγεσθαι / λεκτός | ❌ no-hit | ===Etymology=== From the {{uder\|en\|grc\|-}} neuter noun: {{m\|grc\|προλεγόμενον\|\|that which is said beforehand,}} [plural: {{m\|grc\|προλεγόμενα}}, from the verb: {{ |
-| dialect | leg-say | leg | λέγω / λέγεσθαι / λεκτός | ❌ no-hit | ===Etymology=== {{ety\|en\|:bor\|frm:dialecte\|tree=1}} From {{der\|en\|frm\|dialecte}}, from {{der\|en\|la\|dialectos}}, {{m\|la\|dialectus}}, from {{der\|en\|grc\|διάλεκτος\| |
+| prolegomenon | leg-say | leg | λέγω / λέγεσθαι / λεκτός | ✅ form `leg` | ===Etymology=== From the {{uder\|en\|grc\|-}} neuter noun: {{m\|grc\|προλεγόμενον\|\|that which is said beforehand,}} [plural: {{m\|grc\|προλεγόμενα}}, from the verb: {{ |
+| dialect | leg-say | leg | λέγω / λέγεσθαι / λεκτός | ✅ form `leg` | ===Etymology=== {{ety\|en\|:bor\|frm:dialecte\|tree=1}} From {{der\|en\|frm\|dialecte}}, from {{der\|en\|la\|dialectos}}, {{m\|la\|dialectus}}, from {{der\|en\|grc\|διάλεκτος\| |
 | prologue | leg-say | leg | λέγω / λέγεσθαι / λεκτός | ✅ form `leg` | ===Etymology=== {{root\|en\|ine-pro\|*per-\|id1=before\|*leǵ-}} From {{inh\|en\|enm\|prologue}}, {{m\|enm\|prologe}}, from {{der\|en\|fro\|prologue}}, from {{der\|en\|la\|prolo |
 | lexical | leg-say | leg | λέγω / λέγεσθαι / λεκτός | ❌ no-hit | ===Etymology=== From {{uder\|en\|la\|lexis}}, from {{uder\|en\|grc\|λέξις\|\|word}} + [[-al]]. |
 | delegation | leg-send | leg | lego / legis（遣使·委派） | ✅ form `leg` | ===Etymology=== Borrowed from {{bor\|en\|la\|delegatio\|dēlēgātiō, dēlēgātiōnis}}, from {{m\|la\|dēlēgō}}: compare {{cog\|fr\|délégation}}. |
@@ -700,11 +661,11 @@
 | criticism | crit | crit | krinein（甄别·分辨） | ✅ form `crit` | ===Etymology=== {{ety\|en\|:af\|critic\|-ism\|text=+\|tree=1}} |
 | diacritic | crit | crit | krinein（甄别·分辨） | ❌ no-hit | ===Etymology=== {{etymon\|en\|:lbor\|grc:δῐᾰκρῐτῐκός\|tree=1}} {{root\|en\|ine-pro\|*krey-}} {{lbor\|en\|grc\|διακριτικός\|t=distinguishing, separative}}, from {{m\|grc\|δια |
 | critic | crit | crit | krinein（甄别·分辨） | ✅ form `crit` | ===Etymology=== {{root\|en\|ine-pro\|*krey-}} Borrowed from {{bor\|en\|frm\|critique}}, from {{der\|en\|la\|criticus}}, from {{der\|en\|grc\|κριτικός\|t=of or for judging, a |
-| unanimous | un | un | ūnus（单一·合一） | ✅ lemma `unus` | ===Etymology=== {{etymon\|en\|:der\|la:ūnanimus\|tree=1}} From {{der\|en\|la\|ūnanimus\|\|of one mind}}, from {{affix\|la\|ūnus\|t1=one\|animus\|t2=mind\|nocat=1}}. Displaced  |
-| unique | un | un | ūnus（单一·合一） | ❌ no-hit | ===Etymology=== Borrowed from {{bor\|en\|fr\|unique}}, from {{der\|en\|la\|unicus}}. |
-| unification | un | un | ūnus（单一·合一） | ❌ no-hit | ===Etymology=== Either:<ref>{{R:OED Online\|pos=n\|id=5571496193\|date=September 2025\|nodot=1}}; {{R:Lexico\|pos=n}}</ref> * from {{affix\|en\|unify\|-ification\|pos2={ |
-| uniformity | un | un | ūnus（单一·合一） | ❌ no-hit | ===Etymology=== {{word\|en\|ine\|h₁óynos}} From Late {{inh\|en\|enm\|uniformite}}, {{m\|enm\|uniformitie\|t=conformity or equality among several parts; similar degree}}, |
-| triune | un | un | ūnus（单一·合一） | ✅ lemma `unus` | ===Etymology=== {{PIE word\|en\|tréyes}} {{bor+\|en\|la-new\|triūnus}}. |
+| unanimous | un | un | ūnus（单一·合一） | ✅ form `un` | ===Etymology=== {{etymon\|en\|:der\|la:ūnanimus\|tree=1}} From {{der\|en\|la\|ūnanimus\|\|of one mind}}, from {{affix\|la\|ūnus\|t1=one\|animus\|t2=mind\|nocat=1}}. Displaced  |
+| unique | un | un | ūnus（单一·合一） | ✅ form `un` | ===Etymology=== Borrowed from {{bor\|en\|fr\|unique}}, from {{der\|en\|la\|unicus}}. |
+| unification | un | un | ūnus（单一·合一） | ✅ form `un` | ===Etymology=== Either:<ref>{{R:OED Online\|pos=n\|id=5571496193\|date=September 2025\|nodot=1}}; {{R:Lexico\|pos=n}}</ref> * from {{affix\|en\|unify\|-ification\|pos2={ |
+| uniformity | un | un | ūnus（单一·合一） | ✅ form `un` | ===Etymology=== {{word\|en\|ine\|h₁óynos}} From Late {{inh\|en\|enm\|uniformite}}, {{m\|enm\|uniformitie\|t=conformity or equality among several parts; similar degree}}, |
+| triune | un | un | ūnus（单一·合一） | ✅ form `un` | ===Etymology=== {{PIE word\|en\|tréyes}} {{bor+\|en\|la-new\|triūnus}}. |
 | normative | norm | norm | norma（曲尺→规范） | ✅ form `norm` | ===Etymology=== {{etymon\|en\|:af\|la:norma\|-ative\|tree=1}} From {{suffix\|en\|la:norma\|ative}}.<ref>{{R:OED Online\|pos=''adj.'' and ''n.''\|noformat=1\|id=5910207460} |
 | abnormal | norm | norm | norma（曲尺→规范） | ✅ form `norm` | ===Etymology=== {{ety\|en\|:af\|ab-<id:away>\|normal\|tree=+}} From {{af\|en\|ab-\|normal}}. First attested in 1835, replacing the earlier {{m\|en\|anormal}} and even ear |
 | abnormality | norm | norm | norma（曲尺→规范） | ✅ form `norm` | ===Etymology=== {{ety\|en\|:af\|abnormal\|-ity\|etydate=mid 19th century<ref:{{R:SOED5\|page=6}}>\|text=+\|tree=1}} |
@@ -724,7 +685,7 @@
 | oneiromancy | oneir | oneir | ὄνειρος（梦） | ✅ form `oneir` | ===Etymology=== From {{confix\|en\|oneiro\|t1=dream\|mancy\|t2=divination}}; compare {{cog\|fr\|onéiromancie}}, {{m\|fr\|oniromancie}}.<ref>{{R:OED Online\|part of speech |
 | oneironaut | oneir | oneir | ὄνειρος（梦） | ✅ form `oneir` | ===Etymology=== {{etymon\|en\|:af\|oneiro-\|-naut\|text=+\|tree=1}} |
 | oneirism | oneir | oneir | ὄνειρος（梦） | ✅ form `oneir` | ===Etymology=== From {{confix\|en\|oneir\|ism}}. |
-| oneirocritic | oneir | oneir | ὄνειρος（梦） | ❌ no-hit | ===Etymology=== {{root\|en\|ine-pro\|*krey-}} From {{uder\|en\|grc\|ὀνειροκριτικός\|\|fit for interpreting dreams}}, from {{m\|grc\|ὄνειρος\|\|dream}} + {{m\|grc\|κριτικός\|\|f |
+| oneirocritic | oneir | oneir | ὄνειρος（梦） | ✅ form `oneir` | ===Etymology=== {{root\|en\|ine-pro\|*krey-}} From {{uder\|en\|grc\|ὀνειροκριτικός\|\|fit for interpreting dreams}}, from {{m\|grc\|ὄνειρος\|\|dream}} + {{m\|grc\|κριτικός\|\|f |
 | psyche | psych | psych | ψυχή（心魂、灵魂） | ✅ form `psych` | ===Etymology 1=== {{ety\|en\|id=mind\|:lbor\|la:psychē\|tree=1}} {{lbor\|en\|la\|psychē}}, itself a borrowing from {{der\|en\|grc\|ψυχή\|\|soul}}. ====Pronunciation==== * {{ |
 | psychosis | psych | psych | ψυχή（心魂、灵魂） | ✅ form `psych` | ===Etymology=== From {{affix\|en\|psycho-\|alt1=psych-\|-osis}}. Not descended from {{der\|en\|grc\|ψύχωσις\|\|animation, principle of life}}, which is a piecewise cogna |
 | psychopathy | psych | psych | ψυχή（心魂、灵魂） | ✅ form `psych` | ===Etymology=== From {{confix\|en\|psycho\|pathy}}. |
@@ -759,7 +720,7 @@
 | diagnosis | gno | gno | γιγνώσκω / γνῶναι, γνωτός / γνωστός | ✅ form `gno` | ===Etymology=== {{etymon\|en\|:der\|la:diagnōsis<ety:der<grc:δῐᾰ́γνωσῐς>>\|tree=1}} {{root\|en\|ine-pro\|*ǵneh₃-}} From {{der\|en\|la\|diagnōsis}}, from {{der\|en\|grc\|διάγ |
 | prognosis | gno | gno | γιγνώσκω / γνῶναι, γνωτός / γνωστός | ✅ form `gno` | ===Etymology=== {{etymon\|en\|:lbor\|la-lat:prognōsis\|tree=1}} {{lbor\|en\|la-lat\|prognōsis\|t=forecast, prediction; forecast of the course and outcome of a disease}} |
 | physiognomy | gno | gno | γιγνώσκω / γνῶναι, γνωτός / γνωστός | ✅ form `gno` | ===Etymology=== {{inh+\|en\|enm\|phisonomie}}, from {{der\|en\|xno\|phisenomie}}, {{der\|en\|frm\|phisonomie}} et al., ultimately from {{der\|en\|la-lat\|physiognomia}}, fr |
-| anagnorisis | gno | gno | γιγνώσκω / γνῶναι, γνωτός / γνωστός | ❌ no-hit | ===Etymology=== {{lbor\|en\|grc\|ἀναγνώρισις}}, from {{m\|grc\|ἀναγνωρίζειν\|t=to recognise, discover}}. |
+| anagnorisis | gno | gno | γιγνώσκω / γνῶναι, γνωτός / γνωστός | ✅ form `gno` | ===Etymology=== {{lbor\|en\|grc\|ἀναγνώρισις}}, from {{m\|grc\|ἀναγνωρίζειν\|t=to recognise, discover}}. |
 | heptagon | hept | hept | ἑπτά | ✅ form `hept` | ===Etymology=== Since 16th century, from {{uder\|en\|grc\|ἑπτάγωνον}}, from {{m\|grc\|ἑπτά\|\|seven}} + {{m\|grc\|γωνία\|\|angle}}. {{surf\|+con\|en\|hepta\|gon}}. |
 | heptathlon | hept | hept | ἑπτά | ✅ form `hept` | ===Etymology=== {{ety\|en\|:af\|hepta-\|-athlon\|text=+\|tree=1}} |
 | heptathlete | hept | hept | ἑπτά | ✅ form `hept` | ===Etymology=== {{ety\|en\|:af\|hepta-\|athlete\|text=+\|tree=1}} |
@@ -837,9 +798,9 @@
 | expansive | pand | pans | pando / pansus / passus | ✅ form `pans` | ===Etymology=== From {{der\|en\|la\|\|expāns-}}, past-participle stem of {{m\|la\|expandere}} (“to spread out”; see {{m\|en\|expand}}){{suffix\|en\|\|ive}}.<ref>{{R:Online |
 | semaphore | sema | sema | σῆμα | ✅ form `sema` | ===Etymology=== {{wp}} {{root\|en\|ine-pro\|*dʰyeh₂-\|*bʰer-}} The noun is borrowed from {{bor\|en\|fr\|sémaphore}}, from {{der\|en\|grc\|σῆμα\|t=mark, sign, token}} + {{d |
 | semantics | sema | sem | σῆμα | ✅ form `sem` | ===Etymology=== {{ety\|en\|:af\|fr:sémantique\|-s<id:pluralia tantum>\|text=1\|nodot=1}}, {{lg\|displace\|displacing}} earlier {{m\|en\|semasiology}}. The French is a lea |
-| semiotics | sema | semio | σῆμα / σημεῖον | ❌ no-hit | ===Etymology=== {{coinage\|en\|John Locke\|nobycat=1}} from {{der\|en\|grc\|σημειωτικός\|\|fitted for marking, portending}}, from {{m\|grc\|σημειόω\|\|to mark, interpret as |
+| semiotics | sema | semio | σῆμα / σημεῖον | ✅ lemma `sema` | ===Etymology=== {{coinage\|en\|John Locke\|nobycat=1}} from {{der\|en\|grc\|σημειωτικός\|\|fitted for marking, portending}}, from {{m\|grc\|σημειόω\|\|to mark, interpret as |
 | aposematic | sema | sema | σῆμα | ✅ form `sema` | ===Etymology=== From {{prefix\|en\|apo\|sematic}}. |
-| semasiology | sema | sema | σῆμα | ❌ no-hit | ===Etymology=== From {{der\|en\|grc\|σημασία\|\|the meaning of a word}} + {{af\|en\|-ology}}. |
+| semasiology | sema | sema | σῆμα | ✅ form `sema` | ===Etymology=== From {{der\|en\|grc\|σημασία\|\|the meaning of a word}} + {{af\|en\|-ology}}. |
 | respond | spond | spond | spondeo / sponsus | ✅ form `spond` | ===Etymology=== From {{inh\|en\|enm\|respounden}}, from {{der\|en\|fro\|respondre}}, from {{der\|en\|la-lat\|respondō}}, from {{der\|en\|la\|respondeō}}. Cf. Modern {{cog\|f |
 | correspond | spond | spond | spondeo / sponsus | ✅ form `spond` | ===Etymology=== From {{der\|en\|frm\|correspondre\|}}, from {{der\|en\|la\|com-\|\|with}} + {{m\|la\|respondeo\|\|to match, to answer to}}, equivalent to {{pre\|en\|co-\|respon |
 | sponsor | spond | spons | spondeo / sponsus | ✅ form `spons` | ===Etymology=== {{etymon\|en\|id=person\|:der\|la:sponsor\|tree=1}} {{lbor\|en\|la\|spōnsor\|t=a surety", in Late Latin "a sponsor in baptism}}. |
@@ -858,7 +819,7 @@
 | grammar | gramm | gramm | γράφω / γράμμα / γραμματικός | ✅ form `gramm` | ===Etymology=== {{ety\|en\|:inh\|enm:gramere\|tree=1}} {{root\|en\|ine-pro\|*gerbʰ-}} From {{inh\|en\|enm\|gramere}}, from {{der\|en\|fro\|gramaire\|\|classical learning}}, fr |
 | programmatic | gramm | gramm | γράφω / γράμμα / γραμματικός | ✅ form `gramm` | ===Etymology=== {{ety\|en\|:af\|programme\|-atic\|text=+\|tree=1}} |
 | pangrammatic | gramm | gramm | γράφω / γράμμα / γραμματικός | ✅ form `gramm` | ===Etymology=== From {{affix\|en\|pangram\|-atic}}, based on {{m\|en\|grammatic}}. |
-| telegram | gramm | gramm | γράφω / γράμμα / γραμματικός | ❌ no-hit | ===Etymology=== {{etymon\|en\|id=telegraph message\|:af\|tele-<id:over a distance>\|-gram<id:something recorded>}} From {{af\|en\|tele-\|-gram}}.<ref>{{cite-journal\|dat |
+| telegram | gramm | gramm | γράφω / γράμμα / γραμματικός | ✅ lemma `graph` | ===Etymology=== {{etymon\|en\|id=telegraph message\|:af\|tele-<id:over a distance>\|-gram<id:something recorded>}} From {{af\|en\|tele-\|-gram}}.<ref>{{cite-journal\|dat |
 | program | gramm | gramm | γράφω / γράμμα / γραμματικός | ✅ form `gramm` | ===Etymology=== {{root\|en\|ine-pro\|*per-\|id1=before\|*gerbʰ-}} {{bor+\|en\|fr\|programme}}, from {{der\|en\|la-lat\|programma\|\|a proclamation, edict}}, from {{der\|en\|gr |
 | liberal | liber | liber | liber / liberare | ✅ form `liber` | ===Etymology=== {{root\|en\|ine-pro\|*h₁lewdʰ-}} The adjective is from {{der\|en\|fro\|liberal}}, from {{der\|en\|la\|līberālis\|t=befitting a freeman}}, from {{m\|la\|lībe |
 | liberate | liber | liber | liber / liberare | ✅ form `liber` | ===Etymology 1=== {{root\|en\|ine-pro\|*h₁lewdʰ-}} {{lbor\|en\|la\|līberātus\|t=freed, liberated; absolved, acquitted; released}}; see {{m+\|en\|-ate\|w=1\|pos={{lg\|suffix |
@@ -951,9 +912,9 @@
 | theme | the | them | θέμα / τίθημι（放置·摆定） | ✅ form `them` | ===Etymology=== {{root\|en\|ine-pro\|*dʰeh₁-}} From {{der\|en\|enm\|teme}}, from {{der\|en\|fro\|teme}}, {{m\|fro\|tesme}} ({{cog\|fr\|thème}}), from {{der\|en\|la\|thema}}, fr |
 | antithesis | the | thes | τίθημι / θέσις（放置·摆定） | ✅ form `thes` | ===Etymology=== {{root\|en\|ine-pro\|*dʰeh₁-}} {{bor+\|en\|la\|antithesis}}, itself a borrowing from {{der\|en\|grc\|ἀντίθεσις}}. {{surf\|en\|anti-\|thesis}}. |
 | theology | the-god | theo | θεός（神明·神性） | ✅ form `theo` | ===Etymology=== From {{inh\|en\|enm\|theologie}}, from {{der\|en\|frm\|theologie}}, from {{der\|en\|fro\|theologie}}, from {{der\|en\|la\|theologia}}, from {{der\|en\|grc-koi |
-| atheism | the-god | theo | θεός（神明·神性） | ❌ no-hit | ===Etymology=== 16th century {{der\|en\|frm\|athéisme}}, from {{m\|fr\|athée\|\|atheist}}, a loan from {{der\|en\|grc\|ἄθεος\|\|godless\|pos=from {{af\|grc\|ἀ-\|t1=without\|θεός |
+| atheism | the-god | theo | θεός（神明·神性） | ✅ form `theo` | ===Etymology=== 16th century {{der\|en\|frm\|athéisme}}, from {{m\|fr\|athée\|\|atheist}}, a loan from {{der\|en\|grc\|ἄθεος\|\|godless\|pos=from {{af\|grc\|ἀ-\|t1=without\|θεός |
 | theocracy | the-god | theo | θεός（神明·神性） | ✅ form `theo` | ===Etymology=== From {{confix\|en\|theo\|cracy}}, originally from {{uder\|en\|grc\|θεοκρατία\|\|rule of (a) God}}, a term coined in the 1st century by Josephus (''Again |
-| monotheism | the-god | theo | θεός（神明·神性） | ❌ no-hit | ===Etymology=== {{etymon\|en\|:af\|mono-<aftype:prefix>\|theism\|tree=1}} A learned 17th-century coinage, {{af\|en\|mono-\|theism}}, from ({{m\|grc\|μόνος\|t=one}}) and ({ |
+| monotheism | the-god | theo | θεός（神明·神性） | ✅ form `theo` | ===Etymology=== {{etymon\|en\|:af\|mono-<aftype:prefix>\|theism\|tree=1}} A learned 17th-century coinage, {{af\|en\|mono-\|theism}}, from ({{m\|grc\|μόνος\|t=one}}) and ({ |
 | theogony | the-god | theo | θεός（神明·神性） | ✅ form `theo` | ===Etymology=== Borrowed from {{bor\|en\|grc\|θεογονία}}. {{surf\|en\|theo-\|-gony}}. |
 | dominate | domin | domin | dominus（主人·主宰） | ✅ form `domin` | ===Etymology 1=== {{root\|en\|ine-pro\|*dem-}} {{bor+\|en\|la\|dominātus}}, {{glossary\|perfect}} {{glossary\|active}} {{glossary\|participle}} of {{m\|la\|dominor\|\|to rul |
 | dominant | domin | domin | dominus（主人·主宰） | ✅ form `domin` | ===Etymology=== {{ety\|en\|:bor\|frm:dominant\|text=+\|tree=1}} |
@@ -999,7 +960,7 @@
 | autocracy | cracy | cracy | κράτος / κρατία | ✅ form `cracy` | ===Etymology=== From {{af\|en\|auto-\|-cracy\|id1=self}}, from {{der\|en\|grc\|αὐτοκρατία\|t=A system of government by one person with absolute power.}}, from {{m\|grc\|α |
 | bureaucracy | cracy | cracy | κράτος / κρατία | ✅ form `cracy` | ===Etymology=== {{etymon\|en\|:uder\|fr:bureaucratie\|:afeq\|bureau\|-cracy\|tree=1}} From {{af\|en\|bureau\|-cracy}}, from {{uder\|en\|fr\|bureaucratie}}, coined by {{w\|Jea |
 | aristocracy | cracy | cracy | κράτος / κρατία | ✅ form `cracy` | ===Etymology=== {{root\|en\|ine-pro\|*h₂er-}} Borrowed from {{bor\|en\|frm\|aristocratie}}, from {{der\|en\|la-med\|aristocratia}}, from {{der\|en\|grc\|ἀριστοκρατίᾱ\|\|the r |
-| plutocracy | cracy | cracy | κράτος / κρατία | ❌ no-hit | ===Etymology=== From {{der\|en\|grc\|πλουτοκρατία\|t=rule of the wealthy}}, from {{m\|grc\|πλουτοκρατέω\|t=I rule through wealth}}, from {{m\|grc\|πλοῦτος\|t=wealth}} + { |
+| plutocracy | cracy | cracy | κράτος / κρατία | ✅ lemma `kratos` | ===Etymology=== From {{der\|en\|grc\|πλουτοκρατία\|t=rule of the wealthy}}, from {{m\|grc\|πλουτοκρατέω\|t=I rule through wealth}}, from {{m\|grc\|πλοῦτος\|t=wealth}} + { |
 | component | pon | pon | pono / positus | ✅ form `pon` | ===Etymology=== {{bor+\|en\|la\|componens\|compōnēns, compōnēntis}}, present participle of {{m\|la\|compōnō\|\|assemble, put together}}. |
 | opponent | pon | pon | pono / positus | ✅ form `pon` | ===Etymology=== {{root\|en\|ine-pro\|*tḱey-}} Borrowed from {{bor\|en\|la\|oppōnēns\|\|opposing}}, present active participle of {{m\|la\|oppōnō\|\|to oppose}}. |
 | postpone | pon | pon | pono / positus | ✅ form `pon` | ===Etymology=== {{root\|en\|ine-pro\|*tḱey-}} From {{der\|en\|la\|postpōnō\|t=to put after; to postpone}} from {{m\|la\|post\|t=after}} + {{m\|la\|pōnō\|t=to put; to place}} |
@@ -1011,7 +972,7 @@
 | repast | pasc | past | pasco / pāstus | ✅ form `past` | ===Etymology 1=== {{root\|en\|ine-pro\|*peh₂-}} From {{inh\|en\|enm\|repast}}, {{m\|enm\|repaste\|t=feast, meal; food, nourishment; the Eucharist; refreshment, rest}}{{n |
 | pabulum | pasc | pab | pasco / pāstus | ✅ form `pab` | ===Etymology=== {{root\|en\|ine-pro\|*peh₂-}} Borrowed from {{bor\|en\|la\|pābulum\|\|[[food]], [[nourishment]]; [[fodder]] or [[pasture]] for [[animal]]s; nourishment  |
 | syntagma | tag | tag | τάσσω / τακτός / τακτικός | ✅ form `tag` | ===Etymology=== {{ety\|en\|:bor\|la-lat:syntagma<ety:bor<grc:σύνταγμα>>\|tree=1}} From {{bor\|en\|la-lat\|syntagma}}, from {{uder\|en\|grc\|σύνταγμα\|\|orderly arrangement} |
-| tagma | tag | tag | τάσσω / τακτός / τακτικός | ❌ no-hit | ===Etymology=== {{ety\|en\|:bor\|grc:τάγμα<t:something which has been ordered or arranged>\|text=+\|tree=1}} |
+| tagma | tag | tag | τάσσω / τακτός / τακτικός | ✅ form `tag` | ===Etymology=== {{ety\|en\|:bor\|grc:τάγμα<t:something which has been ordered or arranged>\|text=+\|tree=1}} |
 | syntax | tag | tax | τάσσω / τακτός / τακτικός | ✅ form `tax` | ===Etymology=== {{root\|en\|ine-pro\|*teh₂g-\|id=order}} Partly from {{bor\|en\|la-lat\|syntaxis}} and partly from its etymon, {{bor\|en\|grc\|σύνταξις}}, from {{m\|grc\|σύ |
 | tactic | tag | tact | τάσσω / τακτός / τακτικός | ✅ form `tact` | ===Etymology=== {{etymon\|en\|:bor\|la-new:tactica<ety:bor<grc:τακτικός>>\|tree=1}} Borrowed from {{bor\|en\|la-new\|tactica}}, from {{der\|en\|grc\|τακτικός\|\|fit for ord |
 | syntactic | tag | tact | τάσσω / τακτός / τακτικός | ✅ form `tact` | ===Etymology=== {{root\|en\|ine-pro\|*teh₂g-\|id=order}} From {{bor\|en\|la-new\|syntacticus}}, from {{der\|en\|grc\|συντακτικός}}. |
@@ -1020,11 +981,11 @@
 | hieroglyphic | glyph | glyph | γλύφω / γλυφή / γλυπτός | ✅ form `glyph` | ===Etymology=== {{ety\|en\|:bor\|fr:hiéroglyphique\|tree=+}} First coined 1726, from {{bor\|en\|fr\|hiéroglyphique}}, from {{der\|en\|la\|hieroglyphicus}}, from {{der\|en\| |
 | petroglyph | glyph | glyph | γλύφω / γλυφή / γλυπτός | ✅ form `glyph` | ===Etymology=== From {{bor\|en\|fr\|pétroglyphe}}, from {{der\|en\|grc\|πέτρα\|\|rock}} + {{m\|grc\|γλυφή\|\|carved work}}. {{surf\|en\|petro-<id:of stone>\|glyph}}. |
 | anaglyph | glyph | glyph | γλύφω / γλυφή / γλυπτός | ✅ form `glyph` | ===Etymology=== From {{bor\|en\|grc\|ἀναγλυφή\|\|work in low relief}}; from {{m\|grc\|ανα-\|t=up}} + {{m\|grc\|γλῠ́φειν\|t=carve out}}. {{surf\|en\|ana-\|glyph}}. |
-| agent | ag | ag | ago / actus | ✅ lemma `ago` | ===Etymology=== {{etymon\|en\|:der\|la:agēns\|tree=1}} {{root\|en\|ine-pro\|*h₂eǵ-\|id=drive}} From {{der\|en\|la\|agēns}}, present active participle of {{m\|la\|ago\|agere\|t |
-| agile | ag | ag | ago / actus | ✅ lemma `ago` | ===Etymology=== {{root\|en\|ine-pro\|*h₂eǵ-\|id=drive}} From earlier {{m\|en\|agil}}, borrowed from {{bor\|en\|la\|agilis\|\|agile, nimble}}, from {{m\|la\|agō\|\|do, act; mov |
-| agitate | ag | ag | ago / actus | ✅ lemma `ago` | ===Etymology=== {{etymon\|en\|:inh\|enm:agitat<t:set in motion><alt:agitat(e)><ety:bor<la:agitō<alt:agitātus>>>\|tree=1}} From {{inh\|en\|enm\|agitat\|alt=agitat(e)\|t=s |
-| agenda | ag | ag | ago / actus | ✅ lemma `ago` | ===Etymology=== {{etymon\|en\|:der\|la:agendus<alt:agenda>\|tree=1}} {{root\|en\|ine-pro\|*h₂eǵ-\|id=drive}} From {{der\|en\|la\|agendus\|agenda\|things that ought to be don |
-| agency | ag | ag | ago / actus | ✅ lemma `act` | ===Etymology=== {{etymon\|en\|:bor\|la-med:agēntia\|tree=1}} From {{bor\|en\|la-med\|agentia}}, from {{der\|en\|la\|agēns}} (present participle of {{m\|la\|agere\|\|to act}}) |
+| agent | ag | ag | ago / actus | ✅ form `ag` | ===Etymology=== {{etymon\|en\|:der\|la:agēns\|tree=1}} {{root\|en\|ine-pro\|*h₂eǵ-\|id=drive}} From {{der\|en\|la\|agēns}}, present active participle of {{m\|la\|ago\|agere\|t |
+| agile | ag | ag | ago / actus | ✅ form `ag` | ===Etymology=== {{root\|en\|ine-pro\|*h₂eǵ-\|id=drive}} From earlier {{m\|en\|agil}}, borrowed from {{bor\|en\|la\|agilis\|\|agile, nimble}}, from {{m\|la\|agō\|\|do, act; mov |
+| agitate | ag | ag | ago / actus | ✅ form `ag` | ===Etymology=== {{etymon\|en\|:inh\|enm:agitat<t:set in motion><alt:agitat(e)><ety:bor<la:agitō<alt:agitātus>>>\|tree=1}} From {{inh\|en\|enm\|agitat\|alt=agitat(e)\|t=s |
+| agenda | ag | ag | ago / actus | ✅ form `ag` | ===Etymology=== {{etymon\|en\|:der\|la:agendus<alt:agenda>\|tree=1}} {{root\|en\|ine-pro\|*h₂eǵ-\|id=drive}} From {{der\|en\|la\|agendus\|agenda\|things that ought to be don |
+| agency | ag | ag | ago / actus | ✅ form `ag` | ===Etymology=== {{etymon\|en\|:bor\|la-med:agēntia\|tree=1}} From {{bor\|en\|la-med\|agentia}}, from {{der\|en\|la\|agēns}} (present participle of {{m\|la\|agere\|\|to act}}) |
 | demagogue | ag-lead | agog | ἄγω / ἀγωγός | ✅ form `agog` | ===Etymology=== From {{uder\|en\|frm\|démagogue}}, from {{uder\|en\|grc\|δημαγωγός\|\|popular leader, mob leader}}, from {{m\|grc\|δῆμος\|\|people}} + {{m\|grc\|ἀγωγός\|\|guide |
 | pedagogue | ag-lead | agog | ἄγω / ἀγωγός | ✅ form `agog` | ===Etymology=== {{root\|en\|ine-pro\|*peh₂w-}} From {{inh\|en\|enm\|pedagoge}}, from {{der\|en\|frm\|pedagogue}}, from {{der\|en\|la\|paedagōgus}}, from {{der\|en\|grc\|παιδαγ |
 | pedagogy | ag-lead | agog | ἄγω / ἀγωγός | ✅ form `agog` | ===Etymology=== {{root\|en\|ine-pro\|*peh₂w-}} From {{der\|en\|frm\|pédagogie}}, from {{der\|en\|grc\|παιδαγωγία}}. {{surf\|en\|ped-\|-agogy\|t1=child\|id1=child}}. |
@@ -1032,9 +993,9 @@
 | pedagogical | ag-lead | agog | ἄγω / ἀγωγός | ✅ form `agog` | ===Etymology=== {{ety\|en\|:af\|pedagogic\|-al<id:adjectival suffix>\|text=+\|tree=1}} |
 | hegemony | heg | heg | ἄγω / ἡγέομαι / ἡγούμενος | ✅ form `heg` | ===Etymology=== {{root\|en\|ine-pro\|*seh₂g-}} From {{der\|en\|grc\|ἡγεμονία\|t=supremacy or leadership, chief command}}, from {{m\|grc\|ἡγεμών\|t=a leader, guide, comman |
 | hegemonic | heg | heg | ἄγω / ἡγέομαι / ἡγούμενος | ✅ form `heg` | ===Etymology=== {{ety\|en\|:af\|hegemony\|-ic\|text=+\|tree=1}} |
-| hegemon | heg | heg | ἄγω / ἡγέομαι / ἡγούμενος | ❌ no-hit | ===Etymology=== {{root\|en\|ine-pro\|*seh₂g-}} From {{bor\|en\|grc\|ἡγεμών\|\|a leader, guide, commander, chief}}, from {{m\|grc\|ἡγέομαι\|\|to lead}}. |
+| hegemon | heg | heg | ἄγω / ἡγέομαι / ἡγούμενος | ✅ form `heg` | ===Etymology=== {{root\|en\|ine-pro\|*seh₂g-}} From {{bor\|en\|grc\|ἡγεμών\|\|a leader, guide, commander, chief}}, from {{m\|grc\|ἡγέομαι\|\|to lead}}. |
 | exegesis | heg | heg | ἄγω / ἡγέομαι / ἡγούμενος | ✅ form `heg` | ===Etymology=== {{root\|en\|ine-pro\|*h₂eǵ-\|id=drive\|*seh₂g-}} {{etymon\|en\|id=\|:lbor\|la-lat:exēgēsĭs<ety:der<grc:ἐξήγησῐς>>\|grc:ἐξήγησῐς\|tree=1\|}} {{lbor\|en\|la-lat |
-| hegumene | heg | heg | ἄγω / ἡγέομαι / ἡγούμενος | ❌ no-hit | ===Etymology=== From {{der\|en\|grc\|ἡγουμένη}}. |
+| hegumene | heg | heg | ἄγω / ἡγέομαι / ἡγούμενος | ✅ form `heg` | ===Etymology=== From {{der\|en\|grc\|ἡγουμένη}}. |
 | move | mov | move | moveo / motus | ✅ form `move` | ===Etymology=== {{etymon\|en\|:inh\|enm:moven<ety:bor<fro-nor:movoir<alt:mover>>>\|tree=1}} From {{inh\|en\|enm\|moven}}, {{m\|enm\|moeven}}, {{m\|enm\|meven}}, borrowed f |
 | movement | mov | move | moveo / motus | ✅ form `move` | ===Etymology=== {{etymon\|en\|:inh\|enm:mevement<ety:bor<fro:movement>>\|tree=1}} From {{inh\|en\|enm\|mevement}}, from {{der\|en\|fro\|movement}} (modern {{cog\|fr\|mouvem |
 | remove | mov | move | moveo / motus | ✅ form `move` | ===Etymology=== {{etymon\|en\|:inh\|enm:removen<ety:bor<xno:remover<ety:from<fro:removoir>>>>\|tree=1}} From {{inh\|en\|enm\|removen}}, from {{der\|en\|xno\|remover}}, {{ |
@@ -1089,7 +1050,7 @@
 | basic | ba | bas | βαίνω / βατός / βάσις | ✅ form `bas` | ===Etymology=== {{ety\|en\|id=essential\|:af<ref:{{R:OED Online\|\|\|8027722715.}}>\|base<id:basis>\|-ic\|tree=1\|text=+}}<ref>{{R:MWO}}</ref> |
 | basis | ba | bas | βαίνω / βατός / βάσις | ✅ form `bas` | ===Etymology=== {{root\|en\|ine-pro\|*gʷem-}} From {{der\|en\|la\|basis}}, from {{der\|en\|grc\|βάσις}},<ref name="OED">“[http://dictionary.oed.com/cgi/entry/50018109 ba |
 | acrobat | ba | bat | βαίνω / βατός / βάσις | ✅ form `bat` | ===Etymology=== {{etymon\|en\|:der\|fr:acrobate\|tree=1}} {{root\|en\|ine-pro\|*h₂eḱ-\|*gʷem-}} From {{derived\|en\|fr\|acrobate}}, from {{derived\|en\|grc\|ἀκροβάτης\|\|walkin |
-| anabasis | ba | bas | βαίνω / βατός / βάσις | ❌ no-hit | ===Etymology=== {{etymon\|en\|id=military advance\|:lbor\|grc:ᾰ̓νᾰ́βᾰσῐς<t:ascent>\|text=+\|tree=1\|nodot=1}}, from {{m\|grc\|ᾰ̓νᾰβαίνω\|t=to go up}} + {{m\|grc\|-σῐς\|pos={ |
+| anabasis | ba | bas | βαίνω / βατός / βάσις | ✅ form `bas` | ===Etymology=== {{etymon\|en\|id=military advance\|:lbor\|grc:ᾰ̓νᾰ́βᾰσῐς<t:ascent>\|text=+\|tree=1\|nodot=1}}, from {{m\|grc\|ᾰ̓νᾰβαίνω\|t=to go up}} + {{m\|grc\|-σῐς\|pos={ |
 | intrude | trud | trud | trudo / trusus | ✅ form `trud` | ===Etymology=== {{root\|en\|ine-pro\|*trewd-}} From {{uder\|en\|la\|intrudere}}, from {{m\|la\|[[in-]] + [[trudere]]\|gloss=to thrust}}. |
 | extrude | trud | trud | trudo / trusus | ✅ form `trud` | ===Etymology=== {{ety\|en\|:bor\|la:extrūdō<alt:extrūdere>\|text=+\|tree=1}} |
 | protrude | trud | trud | trudo / trusus | ✅ form `trud` | ===Etymology=== {{root\|en\|ine-pro\|*pro-\|*trewd-}} {{lbor\|en\|la\|prōtrūdere}}, the {{lg\|present}} {{lg\|active}} {{lg\|infinitive}} of {{m\|la\|prōtrūdō\|t=to push or  |
@@ -1100,9 +1061,9 @@
 | gravitas | grav | grav | gravis | ✅ form `grav` | ===Etymology=== {{root\|en\|ine-pro\|*gʷreh₂-}} {{ety\|en\|:bor\|la:gravitās\|tree=1}} {{bor+\|en\|la\|gravitās\|t=weight, heaviness}}. {{doublet\|en\|gravity}}. |
 | gravitate | grav | grav | gravis | ✅ form `grav` | ===Etymology=== {{root\|en\|ine-pro\|*gʷreh₂-}} Borrowed from {{bor\|en\|la-new\|\|gravitāt-}}, {{glossary\|past participle\|past participial}} {{glossary\|stem}} of {{m\| |
 | gravid | grav | grav | gravis | ✅ form `grav` | ===Etymology=== {{etymon\|en\|:der\|la:gravidus\|tree=1}} {{root\|en\|ine-pro\|*gʷreh₂-}} From {{der\|en\|la\|gravidus\|\|laden, pregnant}}, from {{m\|la\|gravis\|\|heavy}}. |
-| kinetic | kine | kinet | κινέω / κίνησις / κίνημα | ❌ no-hit | ===Etymology=== {{ety\|en\|:der\|grc:κινητικός\|tree=1}} From {{der\|en\|grc\|κινητικός\|\|puts in motion}}, from {{m\|grc\|κινέω\|\|I move, put in motion}}. |
+| kinetic | kine | kinet | κινέω / κίνησις / κίνημα | ✅ form `kinet` | ===Etymology=== {{ety\|en\|:der\|grc:κινητικός\|tree=1}} From {{der\|en\|grc\|κινητικός\|\|puts in motion}}, from {{m\|grc\|κινέω\|\|I move, put in motion}}. |
 | kinetics | kine | kinet | κινέω / κίνησις / κίνημα | ✅ form `kinet` | ===Etymology=== From {{der\|en\|grc\|κινητικός\|\|kinetic}}. |
-| kinematics | kine | kinemat | κινέω / κίνησις / κίνημα | ❌ no-hit | ===Etymology=== {{ety\|en\|:uder\|fr:cinématique}} {{uder\|en\|fr\|cinématique}}, from {{uder\|en\|grc\|κίνημα\|\|motion}}{{suffix\|en\|\|ics}}. |
+| kinematics | kine | kinemat | κινέω / κίνησις / κίνημα | ✅ lemma `kine` | ===Etymology=== {{ety\|en\|:uder\|fr:cinématique}} {{uder\|en\|fr\|cinématique}}, from {{uder\|en\|grc\|κίνημα\|\|motion}}{{suffix\|en\|\|ics}}. |
 | kinesiology | kine | kinesi | κινέω / κίνησις / κίνημα | ✅ form `kinesi` | ===Etymology=== {{ety\|en\|:af\|kinesi-\|-ology\|text=+\|tree=1}} |
 | telekinesis | kine | kinesis | κινέω / κίνησις / κίνημα | ✅ form `kinesis` | ===Etymology=== From {{confix\|en\|tele\|kinesis}}. |
 | quash | quati | quash | quatio | ✅ form `quash` | ===Etymology=== {{etymon\|en\|:inh\|enm:quaschen}} From {{inh\|en\|enm\|quaschen}}, {{m\|enm\|quasshen}}, {{m\|enm\|cwessen}}, {{m\|enm\|quassen}}, from {{der\|en\|fro\|quasse |
@@ -1122,14 +1083,14 @@
 | emergent | merge | merg | mergo | ✅ form `merg` | ===Etymology=== From {{der\|en\|la\|ēmergēns}}, present participle of {{m\|la\|ēmergō}}. The medical sense is a {{back-formation\|en\|emergency\|nocap=1}}. |
 | baritone | bar | bari | βαρύς / βάρος | ✅ form `bari` | ===Etymology=== From {{der\|en\|it\|baritono}}, from {{der\|en\|grc\|βαρύτονος}}, from {{m\|grc\|βαρύς\|\|heavy}} + {{m\|grc\|τόνος\|\|tone}}. {{doublet\|en\|baryton\|barytone}} |
 | barometer | bar | baro | βαρύς / βάρος | ✅ form `baro` | ===Etymology=== {{root\|en\|ine-pro\|*gʷreh₂-}} {{dercat\|en\|grc}} From {{af\|en\|baro-\|-meter}}. Coined in 1665 by {{w\|Robert Boyle}} as a name for the instrument in |
-| bariatric | bar | bari | βαρύς / βάρος | ❌ no-hit | ===Etymology=== {{root\|en\|ine-pro\|*gʷreh₂-}} From {{bor\|en\|grc\|βαρύς\|t=heavy}} + {{m\|grc\|ἰατρός\|t=doctor}} + {{m\|en\|-ic}}. |
+| bariatric | bar | bari | βαρύς / βάρος | ✅ lemma `bar` | ===Etymology=== {{root\|en\|ine-pro\|*gʷreh₂-}} From {{bor\|en\|grc\|βαρύς\|t=heavy}} + {{m\|grc\|ἰατρός\|t=doctor}} + {{m\|en\|-ic}}. |
 | baryon | bar | bary | βαρύς / βάρος | ✅ form `bary` | ===Etymology=== {{etymon\|en\|:af\|grc:βαρύς<t:heavy>\|-on<id:particle or quantum>\|tree=1\|text=+}} {{coin\|en\|Abraham Pais\|nat=Dutch-American\|occ=physicist\|in=1953}} |
 | barometric | bar | baro | βαρύς / βάρος | ✅ form `baro` | ===Etymology=== {{ety\|en\|:af\|baro-\|-metric\|text=+\|tree=1}} |
-| method | hod | od | ὁδός | ❌ no-hit | ===Etymology 1=== {{etymon\|en\|:bor\|frm:methode\|tree=1}} {{root\|en\|ine-pro\|*sed-}} From {{bor\|en\|frm\|methode}}, from {{der\|en\|la\|methodus}}, from {{der\|en\|grc\|μέ |
-| methodology | hod | od | ὁδός | ❌ no-hit | ===Etymology=== From {{bor\|en\|fr\|méthodologie}}. {{surf\|en\|method\|-ology}}. |
+| method | hod | od | ὁδός | ✅ form `od` | ===Etymology 1=== {{etymon\|en\|:bor\|frm:methode\|tree=1}} {{root\|en\|ine-pro\|*sed-}} From {{bor\|en\|frm\|methode}}, from {{der\|en\|la\|methodus}}, from {{der\|en\|grc\|μέ |
+| methodology | hod | od | ὁδός | ✅ form `od` | ===Etymology=== From {{bor\|en\|fr\|méthodologie}}. {{surf\|en\|method\|-ology}}. |
 | episode | hod | sod | ὁδός | ✅ form `sod` | ===Etymology=== From {{bor\|en\|fr\|épisode}}, from {{der\|en\|la-new\|*epīsodium}}, from {{der\|en\|grc\|ἐπεισόδιον\|\|a parenthetic addition, episode}}, neuter of {{m\|gr |
 | cathode | hod | ode | ὁδός | ✅ form `ode` | ===Etymology=== {{root\|en\|ine-pro\|*sed-}} From {{uder\|en\|grc\|κατα-\|\|down}} and {{m\|grc\|ὁδός\|\|journey, way}}, equivalent to [[Ancient Greek]] {{m\|grc\|κάθοδος\|\|wa |
-| period | hod | od | ὁδός | ❌ no-hit | ===Etymology=== {{ety\|en\|:inh\|enm:periode<ety:bor<frm:periode<ety:bor<la-med:periodus>>>>\|tree=1}} From {{der\|en\|enm\|periode}}, from {{der\|en\|frm\|periode}}, fro |
+| period | hod | od | ὁδός | ✅ form `od` | ===Etymology=== {{ety\|en\|:inh\|enm:periode<ety:bor<frm:periode<ety:bor<la-med:periodus>>>>\|tree=1}} From {{der\|en\|enm\|periode}}, from {{der\|en\|frm\|periode}}, fro |
 | helicopter | pter | pter | πτερόν / πτέρυξ / πτερίσκος | ✅ form `pter` | ===Etymology=== {{etymon\|en\|:bor\|fr:hélicoptère\|tree=1}} {{bor+\|en\|fr\|hélicoptère}}, from {{uder\|en\|grc\|-}} {{af\|grc\|ἕλιξ\|t1=spiral\|πτερόν\|t2=wing\|nocat=1}}. {{ |
 | pterodactyl | pter | ptero | πτερόν / πτέρυξ / πτερίσκος | ✅ form `ptero` | ===Etymology=== From {{bor\|en\|fr\|ptérodactyle}}, a term coined by {{w\|Georges Cuvier\|Cuvier}} from {{der\|en\|grc\|πτερόν\|\|wing}} + {{m\|grc\|δάκτυλος\|\|finger}}. {{s |
 | pterosaur | pter | ptero | πτερόν / πτέρυξ / πτερίσκος | ✅ form `ptero` | ===Etymology=== {{root\|en\|ine-pro\|*peth₂-}} From {{af\|en\|ptero-\|-saur\|lit=wing lizard}}, from {{der\|en\|grc\|πτερόν\|t=feather, wing}} and {{m\|grc\|σαῦρος\|t=lizard, |
@@ -1165,8 +1126,8 @@
 | revolve | volv | volv | volvo / volutus | ✅ form `volv` | ===Etymology=== {{ety\|en\|:inh\|enm:revolven<ety:bor<fro:revolver<ety:inh<la:revolvō>>>>}} From {{inh\|en\|enm\|revolven\|\|to change direction}}, borrowed from {{der\| |
 | devolve | volv | volv | volvo / volutus | ✅ form `volv` | ===Etymology=== {{etymon\|en\|:bor\|la:dēvolvō<t:roll or tumble off or down>\|tree=1\|text=++}} |
 | volvulus | volv | volv | volvo / volutus | ✅ form `volv` | ===Etymology=== {{lbor\|en\|la-lat\|volvulus\|\|tending to roll}}. |
-| hedonism | hed-sweet | hedon | ἡδύς / ἡδονή | ❌ no-hit | ===Etymology=== {{ety\|en\|:af\|grc:ἡδονή<t:pleasure>\|-ism\|etydate=1856\|text=+\|tree=1}} |
-| hedonist | hed-sweet | hedon | ἡδύς / ἡδονή | ❌ no-hit | ===Etymology=== {{ety\|en\|:af\|grc:ἡδονή<t:pleasure>\|-ist<id:person>\|text=+\|tree=1}} |
+| hedonism | hed-sweet | hedon | ἡδύς / ἡδονή | ✅ form `hedon` | ===Etymology=== {{ety\|en\|:af\|grc:ἡδονή<t:pleasure>\|-ism\|etydate=1856\|text=+\|tree=1}} |
+| hedonist | hed-sweet | hedon | ἡδύς / ἡδονή | ✅ form `hedon` | ===Etymology=== {{ety\|en\|:af\|grc:ἡδονή<t:pleasure>\|-ist<id:person>\|text=+\|tree=1}} |
 | hedonistic | hed-sweet | hedon | ἡδύς / ἡδονή | ✅ form `hedon` | ===Etymology=== {{ety\|en\|:af\|hedonist\|-ic\|text=+\|tree=1}} |
 | anhedonia | hed-sweet | hedon | ἡδύς / ἡδονή | ✅ form `hedon` | ===Etymology=== {{root\|en\|ine-pro\|*sweh₂d-}} From {{bor\|en\|fr\|anhédonie}} (coined by [[w:Théodule-Armand Ribot\|Ribot]], 1896), from {{der\|en\|grc\|ἀν-}} + {{m\|grc |
 | anhedonic | hed-sweet | hedon | ἡδύς / ἡδονή | ✅ form `hedon` | ===Etymology=== From {{suffix\|en\|anhedonia\|alt1=anhedon(ia)\|ic}}.<ref>Compare {{R:OED Online\|entry=anhedonia\|pos=n\|id=7689\|date=1972}}</ref> |
@@ -1174,7 +1135,7 @@
 | polyhedron | hed | hedr | ἕδος / ἕδρα | ✅ form `hedr` | ===Etymology=== From {{bor\|en\|la-new\|polyedron}}, from {{der\|en\|grc\|πολύεδρος\|t=having many seats}}, from {{m\|grc\|πολυ-\|\|many}} + {{m\|grc\|ἕδρα\|\|seat}}; compare  |
 | dodecahedron | hed | hedr | ἕδος / ἕδρα | ✅ form `hedr` | ===Etymology=== From {{der\|en\|grc\|δωδεκάεδρον}}. Equivalent to {{af\|en\|dodeca-\|-hedron}}. |
 | hexahedron | hed | hedr | ἕδος / ἕδρα | ✅ form `hedr` | ===Etymology=== From {{confix\|en\|hexa\|hedron}}. {{piecewise doublet\|en\|sexahedron}}. |
-| chair | hed | chair | καθέδρα / ἕδρα | ❌ no-hit | ===Etymology=== {{etymon\|en\|:inh\|enm:chayere\|tree=1}} {{root\|en\|ine-pro\|*sed-}} From {{inh\|en\|enm\|chayere}}, {{m\|enm\|chayer}}, {{m\|enm\|chayre}}, from {{der\|en\|f |
+| chair | hed | chair | καθέδρα / ἕδρα | ✅ lemma `kathedr` | ===Etymology=== {{etymon\|en\|:inh\|enm:chayere\|tree=1}} {{root\|en\|ine-pro\|*sed-}} From {{inh\|en\|enm\|chayere}}, {{m\|enm\|chayer}}, {{m\|enm\|chayre}}, from {{der\|en\|f |
 | elevate | lev | lev | levare / levis | ✅ form `lev` | ===Etymology 1=== {{etymon\|en\|id=verb\|:inh\|enm:elevaten<ety:af<elevat<ety:der<la:ēlevātus>>><-en<id:infinitival>>>\|tree=1}} From {{inh\|en\|enm\|elevaten\|\|to raise |
 | alleviate | lev | lev | levare / levis | ✅ form `lev` | ===Etymology=== {{bor+\|en\|la-lat\|alleviatus}}, past participle of {{m\|la\|allevio\|alleviāre\|t=to lighten; to alleviate}}. {{surf\|en\|al-#Etymology_2\|la:levis\|alt2 |
 | lever | lev | lev | levare / levis | ✅ form `lev` | ===Etymology 1=== {{root\|en\|ine-pro\|*h₁lengʷʰ-}} From {{inh\|en\|enm\|lever}}, {{m\|enm\|levore}}, {{m\|enm\|levour}}, from {{der\|en\|fro\|leveor}}, {{m\|fro\|leveur\|t=a l |
@@ -1201,7 +1162,7 @@
 | settle | sed-calm | setl | sed- | ✅ form `setl` | ===Etymology 1=== From a merger of two verbs: * {{inh\|en\|enm\|setlen}}, from {{inh\|en\|ang\|setlan\|t=to settle, seat, put to rest}}, from {{der\|en\|ang\|setl\|\|seat}} |
 | sedate | sed-calm | sedat | sedo / sedatus | ✅ form `sedat` | ===Etymology=== {{root\|en\|ine-pro\|*sed-}} The {{lg\|adjective}} is derived from Late {{inh\|en\|enm\|sedate\|t=not painful or sore}},<ref>{{R:MED Online\|entry=sēdāte |
 | apostle | stell | stol | στέλλω / στάλσις / στολή | ✅ form `stol` | ===Etymology 1=== {{root\|en\|ine-pro\|*stel-}} From {{inh\|en\|enm\|apostle}}, from {{der\|en\|fro\|apostle}}, from {{der\|en\|la-lat\|apostolus}}, from {{der\|en\|grc\|ἀπόστ |
-| epistle | stell | st | στέλλω / στάλσις / στολή | ❌ no-hit | ===Etymology=== {{PIE word\|en\|h₁epi}}{{root\|en\|ine-pro\|*stel-}} The {{glossary\|noun}} is derived from {{inh\|en\|enm\|epistel}}, {{m\|enm\|epistole}}, {{m\|enm\|pistel |
+| epistle | stell | st | στέλλω / στάλσις / στολή | ✅ form `st` | ===Etymology=== {{PIE word\|en\|h₁epi}}{{root\|en\|ine-pro\|*stel-}} The {{glossary\|noun}} is derived from {{inh\|en\|enm\|epistel}}, {{m\|enm\|epistole}}, {{m\|enm\|pistel |
 | apostolic | stell | stol | στέλλω / στάλσις / στολή | ✅ form `stol` | ===Etymology=== {{etymon\|en\|:lbor\|la:apostolicus\|tree=1}} {{lbor\|en\|la\|apostolicus\|\|apostolic}}, from {{der\|en\|grc\|ἀποστολικός\|\|apostolic}}. |
 | epistolary | stell | stol | στέλλω / στάλσις / στολή | ✅ form `stol` | ===Etymology=== 1627, from {{bor\|en\|la\|epistolārius}},<ref>{{R:OED Online\|pos=''adj.'' and ''n.''\|noformat=1\|id=4442588924}}</ref> from {{m\|la\|epistola\|\|letter} |
 | stole | stell | stol | στέλλω / στάλσις / στολή | ✅ form `stol` | ===Etymology 1=== {{nonlemma}} ====Verb==== {{head\|en\|verb form}} # {{infl of\|en\|steal\|\|spast}} #* {{quote-journal\|en\|date=2023 December 13\|title=Network News:  |

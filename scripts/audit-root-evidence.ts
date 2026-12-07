@@ -20,7 +20,8 @@ const OUT = 'data/cache/root-evidence-audit.md';
 const KNOWN_CAVEATS = [
   '同形异义根（noc-know/noc-harm、ment/ment-measure、pend-body…）：引文与词素表层形有交集，但交集代理**不区分义项**——语义对错仍需人工审核。',
   'form 命中只证明词根表层形出现在词源引文里，不证明引文描述的是该根的语义分支。',
-  'lemma 侧为粗词干 + e/i 元音交替召回，长度下限 3；希腊字母原形不参与（依赖 ASCII 音译）。',
+  '归一化含跨语系转写（希腊字母→拉丁，粗糙送气前置 h，ῥ→rh），机械单字母映射、无语义词典；**英文拼写与源语的正字法对应不在转写表内**——phen↔φαιν（αι→e）、crit↔κριτ（c/k）、jac↔iac（i/j）、quaer↔quir（ae/i）命中失败时仍进人工审核队列。',
+  'form 最短 2 字符、lemma 粗词干最短 3 字符；候选须落在引文某个空白分块内（块内标点桥接同词形态连接，空白为真词边界，防跨词误命中）。',
 ];
 
 function cell(s: string): string {
@@ -45,7 +46,7 @@ function renderReport(): string {
   md.push('# 词源引文 ∩ 词根词素 交集审计');
   md.push('');
   md.push(`> 生成：${ROUND_ID} · ${GENERATED_AT}（scripts/audit-root-evidence.ts，确定性）`);
-  md.push('> 口径：verification.quote（Wiktionary 词源原文）∩ root 词素 {form, lemma}；归一化 = 小写 / 去变音符 / 去标点空白 / 粗词干 / e-i 交替。warning 级机械代理，非语义裁决。');
+  md.push('> 口径：verification.quote（Wiktionary 词源原文）∩ root 词素 {form, lemma}；归一化 = 跨语系转写（希腊→拉丁，粗气送 h）/ 小写 / 去变音符 / 去标点空白 / 粗词干 / e-i 交替；匹配按引文空白分块（块内标点桥接，空白为词边界）。warning 级机械代理，非语义裁决。');
   md.push('');
   md.push('## 摘要');
   md.push('');
