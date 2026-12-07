@@ -158,7 +158,11 @@ function parseIpaTemplates(section: string): Array<{ ipa: string; accents: strin
   let m: RegExpExecArray | null;
   while ((m = re.exec(section)) !== null) {
     const body = m[1];
-    const ipa = body.match(IPA_RE)?.[0];
+    // Wiktionary 2023+ 起部分页面把 IPA 从 /.../ 改为 [...]（{{IPA|en|[...]}} 新式）；
+    // 旧式斜杠格式原样保留，方括号内容归一成 /.../，保持全库 IPA 存储口径一致。
+    const slashIpa = body.match(IPA_RE)?.[0];
+    const bracket = body.match(/\[(?!\[)[^\[\]\n]{1,80}\]/)?.[0];
+    const ipa = slashIpa ?? (bracket ? `/${bracket.slice(1, -1)}/` : undefined);
     if (!ipa) continue;
     const aParam = body.match(/\ba=([^|]*)/i)?.[1];
     const accents = aParam
@@ -175,7 +179,8 @@ const US_ACCENTS = new Set(['ga', 'us', 'american', 'genam']);
 /**
  * 从 **英语块** Pronunciation 章节抽取英/美 IPA（仅抽取，不解读）。
  *  1. `{{UK}}`/`{{US}}` 模板后紧跟的 IPA（英语 Wiktionary 标准布局）
- *  2. `{{IPA|…|a=RP}}` → uk；`a=GA`/`a=US` → us（`a=RP,US` 逗号列表逐 token 匹配）
+ *  2. `{{IPA|…|a=RP}}` → uk；`a=GA`/`a=US` → us（`a=RP,US` 逗号列表逐 token 匹配；
+ *     斜杠 /…/ 与方括号 […] 两种 IPA 模板格式均支持，方括号归一为 /…/）
  *  3. 词性块内去重前两个 `/…/` 按出现序赋 uk/us；仅一个 IPA 时 uk=us（单读音词）
  *
  * 同形异义/多词性词（如 suspect v. vs n.）先按 `pos` 截取对应词级块再抽，

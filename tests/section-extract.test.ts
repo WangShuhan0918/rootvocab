@@ -129,4 +129,27 @@ From {{bor|en|fro|unique}}.
     expect(extractEtymology(page)).toContain('unus');
     expect(extractIpa(page)).toEqual({ uk: '/juːˈniːk/', us: '/juːˈniːk/' });
   });
+
+  it('方括号 IPA 格式（Wiktionary 2023+ 迁移）照常抽取并归一为 /.../', () => {
+    // 实测 variable 页型：段内只有 {{IPA|en|[...]}} 新式模板，a=UK/US 口音参数齐全
+    const page = `
+==English==
+===Etymology===
+From {{der|en|la|variare}}, from {{m|la|varius}}.
+
+===Pronunciation===
+* {{IPA|en|[ˈvɛə.ɹi.ə.bl̩]|a=UK}}
+* {{IPA|en|[ˈvæɹ.i.ə.bl̩]|a=US,non-Mary-marry-merry}}
+* {{IPA|en|[ˈvɛɹ.i.ə.bl̩]|a=US,CA,Mary-marry-merry}}
+
+===Adjective===
+{{en-adj}}
+# Able to vary.
+`.trim();
+    const ipa = extractIpa(page, 'adj');
+    expect(ipa).toEqual({
+      uk: '/ˈvɛə.ɹi.ə.bl̩/',
+      us: '/ˈvæɹ.i.ə.bl̩/',
+    });
+  });
 });

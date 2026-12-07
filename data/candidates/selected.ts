@@ -1,4 +1,5 @@
 /**
+ * M4 wave-7（2026-12-07）追加 30 根 / 150 词（ledger 单写者）。
  * M4 wave-6（2026-12-06）追加 30 根 / 150 词（ledger 单写者）。
  * M4 wave-6（2026-12-06）证据前置审计完成：150 词 batch:fetch（6s 间隔，1 次瞬时 fetch 失败复抓即清），16 词缺英语 Etymology/IPA 或页无 Pronunciation → 换词 15 处（14 根）+ 1 词复抓（moderate）；15 换入词逐一探测首个 Etymology 属 English、English Pronunciation 有 uk+us IPA：PASS 15/15；新增 fallback 登记 5 根（trud/hod/pter/hed/sorb，wave-6 累计 15 根）。
  * M4 wave-5（2026-12-04）追加 30 根 / 150 词（ledger 单写者）。
@@ -1407,8 +1408,219 @@ export const SELECTED_CANDIDATES: SelectedCandidate[] = [
   { rootId: 'ly', surface: 'catalyst', pos: 'n', cefr: 'B1', origin: 'harvest' },
   { rootId: 'ly', surface: 'paralysis', pos: 'n', cefr: 'B1', origin: 'harvest' },
   { rootId: 'ly', surface: 'hydrolysis', pos: 'n', cefr: 'C2', origin: 'harvest' },
-];
 
+  // ── M4 wave-7（2026-12-07）追加 30 根 / 150 词 ──
+  // 换根：iter/haem/soma/oste 证据封锁 → dent/neur/cor/poli 整根顶替（wave-5 ba-for-trunc 同型），见 D15-STATUS 偏差⑩
+  // ── trep（order 173，转向·扭转（Ancient Greek τρέπω / τρέψις / τροπικός））池 5，1 harvest + 4 fallback ──
+  { rootId: 'trep', surface: 'tropical', pos: 'adj', cefr: 'B1', origin: 'claude-fallback' },
+  { rootId: 'trep', surface: 'tropic', pos: 'n', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'trep', surface: 'trope', pos: 'n', cefr: 'C2', origin: 'claude-fallback' },
+  { rootId: 'trep', surface: 'tropism', pos: 'n', cefr: 'C2', origin: 'claude-fallback' },
+  { rootId: 'trep', surface: 'protreptic', pos: 'adj', cefr: 'C2', origin: 'harvest' },
+
+  // ── min（order 174，减少·缩小（Latin minor / minus））池 35，5 harvest ──
+  { rootId: 'min', surface: 'minor', pos: 'adj', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'min', surface: 'minority', pos: 'n', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'min', surface: 'administer', pos: 'v', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'min', surface: 'administration', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'min', surface: 'minuscule', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+
+  // ── min-jut（order 174，突出·耸立（Latin mineo））池 35，5 harvest ──
+  { rootId: 'min-jut', surface: 'imminent', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'min-jut', surface: 'prominent', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'min-jut', surface: 'prominence', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'min-jut', surface: 'eminent', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'min-jut', surface: 'preeminent', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+
+  // ── dur（order 175，坚硬·持久（Latin durus / durare））池 29，5 harvest ──
+  { rootId: 'dur', surface: 'duration', pos: 'n', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'dur', surface: 'durable', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'dur', surface: 'endure', pos: 'v', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'dur', surface: 'endurance', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'dur', surface: 'obdurate', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+
+  // ── misc（order 176，混合·掺杂（Latin misceo / mixtus））池 10，3 harvest + 2 fallback ──
+  { rootId: 'misc', surface: 'miscellaneous', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'misc', surface: 'miscellany', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'misc', surface: 'promiscuous', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'misc', surface: 'admixture', pos: 'n', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'misc', surface: 'meddle', pos: 'v', cefr: 'B2', origin: 'claude-fallback' },
+
+  // ── lu（order 177，洗涤·冲刷（Latin luere / diluere / fluere））池 23，5 harvest ──
+  { rootId: 'lu', surface: 'dilute', pos: 'v', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'lu', surface: 'deluge', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'lu', surface: 'dilution', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'lu', surface: 'ablution', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'lu', surface: 'pollution', pos: 'n', cefr: 'B2', origin: 'harvest' },
+
+  // ── vari（order 178，变化·多样（Latin vario））池 19，5 harvest ──
+  { rootId: 'vari', surface: 'various', pos: 'adj', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'vari', surface: 'variety', pos: 'n', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'vari', surface: 'variation', pos: 'n', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'vari', surface: 'variable', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'vari', surface: 'variegate', pos: 'v', cefr: 'C2', origin: 'harvest' },
+
+  // ── tum（order 179，肿胀·隆起（Latin tumeo））池 19，5 harvest ──
+  { rootId: 'tum', surface: 'tumor', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'tum', surface: 'tumultuous', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'tum', surface: 'tumid', pos: 'adj', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'tum', surface: 'tumescence', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'tum', surface: 'tumulus', pos: 'n', cefr: 'C2', origin: 'harvest' },
+
+  // ── ter（order 180，磨·损耗（Latin tero / tritus））池 0，5 fallback ──
+  { rootId: 'ter', surface: 'contrite', pos: 'adj', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'ter', surface: 'trite', pos: 'adj', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'ter', surface: 'attrition', pos: 'n', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'ter', surface: 'contrition', pos: 'n', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'ter', surface: 'detritus', pos: 'n', cefr: 'C2', origin: 'claude-fallback' },
+
+  // ── oxy（order 181，尖锐·敏锐（Ancient Greek ὀξύς））池 8，4 harvest + 1 fallback ──
+  { rootId: 'oxy', surface: 'oxygen', pos: 'n', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'oxy', surface: 'oxymoron', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'oxy', surface: 'paroxysm', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'oxy', surface: 'oxytone', pos: 'adj', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'oxy', surface: 'oxygenate', pos: 'v', cefr: 'C1', origin: 'claude-fallback' },
+
+  // ── scler（order 182，硬化·僵硬（Ancient Greek σκέλλω / σκληρός / σκληρότης））池 15，4 harvest + 1 fallback ──
+  { rootId: 'scler', surface: 'sclerosis', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'scler', surface: 'sclerotic', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'scler', surface: 'sclera', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'scler', surface: 'atherosclerosis', pos: 'n', cefr: 'C2', origin: 'claude-fallback' },
+  { rootId: 'scler', surface: 'sclerenchyma', pos: 'n', cefr: 'C2', origin: 'harvest' },
+
+  // ── turb（order 183，搅乱·浑浊（Latin turba））池 13，5 harvest ──
+  { rootId: 'turb', surface: 'disturb', pos: 'v', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'turb', surface: 'turbulence', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'turb', surface: 'turbulent', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'turb', surface: 'perturb', pos: 'v', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'turb', surface: 'turbid', pos: 'adj', cefr: 'C2', origin: 'harvest' },
+
+  // ── curv（order 184，弯曲·弧形（Latin curvus / curvare））池 14，4 harvest + 1 fallback ──
+  { rootId: 'curv', surface: 'curve', pos: 'n', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'curv', surface: 'curvature', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'curv', surface: 'curvaceous', pos: 'adj', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'curv', surface: 'curvy', pos: 'adj', cefr: 'B2', origin: 'claude-fallback' },
+  { rootId: 'curv', surface: 'recurve', pos: 'v', cefr: 'C2', origin: 'harvest' },
+
+  // ── frag（order 185，断裂·碎片（Latin frango / frāctus））池 2，2 harvest + 3 fallback ──
+  { rootId: 'frag', surface: 'fraction', pos: 'n', cefr: 'B1', origin: 'claude-fallback' },
+  { rootId: 'frag', surface: 'fragile', pos: 'adj', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'frag', surface: 'fragment', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'frag', surface: 'fracture', pos: 'n', cefr: 'B2', origin: 'claude-fallback' },
+  { rootId: 'frag', surface: 'infringe', pos: 'v', cefr: 'B2', origin: 'claude-fallback' },
+
+  // ── mis（order 186，憎恨·嫌恶（Ancient Greek μισέω / μῖσος））池 13，5 harvest ──
+  { rootId: 'mis', surface: 'misanthrope', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'mis', surface: 'misanthropy', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'mis', surface: 'misogyny', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'mis', surface: 'misoneism', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'mis', surface: 'misophonia', pos: 'n', cefr: 'C2', origin: 'harvest' },
+
+  // ── stingu（order 187，熄灭·区隔（Latin stinguo））池 1，1 harvest + 4 fallback ──
+  { rootId: 'stingu', surface: 'distinguish', pos: 'v', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'stingu', surface: 'distinct', pos: 'adj', cefr: 'B1', origin: 'claude-fallback' },
+  { rootId: 'stingu', surface: 'extinct', pos: 'adj', cefr: 'B1', origin: 'claude-fallback' },
+  { rootId: 'stingu', surface: 'extinguish', pos: 'v', cefr: 'B2', origin: 'claude-fallback' },
+  { rootId: 'stingu', surface: 'instinct', pos: 'n', cefr: 'B2', origin: 'claude-fallback' },
+
+  // ── dent（order 203，牙齿·咬合（Latin dens / dentis））池 30，5 harvest ──
+  { rootId: 'dent', surface: 'dental', pos: 'adj', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'dent', surface: 'denture', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'dent', surface: 'indent', pos: 'v', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'dent', surface: 'trident', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'dent', surface: 'dentifrice', pos: 'n', cefr: 'C2', origin: 'harvest' },
+
+  // ── ped（order 189，脚掌踏地（Latin pes / pedis））池 52，5 harvest ──
+  { rootId: 'ped', surface: 'pedal', pos: 'n', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'ped', surface: 'centipede', pos: 'n', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'ped', surface: 'pedestrian', pos: 'n', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'ped', surface: 'expedite', pos: 'v', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'ped', surface: 'impede', pos: 'v', cefr: 'B2', origin: 'harvest' },
+
+  // ── neur（order 204，神经·筋腱（Ancient Greek νεῦρον））池 30，5 harvest ──
+  { rootId: 'neur', surface: 'neuron', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'neur', surface: 'neurotic', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'neur', surface: 'neurosis', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'neur', surface: 'neural', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'neur', surface: 'neurology', pos: 'n', cefr: 'C1', origin: 'harvest' },
+
+  // ── ordin（order 191，排列·序列（Latin ōrdō / ordinis））池 27，5 harvest ──
+  { rootId: 'ordin', surface: 'ordinary', pos: 'adj', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'ordin', surface: 'extraordinary', pos: 'adj', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'ordin', surface: 'coordinate', pos: 'v', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'ordin', surface: 'coordination', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'ordin', surface: 'subordinate', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+
+  // ── centr（order 192，中心·圆心（Ancient Greek κεντέω / κέντησις / κέντρον））池 34，3 harvest + 2 fallback ──
+  { rootId: 'centr', surface: 'centre', pos: 'n', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'centr', surface: 'central', pos: 'adj', cefr: 'B1', origin: 'claude-fallback' },
+  { rootId: 'centr', surface: 'epicentre', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'centr', surface: 'eccentric', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'centr', surface: 'concentrate', pos: 'v', cefr: 'B2', origin: 'claude-fallback' },
+
+  // ── mer（order 193，切分·份额（Ancient Greek μείρομαι / μέρος））池 46，4 harvest + 1 fallback ──
+  { rootId: 'mer', surface: 'polymer', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'mer', surface: 'monomer', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'mer', surface: 'dimer', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'mer', surface: 'isomer', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'mer', surface: 'meronym', pos: 'n', cefr: 'C2', origin: 'claude-fallback' },
+
+  // ── cor（order 206，心脏·心（Latin cor / cordis））池 23，5 harvest ──
+  { rootId: 'cor', surface: 'record', pos: 'v', cefr: 'A2', origin: 'harvest' },
+  { rootId: 'cor', surface: 'accord', pos: 'n', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'cor', surface: 'discord', pos: 'n', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'cor', surface: 'core', pos: 'n', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'cor', surface: 'cordial', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+
+  // ── capit（order 195，头颅·首要（Latin caput / capitis））池 7，5 harvest ──
+  { rootId: 'capit', surface: 'capital', pos: 'n', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'capit', surface: 'decapitate', pos: 'v', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'capit', surface: 'capitulate', pos: 'v', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'capit', surface: 'decapitation', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'capit', surface: 'recapitulate', pos: 'v', cefr: 'C2', origin: 'harvest' },
+
+  // ── line（order 196，线条·直线（Latin linea））池 36，4 harvest + 1 fallback ──
+  { rootId: 'line', surface: 'line', pos: 'n', cefr: 'A2', origin: 'harvest' },
+  { rootId: 'line', surface: 'linear', pos: 'adj', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'line', surface: 'outline', pos: 'n', cefr: 'B1', origin: 'claude-fallback' },
+  { rootId: 'line', surface: 'lineage', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'line', surface: 'delineate', pos: 'v', cefr: 'C1', origin: 'harvest' },
+
+  // ── dactyl（order 197，手指·脚趾（Ancient Greek δάκτυλος））池 34，5 harvest ──
+  { rootId: 'dactyl', surface: 'dactyl', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'dactyl', surface: 'dactylic', pos: 'adj', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'dactyl', surface: 'dactylomancy', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'dactyl', surface: 'polydactyly', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'dactyl', surface: 'syndactyly', pos: 'n', cefr: 'C2', origin: 'harvest' },
+
+  // ── oec（order 198，家宅·居所（Ancient Greek ϝοῖκος / οἶκος））池 19，2 harvest + 3 fallback ──
+  { rootId: 'oec', surface: 'economy', pos: 'n', cefr: 'A2', origin: 'claude-fallback' },
+  { rootId: 'oec', surface: 'ecology', pos: 'n', cefr: 'B2', origin: 'claude-fallback' },
+  { rootId: 'oec', surface: 'ecumenical', pos: 'adj', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'oec', surface: 'monoecious', pos: 'adj', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'oec', surface: 'dioecious', pos: 'adj', cefr: 'C2', origin: 'harvest' },
+
+  // ── loc（order 199，地点·场所（Latin locus / locare））池 33，5 harvest ──
+  { rootId: 'loc', surface: 'local', pos: 'adj', cefr: 'A2', origin: 'harvest' },
+  { rootId: 'loc', surface: 'locate', pos: 'v', cefr: 'A2', origin: 'harvest' },
+  { rootId: 'loc', surface: 'location', pos: 'n', cefr: 'A2', origin: 'harvest' },
+  { rootId: 'loc', surface: 'locomotion', pos: 'n', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'loc', surface: 'allocate', pos: 'v', cefr: 'B2', origin: 'harvest' },
+
+  // ── cephal（order 200，头·脑壳（Ancient Greek κεφαλή））池 33，5 harvest ──
+  { rootId: 'cephal', surface: 'cephalopod', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'cephal', surface: 'encephalitis', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'cephal', surface: 'cephalic', pos: 'adj', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'cephal', surface: 'encephalopathy', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'cephal', surface: 'microcephaly', pos: 'n', cefr: 'C2', origin: 'harvest' },
+
+  // ── poli（order 205，城邦·都市（Ancient Greek πόλις / πολίτης / πολιτικός））池 31，5 harvest ──
+  { rootId: 'poli', surface: 'police', pos: 'n', cefr: 'A2', origin: 'harvest' },
+  { rootId: 'poli', surface: 'policy', pos: 'n', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'poli', surface: 'politics', pos: 'n', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'poli', surface: 'metropolis', pos: 'n', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'poli', surface: 'cosmopolitan', pos: 'adj', cefr: 'B1', origin: 'harvest' },
+];
 /** Claude fallback 登记（根枯竭或同形异义语义错位，附证据级理由） */
 export const FALLBACK_ROOTS: FallbackRootEntry[] = [
   {
@@ -1778,5 +1990,66 @@ export const FALLBACK_ROOTS: FallbackRootEntry[] = [
     rootId: 'pati',
     reason:
       '池 13 中 patient/patience/compatible/incompatible 4 词入选（impatible/patile/interpatient/patientive 等罕用构词不收）→ 第 5 词 Claude 依 originForm patior/passus「受苦」补 passion（passiō 受苦→激情·受难），英语读音 + 英文 Etymology 审计 PASS',
+  },
+  // ── M4 wave-7（2026-12-07）追加 12 根 ───────────────────────────
+  {
+    rootId: 'trep',
+    reason:
+      '机械池 5 全为 τρέπω 罕用派生（protrepsis/treponeme/treponematosis/treponemiasis，后 3 为医学病名、教学价值低）→ 仅留 protreptic（προτρεπτικός pro+trepō 转向·劝进→劝勉的）；缺口 4 词 Claude 依 originForm τροπικός/τρόπος「转向」补：tropical（τροπικός 太阳折返处→热带的）、tropic（回归线）、trope（τρόπος 语义转向→修辞格）、tropism（τρόπος 转向→向性），英语读音 + 英文 Etymology 审计 PASS',
+  },
+  {
+    rootId: 'misc',
+    reason:
+      '机械池 10 中 miscible/immiscible/permiscible/immiscibility/miscibility 为透明合成 stub 页（无 Pronunciation 段或仅 audio）→ 废弃；池内可用 miscellaneous/miscellany/promiscuous 3 词 → 缺口 2 词 Claude 依 originForm misceo「混合」补：admixture（admixtūra 混入物）、meddle（medlen ← miscēre 混合→插手·干涉），英语读音 + 英文 Etymology 审计 PASS',
+  },
+  {
+    rootId: 'ter',
+    reason:
+      "机械池 0/5（冻结拼写 'ter' 无候选行命中；deter 已被既有词条占用）→ 5 词全部 Claude 依 originForm tero/tritus「磨·损耗」补：contrite（contrītus 磨碎→痛悔的）、trite（trītus 磨损→陈腐的）、attrition（atterere 摩擦→磨损·（神学）不完美的痛悔）、contrition（contrītiō 痛悔；原候选 triturate 页无 Pronunciation 废弃）、detritus（dētrītus 磨损→岩屑·碎屑），英语读音 + 英文 Etymology 审计 PASS",
+  },
+  {
+    rootId: 'oxy',
+    reason:
+      '机械池 8 取 oxygen/oxymoron/paroxysm/oxytone 4 词（oxyanion 为无 Pronunciation 的 chem stub 废弃）→ 第 5 词 Claude 依 originForm ὀξύς「尖锐」补 oxygenate（oxygen + -ate 使…氧化·供氧），英语读音 + 英文 Etymology 审计 PASS',
+  },
+  {
+    rootId: 'scler',
+    reason:
+      '机械池 15 取 sclerosis/sclerotic/sclera/sclerenchyma 4 词（scleroderma/sclerite/sclerophyllous/sclerotium/scleroma 无 Pronunciation 废弃）→ 第 5 词 Claude 依 σκληρός「硬化」补 atherosclerosis（athero 粥样 + sclerosis 硬化→动脉粥样硬化），英语读音 + 英文 Etymology 审计 PASS',
+  },
+  {
+    rootId: 'curv',
+    reason:
+      '机械池 14 取 curve/curvature/curvaceous/recurve 4 词（curvilinear/incurve/curvate/curvation/curvity 仅 audio 或无 Pronunciation 废弃）→ 第 5 词 Claude 依 originForm curvus「弯曲」补 curvy（curve + -y，口语：曲线优美的；全池无其他可用词），英语读音 + 英文 Etymology 审计 PASS',
+  },
+  {
+    rootId: 'frag',
+    reason:
+      '机械池 2（fragile/fragment）→ 缺口 3 词 Claude 依 originForm frango/frāctus「断裂」补：fraction（fractiō 折断→分数）、fracture（fractūra 折裂→骨折·断裂）、infringe（in+frangere 触破→违反·侵犯），英语读音 + 英文 Etymology 审计 PASS',
+  },
+  {
+    rootId: 'stingu',
+    reason:
+      '机械池 1（distinguish）→ 缺口 4 词 Claude 依 originForm stinguo「熄灭·区隔」补：distinct（dis+stinguere 分隔→有区别的）、extinct（ex+stinguere 熄灭→灭绝的）、extinguish（ex+stinguere 扑灭）、instinct（instinguere 激起→本能），英语读音 + 英文 Etymology 审计 PASS',
+  },
+  {
+    rootId: 'centr',
+    reason:
+      '机械池 34 取 centre/epicentre/eccentric 3 词（池未收录 central/concentrate）→ 缺口 2 词 Claude 依 originForm κέντρον「中心」补：central（centrālis 居于中心→居中的）、concentrate（con+centrum 归于中心→集中·浓缩），英语读音 + 英文 Etymology 审计 PASS',
+  },
+  {
+    rootId: 'mer',
+    reason:
+      '机械池 46 按 part 单位义取 polymer/monomer/dimer/isomer 4 词 → 第 5 词 Claude 依 μέρος「切分·份额」补 meronym（meros 部分 + onyma 名称→部分词·分称，语言学术语），英语读音 + 英文 Etymology 审计 PASS',
+  },
+  {
+    rootId: 'line',
+    reason:
+      '机械池 36 取 line/linear/lineage/delineate 4 词（池未收录 outline）→ 第 5 词 Claude 依 originForm linea「线条」补 outline（out+line 外廓线→大纲·轮廓），英语读音 + 英文 Etymology 审计 PASS',
+  },
+  {
+    rootId: 'oec',
+    reason:
+      '机械池 19 全为 archaic 拼写（oecology/oeconomus/oecumenic）与植物学 -ecious 系（autoecious/monoecious/dioecious…）→ 留 monoecious/dioecious；缺口 3 词 Claude 依 originForm οἶκος「家宅·居所」补：economy（οἰκονομία 家宅管理→经济）、ecology（οἶκος + -logia 家宅之学→生态学）、ecumenical（οἰκουμενικός 普天下的→大公的·世界性的），英语读音 + 英文 Etymology 审计 PASS',
   },
 ];
