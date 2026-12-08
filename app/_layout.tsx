@@ -3,7 +3,7 @@ import { StatusBar } from 'expo-status-bar';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 export const unstable_settings = {
-  anchor: 'index',
+  anchor: '(tabs)',
 };
 
 export default function RootLayout() {
@@ -11,12 +11,12 @@ export default function RootLayout() {
     <>
       <StatusBar style="auto" />
       <Stack>
-        <Stack.Screen name="index" options={{ title: 'RootVocab' }} />
-        <Stack.Screen name="word/[id]" options={{ title: '词条详情' }} />
-        <Stack.Screen name="root/[id]" options={{ title: '词根记忆' }} />
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="word/[id]" options={{ title: '词条详情', headerBackTitle: '返回' }} />
+        <Stack.Screen name="root/[id]" options={{ title: '词根记忆', headerBackTitle: '返回' }} />
         <Stack.Screen name="quiz/[rootId]" options={{ title: '答题', headerShown: false }} />
-        <Stack.Screen name="summary" options={{ title: '训练总结' }} />
-        <Stack.Screen name="debug" options={{ title: '调试' }} />
+        <Stack.Screen name="summary" options={{ title: '训练总结', headerBackTitle: '返回' }} />
+        <Stack.Screen name="debug" options={{ title: '调试', headerBackTitle: '返回' }} />
       </Stack>
     </>
   );
