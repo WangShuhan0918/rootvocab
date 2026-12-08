@@ -5,8 +5,8 @@
 
 ## 摘要
 
-- 词条 **1270** · 命中 **1259** · no-hit **11** · no-hit 率 **0.9%**
-- 命中来源：form 1230 · lemma 29
+- 词条 **1300** · 命中 **1289** · no-hit **11** · no-hit 率 **0.8%**
+- 命中来源：form 1255 · lemma 34
 
 ## 按根统计
 
@@ -266,6 +266,12 @@
 | zo | 5 | 0 |
 | gran | 5 | 0 |
 | heli | 5 | 0 |
+| anth | 5 | 0 |
+| greg | 5 | 0 |
+| pan | 5 | 0 |
+| lun | 5 | 0 |
+| magnet | 5 | 0 |
+| lapid | 5 | 0 |
 
 ## no-hit 清单（进人工审核队列）
 
@@ -1564,3 +1570,33 @@
 | perihelion | heli | periheli | ἥλιος | ✅ form `periheli` | ===Etymology=== {{PIE word\|en\|sóh₂wl̥}}{{root\|en\|ine-pro\|*per-\|id=before}} [[File:Aphelion (PSF).svg\|thumb\|A diagram illustrating a [[planet]] at [[aphelion]] ' |
 | heliograph | heli | helio | ἥλιος | ✅ form `helio` | ===Etymology=== From {{confix\|en\|helio\|graph}}. |
 | heliotrope | heli | helio | ἥλιος | ✅ form `helio` | ===Etymology=== {{PIE word\|en\|sóh₂wl̥}}{{root\|en\|ine-pro\|*trep-}} {{multiple images \|direction = vertical \|image1 = Heliotropium arborescens1.jpg \|caption1 = Th |
+| anthology | anth | antholog | ἄνθος | ✅ form `antholog` | ===Etymology=== {{bor+\|en\|grc\|ἀνθολογία\|t=flower-gathering}}, from {{m\|grc\|ἀνθολογέω\|\|I gather flowers}}, from {{m\|grc\|ἄνθος\|\|flower}} + {{m\|grc\|λέγω\|\|I gather, |
+| anther | anth | anther | ἄνθος | ✅ form `anther` | ===Etymology=== {{root\|en\|ine-pro\|*h₂endʰ-}} From {{der\|en\|fr\|anthère}}, from {{der\|en\|grc\|ἀνθηρός\|t=flowery, blooming}}, from {{m\|grc\|ἄνθος\|t=a flower}}. |
+| anthesis | anth | anthes | ἄνθησις | ✅ form `anthes` | ===Etymology=== {{der\|en\|grc\|ἄνθησις\|\|flowering}}, from {{m\|grc\|ἀνθέω}}, from {{m\|grc\|ἄνθος}}. |
+| chrysanthemum | anth | chrysanthem | ἄνθος | ✅ form `chrysanthem` | ===Etymology=== {{dercat\|en\|sem}}{{root\|en\|ine-pro\|*h₂endʰ-}} {{lbor\|en\|la\|chrȳsanthemum}}, from {{der\|en\|grc\|χρῡσάνθεμον\|t=Persian buttercup}}. |
+| anthocyanin | anth | antho | ἄνθος | ✅ form `antho` | ===Etymology=== {{ety\|en\|:af\|antho-\|cyanin\|text=+\|tree=1}} |
+| gregarious | greg | gregari | grex / gregis | ✅ form `gregari` | ===Etymology=== {{root\|en\|ine-pro\|*h₂ger-}} {{etydate\|1688}}; {{bor+\|en\|la\|gregārius\|nocap=1}}, see {{af\|en\|-ious}}. |
+| aggregate | greg | aggregat | grex / gregis | ✅ form `aggregat` | ===Etymology 1=== {{root\|en\|ine-pro\|*h₂ger-}} From {{inh\|en\|enm\|aggregat\|aggregat(e)\|t=a sum, unit, complex, aggregate}}, borrowed from {{der\|en\|la-new\|aggregāt |
+| congregate | greg | congregat | grex / gregis | ✅ form `congregat` | ===Etymology=== {{root\|en\|ine-pro\|*h₂ger-}} The [[#Adjective\|adjective]] is {{etydate\|r\|1400\|1450\|nocap=1}}, in {{w\|Middle English}}, the [[#Verb\|verb]] c. 1513 |
+| segregate | greg | segregat | grex / gregis | ✅ form `segregat` | ===Etymology=== {{ety\|en\|:bor\|la:sēgregātus\|tree=1}} From {{uder\|en\|la\|sēgregātus}}, perfect passive participle of {{m\|la\|sēgregō\|\|to separate}}, from {{m\|la\|sē |
+| egregious | greg | egregi | grex / gregis | ✅ form `egregi` | ===Etymology=== {{ety\|en\|:bor\|la:ēgregius\|tree=1}} {{root\|en\|ine-pro\|*h₂ger-}} From {{bor\|en\|la\|ēgregius}}, from {{m\|la\|e-\|\|out of}}, + {{m\|la\|grex\|\|flock}}, +  |
+| companion | pan | compan | pānis | ✅ form `compan` | ===Etymology=== {{root\|en\|ine-pro\|*peh₂-}} {{ety\|en\|:inh\|enm:companion<ety:der<fro:compaignon>>}} From {{inh\|en\|enm\|companion}}, from {{der\|en\|fro\|compaignon\|t= |
+| company | pan | compani | pānis | ✅ form `compani` | ===Etymology=== {{root\|en\|ine-pro\|*peh₂-}} From {{inh\|en\|enm\|companye\|\|a team; companionship}}, from {{der\|en\|fro\|compaignie\|\|companionship}} (Modern French: {{ |
+| accompany | pan | accomp | pānis | ✅ form `accomp` | ===Etymology=== {{root\|en\|ine-pro\|*peh₂-}} {{ety\|en\|:inh\|enm:accompanien<ety:bor<fro:acompagner<ety:af<a-><compaing><-er>>>>\|tree=+}} * First attested in early  |
+| pantry | pan | pantr | pānis | ✅ lemma `pan` | ===Etymology=== From {{inh\|en\|enm\|panetrie}}, from {{der\|en\|fro\|paneterie}}, related to {{der\|en\|la\|panis\|\|bread}}. |
+| pannier | pan | panni | pānis | ✅ lemma `pan` | ===Etymology=== {{root\|en\|ine-pro\|*peh₂-}} From {{inh\|en\|enm\|panere}}, {{m\|enm\|panȝere}}, {{m\|enm\|panyere}}, from {{der\|en\|fro\|panier}}, {{m\|fro\|paniere}}, from |
+| lunar | lun | lun | lūna | ✅ form `lun` | ===Etymology=== {{multiple images \|direction = vertical \|image1 = FullMoon2010.jpg \|caption1 = The [[full moon]] seen from [[Earth]] on 22 October 2010 \|image2  |
+| lunatic | lun | lunatic | lūna | ✅ form `lunatic` | ===Etymology=== {{root\|en\|ine-pro\|*lewk-}} From {{inh\|en\|enm\|lunatik}}, from {{der\|en\|fro\|lunatique}}, from {{der\|en\|la-lat\|lunaticus\|t=moonstruck}}, derived fr |
+| lunation | lun | lunation | lūna | ✅ lemma `luna` | ===Etymology=== {{ety\|en\|:bor\|la-med:lūnātiō\|text=+\|tree=1}} |
+| lunate | lun | lunat | lūnātus | ✅ form `lunat` | ===Etymology=== {{etydate\|1777}}; {{bor+\|en\|la\|lūnātus\|\|crescent-shaped\|nocap=1}}, from {{m\|la\|lūna\|\|moon}}, see {{af\|en\|-ate\|id1=adjective\|pos1=adjective-formi |
+| demilune | lun | lun | lūna | ✅ form `lun` | ===Etymology=== Borrowed from {{bor\|en\|fr\|demi-lune}}. |
+| magnet | magnet | magnet | μάγνης | ✅ form `magnet` | ===Etymology=== {{etymon\|en\|:inh\|enm:magnete\|tree=1}} From {{inh\|en\|enm\|magnete}}, via {{der\|en\|fro\|magnete}}, {{der\|en\|la\|magnēs\|t=[[lodestone]]}}, from {{der\| |
+| magnetic | magnet | magnetic | μάγνης | ✅ form `magnetic` | ===Etymology=== {{ety\|en\|:af\|magnet\|-ic\|text=+\|tree=1}} |
+| magnetism | magnet | magnetism | μάγνης | ✅ form `magnetism` | ===Etymology=== {{ety\|en\|:af\|magnet\|-ism\|text=+\|tree=1}} |
+| magnetite | magnet | magnetit | μάγνης | ✅ form `magnetit` | ===Etymology=== {{ety\|en\|:af\|magnet\|-ite}} From {{af\|en\|magnet\|-ite}}, after {{uder\|en\|de\|Magnetit}}. |
+| magnetize | magnet | magnetiz | μάγνης | ✅ form `magnetiz` | ===Etymology=== {{ety\|en\|:af\|magnet\|-ize\|text=+\|tree=1}} |
+| lapidary | lapid | lapidar | lapis / lapidis | ✅ form `lapidar` | ===Etymology=== {{multiple images \|direction = vertical \|image1 = A Tanzanite gemcutter brings out the sparkle in the stone.jpg \|caption1 = A [[Tanzanian#Adject |
+| dilapidate | lapid | dilapidat | lapis / lapidis | ✅ form `dilapidat` | ===Etymology 1=== From {{af\|en\|dilapidō\|-ate\|lang1=la\|t1=to scatter, consume, throw away\|id2=verb\|pos2=verb-forming suffix}}, from {{af\|la\|dis-\|lapidō\|t1=asunde |
+| dilapidation | lapid | dilapidation | lapis / lapidis | ✅ lemma `lap` | ===Etymology=== From {{m\|en\|dilapidate}}. |
+| lapidate | lapid | lapidat | lapis / lapidis | ✅ form `lapidat` | ===Etymology=== {{etydate\|1623}}; {{bor+\|en\|la\|lapidātus\|nocap=1}}, {{glossary\|perfect}} {{glossary\|passive}} {{glossary\|participle}} of {{m\|la\|lapidō\|\|to throw |
+| lapidarian | lapid | lapidiari | lapis / lapidis | ✅ lemma `lap` | ===Etymology=== From {{suffix\|en\|lapidary\|an}}. |

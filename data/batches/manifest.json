@@ -1484,6 +1484,64 @@
       ],
       "inputsHash": "8e9b9bf358b3e1996a8e54e8675fdf0c0afa57f34685e88f5c2a3dd8ff9caeea",
       "note": "D15 M2 试点组：ge / lith / zo / gran / heli；草稿 data/drafts/group-50.draft.ts"
+    },
+    {
+      "id": "group-51",
+      "kind": "group",
+      "words": {
+        "module": "data/batches/group-51",
+        "export": "WORDS"
+      },
+      "questions": {
+        "module": "data/batches/group-51",
+        "export": "QUESTIONS"
+      },
+      "clozeNotes": {
+        "module": "data/batches/group-51",
+        "export": "CLOZE_NOTES"
+      },
+      "rootMemories": {
+        "module": "data/batches/group-51",
+        "export": "ROOT_MEMORIES"
+      },
+      "reviewSample": [
+        "cloze-lun-lunatic",
+        "mcq-aggregate",
+        "cloze-anth-chrysanthemum",
+        "spell-magnet",
+        "demilune"
+      ],
+      "inputsHash": "19a2e55dfe7e0f1e1b95f07af4cd57a751a4b3d1b3364e053fe31ba8f23c5d00",
+      "note": "D15 M2 试点组：anth / greg / pan / lun / magnet；草稿 data/drafts/group-51.draft.ts"
+    },
+    {
+      "id": "group-52",
+      "kind": "group",
+      "words": {
+        "module": "data/batches/group-52",
+        "export": "WORDS"
+      },
+      "questions": {
+        "module": "data/batches/group-52",
+        "export": "QUESTIONS"
+      },
+      "clozeNotes": {
+        "module": "data/batches/group-52",
+        "export": "CLOZE_NOTES"
+      },
+      "rootMemories": {
+        "module": "data/batches/group-52",
+        "export": "ROOT_MEMORIES"
+      },
+      "reviewSample": [
+        "mm-lapid",
+        "spell-dilapidation",
+        "dilapidate",
+        "mcq-dilapidate",
+        "cloze-lapid-lapidarian"
+      ],
+      "inputsHash": "96c938db9526519e1f0c5a6d065adae69ebf9f07ea96b5ebd09a897de5ce6435",
+      "note": "D15 M2 试点组：lapid；草稿 data/drafts/group-52.draft.ts"
     }
   ]
 }
