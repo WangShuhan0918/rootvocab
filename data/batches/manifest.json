@@ -1310,6 +1310,180 @@
       ],
       "inputsHash": "a4279df732d8950d009007e4e74cf593bec71b349dcab66f2f19044e10cf1c54",
       "note": "D15 M2 试点组：dactyl / oec / loc / cephal / poli；草稿 data/drafts/group-44.draft.ts"
+    },
+    {
+      "id": "group-45",
+      "kind": "group",
+      "words": {
+        "module": "data/batches/group-45",
+        "export": "WORDS"
+      },
+      "questions": {
+        "module": "data/batches/group-45",
+        "export": "QUESTIONS"
+      },
+      "clozeNotes": {
+        "module": "data/batches/group-45",
+        "export": "CLOZE_NOTES"
+      },
+      "rootMemories": {
+        "module": "data/batches/group-45",
+        "export": "ROOT_MEMORIES"
+      },
+      "reviewSample": [
+        "spell-unilateral",
+        "stylobate",
+        "carnal",
+        "mcq-collateral",
+        "spell-incarnation"
+      ],
+      "inputsHash": "f1c85b28c3ebcc17c272f0814deb2ee4eed2be72101ac751dbbc4c06388c3864",
+      "note": "D15 M2 试点组：jung / styl / cyt / later / carn；草稿 data/drafts/group-45.draft.ts"
+    },
+    {
+      "id": "group-46",
+      "kind": "group",
+      "words": {
+        "module": "data/batches/group-46",
+        "export": "WORDS"
+      },
+      "questions": {
+        "module": "data/batches/group-46",
+        "export": "QUESTIONS"
+      },
+      "clozeNotes": {
+        "module": "data/batches/group-46",
+        "export": "CLOZE_NOTES"
+      },
+      "rootMemories": {
+        "module": "data/batches/group-46",
+        "export": "ROOT_MEMORIES"
+      },
+      "reviewSample": [
+        "dissertation",
+        "sociable",
+        "seminal",
+        "spell-series",
+        "mcq-disseminate"
+      ],
+      "inputsHash": "69c9aa0129a73fd20b1acff0fcaeace936d0e712d66a4db9789445dd42fbfa5c",
+      "note": "D15 M2 试点组：soci / corn / stich / ser-sow / ser；草稿 data/drafts/group-46.draft.ts"
+    },
+    {
+      "id": "group-47",
+      "kind": "group",
+      "words": {
+        "module": "data/batches/group-47",
+        "export": "WORDS"
+      },
+      "questions": {
+        "module": "data/batches/group-47",
+        "export": "QUESTIONS"
+      },
+      "clozeNotes": {
+        "module": "data/batches/group-47",
+        "export": "CLOZE_NOTES"
+      },
+      "rootMemories": {
+        "module": "data/batches/group-47",
+        "export": "ROOT_MEMORIES"
+      },
+      "reviewSample": [
+        "spell-stereoscope",
+        "spell-isotope",
+        "cloze-gastr-gastric",
+        "cloze-top-dystopia",
+        "urethra"
+      ],
+      "inputsHash": "01b33ce2c8fe0bc70f9bdbe9baac6e7ac6859b79f959b089ae50f8dd4e7bb960",
+      "note": "D15 M2 试点组：gastr / top / cruc / stere / ur；草稿 data/drafts/group-47.draft.ts"
+    },
+    {
+      "id": "group-48",
+      "kind": "group",
+      "words": {
+        "module": "data/batches/group-48",
+        "export": "WORDS"
+      },
+      "questions": {
+        "module": "data/batches/group-48",
+        "export": "QUESTIONS"
+      },
+      "clozeNotes": {
+        "module": "data/batches/group-48",
+        "export": "CLOZE_NOTES"
+      },
+      "rootMemories": {
+        "module": "data/batches/group-48",
+        "export": "ROOT_MEMORIES"
+      },
+      "reviewSample": [
+        "hydrate",
+        "spell-hydrate",
+        "epidemic",
+        "spell-photosynthesis",
+        "cloze-dem-build-domestic"
+      ],
+      "inputsHash": "2b377f68a20cf90859d7570315c63f021aaaac633fb3387eaf1868ec27a20680",
+      "note": "D15 M2 试点组：dem / dem-build / mont / phos / hydr；草稿 data/drafts/group-48.draft.ts"
+    },
+    {
+      "id": "group-49",
+      "kind": "group",
+      "words": {
+        "module": "data/batches/group-49",
+        "export": "WORDS"
+      },
+      "questions": {
+        "module": "data/batches/group-49",
+        "export": "QUESTIONS"
+      },
+      "clozeNotes": {
+        "module": "data/batches/group-49",
+        "export": "CLOZE_NOTES"
+      },
+      "rootMemories": {
+        "module": "data/batches/group-49",
+        "export": "ROOT_MEMORIES"
+      },
+      "reviewSample": [
+        "calliope",
+        "cloze-lumin-luminous",
+        "spell-thermodynamic",
+        "mcq-colonial",
+        "cloze-lumin-luminescence"
+      ],
+      "inputsHash": "2c7c080b9452089f74f6e88f90fb3a769004f779b3a83d177b79fbd7a6e23da0",
+      "note": "D15 M2 试点组：cal-beautiful / cal / col / lumin / therm；草稿 data/drafts/group-49.draft.ts"
+    },
+    {
+      "id": "group-50",
+      "kind": "group",
+      "words": {
+        "module": "data/batches/group-50",
+        "export": "WORDS"
+      },
+      "questions": {
+        "module": "data/batches/group-50",
+        "export": "QUESTIONS"
+      },
+      "clozeNotes": {
+        "module": "data/batches/group-50",
+        "export": "CLOZE_NOTES"
+      },
+      "rootMemories": {
+        "module": "data/batches/group-50",
+        "export": "ROOT_MEMORIES"
+      },
+      "reviewSample": [
+        "pomegranate",
+        "spell-lithography",
+        "cloze-heli-perihelion",
+        "zoology",
+        "cloze-zo-zoo"
+      ],
+      "inputsHash": "8e9b9bf358b3e1996a8e54e8675fdf0c0afa57f34685e88f5c2a3dd8ff9caeea",
+      "note": "D15 M2 试点组：ge / lith / zo / gran / heli；草稿 data/drafts/group-50.draft.ts"
     }
   ]
 }

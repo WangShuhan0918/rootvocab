@@ -5,8 +5,8 @@
 
 ## 摘要
 
-- 词条 **1120** · 命中 **1110** · no-hit **10** · no-hit 率 **0.9%**
-- 命中来源：form 1089 · lemma 21
+- 词条 **1270** · 命中 **1259** · no-hit **11** · no-hit 率 **0.9%**
+- 命中来源：form 1230 · lemma 29
 
 ## 按根统计
 
@@ -236,6 +236,36 @@
 | loc | 5 | 0 |
 | cephal | 5 | 0 |
 | poli | 5 | 0 |
+| jung | 5 | 0 |
+| styl | 5 | 0 |
+| cyt | 5 | 0 |
+| later | 5 | 0 |
+| carn | 5 | 0 |
+| soci | 5 | 0 |
+| corn | 5 | 0 |
+| stich | 5 | 0 |
+| ser-sow | 5 | 0 |
+| ser | 5 | 0 |
+| gastr | 5 | 0 |
+| top | 5 | 0 |
+| cruc | 5 | 0 |
+| stere | 5 | 0 |
+| ur | 4 | 1 |
+| dem | 5 | 0 |
+| dem-build | 5 | 0 |
+| mont | 5 | 0 |
+| phos | 5 | 0 |
+| hydr | 5 | 0 |
+| cal-beautiful | 5 | 0 |
+| cal | 5 | 0 |
+| col | 5 | 0 |
+| lumin | 5 | 0 |
+| therm | 5 | 0 |
+| ge | 5 | 0 |
+| lith | 5 | 0 |
+| zo | 5 | 0 |
+| gran | 5 | 0 |
+| heli | 5 | 0 |
 
 ## no-hit 清单（进人工审核队列）
 
@@ -251,6 +281,7 @@
 | episteme | st | sta | ἵστημι | ❌ no-hit | ===Etymology=== {{ety\|en\|:bor\|grc:ἐπιστήμη<t:knowledge>\|text=+\|tree=1}} |
 | oxytone | oxy | oxy | ὀξύς | ❌ no-hit | ===Etymology=== {{ety\|en\|:lbor\|grc:ὀξῠ́τονος\|text=+\|tree=1}} |
 | oxygenate | oxy | oxygenat | ὀξύς | ❌ no-hit | ===Etymology=== From {{m\|en\|oxygen}} or {{af\|en\|oxygéner\|-ate\|lang1=fr\|id2=verb\|pos2=verb-forming suffix}}.<ref>{{R:Dictionary.com}}</ref><ref>{{R:Lexico}}</ref |
+| urology | ur | urol | οὐρέω / οὖρον / οὔρησις | ❌ no-hit | ===Etymology=== {{ety\|en\|:af\|uro-<id:urine>\|-logy\|text=+\|tree=1}} |
 
 ## 方法边界（必须保留）
 
@@ -1383,3 +1414,153 @@
 | politics | poli | polit | πόλις / πολίτης / πολιτικός | ✅ form `polit` | ===Etymology=== {{ety\|en\|:af\|politic<id:political>\|-s<id:pluralia tantum>\|text=+\|tree=1}} By analogy with Aristotle’s {{m\|grc\|[[τά]] [[πολῑτῐκᾱ́]]\|\|affairs of s |
 | metropolis | poli | polis | πόλις / πολίτης / πολιτικός | ✅ form `polis` | ===Etymology=== {{bor+\|en\|la-lat\|mētropolis}}, from {{der\|en\|grc\|μητρόπολις\|\|mother city}}, from {{m\|grc\|μήτηρ\|\|mother}} + {{m\|grc\|πόλις\|\|city (state)}}.<ref na |
 | cosmopolitan | poli | polit | πόλις / πολίτης / πολιτικός | ✅ form `polit` | ===Etymology=== From {{suf\|en\|cosmopolite\|an\|alt1=cosmopolit(e)}}. Compare {{m\|en\|metropolitan}} and {{m\|en\|megalopolitan}}. |
+| join | jung | join | iungo / junctus | ✅ form `join` | ===Etymology=== {{root\|en\|ine-pro\|*yewg-}} From {{inh\|en\|enm\|joinen}}, {{m\|enm\|joynen}}, {{m\|enm\|joignen}}, from {{der\|en\|fro\|joindre}}, {{m\|fro\|juindre}}, {{m\| |
+| junction | jung | junct | iungo / junctus | ✅ lemma `iung` | ===Etymology=== {{root\|en\|ine-pro\|*yewg-}} From {{der\|en\|la\|iūnctiō\|\|union, joining, uniting}}, from {{m\|la\|iungō\|\|join, attach together}}. Equivalent to {{suff |
+| adjoin | jung | join | iungo / junctus | ✅ form `join` | ===Etymology=== From {{der\|en\|xno\|adjoindre}}, from {{der\|en\|la\|adiungō}}. |
+| conjugal | jung | jug | iungo / junctus | ✅ form `jug` | ===Etymology=== From {{der\|en\|frm\|conjugal}}, from {{der\|en\|la\|coniugālis\|t=[[con-]] + [[iugum]] ('yoke')}}. |
+| rejoin | jung | join | iungo / junctus | ✅ form `join` | ===Etymology 1=== {{root\|en\|ine-pro\|*yewg-}} From {{inh\|en\|enm\|rejoynen}}, partly from {{der\|en\|frm\|\|rejoin-}} (stem of {{m\|frm\|rejoindre}}, from {{m\|frm\|re-\|t= |
+| stylus | styl | styl | στῦλος / στυλόω | ✅ form `styl` | ===Etymology=== {{bor+\|en\|la\|stylus\|\|a stake or pale}}. Probably not directly related to {{noncog\|grc\|στῦλος\|\|a pillar}}. {{doublet\|en\|style}}. |
+| peristyle | styl | styl | στῦλος / στυλόω | ✅ form `styl` | ===Etymology=== From {{bor\|en\|fr\|péristyle}}, from Classical {{der\|en\|la\|peristȳlum}}, from {{der\|en\|grc\|περίστυλον}}, from {{af\|grc\|περι-\|στῦλος\|t1=around\|t2=p |
+| stylobate | styl | styl | στῦλος / στυλόω | ✅ form `styl` | ===Etymology=== {{root\|en\|ine-pro\|*gʷem-}} Borrowed from {{bor\|en\|la\|stylobata}}, itself a borrowing from {{der\|en\|grc\|στυλοβάτης}}, from {{m\|grc\|στῦλος\|\|pillar |
+| styloid | styl | styl | στῦλος / στυλόω | ✅ form `styl` | ===Etymology=== From {{af\|en\|[[style]] or [[stylus]]\|-oid\|t2=-like, resembling}}. Compare {{ncog\|grc\|στῡλοειδής}}. |
+| stylite | styl | styl | στῦλος / στυλόω | ✅ lemma `stulos` | ===Etymology=== From Ecclesiastical Greek {{m\|grc\|στυλίτης}}, from {{uder\|en\|grc\|στῦλος\|\|pillar}}. |
+| cytokine | cyt | cyt | κύτος | ✅ form `cyt` | ===Etymology=== From {{af\|en\|cyto-\|-kine}} from {{der\|en\|grc\|κίνησις\|\|movement}}. |
+| cytology | cyt | cyt | κύτος | ✅ form `cyt` | ===Etymology=== From {{confix\|en\|cyto\|gloss1=cell\|logy}}. |
+| cytoplasm | cyt | cyt | κύτος | ✅ form `cyt` | ===Etymology=== Borrowed from {{bor\|en\|de\|Zytoplasma}}, {{m\|de\|Cytoplasma}}. Equivalent to {{confix\|en\|cyto\|plasm\|t1=cell\|t2=contents of a cell}}. |
+| leukocyte | cyt | cyte | κύτος | ✅ form `cyte` | ===Etymology=== {{ety\|en\|:af\|leuko-\|-cyte\|text=+\|tree=1}} |
+| phagocytosis | cyt | cyt | κύτος | ✅ form `cyt` | ===Etymology=== From {{der\|en\|de\|Phagocytosis}}; equivalent to {{suffix\|en\|phagocyte\|osis}}; compare {{cog\|fr\|phagocytose}}. |
+| lateral | later | later | latus / lateris | ✅ form `later` | ===Etymology=== {{bor+\|en\|la\|laterālis\|\|belonging to the side}}, from {{af\|la\|latus\|-ālis\|t1=the side or flank\|t2=-al\|pos2=adjectival suffix\|nocat=1}}. |
+| bilateral | later | later | latus / lateris | ✅ form `later` | ===Etymology=== {{ety\|en\|:af\|bi-<id:two>\|lateral\|tree=1\|text=+}} |
+| unilateral | later | later | latus / lateris | ✅ form `later` | ===Etymology=== A modern creation (circa 1802), from {{der\|en\|la-new\|ūnilaterālis\|t=one-sided}}, from {{der\|en\|la\|ūnus\|t=one}} + {{m\|la\|laterālis\|t=sided, later |
+| collateral | later | later | latus / lateris | ✅ form `later` | ===Etymology=== Recorded since c.1378, from {{der\|en\|fro\|-}}, from {{der\|en\|la-med\|collaterālis}}, from {{der\|en\|la\|col-\|t=together with}} (a form of {{m\|la\|con |
+| trilateral | later | later | latus / lateris | ✅ form `later` | ===Etymology=== Borrowed from {{bor\|en\|la-new\|trilaterālis}} or from {{af\|en\|tri-\|lateral}}. |
+| carnival | carn | carn | caro / carnis | ✅ form `carn` | ===Etymology=== {{root\|en\|ine-pro\|*(s)ker-\|id=cut}} From {{bor\|en\|frm\|carnaval}}, from {{der\|en\|it\|carnevale}}, possibly from the {{der\|en\|la\|-}} phrase {{m\|la\| |
+| carnivore | carn | carn | caro / carnis | ✅ form `carn` | ===Etymology=== {{root\|en\|ine-pro\|*(s)ker-\|id=cut}} {{root\|en\|ine-pro\|*gʷerh₃-}} Borrowed from {{bor\|en\|fr\|carnivore}}, from {{der\|en\|la\|carnivorus}}. In the zo |
+| incarnation | carn | carn | caro / carnis | ✅ form `carn` | ===Etymology=== {{root\|en\|ine-pro\|*(s)ker-\|id=cut}} From {{inh\|en\|enm\|incarnacion}}, borrowed from {{der\|en\|fro\|incarnacion}}, from {{der\|en\|la-med\|-}}, {{der\|e |
+| carnage | carn | carn | caro / carnis | ✅ form `carn` | ===Etymology=== {{root\|en\|ine-pro\|*(s)ker-\|id=cut}} Borrowed from {{bor\|en\|frm\|carnage}},<ref>{{R:Etymonline}}</ref> from a Norman or Picard variant {{der\|en\|fr |
+| carnal | carn | carn | caro / carnis | ✅ form `carn` | ===Etymology=== {{ety\|en\|:inh\|enm:carnal<ety:bor<fro:charnel>>\|tree=1}} {{root\|en\|ine-pro\|*(s)ker-\|id=cut}} From {{inh\|en\|enm\|carnal}}, from {{der\|en\|fro\|charne |
+| society | soci | societ | socius / socio | ✅ form `societ` | ===Etymology=== {{root\|en\|ine-pro\|*sekʷ-\|id=follow}} {{etymon\|en\|:bor\|frm:societé<id:society>\|id=companionship\|tree=1}} Borrowed from {{bor\|en\|frm\|societé}}, fr |
+| social | soci | social | socius / socio | ✅ form `social` | ===Etymology=== {{etymon\|en\|:bor\|frm:social\|tree=1}} From {{bor\|en\|frm\|social}}, from {{der\|en\|la\|sociālis\|t=of or belonging to a companion or companionship or  |
+| associate | soci | soci | socius / socio | ✅ form `soci` | ===Etymology 1=== {{root\|en\|ine-pro\|*sekʷ-\|id=follow}} From {{inh\|en\|enm\|associat\|alt=associat(e)}} (used [[participially]] as well as [[adjectively]] up to {{w |
+| sociable | soci | sociab | socius / socio | ✅ form `sociab` | ===Etymology=== From {{der\|en\|frm\|sociable}}, from {{der\|en\|la\|sociābilis}}. |
+| dissociate | soci | soci | socius / socio | ✅ form `soci` | ===Etymology=== {{ety\|en\|:af\|la:dissociō\|-ate<id:verb>\|tree=1}} From {{af\|en\|la:dissociō\|-ate<id:verb><pos:verb-forming suffix>}}, from {{af\|la\|dis-<t:apart>\|so |
+| corner | corn | corn | cornū | ✅ form `corn` | ===Etymology 1=== {{ety\|en\|id=angle\|:inh\|enm:corner}} From {{inh\|en\|enm\|corner}}, from {{der\|en\|xno\|cornere}} (compare {{cog\|fro\|cornier}}, {{m\|fro\|corniere\|t=c |
+| unicorn | corn | corn | cornū | ✅ form `corn` | ===Etymology=== {{ety\|en\|:inh\|enm:unicorne\|tree=1}} From {{inh\|en\|enm\|unicorne}}, {{m\|enm\|unikorn}}, from {{der\|en\|xno\|unicorne}}, {{der\|en\|fro\|unicorne}}, and  |
+| cornea | corn | corn | cornū | ✅ form `corn` | ===Etymology=== From {{uder\|en\|la\|cornea tela\|\|horny tissue}}, from {{m\|la\|cornu\|\|horn}}. |
+| cornucopia | corn | corn | cornū | ✅ form `corn` | ===Etymology=== {{ety\|en\|:bor\|la:cornūcōpia\|text=+\|tree=1}} |
+| Capricorn | corn | corn | cornū | ✅ form `corn` | ===Etymology=== From {{der\|en\|la\|Capricornus}}. {{surface analysis\|en\|capri-\|corn\|t2=horn}}. |
+| distich | stich | stich | στείχω / στίχος | ✅ form `stich` | ===Etymology=== {{ety\|en\|:bor\|la:distichon\|tree=1}} From {{bor\|en\|la\|distichon\|t=a poem of two verses, a distich consisting of a hexameter and a pentameter}}, f |
+| monostich | stich | stich | στείχω / στίχος | ✅ form `stich` | ===Etymology=== From {{der\|en\|grc\|μόνος\|\|alone, single}} + {{m\|grc\|στίχος\|\|line}}. See {{m\|en\|stich}}. |
+| hemistich | stich | stich | στείχω / στίχος | ✅ form `stich` | ===Etymology=== From {{bor\|en\|fr\|hémistiche}}, from {{der\|en\|la\|hēmistichium}}, from {{der\|en\|grc\|ἡμιστίχιον}}, from {{affix\|nocat=1\|grc\|ἡμι-\|t1=half\|στίχος\|t2= |
+| stichomythia | stich | stich | στείχω / στίχος | ✅ form `stich` | ===Etymology=== From {{uder\|en\|la\|-}}, from {{uder\|en\|grc\|στιχομυθία}}, from {{m\|grc\|στίχος\|\|line of verse}} (see {{af\|en\|sticho-}}) + {{m\|grc\|μῦθος\|\|speech}}. |
+| distichous | stich | stich | στείχω / στίχος | ✅ form `stich` | ===Etymology=== {{ety\|en\|:af\|distich\|-ous\|tree=1}} From {{af\|en\|distich\|-ous}}. |
+| seminate | ser-sow | semin | sero / satus | ✅ form `semin` | ===Etymology=== From {{bor\|en\|la\|seminatus\|seminat-}}, perfect passive participial stem of {{m\|la\|seminō\|\|to plant, sow}}. {{doublet\|en\|semé\|semined}}. |
+| disseminate | ser-sow | semin | sero / satus | ✅ form `semin` | ===Etymology=== {{ety\|en\|:bor\|la:dissēminātus\|text=+\|tree=1\|nodot=1}}, the {{glossary\|perfect}} {{glossary\|passive}} {{glossary\|participle}} of {{m\|la\|dissēminō |
+| inseminate | ser-sow | semin | sero / satus | ✅ form `semin` | ===Etymology=== {{bor+\|en\|la\|inseminātus}}, the [[perfect passive participle]] of {{m\|la\|insemino\|insemināre\|to sow}}. {{surf\|en\|in-\|seminate}}. |
+| seminary | ser-sow | semin | sero / satus | ✅ form `semin` | ===Etymology=== {{root\|en\|ine-pro\|*seh₁-\|id=sow}} From {{bor\|en\|la\|sēminārium}}, from {{m\|la\|sēmen\|\|seed}}. Compare {{m\|en\|seminar}}. In the ground sense, from  |
+| seminal | ser-sow | semin | sero / satus | ✅ form `semin` | ===Etymology=== {{etymon\|en\|:inh\|enm:seminal<ety:bor<fro:seminal<ety:inh<la:sēminālis>>>>\|tree=1}} From {{inh\|en\|enm\|seminal}}, {{m\|enm\|semynal}}, from {{der\|en |
+| series | ser | series | sero / sertus | ✅ form `series` | ===Etymology=== {{etymon\|en\|:bor\|la:seriēs\|tree=1}} Attested from the 1610s;<ref>{{R:Etymonline\|series}}</ref> {{bor+\|nocap=1\|en\|la\|seriēs}}, from {{m\|la\|sero\|s |
+| desert | ser | sert | sero / sertus | ✅ form `sert` | ===Etymology 1=== [[File:Gusev Spirit 01.jpg\|thumb\|A desert on [[Mars]]]] {{root\|en\|ine-pro\|*ser- (bind)}} From {{inh\|en\|enm\|desert\|t=wilderness\|id=wilderness}} |
+| assert | ser | sert | sero / sertus | ✅ form `sert` | ===Etymology=== {{root\|en\|ine-pro\|*ser- (bind)}} From {{der\|en\|la\|assertus}}, perfect passive participle of {{m\|la\|asserō\|\|declare someone free or a slave by la |
+| insert | ser | sert | sero / sertus | ✅ form `sert` | ===Etymology=== {{root\|en\|ine-pro\|*ser- (bind)}} From {{der\|en\|la\|insertus}}, past participle of {{m\|la\|inserō}}, from {{affix\|la\|in-\|serō\|t2=join, bind togethe |
+| dissertation | ser | dissert | sero / sertus | ✅ form `dissert` | ===Etymology=== {{root\|en\|ine-pro\|*ser- (bind)}} From {{bor\|en\|la\|dissertātiō}}, from {{m\|la\|dissertō}}. |
+| gastric | gastr | gastr | γαστήρ, γαστρός | ✅ form `gastr` | ===Etymology=== From {{bor\|en\|la-new\|gastricus}}, from {{der\|en\|grc\|γαστήρ\|γαστήρ, γαστρός\|t=stomach}}. {{surf\|en\|gastr-\|-ic}}; {{doublet\|en\|gastrique}}. |
+| gastronomy | gastr | gastr | γαστήρ, γαστρός | ✅ form `gastr` | ===Etymology=== From {{derived\|en\|fr\|gastronomie}}, from {{derived\|en\|grc\|γαστρονομία}}, from {{m\|grc\|γαστήρ\|\|stomach}} + {{m\|grc\|νόμος\|\|knowledge, law}}; {{sur |
+| gastropod | gastr | gastr | γαστήρ, γαστρός | ✅ form `gastr` | ===Etymology=== From {{der\|en\|fr\|gastéropode}},<ref>{{cite-journal \|fr \|last=Cuvier \|first=G \|authorlink=Georges Cuvier \|year=1795 \|title=Second mémoire sur l'o |
+| gastroenterology | gastr | gastr | γαστήρ, γαστρός | ✅ form `gastr` | ===Etymology=== From {{der\|en\|grc\|γαστήρ\|\|belly}} + {{der\|en\|grc\|ἔντερον\|\|intestine}} + {{der\|en\|grc\|-λογία}}. {{surf\|en\|gastro-\|enterology}}. |
+| gastroschisis | gastr | gastr | γαστήρ, γαστρός | ✅ form `gastr` | ===Etymology=== {{ety\|en\|:af\|gastro-\|schisis\|text=+\|tree=1}} |
+| topic | top | top | τόπος | ✅ form `top` | ===Etymology=== From {{der\|en\|la\|topica}}, from {{der\|en\|grc\|τοπικός\|\|pertaining to a place, local, pertaining to a common place, or topic, topical}}, from {{m\| |
+| utopia | top | utopi | τόπος | ✅ form `utopi` | ===Etymology=== {{etymon\|en\|:der\|la-new:Ūtopia\|tree=1}} From {{der\|en\|la-new\|Ūtopia}}, the name of a fictional island possessing a seemingly perfect socio-polit |
+| dystopia | top | dystopi | τόπος | ✅ form `dystopi` | ===Etymology=== From {{af\|en\|dys-\|-topia}}, as if from {{der\|en\|grc\|δυσ-\|\|bad}} + {{m\|grc\|τόπος\|\|place, region}} + {{m\|grc\|-ία}}, based on {{m\|en\|utopia}} being |
+| isotope | top | isotop | τόπος | ✅ form `isotop` | ===Etymology 1=== From {{confix\|en\|iso\|tope\|gloss1=equal\|gloss2=place}}, because the different isotopes of an element always occupy the same place in the [[peri |
+| topiary | top | topiar | τόπος | ✅ form `topiar` | ===Etymology=== From {{uder\|en\|la\|topiarius\|\|of or relating to ornamental gardening; an ornamental garden, an ornamental gardener}}, from {{uder\|en\|la\|topia\|\|or |
+| crucial | cruc | cruci | crux, crucis | ✅ form `cruci` | ===Etymology=== {{root\|en\|ine-pro\|*(s)ker- (turn)}} 1706, from {{bor\|en\|fr\|crucial}}, a medical term for ligaments of the knee (which cross each other), from La |
+| crucify | cruc | crucif | crux, crucis | ✅ form `crucif` | ===Etymology=== From {{inh\|en\|enm\|crucifien}}, from {{der\|en\|fro\|crucefier}}, from {{der\|en\|la-lat\|crucificō}}, from {{der\|en\|la\|crucifigō}}. |
+| crucifixion | cruc | crucifix | crux, crucis | ✅ form `crucifix` | ===Etymology=== From {{inh\|en\|enm\|crucifixioun}}, from {{der\|en\|la-lat\|-}} noun of process {{m\|la\|crucifīxiō}}, from perfect passive participle {{m\|la\|crucifīxu |
+| excruciate | cruc | excruci | crux, crucis | ✅ form `excruci` | ===Etymology=== From {{uder\|en\|la\|excruciatus\|excruciātus}}, past participle of {{m\|la\|excrucio\|excruciō}}, from {{prefix\|la\|ex\|crucio\|alt2=cruciō\|nocat=1}}, fr |
+| cruciferous | cruc | crucifer | crux, crucis | ✅ form `crucifer` | ===Etymology=== From {{suffix\|en\|la-lat:crucifer<t:cross-bearing>\|ous}}.<ref>{{R:Dictionary.com\|pos=adj}}</ref><ref>{{R:OED Online\|pos=adj\|id=9752527946}}</ref> |
+| stereotype | stere | stereotyp | στερεός | ✅ form `stereotyp` | ===Etymology=== {{ety\|en\|:bor\|fr:stéréotype\|tree=1}} {{bor+\|en\|fr\|stéréotype\|pos=adjective}},<ref name="OED">{{R:OED Online\|pos=''n.'' and ''adj.''\|noformat=1\|i |
+| stereoscope | stere | stereoscop | στερεός | ✅ form `stereoscop` | ===Etymology=== From {{confix\|en\|stereo\|scope}}. |
+| stereophonic | stere | stereophon | στερεός | ✅ form `stereophon` | ===Etymology=== From {{con\|en\|stereo\|phonic}}, by analogy with [[stereoscopic]]. |
+| stereotomy | stere | stereotom | στερεός | ✅ form `stereotom` | ===Etymology=== From {{uder\|en\|fr\|stéréotomie}}, equivalent to {{af\|en\|stereo-\|-tomy}}. |
+| stereometry | stere | stereometr | στερεός | ✅ form `stereometr` | ===Etymology=== From {{uder\|en\|la-lat\|-}}, from {{uder\|en\|grc\|στερεομετρία}}, from {{m\|grc\|στερεός\|\|solid}}. |
+| diuretic | ur | diuret | οὐρέω / οὖρον / οὔρησις | ✅ form `diuret` | ===Etymology=== From {{inh\|en\|enm\|diuretyk}}, from {{der\|en\|fro\|diuretique}}; ultimately from {{der\|en\|grc\|διουρητικός}}. {{surf\|en\|diuresis\|-etic}}. |
+| diuresis | ur | diures | οὐρέω / οὖρον / οὔρησις | ✅ form `diures` | ===Etymology=== From {{der\|en\|la-new\|diūrēsis}}, from {{der\|en\|grc\|διουρέω\|t=to urinate}} + {{m\|grc\|-σις}}. Morphologically, {{m\|grc\|δῐουρέω}} can be analysed a |
+| urea | ur | ure | οὐρέω / οὖρον / οὔρησις | ✅ form `ure` | ===Etymology=== {{etymon\|en\|:der\|la-new:-<ety:der<fr:urée<ety:der<grc:οὖρον<id:urine>>>>>\|tree=1}} From {{der\|en\|la-new\|-}}, from {{der\|en\|fr\|urée}}, from {{der |
+| urethra | ur | urethr | οὐρέω / οὖρον / οὔρησις | ✅ form `urethr` | ===Etymology=== {{root\|en\|ine-pro\|*h₁wers-}} {{ety\|en\|:lbor\|la:ūrēthra\|tree=1}} {{lbor\|en\|la\|ūrēthra}}, from {{der\|en\|grc\|οὐρήθρα\|t=the passage for urine}}, fro |
+| urology | ur | urol | οὐρέω / οὖρον / οὔρησις | ❌ no-hit | ===Etymology=== {{ety\|en\|:af\|uro-<id:urine>\|-logy\|text=+\|tree=1}} |
+| endemic | dem | dem | δῆμος | ✅ form `dem` | ===Etymology=== {{ety\|en\|:af\|grc:ἐν<l:in>\|grc:δῆμος<l:people>\|-ic\|tree=1}} From {{der\|en\|grc\|ἐν\|\|in}} + {{m\|grc\|δῆμος\|\|people}} {{suffix\|en\|\|ic}}.<ref>{{R:OED O |
+| epidemic | dem | dem | δῆμος | ✅ form `dem` | ===Etymology=== From {{der\|en\|fr\|épidémique}}, from {{m\|fr\|épidémie}}, from {{der\|en\|la-med\|epidēmia}}, reanalysis of plural {{der\|en\|la-lat\|epidēmia}}, from {{ |
+| pandemic | dem | dem | δῆμος | ✅ form `dem` | ===Etymology 1=== {{root\|en\|ine-pro\|*peh₂-\|*deh₂-}} From {{der\|en\|grc\|πάνδημος\|t=of or belonging to all the people, public}} + {{m+\|en\|-ic\|w=1\|pos=suffix formin |
+| demography | dem | demo | δῆμος | ✅ form `demo` | ===Etymology=== From {{confix\|en\|demo\|graphy\|gloss1=people\|gloss2=written representation of}} (From {{der\|en\|grc\|δῆμος\|\|people}} and {{borrowed\|en\|grc\|-γραφία\|\| |
+| demonym | dem | demo | δῆμος | ✅ form `demo` | ===Etymology=== From {{confix\|en\|demo-\|-onym<id:word/name>}}, from {{der\|en\|grc\|δῆμος\|\|people}} + {{m\|grc\|ὄνυμα\|\|name}}.<ref>{{R:OED Online\|pos=n\|id=7155529824} |
+| dome | dem-build | dom | δέμω / δῶμα | ✅ form `dom` | ===Etymology=== Borrowed from {{bor\|en\|frm\|dome}}, {{m\|frm\|domme}} (modern {{cog\|fr\|dôme}}), from {{der\|en\|it\|duomo}}, from {{der\|en\|la\|[[domus]] ([[ecclesiae]] |
+| domain | dem-build | dom | δέμω / δῶμα | ✅ form `dom` | ===Etymology=== {{ety\|en\|:inh\|enm:demayne<ety:bor<fro:demaine<id:domain>>>\|tree=+}} From {{inh\|en\|enm\|demayne}}, {{m\|enm\|demain\|\|rule}}, from {{der\|en\|fro\|demei |
+| domestic | dem-build | dom | δέμω / δῶμα | ✅ form `dom` | ===Etymology=== {{root\|en\|ine-pro\|*dem-}} From {{uder\|en\|frm\|domestique}}, from {{uder\|en\|la\|domesticus}}, from {{m\|la\|domus\|\|house, home}}. |
+| domicile | dem-build | domicil | δέμω / δῶμα | ✅ form `domicil` | ===Etymology=== {{root\|en\|ine-pro\|*dem-}} {{inh+\|en\|enm\|domicelle}}, {{m\|enm\|domicylie}}, from {{der\|en\|frm\|domicile}} and directly from {{der\|en\|la\|domicilium} |
+| domiciliary | dem-build | domicil | δέμω / δῶμα | ✅ form `domicil` | ===Etymology=== From {{bor\|en\|fr\|domiciliaire}}, from {{der\|en\|la-med\|domiciliārius}}, from {{der\|en\|la\|domicilium\|t=dwelling}}.<ref>{{R:Lexico}}</ref> |
+| mountain | mont | mountain | mons / montis | ✅ form `mountain` | ===Etymology=== {{root\|en\|ine-pro\|*men-\|id=stand out}} From {{inh\|en\|enm\|mountayne}}, {{m\|enm\|mountain}}, {{m\|enm\|montaigne}}, from {{der\|en\|xno\|montaigne\|munta |
+| mount | mont | mount | mons / montis | ✅ form `mount` | ===Etymology 1=== {{root\|en\|ine-pro\|*men-\|id=stand out}} From {{inh\|en\|enm\|mount}}, {{m\|enm\|munt}}, from {{inh\|en\|ang\|munt}}, from {{der\|en\|la\|mōns\|t=a hill, mo |
+| montane | mont | mont | mons / montis | ✅ form `mont` | ===Etymology=== {{root\|en\|ine-pro\|*men-\|id=stand out}} The {{glossary\|adjective}} is derived from {{der\|en\|la\|montānus\|t=of or pertaining to a mountain}}. Synch |
+| montage | mont | mont | mons / montis | ✅ form `mont` | ===Etymology=== [[File:I.K. Bonset 001.jpg\|thumb\|I. K. Bonset [pseudonym; {{w\|Theo van Doesburg}}], ''La matière denaturalisée. Destruction 2.'' (''Denatured Ma |
+| piedmont | mont | mont | mons / montis | ✅ form `mont` | ===Etymology=== From {{m\|en\|Piedmont}}, ultimately from {{uder\|en\|it\|piemonte\|\|foot of a mountain}}; cognate with {{cog\|fr\|piémont}}. |
+| phosphorus | phos | phosphor | φῶς / φωτός | ✅ form `phosphor` | ===Etymology=== {{etymon\|en\|:bor\|la:phōsphorus\|tree=1}} Borrowed from {{bor\|en\|la\|phōsphorus}}, from {{der\|en\|grc\|φωσφόρος\|t=the bearer of light}}, from {{m\|grc |
+| phosphor | phos | phosphor | φῶς / φωτός | ✅ form `phosphor` | ===Etymology=== From {{der\|en\|la-med\|-}} {{m\|la\|phosphorus}}. |
+| photon | phos | phot | φῶς / φωτός | ✅ form `phot` | ===Etymology=== From {{affix\|en\|photo-\|-on}}. {{coin\|en\|Leonard Troland\|nobycat=1\|nat=American\|occ=physicist\|in=1916}} as a unit of light hitting the retina, an |
+| photosynthesis | phos | phot | φῶς / φωτός | ✅ form `phot` | ===Etymology=== {{ety\|en\|:af\|photo-\|synthesis\|text=+\|tree=1}} |
+| phosphorescent | phos | phosphoresc | φῶς / φωτός | ✅ form `phosphoresc` | ===Etymology=== From {{af\|en\|phosphorus\|-escent}}.<br> It's interesting to note that phosphorus is not phosphorescent. Some phosphoric mixtures can be [[lumines |
+| hydrogen | hydr | hydr | ὕδωρ / ὕδρα | ✅ form `hydr` | ===Etymology=== {{etymon\|en\|:bor\|fr:hydrogène\|tree=1}} Borrowed from {{bor\|en\|fr\|hydrogène\|t=hydrogen}}, {{lg\|coined}} by the French chemists {{w\|Louis-Bernard  |
+| hydraulic | hydr | hydr | ὕδωρ / ὕδρα | ✅ form `hydr` | ===Etymology=== {{root\|en\|ine-pro\|*wed-}}<!--component 2 is {{word\|en\|ine\|h₂ewlós}}--> {{ety\|en\|:bor\|fr:hydraulique}} From {{bor\|en\|fr\|hydraulique}}, from {{der |
+| dehydrate | hydr | hydr | ὕδωρ / ὕδρα | ✅ form `hydr` | ===Etymology=== {{ety\|en\|:af\|de-\|hydrate\|text=+\|tree=1}} |
+| hydrate | hydr | hydr | ὕδωρ / ὕδρα | ✅ form `hydr` | ===Etymology=== {{etymon\|en\|:bor\|fr:hydrate\|tree=1}} From {{bor\|en\|fr\|hydrate}}, from {{uder\|en\|grc\|ὕδωρ\|\|water}} + {{m\|fr\|-ate}}. |
+| hydrophobia | hydr | hydr | ὕδωρ / ὕδρα | ✅ form `hydr` | ===Etymology=== From {{inh\|en\|enm\|idroforbia\|\|hydrophobia}}, from {{der\|en\|la\|hydrophobia}},<ref>{{R:MED Online\|entry=idroforbia\|part of speech=n\|id=MED21709\|ac |
+| calligraphy | cal-beautiful | calligraph | καλός / κάλλος | ✅ form `calligraph` | ===Etymology=== Borrowed from {{bor\|en\|fr\|calligraphie}}, from {{der\|en\|grc\|καλλιγραφία\|lit=pretty writing}}, from {{m\|grc\|κάλλος\|\|beauty}} + {{m\|grc\|γράφω\|\|to  |
+| kaleidoscope | cal-beautiful | kaleidoscop | καλός / εἶδος | ✅ form `kaleidoscop` | ===Etymology=== {{multiple images \|direction = vertical \|image1 = 800px-Kaleidoscope-tube-modified.jpg \|caption1 = A [[toy#Noun\|toy]] kaleidoscope ''(sense 1)'' |
+| calisthenics | cal-beautiful | calisthen | κάλλος / σθένος | ✅ lemma `kallos` | ===Etymology=== {{ety\|en\|:af\|grc:κάλλος<t:beauty>\|grc:σθένος<t:strength>\|-ics\|text=+\|tree=1}} |
+| Callisto | cal-beautiful | calli | καλλι- / κάλλιστος | ✅ lemma `kall` | ===Etymology=== From {{der\|en\|grc\|Καλλιστώ}}. |
+| Calliope | cal-beautiful | calli | καλλι- / ὄψ | ✅ form `calli` | ===Etymology=== From {{bor\|en\|la\|Calliope}}, from {{der\|en\|grc\|Καλλιόπη}}, from {{m\|grc\|κᾰλλῐ-\|\|[[beautiful]]}} + {{m\|grc\|ὄψ\|\|[[voice]]}}. |
+| calorie | cal | calor | caleo / calor | ✅ form `calor` | ===Etymology=== Borrowed from {{bor\|en\|fr\|calorie}}, formed from {{der\|en\|la\|calor}}. It was originally defined as the large calorie in the early 19th century,  |
+| calorimeter | cal | calorimet | caleo / calor | ✅ lemma `calor` | ===Etymology=== From {{der\|en\|la\|calor\|t=warmth, heat}} + {{affix\|en\|-meter}}. |
+| caldarium | cal | caldari | caleo / calor | ✅ form `caldari` | ===Etymology=== {{ubor\|en\|la\|caldārium\|\|room containing warm water for bathing}}, substantive of {{m\|la\|caldārius\|\|of, pertaining to or suitable for bathing}},  |
+| caldera | cal | calder | caleo / calor | ✅ form `calder` | ===Etymology=== {{wp}} [[File:Pinatubo92pinatubo caldera crater lake.jpg\|thumb\|The '''caldera''' of Mt. Pinatubo in the Philippines.]] {{bor+\|en\|es\|caldera\|t=ca |
+| calefaction | cal | calefact | caleo / calor | ✅ form `calefact` | ===Etymology=== {{ety\|en\|:bor\|la:calefactio<alt:calefactiō, calefactiōnem>\|text=+\|tree=1}} |
+| colony | col | colon | colo / cultus | ✅ form `colon` | ===Etymology=== {{etymon\|en\|:inh\|enm:colane<ety:der<la:colōnia>>\|tree=1}} {{root\|en\|ine-pro\|*kʷel-}} From {{inh\|en\|enm\|colane}}, {{m\|enm\|colonye}}, from {{der\|e |
+| culture | col | cultur | colo / cultus | ✅ form `cultur` | ===Etymology=== {{etymon\|en\|:der\|frm:culture<ety:der<la:cultūra>>\|tree=1}} From {{der\|en\|frm\|culture\|t=cultivation; culture}}, from {{der\|en\|la\|cultūra\|t=cultiv |
+| colonial | col | colon | colo / cultus | ✅ form `colon` | ===Etymology=== {{ety\|en\|:af\|colony\|-al<id:adjectival suffix>\|text=+\|tree=1}} |
+| cultivate | col | cultivat | colo / cultus | ✅ form `cultivat` | ===Etymology=== {{root\|en\|ine-pro\|*kʷel-}} {{ety\|en\|:der\|la-med:cultivātus<ety:from<la:cultivō>>\|tree=1}} From {{der\|en\|la-med\|cultivātus}}, {{glossary\|perfect} |
+| colonize | col | coloniz | colo / cultus | ✅ lemma `colo` | ===Etymology=== {{ety\|en\|:af\|colony\|-ize\|text=+\|tree=1}} |
+| illuminate | lumin | illumin | lumen / luminis | ✅ form `illumin` | ===Etymology 1=== From {{inh\|en\|enm\|illuminaten}}, borrowed from {{bor\|en\|la\|illūminātus}}, {{glossary\|perfect}} {{glossary\|passive}} {{glossary\|participle}} of |
+| luminous | lumin | lumin | lumen / luminis | ✅ form `lumin` | ===Etymology=== {{root\|en\|ine-pro\|*lewk-}} Borrowed from {{bor\|en\|frm\|lumineus}}, from {{der\|en\|la\|lūminōsus}}. |
+| luminary | lumin | lumin | lumen / luminis | ✅ form `lumin` | ===Etymology=== From Late {{inh\|en\|enm\|lūminārī}}, {{m\|enm\|lūminārīe\|\|lamp; source of spiritual light, example of holiness; glory}}, borrowed from {{der\|en\|fro\| |
+| luminescence | lumin | luminesc | lumen / luminis | ✅ lemma `lumen` | ===Etymology=== {{ety\|en\|:af\|la:lumen\|-escence\|text=+\|tree=1}} |
+| luminaire | lumin | luminair | lumen / luminis | ✅ form `luminair` | ===Etymology=== {{ubor\|en\|fr\|luminaire}}. {{doublet\|en\|luminary}}. |
+| thermometer | therm | thermometr | θέρω / θέρμη / θερμός | ✅ form `thermometr` | ===Etymology=== {{ety\|en\|:bor\|fr:thermomètre\|tree=1}} {{root\|en\|ine-pro\|*gʷʰer-\|*meh₁-}} {{bor+\|en\|fr\|thermomètre}}; equivalent to {{af\|en\|thermo-\|-meter}}. |
+| thermal | therm | therm | θέρω / θέρμη / θερμός | ✅ form `therm` | ===Etymology=== {{root\|en\|ine-pro\|*gʷʰer-}} From {{der\|en\|fr\|thermal}}, from {{der\|en\|la-new\|*thermalis}}, from {{der\|en\|grc\|θέρμη\|\|heat}}, from {{der\|en\|ine-pr |
+| thermostat | therm | thermostat | θέρω / θέρμη / θερμός | ✅ form `thermostat` | ===Etymology=== {{root\|en\|ine-pro\|*gʷʰer-}} From {{confix\|en\|thermo-\|-stat}}. |
+| hypothermia | therm | hypotherm | θέρω / θέρμη / θερμός | ✅ form `hypotherm` | ===Etymology=== From {{der\|en\|la-new\|-}}, from {{der\|en\|grc\|-}} {{af\|grc\|ὑπο-\|θέρμη\|-ία\|gloss1=under\|gloss2=heat\|gloss3=feminine suffix\|nocat=1}} . {{surf\|en\|hy |
+| thermodynamic | therm | thermodynamic | θέρω / θέρμη / θερμός | ✅ form `thermodynamic` | ===Etymology=== {{etymon\|en\|:af\|thermo-\|dynamic\|tree=1\|text=+}} |
+| geography | ge | geograph | γῆ / γαῖα / γεω- | ✅ form `geograph` | ===Etymology=== {{etymon\|en\|:uder\|frm:géographie<ety:uder<la:geōgraphia>>\|tree=1}} From {{uder\|en\|frm\|géographie}}, from {{uder\|en\|la\|geōgraphia}}, from {{uder\| |
+| geometry | ge | geometr | γῆ / γαῖα / γεω- | ✅ form `geometr` | ===Etymology=== {{etymon\|en\|:inh\|enm:gemetry<ety:bor<fro:geometrie<ety:der<la:geōmetria>>>>\|tree=1}} From {{inh\|en\|enm\|gemetry}}, {{m\|enm\|geometrie}}, from {{de |
+| geology | ge | geolog | γῆ / γαῖα / γεω- | ✅ form `geolog` | ===Etymology=== From {{confix\|en\|geo\|logy}}, partly after {{der\|en\|la-ren\|geōlogia}}, from {{der\|en\|grc\|γεω-\|\|earth}} + {{der\|en\|la\|-logia\|\|the study of}}, from |
+| geocentric | ge | geo | γῆ / γαῖα / γεω- | ✅ form `geo` | ===Etymology=== {{ety\|en\|:af\|geo-\|-centric\|text=+\|tree=1}} |
+| geophysics | ge | geophys | γῆ / γαῖα / γεω- | ✅ form `geophys` | ===Etymology=== {{ety\|en\|:af\|geo-\|physics\|text=+\|tree=1}} |
+| monolith | lith | monolith | λίθος | ✅ form `monolith` | ===Etymology=== {{etymon\|en\|id=stone}} [[File:Baalbek-stoneofpregnantwoman.jpg\|thumb\|The {{w\|Stone of the Pregnant Woman}} in [[Baalbek]], [[Lebanon]]. At an es |
+| Neolithic | lith | neolith | λίθος | ✅ form `neolith` | ===Etymology=== {{wp}} From {{affix\|en\|neo-\|-lithic}}. {{coinage\|en\|Q312503\|in=1865}} as a refinement of the {{w\|three-age system}}. |
+| megalith | lith | megalith | λίθος | ✅ form `megalith` | ===Etymology=== {{PIE word\|en\|méǵh₂s}} [[File:Avebury (8660389919).jpg\|thumb\|Megaliths ({{senseno\|en\|stone slab}}) of [[Avebury]] in [[Wiltshire]], [[England]], |
+| lithography | lith | lithograph | λίθος | ✅ form `lithograph` | ===Etymology=== From {{bor\|en\|de\|Lithographie}}, from {{af\|grc\|λίθος\|gloss1=stone\|γράφειν\|gloss2=to write\|nocat=1}}. Originally the printing surface was a flat  |
+| lithic | lith | lith | λίθος | ✅ form `lith` | ===Etymology=== From {{confix\|en\|lith\|ic}}. |
+| zoo | zo | zoo | ζῶ / ζῷον | ✅ form `zoo` | ===Etymology=== {{clip\|en\|zoological garden,zoological park}}, now the usual form. See {{m\|en\|zoology}}. * {{senseno\|en\|zoophile\|uc=1}} is a {{clip\|en\|zoophile, |
+| zodiac | zo | zodiac | ζῶ / ζῷον | ✅ form `zodiac` | ===Etymology 1=== {{root\|en\|ine-pro\|*gʷeyh₃-}} {{dercat\|en\|grk-pro}} From {{inh\|en\|enm\|zodiak}} (late 14th century), from {{der\|en\|fro\|zodiaque}}, from {{der\|en |
+| zoology | zo | zoolog | ζῶ / ζῷον | ✅ form `zoolog` | ===Etymology=== {{etymon\|en\|:af\|grc:ζῷον\|grc:λόγος<id:explanation>\|tree=1}} From {{uder\|en\|grc\|ζῷον\|\|animal}} + {{m\|grc\|λόγος\|\|knowledge}}. {{surf\|en\|zoo-\|-logy |
+| zoonosis | zo | zoonosis | ζῶ / ζῷον | ✅ lemma `zoon` | ===Etymology=== From {{prefix\|en\|zoo}} (itself from {{der\|en\|grc\|ζῷον\|t=animal}}) + {{der\|en\|grc\|νόσος\|\|disease}} (compare also {{m\|en\|nosology#Etymology}}); th |
+| zoophyte | zo | zoo | ζῶ / ζῷον | ✅ form `zoo` | ===Etymology=== From {{confix\|en\|zoo\|phyte}}, after {{uder\|en\|frm\|zoophyte}}; later reinforced by scientific Latin {{taxfmt\|Zoophyta\|order}}. |
+| granite | gran | granit | grānum | ✅ form `granit` | ===Etymology=== {{root\|en\|ine-pro\|*ǵerh₂-}} From {{bor\|en\|fr\|granit\|\|granite}}, from {{der\|en\|it\|granito\|\|granite}}, from {{m\|it\|granire\|\|to granulate}}, from { |
+| granola | gran | granol | grānum | ✅ form `granol` | ===Etymology=== {{gentrade\|en}} from ''Granola'', a brand of breakfast cereal registered in 1886 by {{w\|Will Keith Kellogg}} and in use into the early 20th cent |
+| pomegranate | gran | pomegran | grānum | ✅ form `pomegran` | ===Etymology=== {{root\|en\|ine-pro\|*h₁em-\|*ǵerh₂-}} {{multiple images \|direction = vertical \|image1 = Pomegranate.jpg \|caption1 = A pomegranate [[fruit#Noun\|frui |
+| granary | gran | gran | grānum | ✅ form `gran` | ===Etymology=== {{root\|en\|ine-pro\|*ǵerh₂-}} {{bor+\|en\|la\|grānārium}} (16th century). Equivalent to {{af\|en\|grain\|-ary}}. {{doublet\|en\|garner}}. |
+| granular | gran | granul | grānum | ✅ form `granul` | ===Etymology=== From {{der\|en\|la-lat\|grānulum\|t=granule, little grain}}, diminutive of {{der\|en\|la\|grānum\|t=grain, seed}}, + {{af\|en\|-ar\|id1=adjective}}.<ref>{{ |
+| helium | heli | heli | ἥλιος | ✅ form `heli` | ===Etymology=== {{etymon\|en\|:bor\|la-new:helium\|tree=1}} From {{bor\|en\|la-new\|helium}}, from {{der\|en\|grc\|ἥλιος\|\|sun}} (because its presence was first theorised  |
+| heliocentric | heli | helio | ἥλιος | ✅ form `helio` | ===Etymology=== {{ety\|en\|:af\|helio-\|-centric\|text=+\|tree=1}} |
+| perihelion | heli | periheli | ἥλιος | ✅ form `periheli` | ===Etymology=== {{PIE word\|en\|sóh₂wl̥}}{{root\|en\|ine-pro\|*per-\|id=before}} [[File:Aphelion (PSF).svg\|thumb\|A diagram illustrating a [[planet]] at [[aphelion]] ' |
+| heliograph | heli | helio | ἥλιος | ✅ form `helio` | ===Etymology=== From {{confix\|en\|helio\|graph}}. |
+| heliotrope | heli | helio | ἥλιος | ✅ form `helio` | ===Etymology=== {{PIE word\|en\|sóh₂wl̥}}{{root\|en\|ine-pro\|*trep-}} {{multiple images \|direction = vertical \|image1 = Heliotropium arborescens1.jpg \|caption1 = Th |
