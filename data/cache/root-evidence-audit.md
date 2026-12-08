@@ -5,8 +5,8 @@
 
 ## 摘要
 
-- 词条 **970** · 命中 **962** · no-hit **8** · no-hit 率 **0.8%**
-- 命中来源：form 944 · lemma 18
+- 词条 **1120** · 命中 **1110** · no-hit **10** · no-hit 率 **0.9%**
+- 命中来源：form 1089 · lemma 21
 
 ## 按根统计
 
@@ -206,6 +206,36 @@
 | plic | 5 | 0 |
 | pati | 5 | 0 |
 | ly | 5 | 0 |
+| trep | 5 | 0 |
+| min | 5 | 0 |
+| min-jut | 5 | 0 |
+| dur | 5 | 0 |
+| misc | 5 | 0 |
+| lu | 5 | 0 |
+| vari | 5 | 0 |
+| tum | 5 | 0 |
+| ter | 5 | 0 |
+| oxy | 3 | 2 |
+| scler | 5 | 0 |
+| turb | 5 | 0 |
+| curv | 5 | 0 |
+| frag | 5 | 0 |
+| mis | 5 | 0 |
+| stingu | 5 | 0 |
+| dent | 5 | 0 |
+| ped | 5 | 0 |
+| neur | 5 | 0 |
+| ordin | 5 | 0 |
+| centr | 5 | 0 |
+| mer | 5 | 0 |
+| cor | 5 | 0 |
+| capit | 5 | 0 |
+| line | 5 | 0 |
+| dactyl | 5 | 0 |
+| oec | 5 | 0 |
+| loc | 5 | 0 |
+| cephal | 5 | 0 |
+| poli | 5 | 0 |
 
 ## no-hit 清单（进人工审核队列）
 
@@ -219,6 +249,8 @@
 | adjacent | jac-lie | jac | jaceo | ❌ no-hit | ===Etymology=== {{rfe\|en\|OED says this comes from middle/old French, then from Latin}} {{etymon\|en\|:der\|la:adiacēns\|tree=1}} {{root\|en\|ine-pro\|*(H)yeh₁-}} Borro |
 | subjacent | jac-lie | jac | jaceo | ❌ no-hit | ===Etymology=== From {{der\|en\|la\|subiaceō\|\|lie beneath}}. |
 | episteme | st | sta | ἵστημι | ❌ no-hit | ===Etymology=== {{ety\|en\|:bor\|grc:ἐπιστήμη<t:knowledge>\|text=+\|tree=1}} |
+| oxytone | oxy | oxy | ὀξύς | ❌ no-hit | ===Etymology=== {{ety\|en\|:lbor\|grc:ὀξῠ́τονος\|text=+\|tree=1}} |
+| oxygenate | oxy | oxygenat | ὀξύς | ❌ no-hit | ===Etymology=== From {{m\|en\|oxygen}} or {{af\|en\|oxygéner\|-ate\|lang1=fr\|id2=verb\|pos2=verb-forming suffix}}.<ref>{{R:Dictionary.com}}</ref><ref>{{R:Lexico}}</ref |
 
 ## 方法边界（必须保留）
 
@@ -1201,3 +1233,153 @@
 | catalyst | ly | lys | λύω / λυτός / λυτικός | ✅ form `lys` | ===Etymology=== {{ety\|en\|:af\|catalysis\|-ist\|text=+\|tree=1}} |
 | paralysis | ly | lys | λύω / λυτός / λυτικός | ✅ form `lys` | ===Etymology=== Borrowed from {{bor\|en\|la\|paralysis}}, from {{der\|en\|grc\|παράλυσις\|\|palsy}}, from {{m\|grc\|παραλύω\|\|to disable on one side}}. {{surf\|en\|para-\|-ly |
 | hydrolysis | ly | lys | λύω / λυτός / λυτικός | ✅ form `lys` | ===Etymology=== {{ety\|en\|id=chemical process\|:af\|hydro-\|-lysis\|text=+\|tree=1}} |
+| tropical | trep | tropic | τρέπω / τρέψις / τροπικός | ✅ form `tropic` | ===Etymology=== {{ety\|en\|:af\|tropic\|-al<id:adjectival suffix>\|text=+\|tree=1}} |
+| tropic | trep | trop | τρέπω / τρέψις / τροπικός | ✅ form `trop` | ===Etymology=== {{root\|en\|ine-pro\|*trep-}} From {{der\|en\|la-lat\|tropicus\|t=of or pertaining to the solstice, as a noun, one of the tropics}}, from {{der\|en\|grc\| |
+| trope | trep | trop | τρέπω / τρέψις / τροπικός | ✅ form `trop` | ===Etymology=== {{root\|en\|ine-pro\|*trep-}} From {{der\|en\|la\|tropus}}, from {{der\|en\|grc\|τρόπος\|\|a [[manner]], [[style#Noun\|style]], [[turn#Noun\|turn]], [[way]]; |
+| tropism | trep | trop | τρέπω / τρέψις / τροπικός | ✅ form `trop` | ===Etymology=== {{root\|en\|ine-pro\|*trep-}} From {{m\|en\|-tropism\|pos={{glossary\|suffix}} meaning ‘growth towards; movement, turning’}}<ref name="OED">{{R:OED Onl |
+| protreptic | trep | trept | τρέπω / τρέψις / τροπικός | ✅ form `trept` | ===Etymology=== Borrowed from {{bor\|en\|grc\|προτρεπτικός\|\|hortatory}}, from {{m\|grc\|προτρέπω\|\|to [[urge on]]}}. |
+| minor | min | minor | minor / minus | ✅ form `minor` | ===Etymology=== {{root\|en\|ine-pro\|*mey- (small)}} From {{inh\|en\|enm\|minor}}, {{m\|enm\|menor}}, {{m\|en\|menour}}, etc., from {{der\|en\|la\|minor\|\|[[lesser]]; [[young |
+| minority | min | minor | minor / minus | ✅ form `minor` | ===Etymology=== From Late {{inh\|en\|enm\|minoritie}}, from {{der\|en\|frm\|minorité}}, and its source {{der\|en\|la-lat\|minōritās}}, from {{der\|en\|la\|minor}}. Morpholo |
+| administer | min | ministr | minor / minus | ✅ form `ministr` | ===Etymology=== From {{inh\|en\|enm\|administren}}, from {{der\|en\|fro\|aminister}}, from {{der\|en\|la\|administrare\|\|to manage, execute}}, from {{m\|la\|ad\|\|to}} + {{m\| |
+| administration | min | ministr | minor / minus | ✅ form `ministr` | ===Etymology=== {{etymon\|en\|:inh\|enm:administracioun<ety:der<fro:administration<ety:der<la:administrātiō>>>>}} From {{inh\|en\|enm\|administracioun}}, from {{der\|e |
+| minuscule | min | minuscul | minor / minus | ✅ form `minuscul` | ===Etymology=== {{root\|en\|ine-pro\|*mey- (small)}} From {{der\|en\|fr\|minuscule}}, from {{der\|en\|la\|minuscula}}, feminine of {{m\|la\|minusculus\|\|rather less, rather |
+| imminent | min-jut | minent | mineo | ✅ form `minent` | ===Etymology=== {{root\|en\|ine-pro\|*men-\|id=stand out}} From the present participle of {{uder\|en\|la\|imminēre\|\|to overhang}}, from {{m\|la\|mineō}} ("to project, ov |
+| prominent | min-jut | minent | mineo | ✅ form `minent` | ===Etymology=== {{root\|en\|ine-pro\|*per-\|id1=before\|*men-\|id2=stand out}} From obsolete {{der\|en\|fr\|prominent}} (compare {{m\|fr\|proéminent}}), from {{der\|en\|la\|p |
+| prominence | min-jut | minenc | mineo | ✅ form `minenc` | ===Etymology=== From obsolete {{uder\|en\|fr\|prominence}} (compare {{m\|fr\|proéminence}}), from {{der\|en\|la\|prominentia}}. |
+| eminent | min-jut | minent | mineo | ✅ form `minent` | ===Etymology=== {{root\|en\|ine-pro\|*men-\|id=stand out}} From {{der\|en\|frm\|éminent}}, from {{der\|en\|la\|-}} present participle {{m\|la\|ēminēns}}, {{m\|la\|ēminentis}} |
+| preeminent | min-jut | eminent | mineo | ✅ form `eminent` | ===Etymology=== {{bor+\|en\|frm\|preeminent}} and its source, {{bor\|en\|la\|praeēminēns}}, present participle of {{m\|la\|praeēmineō\|\|to stand out, excel}}, from {{m\|l |
+| duration | dur | dur | durus / durare | ✅ form `dur` | ===Etymology=== {{etymon\|en\|:inh\|enm:duracioun\|tree=1}} From {{inh\|en\|enm\|duracioun}}, from late {{der\|en\|fro\|duracion}}, from {{der\|en\|la-med\|dūrātiō}}. |
+| durable | dur | dur | durus / durare | ✅ form `dur` | ===Etymology=== From {{inh\|en\|enm\|durable}}, from {{der\|en\|fro\|durable}}, from {{der\|en\|la\|dūrābilis\|\|lasting, permanent}}, from {{m\|la\|dūrō\|\|harden, make hard} |
+| endure | dur | dur | durus / durare | ✅ form `dur` | ===Etymology=== {{etymon\|en\|id=tolerate\|:inh\|enm:enduren<id:tolerate>\|tree=1}} From {{inh\|en\|enm\|enduren}}, from {{der\|en\|fro\|endurer}}, from {{der\|en\|la\|indūrō |
+| endurance | dur | dur | durus / durare | ✅ form `dur` | ===Etymology=== {{etydate\|late 15th century}}. From {{uder\|en\|frm\|endurance}}, from {{uder\|en\|fro\|endurance}}. Morphologically {{suffix\|en\|endure\|ance}}. |
+| obdurate | dur | dur | durus / durare | ✅ form `dur` | ===Etymology 1=== {{etydate\|1450s}}, in {{w\|Middle English}}; {{inh+\|en\|enm\|obdurat\|obdurat(e)\|nocap=1}}, borrowed from {{der\|en\|la\|obdūrātus\|\|hardened}}, {{glo |
+| miscellaneous | misc | miscell | misceo / mixtus | ✅ form `miscell` | ===Etymology=== {{root\|en\|ine-pro\|*meyḱ-}} Borrowed from {{bor\|en\|la\|miscellāneus}}, from {{m\|la\|miscellus\|\|mixed}}, from {{m\|la\|misceō\|\|mix}}. |
+| miscellany | misc | miscell | misceo / mixtus | ✅ form `miscell` | ===Etymology=== Borrowed from {{bor\|en\|fr\|miscellanées}}, from {{der\|en\|la\|mīscellānea}}, from {{m\|la\|miscellus\|\|mixed}}, from {{m\|la\|misceō\|\|to mix}}. |
+| promiscuous | misc | miscu | misceo / mixtus | ✅ form `miscu` | ===Etymology=== {{root\|en\|ine-pro\|*per-\|id1=before\|*meyḱ-}} From {{bor\|en\|la\|prōmiscuus\|\|mixed, not separated}}, from {{m\|la\|prō\|\|forth}} + {{m\|la\|misceō\|\|mix}} |
+| admixture | misc | mixt | misceo / mixtus | ✅ form `mixt` | ===Etymology=== From {{der\|en\|la\|admixtūra}}, from {{m\|la\|admixtus}}, past participle of {{m\|la\|admisceō\|\|to mix in}}, from {{m\|la\|misceō\|\|to mix}}. Analyzable  |
+| meddle | misc | medl | misceo / mixtus | ✅ form `medl` | ===Etymology=== {{root\|en\|ine-pro\|*meyḱ-}} From {{inh\|en\|enm\|medlen}}, from {{der\|en\|xno\|mesler\|medler}}, from {{der\|en\|la-eme\|misculō\|misculāre}}, derived from |
+| dilute | lu | dilut | luere / diluere | ✅ form `dilut` | ===Etymology=== {{root\|en\|ine-pro\|*lewh₃-}} From {{der\|en\|la\|dīlūtus}}, from {{m\|la\|dīluere\|t=to wash away, dissolve, cause to melt, dilute}}, from {{m\|la\|dī-}} |
+| deluge | lu | luv | luere / diluere | ✅ form `luv` | ===Etymology=== {{root\|en\|ine-pro\|*lewh₃-}} {{ety\|en\|:inh\|enm:deluge\|tree=1}} From {{inh\|en\|enm\|deluge}}, from {{der\|en\|fro\|deluge\|}}, alteration of earlier {{m |
+| dilution | lu | lution | luere / diluere | ✅ lemma `dilu` | ===Etymology=== {{ety\|en\|:af\|dilute\|-ion\|text=+\|tree=1}} |
+| ablution | lu | lut | luere / diluere | ✅ form `lut` | ===Etymology=== {{root\|en\|ine-pro\|*lewh₃-}} From {{inh\|en\|enm\|ablucioun\|\|cleansing of impurities}}, from {{der\|en\|fro\|ablution}}, and its source, {{der\|en\|la-la |
+| pollution | lu | pollu | luere / diluere | ✅ form `pollu` | ===Etymology=== From {{inh\|en\|enm\|pollucioun}}, {{m\|enm\|pollucion\|t=desecration, impurity}}, from {{der\|en\|xno\|pollutiun}}, {{der\|en\|frm\|pollution}}, {{m\|frm\|po |
+| various | vari | vari | vario | ✅ form `vari` | ===Etymology=== {{bor+\|en\|frm\|varieux}}, from {{der\|en\|la\|varius\|\|[[manifold]], diverse, various, parti-colored, variegated, also changing, changeable, fickle,  |
+| variety | vari | vari | vario | ✅ form `vari` | ===Etymology=== {{root\|en\|ine-pro\|*h₁weh₂-}} {{ety\|en\|:der\|frm:varieté\|:af\|la:varietās\|-ty<id:-ity>\|tree=+}} From {{der\|en\|frm\|varieté\|t=variety}} (modern {{cog |
+| variation | vari | vari | vario | ✅ form `vari` | ===Etymology=== From {{uder\|en\|frm\|variation}}, from {{uder\|en\|fro\|variacion}}, from {{uder\|en\|la\|variātiō}}, from {{affix\|en\|vary\|-ation}}. |
+| variable | vari | vari | vario | ✅ form `vari` | ===Etymology=== Borrowed into {{inh\|en\|enm\|-}} in the 14th century from {{der\|en\|fro\|variable}}, from {{der\|en\|la\|variare\|t=to change}}, from {{m\|la\|varius\|t=di |
+| variegate | vari | variegat | vario | ✅ lemma `vari` | ===Etymology=== {{etymon\|en\|:bor\|la-lat:variegō\|tree=1}} From {{bor\|en\|la-lat\|variego\|variegāre\|to make of various sorts or colors}}, from {{der\|en\|la\|varius\|\|v |
+| tumor | tum | tum | tumeo | ✅ form `tum` | ===Etymology=== {{root\|en\|ine-pro\|*tewh₂-}} From {{inh\|en\|enm\|tumour}}, from {{der\|en\|fro\|tumour}}, from {{der\|en\|la\|tumor\|t=swelling}}, from {{m\|la\|tumeō\|t=bul |
+| tumultuous | tum | tum | tumeo | ✅ form `tum` | ===Etymology=== {{root\|en\|ine-pro\|*tewh₂-}} From {{der\|en\|fro\|tumultuous}} (modern {{cog\|fr\|tumultueux}}), from {{der\|en\|la\|tumultuōsus\|\|restless, turbulent}},  |
+| tumid | tum | tumid | tumeo | ✅ form `tumid` | ===Etymology=== {{ety\|en\|:bor\|la:tumidus<t:swollen>\|text=+\|tree=1}} |
+| tumescence | tum | tumesc | tumeo | ✅ form `tumesc` | ===Etymology=== {{root\|en\|ine-pro\|*tewh₂-}} First attested 1725, from {{bor\|en\|fr\|tumescence}}, from {{der\|en\|la\|tumescēns\|t=swelling}}, present participle of { |
+| tumulus | tum | tumul | tumeo | ✅ form `tumul` | ===Etymology=== {{root\|en\|ine-pro\|*tewh₂-}} From {{uder\|en\|la\|tumulus\|\|mound, hill}}, from {{m\|la\|tumeō\|\|to swell}}. {{doublet\|en\|tombolo}}. |
+| contrite | ter | trit | tero / tritus | ✅ form `trit` | ===Etymology=== {{etymon\|en\|:inh\|enm:contrit<ety:bor<fro:contrit<ety:der<la:contrītus>>>>\|tree=1}} {{root\|en\|ine-pro\|*terh₁-}} From {{inh\|en\|enm\|contrit}}, from |
+| trite | ter | trit | tero / tritus | ✅ form `trit` | ===Etymology 1=== {{root\|en\|ine-pro\|*terh₁-}} {{ety\|en\|id=worn out\|:uder\|la:trītus}} From {{uder\|en\|la\|trītus\|t=worn out}}, perfect passive participle of {{m\|la |
+| attrition | ter | trit | tero / tritus | ✅ form `trit` | ===Etymology=== {{root\|en\|ine-pro\|*terh₁-}} {{etydate\|15th century}}, from {{inh\|en\|enm\|attricion}}, {{m\|enm\|attricioun}}, from {{der\|en\|frm\|attricion}}, {{m\|fr |
+| contrition | ter | trit | tero / tritus | ✅ form `trit` | ===Etymology=== From {{der\|en\|fro\|contriciun}} ({{cog\|fr\|contrition}}), from {{der\|en\|la\|contrītiō}}. |
+| detritus | ter | trit | tero / tritus | ✅ form `trit` | ===Etymology=== {{lbor\|en\|la\|dētrītus\|\|(that which is) rubbed away}}, from {{m\|la\|dēterō\|\|rub away}}. |
+| oxygen | oxy | oxy | ὀξύς | ✅ form `oxy` | ===Etymology=== {{etymon\|en\|id=O2\|:bor\|fr:oxygène<id:oxygen>\|tree=1}} Borrowed from {{bor\|en\|fr\|oxygène}} (originally in the form ''principe oxygène'', a varian |
+| oxymoron | oxy | oxy | ὀξύς | ✅ form `oxy` | ===Etymology=== {{etydate\|17th century}}, noun use of 5th century {{bor\|en\|la\|oxymōrum\|pos=adj}}, neut. nom. form of {{m\|la\|oxymōrus\|pos=adj}},<ref name="L+S">{ |
+| paroxysm | oxy | paroxys | ὀξύς | ✅ form `paroxys` | ===Etymology=== {{root\|en\|ine-pro\|*h₂eḱ-}} From Late {{inh\|en\|enm\|paroxism}}, {{m\|enm\|paroxisme\|t=period of worsening of a disease, attack; sudden recurrent fev |
+| oxytone | oxy | oxy | ὀξύς | ❌ no-hit | ===Etymology=== {{ety\|en\|:lbor\|grc:ὀξῠ́τονος\|text=+\|tree=1}} |
+| oxygenate | oxy | oxygenat | ὀξύς | ❌ no-hit | ===Etymology=== From {{m\|en\|oxygen}} or {{af\|en\|oxygéner\|-ate\|lang1=fr\|id2=verb\|pos2=verb-forming suffix}}.<ref>{{R:Dictionary.com}}</ref><ref>{{R:Lexico}}</ref |
+| sclerosis | scler | scler | σκέλλω / σκληρός / σκληρότης | ✅ form `scler` | ===Etymology=== {{root\|en\|ine-pro\|*(s)kelh₁-}} From {{der\|en\|grc\|σκλήρωσις\|\|hardening}}, from {{m\|grc\|σκληρόω\|t=to harden}}, from {{m\|grc\|σκληρός\|\|hard}}; {{sur |
+| sclerotic | scler | scler | σκέλλω / σκληρός / σκληρότης | ✅ form `scler` | ===Etymology=== {{ety\|en\|:af\|sclera<alt:scler(a)>\|-otic\|text=+\|tree=1}} |
+| sclera | scler | scler | σκέλλω / σκληρός / σκληρότης | ✅ form `scler` | ===Etymology=== {{bor+\|en\|la-new\|sclera}}, from {{der\|en\|grc\|σκληρός\|\|hard}}. |
+| atherosclerosis | scler | scleros | σκέλλω / σκληρός / σκληρότης | ✅ form `scleros` | ===Etymology=== {{ety\|en\|:af\|athero-\|sclerosis\|text=+\|tree=1}} |
+| sclerenchyma | scler | scler | σκέλλω / σκληρός / σκληρότης | ✅ form `scler` | ===Etymology=== From {{confix\|en\|sclero\|enchyma}}. |
+| disturb | turb | turb | turba | ✅ form `turb` | ===Etymology=== From {{inh\|en\|enm\|destourben}}, from {{der\|en\|xno\|distourber}} and {{der\|en\|fro\|destorber}}, from {{der\|en\|la\|disturbare}}, intensifying for {{m |
+| turbulence | turb | turb | turba | ✅ form `turb` | ===Etymology=== From {{inh\|en\|enm\|turbulence\|t=turbidity, cloudiness}}, from {{der\|en\|la-lat\|turbulentia\|t=trouble, disquiet}}.<ref>{{R:Online Etymology Diction |
+| turbulent | turb | turb | turba | ✅ form `turb` | ===Etymology=== From {{inh\|en\|enm\|turbulent}}, from {{der\|en\|frm\|turbulent}}, from {{der\|en\|la\|turbulentus}}, from {{m\|la\|turba\|t=disorder, tumult, crowd}}. |
+| perturb | turb | turb | turba | ✅ form `turb` | ===Etymology=== {{root\|en\|ine-pro\|*per-\|id=fare\|*(s)twerH-}} From Late {{inh\|en\|enm\|perturben\|t=to disturb (someone) mentally, disquiet; to cause disorder to (s |
+| turbid | turb | turb | turba | ✅ form `turb` | ===Etymology=== {{etymon\|en\|:inh\|enm:turbide<ety:bor<la:turbidus>>\|tree=1}} From {{inh\|en\|enm\|turbide}}, borrowed from {{der\|en\|la\|turbidus\|t=disturbed}}, from  |
+| curve | curv | curv | curvus / curvare | ✅ form `curv` | ===Etymology=== {{root\|en\|ine-pro\|*(s)ker- (turn)}} {{ety\|en\|:der\|la:curvus}} Attested since the 1690s, from {{der\|en\|la\|curvus\|t=bent, curved}}, ultimately fro |
+| curvature | curv | curv | curvus / curvare | ✅ form `curv` | ===Etymology=== From {{der\|en\|la\|curvare}}, from {{der\|en\|la\|curvatura}}. See also {{m\|en\|curve}}. Displaced native {{ncog\|ang\|ġebīeġednes}}. |
+| curvaceous | curv | curv | curvus / curvare | ✅ form `curv` | ===Etymology=== From {{suf\|en\|curve\|aceous\|alt1=curv(e)}}. Originally American English. {{etydate\|1930s}}. |
+| curvy | curv | curv | curvus / curvare | ✅ form `curv` | ===Etymology=== {{ety\|en\|:af\|curve\|-y<id:adjectival>\|text=+\|tree=1}} |
+| recurve | curv | curv | curvus / curvare | ✅ form `curv` | ===Etymology=== {{ety\|en\|:der\|la:recurvō\|text=+\|tree=1}} |
+| fraction | frag | fract | frango / frāctus | ✅ form `fract` | ===Etymology=== {{etymon\|en\|id=part\|:inh\|enm:fraccioun<id:fracture>\|tree=1}} {{root\|en\|ine-pro\|*bʰreg-}} From {{inh\|en\|enm\|fraccioun\|\|a breaking}}, from {{der\|e |
+| fragile | frag | frag | frango / frāctus | ✅ form `frag` | ===Etymology=== {{root\|en\|ine-pro\|*bʰreg-}} {{ety\|en\|:bor\|frm:fragile\|tree=1}} {{bor+\|en\|frm\|fragile}}, from {{der\|en\|la\|fragilis}}, formed on ''frag-'', the ro |
+| fragment | frag | frag | frango / frāctus | ✅ form `frag` | ===Etymology=== {{root\|en\|ine-pro\|*bʰreg-}} {{ety\|en\|:inh\|enm:fragment}} From Late {{inh\|en\|enm\|fragment}}, from {{der\|en\|la\|fragmentum\|t=a fragment, remnant}}, |
+| fracture | frag | fract | frango / frāctus | ✅ form `fract` | ===Etymology=== {{etymon\|en\|:inh\|enm:fracture<ety:bor<fro:fracture<ety:der<la:frāctūra>>>>\|tree=1}} From {{inh\|en\|enm\|fracture}}, from {{der\|en\|fro\|fracture}},  |
+| infringe | frag | fring | frango / frāctus | ✅ form `fring` | ===Etymology=== {{root\|en\|ine-pro\|*bʰreg-}} Borrowed from {{bor\|en\|la\|īnfringō\|īnfringō, īnfringere\|t=to break off, break, bruise, weaken, destroy}}, from {{m\|l |
+| misanthrope | mis | mis | μισέω / μῖσος | ✅ form `mis` | ===Etymology=== From {{uder\|en\|grc\|-}} from {{m\|grc\|μισέω\|\|I hate}} and {{m\|grc\|ἄνθρωπος\|\|man; human}}; compare {{m\|en\|miser}}. |
+| misanthropy | mis | mis | μισέω / μῖσος | ✅ form `mis` | ===Etymology=== From {{der\|en\|grc\|μισανθρωπία}}, from {{m\|grc\|μισάνθρωπος}}, from {{m\|grc\|μῖσος\|t=hatred}} + {{m\|grc\|ἄνθρωπος\|t=human}}. The word is analysable  |
+| misogyny | mis | mis | μισέω / μῖσος | ✅ form `mis` | ===Etymology=== {{ety\|en\|:bor\|grc:μισογυνία\|:af\|miso-\|-gyny\|tree=1}} From {{der\|en\|grc\|μισογυνία}} and {{m\|grc\|μισογύνης\|\|woman hater}}, from {{m\|grc\|μισέω\|\|I h |
+| misoneism | mis | mis | μισέω / μῖσος | ✅ form `mis` | ===Etymology=== {{ety\|en\|:bor\|it:misoneismo\|tree=1}} From {{bor\|en\|it\|misoneismo}} (after {{w\|Cesare Lombroso}}). Equivalent to {{af\|en\|miso-\|neo-\|-ism}}. |
+| misophonia | mis | mis | μισέω / μῖσος | ✅ form `mis` | ===Etymology=== From {{af\|en\|miso-\|-phonia\|t1=hatred}}. |
+| distinguish | stingu | disting | stinguo | ✅ form `disting` | ===Etymology=== From {{inh\|en\|enm\|distingwen}}, from {{der\|en\|fro\|distinguer}}, from {{der\|en\|la\|distinguo\|distinguere\|to separate, divide, distinguish, set off |
+| distinct | stingu | distinct | stinguo | ✅ form `distinct` | ===Etymology=== From {{inh\|en\|enm\|distincte}}, past participle of {{m\|enm\|distincten\|\|to distinguish, discern}}, from {{der\|en\|fro\|destincter}}, from {{der\|en\|l |
+| extinct | stingu | extinct | stinguo | ✅ form `extinct` | ===Etymology 1=== {{word\|en\|ine\|h₁éǵʰs}}{{root\|en\|ine-pro\|*stengʷ-}} From Late {{inh\|en\|enm\|extinct\|t=eliminated, eradicated, extinguished}},<ref>{{R:MED Online |
+| extinguish | stingu | extinguish | stinguo | ✅ form `extinguish` | ===Etymology=== Borrowed from {{bor\|en\|la\|extinguo\|\|to put out (what is burning), quench, extinguish, deprive of life, destroy, abolish}}, from {{m\|la\|ex\|\|out}} |
+| instinct | stingu | instinct | stinguo | ✅ form `instinct` | ===Etymology=== From {{der\|en\|la\|īnstīnctus}}, past participle of {{m\|la\|īnstinguō\|\|to incite, to instigate}}, from {{m\|la\|in\|\|in, on}} + {{m\|la\|stinguō\|\|to pri |
+| dental | dent | dent | dens / dentis | ✅ form `dent` | ===Etymology=== {{etymon\|en\|:bor\|frm:dental<ety:der<la-med:dentālis>>\|la-lat:dentālis\|tree=1}} {{bor+\|en\|frm\|dental}} or {{bor\|en\|la-lat\|dentālis}}, from {{af\|l |
+| denture | dent | dent | dens / dentis | ✅ form `dent` | ===Etymology=== From {{uder\|en\|fr\|denture\|\|set of teeth}}, from {{uder\|en\|la\|dens\|dens, dentis\|tooth}} + {{m\|la\|-urus\|-urus, -ura, -urum}}, a suffix implying a  |
+| indent | dent | dent | dens / dentis | ✅ form `dent` | ===Etymology=== Partly from {{inh\|en\|enm\|indenten\|\|to dent in}}, equivalent to {{prefix\|en\|in\|dent}} (see {{l\|en\|dent}}); partly from {{inh\|en\|enm\|indenten}}, { |
+| trident | dent | dent | dens / dentis | ✅ form `dent` | ===Etymology=== {{PIE word\|en\|tréyes}} From {{uder\|en\|la\|tridēns}}, from {{af\|la\|tri-\|t1=three\|dēns\|t2=tooth\|nocat=1}}. |
+| dentifrice | dent | dentifr | dens / dentis | ✅ form `dentifr` | ===Etymology=== {{root\|en\|ine-pro\|*h₃ed- (bite)}} From {{inh\|en\|enm\|dentifricie}}, from {{der\|en\|la\|dentifricium\|t=powder for rubbing the teeth}}, from {{m\|la\|d |
+| pedal | ped | ped | pes / pedis | ✅ form `ped` | ===Etymology 1=== [[File:Bicycle pedal animation.gif\|thumb\|Animation of a Bicycle Pedal]] {{root\|en\|ine-pro\|*ped-}} {{ety\|en\|id=lever\|:bor\|fr:pédale<id:lever>\|t |
+| centipede | ped | ped | pes / pedis | ✅ form `ped` | ===Etymology=== {{root\|en\|ine-pro\|*ped-}} From {{uder\|en\|fr\|centipède}}, from {{der\|en\|la\|centipeda}}, {{m\|la\|centipēs}}, from {{m\|la\|centi-\|\|hundred}} + {{m\|la |
+| pedestrian | ped | ped | pes / pedis | ✅ form `ped` | ===Etymology=== {{etymon\|en\|:af\|la:pedester<ng:oblique stem {{m\|la\|\|pedestri-}}>\|-an\|tree=1\|text=+}} |
+| expedite | ped | ped | pes / pedis | ✅ form `ped` | ===Etymology=== {{root\|en\|ine-pro\|*ped-}} From {{der\|en\|la\|expedītus\|\|unimpeded, unfettered}}, perfect passive participle of {{m\|la\|expediō\|\|bring forward, set  |
+| impede | ped | ped | pes / pedis | ✅ form `ped` | ===Etymology=== {{root\|en\|ine-pro\|*ped-}} Borrowed from {{bor\|en\|la\|impediō\|\|to shackle}}, from {{m\|la\|pēs\|\|foot}} (compare {{m\|en\|pedestrian}}). First attested |
+| neuron | neur | neur | νεῦρον | ✅ form `neur` | ===Etymology=== {{root\|en\|ine-pro\|*(s)neh₁-}} From {{der\|en\|la-new\|-}}, from {{der\|en\|grc\|νεῦρον\|\|nerve}}, {{doublet\|en\|nerve\|sinew\|nocap=1}}. {{surf\|en\|neuro-\| |
+| neurotic | neur | neur | νεῦρον | ✅ form `neur` | ===Etymology=== Formed of {{affix\|en\|neuro-\|-otic\|t1=of nerves or the nervous system\|t2=having abnormal condition}}. The initial element, in turn, is from {{bor |
+| neurosis | neur | neur | νεῦρον | ✅ form `neur` | ===Etymology=== {{ety\|en\|:af\|neuro-\|-sis\|text=+\|tree=1}} |
+| neural | neur | neur | νεῦρον | ✅ form `neur` | ===Etymology=== From {{der\|en\|grc\|νεῦρον\|\|a sinew, nerve}} {{suffix\|en\|\|al}}. |
+| neurology | neur | neur | νεῦρον | ✅ form `neur` | ===Etymology=== From {{bor\|en\|la-new\|neurologia}}.<ref>{{R:Etymonline}}</ref> {{surf\|en\|neuro-\|-logy}}.<ref>{{R:Merriam-Webster}}</ref> |
+| ordinary | ordin | ordin | ōrdō / ordinis | ✅ form `ordin` | ===Etymology=== {{root\|en\|ine-pro\|*h₂er-}} From {{der\|en\|xno\|ordenarie}}, {{m\|fro\|ordenaire}} et al., {{der\|en\|frm\|ordinaire}}, and their source, {{der\|en\|la-me |
+| extraordinary | ordin | ordin | ōrdō / ordinis | ✅ form `ordin` | ===Etymology=== {{ety\|en\|:der\|la:extrāōrdinārius\|:af<surf>\|extra-\|ordinary\|doublet=extraordinaire\|text=++\|tree=+}} |
+| coordinate | ordin | ordin | ōrdō / ordinis | ✅ form `ordin` | ===Etymology 1=== From {{bor\|en\|la-med\|coōrdinātus}}, {{glossary\|perfect}} {{glossary\|passive}} {{glossary\|participle}} of {{m\|la-med\|coōrdinō\|\|arrange together |
+| coordination | ordin | ordin | ōrdō / ordinis | ✅ form `ordin` | ===Etymology=== From {{der\|en\|frm\|coordination}}, from {{der\|en\|la-lat\|coōrdinātiōnem}} (accusative of {{m\|la\|coōrdinātiō}}), from {{af\|la\|con-\|ōrdinātiō\|nocat= |
+| subordinate | ordin | ordin | ōrdō / ordinis | ✅ form `ordin` | ===Etymology=== From {{inh\|en\|enm\|subordinat}}, from {{der\|en\|la-med\|subōrdinātus}}, past participle of {{m\|la\|subordino\|subōrdināre}}, from {{m\|la\|sub-}} + {{m |
+| centre | centr | centr | κέντρον | ✅ form `centr` | ===Etymology=== From {{inh\|en\|enm\|center}}, {{m\|enm\|centre}}, from {{der\|en\|frm\|centre}}, from {{der\|en\|la\|centrum}}, from {{der\|en\|grc\|κέντρον\|}}, from {{m\|grc |
+| central | centr | centr | κέντρον | ✅ form `centr` | ===Etymology=== {{etymon\|en\|:bor\|la:centrālis\|tree=1}} {{root\|en\|ine-pro\|*ḱent-}} {{bor+\|en\|la\|centrālis}}, from {{m\|la\|centrum\|t=centre}}, from {{der\|en\|grc\|κέ |
+| epicentre | centr | centr | κέντρον | ✅ form `centr` | ===Etymology=== From {{prefix\|en\|epi\|t1=over, on top\|centre}}, from {{der\|en\|grc\|ἐπί\|\|on}} + {{m\|grc\|κέντρον\|\|centre}}. Sense of “center of an activity (particu |
+| eccentric | centr | centr | κέντρον | ✅ form `centr` | ===Etymology=== {{etymon\|en\|:bor\|frm:excentrique<ety:der<la-med:eccentricus<ety:der<grc:ἔκκεντρος>>>>\|tree=1}} From {{bor\|en\|frm\|excentrique}}, from {{der\|en\|la |
+| concentrate | centr | centr | κέντρον | ✅ form `centr` | ===Etymology 1=== (early 17th century) From a [[Romance language]], see {{cog\|fr\|concentrer}}, {{cog\|it\|concentrare\|concentràre}}, {{cog\|es\|concentrar}}; altern |
+| polymer | mer | mer | μέρος | ✅ form `mer` | ===Etymology=== {{ety\|en\|:af\|poly-\|-mer}} From {{af\|en\|poly-\|-mer}}, from {{der\|en\|grc\|πολύς\|\|many}} + {{m\|grc\|μέρος\|\|part}}. {{coin\|en\|in=1833\|Jöns Jacob Berze |
+| monomer | mer | mer | μέρος | ✅ form `mer` | ===Etymology=== {{ety\|en\|:af\|mono-\|-mer\|text=+\|tree=1}} |
+| dimer | mer | mer | μέρος | ✅ form `mer` | ===Etymology=== From {{confix\|en\|di\|mer}}. |
+| isomer | mer | mer | μέρος | ✅ form `mer` | ===Etymology=== From {{confix\|en\|iso\|mer}}. |
+| meronym | mer | mero | μέρος | ✅ form `mero` | ===Etymology=== From {{confix\|en\|mero\|onym<id:word/name>}}, from {{der\|en\|grc\|μέρος\|\|part}} + {{m\|grc\|ὄνυμα\|\|name}}. |
+| record | cor | cord | cor / cordis | ✅ form `cord` | ===Etymology 1=== {{ety\|en\|id=noun\|:inh\|enm:recorde<ety:bor<fro:record<ety:deverbal<recorder>>>>\|tree=+\|text=+3}} See {{l\|en\|record\|below\|id=verb}}. ====Pronunc |
+| accord | cor | cord | cor / cordis | ✅ form `cord` | ===Etymology 1=== {{wikidata lexeme\|L5390}} {{root\|en\|ine-pro\|*ḱerd-}} From {{inh\|en\|enm\|accord}}, from {{der\|en\|fro\|acort}}, from {{m\|fro\|acorder}} (see [[#Ety |
+| discord | cor | cord | cor / cordis | ✅ form `cord` | ===Etymology 1=== {{root\|en\|ine-pro\|*ḱerd-}} Circa 1230, {{inh\|en\|enm\|descorde}}, {{m\|enm\|discorde}}; from {{der\|en\|xno\|-}}, {{der\|en\|fro\|descort}} (derivative  |
+| core | cor | cor | cor / cordis | ✅ form `cor` | ===Etymology 1=== {{ety\|en\|id=central part\|:inh\|enm:core}} From {{inh\|en\|enm\|core}}, {{m\|enm\|kore}}, {{m\|enm\|coor\|t=apple-core, pith}}, of {{unc\|en\|title=obscur |
+| cordial | cor | cordi | cor / cordis | ✅ form `cordi` | ===Etymology=== {{root\|en\|ine-pro\|*ḱerd-}} {{inh+\|en\|enm\|cordial}}, from {{der\|en\|fro\|cordial}}, from {{der\|en\|la-med\|cordiālis\|\|of the heart}}, from {{m\|la\|cor |
+| capital | capit | capit | caput / capitis | ✅ form `capit` | ===Etymology 1=== {{ety\|en\|:inh\|enm:capital<ety:bor<fro:capital<ety:bor<la:capitālis>>>>}} From {{inh\|en\|enm\|capital}}, borrowed partly from {{der\|en\|fro\|capita |
+| decapitate | capit | capit | caput / capitis | ✅ form `capit` | ===Etymology=== From {{bor\|en\|fr\|décapiter}}, from {{der\|en\|la-lat\|dēcapitāre}}, {{lit\|to de-head\|nocap=1}}. |
+| capitulate | capit | capitul | caput / capitis | ✅ form `capitul` | ===Etymology 1=== {{root\|en\|ine-pro\|*kap-\|id1=head}} The [[#Adjective\|adjective]] is first attested in 1528, the [[#Verb\|verb]] in 1537; {{bor+\|en\|la-med\|capitu |
+| decapitation | capit | capit | caput / capitis | ✅ form `capit` | ===Etymology=== From {{der\|en\|fr\|décapitation}}. |
+| recapitulate | capit | capitul | caput / capitis | ✅ form `capitul` | ===Etymology=== From {{uder\|en\|la-lat\|recapitulātus}}, past participle of {{m\|la\|[[recapitulo\|recapitulāre]]\|\|to go over the main points of a thing again}}, fro |
+| line | line | line | linea | ✅ form `line` | ===Etymology 1=== {{ety\|en\|:inh\|id=path\|enm:line<id:rope>\|:influence\|frm:ligne\|tree=1}} From {{inh\|en\|enm\|line}}, {{m\|enm\|lyne}}, from {{inh\|en\|ang\|līne\|\|line,  |
+| linear | line | line | linea | ✅ form `line` | ===Etymology=== {{etymon\|en\|:bor\|la:līneāris}} {{bor+\|en\|la\|līneāris}}, from {{m\|la\|līnea\|\|line}} + {{m\|la\|-āris}} (adjectival suffix), equivalent to {{suf\|en\|l |
+| outline | line | line | linea | ✅ form `line` | ===Etymology=== From {{compound\|en\|out\|line}}. |
+| lineage | line | line | linea | ✅ form `line` | ===Etymology=== From {{inh\|en\|enm\|linage}}, from {{der\|en\|fro\|linage}}, from {{m\|fro\|ligne}}, from {{der\|en\|la\|linea\|\|line}}; equivalent to {{af\|en\|line\|-age}}. |
+| delineate | line | line | linea | ✅ form `line` | ===Etymology=== {{etydate\|1559}}; {{bor+\|en\|la\|dēlīneātus\|nocap=1}}, {{glossary\|perfect}} {{glossary\|passive}} {{glossary\|participle}} of {{m\|la\|dēlīneo\|\|to ske |
+| dactyl | dactyl | dactyl | δάκτυλος | ✅ form `dactyl` | ===Etymology=== {{dercat\|en\|qsb-grc\|sem}} [[File:Dactyl like a finger vectorial.svg\|thumb\|upright=1.15\|A dactyl is like a finger, having one long part followed  |
+| dactylic | dactyl | dactyl | δάκτυλος | ✅ form `dactyl` | ===Etymology=== {{ety\|en\|:af\|dactyl\|-ic\|text=+\|tree=1}} |
+| dactylomancy | dactyl | dactylo | δάκτυλος | ✅ form `dactylo` | ===Etymology=== From {{confix\|en\|dactylo\|mancy\|gloss2=divination}}, from {{uder\|en\|grc\|δάκτυλος\|\|finger}}. |
+| polydactyly | dactyl | dactyl | δάκτυλος | ✅ form `dactyl` | ===Etymology=== From {{bor\|en\|grc\|πολυδάκτυλος}} {{suffix\|en\|\|-y}}, from {{affix\|grc\|πολυ-\|δάκτυλος\|t1=many\|t2=digits\|nocat=1}}, equivalent to {{af\|en\|poly-\|dac |
+| syndactyly | dactyl | dactyl | δάκτυλος | ✅ lemma `daktulos` | ===Etymology=== From {{prefix\|en\|syn}} {{der\|en\|grc\|δάκτυλος\|\|finger}} {{suffix\|en\|\|y}}. |
+| economy | oec | eco | ϝοῖκος / οἶκος | ✅ form `eco` | ===Etymology=== {{root\|en\|ine-pro\|*weyḱ-\|*nem-\|id2=distribute}} From {{inh\|en\|enm\|yconomye}}, {{m\|enm\|yconomy}}, borrowed via {{der\|en\|fro\|yconomie}} or [[w:Med |
+| ecology | oec | eco | ϝοῖκος / οἶκος | ✅ form `eco` | ===Etymology=== {{ety\|en\|:clq\|de:Ökologie\|tree=1}} {{calque\|en\|de\|Ökologie}} (coined in 1866 by {{w\|Ernst Haeckel}}), from {{der\|en\|grc\|οἶκος\|t=house}} + {{m\|gr |
+| ecumenical | oec | ecumen | ϝοῖκος / οἶκος | ✅ form `ecumen` | ===Etymology=== From {{suffix\|en\|ecumenic\|al}}. {{surf\|en\|ecumene\|-ical}}. |
+| monoecious | oec | oec | ϝοῖκος / οἶκος | ✅ form `oec` | ===Etymology=== From {{der\|en\|grc\|-}} {{af\|grc\|μόνος\|οἶκος\|t1=alone, solitary\|t2=house, dwelling-place\|nocat=1}}, equivalent to {{affix\|en\|mono-\|-oecious}}. |
+| dioecious | oec | oec | ϝοῖκος / οἶκος | ✅ form `oec` | ===Etymology=== From {{confix\|en\|di\|oecious}}. |
+| local | loc | loc | locus / locare | ✅ form `loc` | ===Etymology=== {{root\|en\|ine-pro\|*stel-}} From {{inh\|en\|enm\|local}}, from {{der\|en\|la-lat\|locālis\|t=belonging to a place}}, possibly also via {{der\|en\|fro\|loca |
+| locate | loc | loc | locus / locare | ✅ form `loc` | ===Etymology=== {{root\|en\|ine-pro\|*stel-}} {{bor+\|en\|la\|locātus}}, {{glossary\|perfect}} {{glossary\|passive}} {{glossary\|participle}} of {{m\|la\|locō\|\|to place}}  |
+| location | loc | loc | locus / locare | ✅ form `loc` | ===Etymology=== {{root\|en\|ine-pro\|*stel-}} Borrowed from {{bor\|en\|la\|locatio\|locatio, locationis\|a placing}}, from {{m\|la\|locare\|\|to place, put, set, let}}, fro |
+| locomotion | loc | loco | locus / locare | ✅ form `loco` | ===Etymology=== {{root\|en\|ine-pro\|*m(y)ewh₁-}} From {{der\|en\|fr\|locomotion}}, from {{der\|en\|la\|locō\|lit=from a place}} ([[ablative case\|ablative]] of {{m\|la\|loc |
+| allocate | loc | loc | locus / locare | ✅ form `loc` | ===Etymology 1=== {{wikidata lexeme\|L106}} From {{bor\|en\|la\|allocātus}}, {{glossary\|perfect}} {{glossary\|passive}} {{glossary\|participle}} of {{der\|en\|la\|allocō |
+| cephalopod | cephal | cephal | κεφαλή | ✅ form `cephal` | ===Etymology=== From {{bor\|en\|fr\|céphalopode}}, from {{der\|en\|grc\|κεφαλή\|\|head}} + {{m\|grc\|ποδός}}, genitive singular of {{m\|grc\|πούς\|\|foot, leg}}. {{surf\|en\|ce |
+| encephalitis | cephal | cephal | κεφαλή | ✅ form `cephal` | ===Etymology=== From {{confix\|en\|encephal\|itis}}. |
+| cephalic | cephal | cephal | κεφαλή | ✅ form `cephal` | ===Etymology=== {{root\|en\|ine-pro\|*gʰebʰ-}} {{ety\|en\|:bor\|frm:cephalique\|tree=1}} From {{uder\|en\|frm\|cephalique//cephalicque}}, from {{der\|en\|la\|cephalicus\|\|cep |
+| encephalopathy | cephal | cephal | κεφαλή | ✅ form `cephal` | ===Etymology=== From {{confix\|en\|encephalo-\|-pathy}}. |
+| microcephaly | cephal | cephal | κεφαλή | ✅ form `cephal` | ===Etymology=== From {{confix\|en\|micro\|cephaly}}. |
+| police | poli | polic | πόλις / πολίτης / πολιτικός | ✅ form `polic` | ===Etymology=== {{ety\|en\|:der\|frm:police\|tree=1}} From {{der\|en\|frm\|police}}, from {{der\|en\|la\|polītīa\|\|state, government}}, from {{der\|en\|grc\|πολιτεία}}. {{dou |
+| policy | poli | polic | πόλις / πολίτης / πολιτικός | ✅ form `polic` | ===Etymology 1=== From {{inh\|en\|enm\|policie}}, from {{der\|en\|fro\|policie}}, {{m\|fro\|pollicie}} and {{m\|fro\|police}}, from {{der\|en\|la-lat\|-}} {{m\|la\|politia\|\|ci |
+| politics | poli | polit | πόλις / πολίτης / πολιτικός | ✅ form `polit` | ===Etymology=== {{ety\|en\|:af\|politic<id:political>\|-s<id:pluralia tantum>\|text=+\|tree=1}} By analogy with Aristotle’s {{m\|grc\|[[τά]] [[πολῑτῐκᾱ́]]\|\|affairs of s |
+| metropolis | poli | polis | πόλις / πολίτης / πολιτικός | ✅ form `polis` | ===Etymology=== {{bor+\|en\|la-lat\|mētropolis}}, from {{der\|en\|grc\|μητρόπολις\|\|mother city}}, from {{m\|grc\|μήτηρ\|\|mother}} + {{m\|grc\|πόλις\|\|city (state)}}.<ref na |
+| cosmopolitan | poli | polit | πόλις / πολίτης / πολιτικός | ✅ form `polit` | ===Etymology=== From {{suf\|en\|cosmopolite\|an\|alt1=cosmopolit(e)}}. Compare {{m\|en\|metropolitan}} and {{m\|en\|megalopolitan}}. |

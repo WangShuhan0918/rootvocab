@@ -1136,6 +1136,180 @@
       ],
       "inputsHash": "ff6c6283249d5c62a716d52dd1ba8bf72f881d2af5955e6753bf872716ed7e7b",
       "note": "D15 M2 试点组：ten / mod / plic / pati / ly；草稿 data/drafts/group-38.draft.ts"
+    },
+    {
+      "id": "group-39",
+      "kind": "group",
+      "words": {
+        "module": "data/batches/group-39",
+        "export": "WORDS"
+      },
+      "questions": {
+        "module": "data/batches/group-39",
+        "export": "QUESTIONS"
+      },
+      "clozeNotes": {
+        "module": "data/batches/group-39",
+        "export": "CLOZE_NOTES"
+      },
+      "rootMemories": {
+        "module": "data/batches/group-39",
+        "export": "ROOT_MEMORIES"
+      },
+      "reviewSample": [
+        "miscellaneous",
+        "mcq-promiscuous",
+        "spell-obdurate",
+        "mcq-minuscule",
+        "spell-trope"
+      ],
+      "inputsHash": "b300577786c9ab07aefba85fe65307c1584f6109a112c21bea9d1f097c3b1829",
+      "note": "D15 M2 试点组：trep / min / min-jut / dur / misc；草稿 data/drafts/group-39.draft.ts"
+    },
+    {
+      "id": "group-40",
+      "kind": "group",
+      "words": {
+        "module": "data/batches/group-40",
+        "export": "WORDS"
+      },
+      "questions": {
+        "module": "data/batches/group-40",
+        "export": "QUESTIONS"
+      },
+      "clozeNotes": {
+        "module": "data/batches/group-40",
+        "export": "CLOZE_NOTES"
+      },
+      "rootMemories": {
+        "module": "data/batches/group-40",
+        "export": "ROOT_MEMORIES"
+      },
+      "reviewSample": [
+        "spell-trite",
+        "mcq-detritus",
+        "mcq-attrition",
+        "mcq-dilute",
+        "contrition"
+      ],
+      "inputsHash": "731fab5f1efe662ff0ff84c7eb82bd801a82f188aef08b89202cdf50c8bf9b95",
+      "note": "D15 M2 试点组：lu / vari / tum / ter / oxy；草稿 data/drafts/group-40.draft.ts"
+    },
+    {
+      "id": "group-41",
+      "kind": "group",
+      "words": {
+        "module": "data/batches/group-41",
+        "export": "WORDS"
+      },
+      "questions": {
+        "module": "data/batches/group-41",
+        "export": "QUESTIONS"
+      },
+      "clozeNotes": {
+        "module": "data/batches/group-41",
+        "export": "CLOZE_NOTES"
+      },
+      "rootMemories": {
+        "module": "data/batches/group-41",
+        "export": "ROOT_MEMORIES"
+      },
+      "reviewSample": [
+        "cloze-mis-misophonia",
+        "mcq-sclera",
+        "sclerotic",
+        "spell-turbid",
+        "sclera"
+      ],
+      "inputsHash": "26d918010c5a4be09c2f6ef7901f06f1db8909f5dc2aa7ea8a8dc8718ce7dc30",
+      "note": "D15 M2 试点组：scler / turb / curv / frag / mis；草稿 data/drafts/group-41.draft.ts"
+    },
+    {
+      "id": "group-42",
+      "kind": "group",
+      "words": {
+        "module": "data/batches/group-42",
+        "export": "WORDS"
+      },
+      "questions": {
+        "module": "data/batches/group-42",
+        "export": "QUESTIONS"
+      },
+      "clozeNotes": {
+        "module": "data/batches/group-42",
+        "export": "CLOZE_NOTES"
+      },
+      "rootMemories": {
+        "module": "data/batches/group-42",
+        "export": "ROOT_MEMORIES"
+      },
+      "reviewSample": [
+        "denture",
+        "cloze-neur-neurology",
+        "neurology",
+        "mcq-neurology",
+        "cloze-stingu-extinguish"
+      ],
+      "inputsHash": "180de6e21e11c827d6be93d01b7aa3486992011ab3f1d20c8b9a7c27af8d8643",
+      "note": "D15 M2 试点组：stingu / dent / ped / neur / ordin；草稿 data/drafts/group-42.draft.ts"
+    },
+    {
+      "id": "group-43",
+      "kind": "group",
+      "words": {
+        "module": "data/batches/group-43",
+        "export": "WORDS"
+      },
+      "questions": {
+        "module": "data/batches/group-43",
+        "export": "QUESTIONS"
+      },
+      "clozeNotes": {
+        "module": "data/batches/group-43",
+        "export": "CLOZE_NOTES"
+      },
+      "rootMemories": {
+        "module": "data/batches/group-43",
+        "export": "ROOT_MEMORIES"
+      },
+      "reviewSample": [
+        "mcq-capitulate",
+        "mcq-polymer",
+        "spell-discord",
+        "spell-core",
+        "cloze-centr-central"
+      ],
+      "inputsHash": "8e9b6d24da9d21e146181524747094b6aa44487e5dc678687d0f352a982ddcdb",
+      "note": "D15 M2 试点组：centr / mer / cor / capit / line；草稿 data/drafts/group-43.draft.ts"
+    },
+    {
+      "id": "group-44",
+      "kind": "group",
+      "words": {
+        "module": "data/batches/group-44",
+        "export": "WORDS"
+      },
+      "questions": {
+        "module": "data/batches/group-44",
+        "export": "QUESTIONS"
+      },
+      "clozeNotes": {
+        "module": "data/batches/group-44",
+        "export": "CLOZE_NOTES"
+      },
+      "rootMemories": {
+        "module": "data/batches/group-44",
+        "export": "ROOT_MEMORIES"
+      },
+      "reviewSample": [
+        "mcq-ecology",
+        "mcq-cephalopod",
+        "spell-allocate",
+        "cloze-oec-ecology",
+        "cloze-poli-cosmopolitan"
+      ],
+      "inputsHash": "a4279df732d8950d009007e4e74cf593bec71b349dcab66f2f19044e10cf1c54",
+      "note": "D15 M2 试点组：dactyl / oec / loc / cephal / poli；草稿 data/drafts/group-44.draft.ts"
     }
   ]
 }
