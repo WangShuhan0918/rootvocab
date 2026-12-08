@@ -13,7 +13,7 @@ import {
   type ReviewCardRow,
 } from './fsrs';
 import { normalizeSessionState, type SessionState } from './session';
-import { SCHEMA_SQL } from './storage-schema';
+import { reviewCardMigrationSql, SCHEMA_SQL } from './storage-schema';
 
 const DB_NAME = 'rootvocab.db';
 
@@ -27,12 +27,32 @@ export function getDb(): Promise<SQLiteDatabase> {
 
 export async function initStorage(): Promise<void> {
   if (!schemaReady) {
+    // 失败即释放缓存的 promise，下次调用可重试（迁移/建表失败不应被永久锁死）
     schemaReady = (async () => {
       const db = await getDb();
       await db.execAsync(SCHEMA_SQL);
-    })();
+      await migrateReviewCards(db);
+    })().catch((err) => {
+      schemaReady = null;
+      throw err;
+    });
   }
   return schemaReady;
+}
+
+/**
+ * review_cards 在线迁移（2026-12-08）：补上「建表时尚不存在」的列。
+ * CREATE TABLE IF NOT EXISTS 跳过旧表，缺 schedule_status 的库写入即炸。
+ * 迁移内容（哪些列、默认值、回填）全在 storage-schema.ts，可单测；
+ * 此处只做 PRAGMA 取现有列，再顺序执行产出的 SQL。
+ */
+async function migrateReviewCards(db: SQLiteDatabase): Promise<void> {
+  const info = await db.getAllAsync<{ name: string }>(`PRAGMA table_info(review_cards)`);
+  if (info.length === 0) return; // 表刚由 SCHEMA_SQL 创建的异常情况，交后续 DDL 语义
+  const existing = new Set(info.map((c) => c.name));
+  for (const sql of reviewCardMigrationSql(existing)) {
+    await db.execAsync(sql);
+  }
 }
 
 function isFinished(state: SessionState): boolean {
