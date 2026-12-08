@@ -1,4 +1,6 @@
 /**
+ * M4 wave-9（2026-12-08）追加 6 根 / 30 词（ledger 单写者）。
+ * M4 wave-9（2026-12-08）证据前置审计完成：14 候选根探测（12 未探根 × 5 词 + 2 轮补充 39 请求；anth/greg 复用 wave-8 探测）——anth/greg/pan/lun/magnet/lapid 6 根满 5 证据词入单；8 根淘汰封锁（osm-push 1/5、my 0/5、ophi 0/5、hort 语义死[cohort←cohors、exhort/hortatory←hortor 均非 hortus，真词仅 horticulture]、osm/metall/copra 3/5、my-shut 4/5 最接近），证据封锁根累计 40；权威 batch:fetch 6s 间隔 30/30 PASS（首发一次过）；新增 fallback 登记 1 根（anth，累计 93）。
  * M4 wave-8（2026-12-08）追加 30 根 / 150 词（ledger 单写者）。
  * M4 wave-8（2026-12-08）证据前置审计完成：64 候选根逐根证据率探测（每根 5 词 Etymology+UK/US IPA，≥4/5 入单、满 5 词定根；5 轮补充约 400 次请求，零 429；teg/nod/dors/col-strain 等 4-词根与 20 余根医学 stub 根探测淘汰），按 order 取 30 根（jung@202–heli@244，anth/greg 溢出 wave-9）；权威 batch:fetch 6s 间隔 150/150 PASS（assert 瞬时失败复抓）；新增 fallback 登记 8 根（jung/ser-sow/dem-build/mont/phos/cal-beautiful/col/zo，累计 92）。
  * M4 wave-7（2026-12-07）追加 30 根 / 150 词（ledger 单写者）。
@@ -1835,6 +1837,51 @@ export const SELECTED_CANDIDATES: SelectedCandidate[] = [
   { rootId: 'heli', surface: 'perihelion', pos: 'n', cefr: 'C1', origin: 'harvest' },
   { rootId: 'heli', surface: 'heliograph', pos: 'n', cefr: 'C2', origin: 'harvest' },
   { rootId: 'heli', surface: 'heliotrope', pos: 'n', cefr: 'C2', origin: 'harvest' },
+
+
+  // ── M4 wave-9（2026-12-08）追加 6 根 / 30 词 ──
+
+  // ── anth（order 245，花朵·绽放（Ancient Greek ἀνθέω / ἄνθος / ἄνθησις））池 18，4 harvest + 1 fallback ──
+  { rootId: 'anth', surface: 'anthology', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'anth', surface: 'anther', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'anth', surface: 'anthesis', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'anth', surface: 'chrysanthemum', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'anth', surface: 'anthocyanin', pos: 'n', cefr: 'C2', origin: 'claude-fallback' },
+
+  // ── greg（order 247，畜群·聚集（Latin grex / gregis））池 19，5 harvest ──
+  { rootId: 'greg', surface: 'gregarious', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'greg', surface: 'aggregate', pos: 'v', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'greg', surface: 'congregate', pos: 'v', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'greg', surface: 'segregate', pos: 'v', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'greg', surface: 'egregious', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+
+  // ── pan（order 254，面包·食粮（Latin pānis））池 22，5 harvest ──
+  { rootId: 'pan', surface: 'companion', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'pan', surface: 'company', pos: 'n', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'pan', surface: 'accompany', pos: 'v', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'pan', surface: 'pantry', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'pan', surface: 'pannier', pos: 'n', cefr: 'C2', origin: 'harvest' },
+
+  // ── lun（order 250，月亮·月光（Latin lūna））池 20，5 harvest ──
+  { rootId: 'lun', surface: 'lunar', pos: 'adj', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'lun', surface: 'lunatic', pos: 'adj', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'lun', surface: 'lunation', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'lun', surface: 'lunate', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'lun', surface: 'demilune', pos: 'n', cefr: 'C2', origin: 'harvest' },
+
+  // ── magnet（order 251，磁石·吸引（Ancient Greek μάγνης））池 17，5 harvest ──
+  { rootId: 'magnet', surface: 'magnet', pos: 'n', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'magnet', surface: 'magnetic', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'magnet', surface: 'magnetism', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'magnet', surface: 'magnetite', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'magnet', surface: 'magnetize', pos: 'v', cefr: 'C1', origin: 'harvest' },
+
+  // ── lapid（order 253，石头·宝石（Latin lapis / lapidis））池 12，5 harvest ──
+  { rootId: 'lapid', surface: 'lapidary', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'lapid', surface: 'dilapidate', pos: 'v', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'lapid', surface: 'dilapidation', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'lapid', surface: 'lapidate', pos: 'v', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'lapid', surface: 'lapidarian', pos: 'adj', cefr: 'C2', origin: 'harvest' },
 ];
 /** Claude fallback 登记（根枯竭或同形异义语义错位，附证据级理由） */
 export const FALLBACK_ROOTS: FallbackRootEntry[] = [
@@ -2308,5 +2355,12 @@ export const FALLBACK_ROOTS: FallbackRootEntry[] = [
     rootId: 'zo',
     reason:
       '机械池 28 取 zoo/zodiac/zoology/zoonosis 4 词（Mesozoic/zoomorphism 缺 IPA 废弃）→ 第 5 词 Claude 依 originForm ζῶον「动物·生灵」补 zoophyte（zōon+phyton 动植体→植形动物），英语读音 + 英文 Etymology 审计 PASS',
+  },
+
+  // ── M4 wave-9（2026-12-08）追加 1 根 ─────────────────────────────
+  {
+    rootId: 'anth',
+    reason:
+      '机械池 18 取 anthology/anther/anthesis/chrysanthemum 4 词（anthophobia/anthophore/Anthozoa 等证据前审缺 IPA 废弃）→ 第 5 词 Claude 依 originForm anthos「花朵·绽放」补 anthocyanin（antho 花 + cyanin 花青素→花色素苷，使花显色的色素），英语读音 + 英文 Etymology 审计 PASS',
   },
 ];
