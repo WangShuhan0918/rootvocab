@@ -11326,5 +11326,1205 @@
       "uk": "/ˌkɒz.məˈpɒl.ɪ.tən/",
       "us": "/ˌkɑz.məˈpɑl.ɪ.tən/"
     }
+  },
+  "join": {
+    "url": "https://en.wiktionary.org/wiki/join",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*yewg-}}\nFrom {{inh|en|enm|joinen}}, {{m|enm|joynen}}, {{m|enm|joignen}}, from {{der|en|fro|joindre}}, {{m|fro|juindre}}, {{m|fro|jungre}}, from {{der|en|la|iungō|t=join, yoke|pos=verb}}, from {{der|en|ine-pro|*yewg-|gloss=to join, unite}}. Cognate with {{cog|ang|iucian}}, {{m|ang|iugian}}, {{m|ang|ġeocian}}, {{m|ang|ġyċċan|t=to join; yoke}}. More at {{m|en|yoke}}.",
+    "ipa": {
+      "uk": "/ˈd͡ʒɔɪn/",
+      "us": "/ˈd͡ʒɔɪn/"
+    }
+  },
+  "junction": {
+    "url": "https://en.wiktionary.org/wiki/junction",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*yewg-}}\nFrom {{der|en|la|iūnctiō||union, joining, uniting}}, from {{m|la|iungō||join, attach together}}. Equivalent to {{suffix|en|join|tion}}.",
+    "ipa": {
+      "uk": "/ˈd͡ʒʌŋkʃən/",
+      "us": "/ˈd͡ʒʌŋkʃən/"
+    }
+  },
+  "adjoin": {
+    "url": "https://en.wiktionary.org/wiki/adjoin",
+    "etymology": "===Etymology===\nFrom {{der|en|xno|adjoindre}}, from {{der|en|la|adiungō}}.",
+    "ipa": {
+      "uk": "/əˈd͡ʒɔɪn/",
+      "us": "/əˈd͡ʒɔɪn/"
+    }
+  },
+  "conjugal": {
+    "url": "https://en.wiktionary.org/wiki/conjugal",
+    "etymology": "===Etymology===\nFrom {{der|en|frm|conjugal}}, from {{der|en|la|coniugālis|t=[[con-]] + [[iugum]] ('yoke')}}.",
+    "ipa": {
+      "uk": "/ˈkɒndʒʊɡəl/",
+      "us": "/ˈkɑnd͡ʒəɡəl/"
+    }
+  },
+  "rejoin": {
+    "url": "https://en.wiktionary.org/wiki/rejoin",
+    "etymology": "===Etymology 1===\n{{root|en|ine-pro|*yewg-}}\nFrom {{inh|en|enm|rejoynen}}, partly from {{der|en|frm||rejoin-}} (stem of {{m|frm|rejoindre}}, from {{m|frm|re-|t=again}} + {{m|frm|joindre|t=to join}}) and partly from {{m|enm|re-}} + {{m|enm|joinen|joynen}}.<ref>{{R:OED Online|pos=''v.''{{sup|2}}|noformat=1|id=4944125031}}</ref> {{surf|en|re-|join}}. {{doublet|en|rejoinder}}.\n\n====Verb====\n{{en-verb}}\n\n# To join again; to unite after separation.\n#: {{ant|en|disjoin|unjoin}}\n#* {{quote-journal|en|date=2022 November 30|author=Paul Bigland|title=Destination Oban: a Sunday in Scotland|journal=RAIL|issue=971|page=75|text=Soon after departure, we cross the invisible border into Scotland to enjoy more stunning coastal scenery, before the line finally swings inland at Burnmouth to traverse pine-clad valleys, shadowed by the A1 trunk road until we '''rejoin''' the coast at Cove, east of Dunbar.}}\n# To come, or go, again into the presence of; to join the company of again.\n#* {{RQ:Pope Horace|title=Epistle 2|page=14|line=18|passage=Meet and '''rejoin''' me, in my penſive Grott.}}\n#* {{RQ:Joyce Ulysses|page=575|passage=The pair parted company and Stephen '''rejoined''' Mr Bloom, who with his practised eye, was not without perceiving that he had succumbed to the blandiloquence of the other parasite. Alluding to the encounter he said, laughingly, Stephen, that is: {{...}}}}\n#* {{quote-journal\n|en\n|date=May 13, 2012\n|author=Andrew Benson\n|title=Williams's Pastor Maldonado takes landmark Spanish Grand Prix win\n|work=BBC Sport\n|url=http://www.bbc.co.uk/sport/0/formula1/18051941\n|page=\n|passage=Williams had a problem fitting his left rear tyre and that left Alonso only 3.1secs adrift when he '''rejoined''' from his final stop three laps later.|archiveurl=https://web.archive.org/web/20150804211042/http://www.bbc.co.uk/sport/0/formula1/18051941|archivedate=4 August 2015}}\n\n=====Derived terms=====\n{{col|en|rejoinable|rejoiner|unrejoined}}\n\n=====Related terms=====\n{{col|en\n|conjoin#Verb\n|rejoint#Verb\n}}\n\n=====Translations=====\n{{checktrans-top}}\n* Woiwurrung: {{t-check|wyi|bonde-mak}}\n{{trans-bottom}}",
+    "ipa": {
+      "uk": "/ɹɪˈd͡ʒɔɪn/",
+      "us": "/ɹiːˈd͡ʒɔɪn/"
+    }
+  },
+  "stylus": {
+    "url": "https://en.wiktionary.org/wiki/stylus",
+    "etymology": "===Etymology===\n{{bor+|en|la|stylus||a stake or pale}}. Probably not directly related to {{noncog|grc|στῦλος||a pillar}}. {{doublet|en|style}}.",
+    "ipa": {
+      "uk": "/ˈstaɪ.ləs/",
+      "us": "/ˈstaɪ.ləs/"
+    }
+  },
+  "peristyle": {
+    "url": "https://en.wiktionary.org/wiki/peristyle",
+    "etymology": "===Etymology===\nFrom {{bor|en|fr|péristyle}}, from Classical {{der|en|la|peristȳlum}}, from {{der|en|grc|περίστυλον}}, from {{af|grc|περι-|στῦλος|t1=around|t2=pillar|nocat=1}}, equivalent to {{af|en|peri-|-style}}.",
+    "ipa": {
+      "uk": "/ˈpɛɹɪstaɪl/",
+      "us": "/ˈpɛɹəstaɪl/"
+    }
+  },
+  "stylobate": {
+    "url": "https://en.wiktionary.org/wiki/stylobate",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*gʷem-}}\nBorrowed from {{bor|en|la|stylobata}}, itself a borrowing from {{der|en|grc|στυλοβάτης}}, from {{m|grc|στῦλος||pillar}} + {{m|grc|βαίνω||to go, to walk}}.",
+    "ipa": {
+      "uk": "/ˈstaɪ.lə.beɪt/",
+      "us": "/ˈstaɪ.lə.beɪt/"
+    }
+  },
+  "styloid": {
+    "url": "https://en.wiktionary.org/wiki/styloid",
+    "etymology": "===Etymology===\nFrom {{af|en|[[style]] or [[stylus]]|-oid|t2=-like, resembling}}. Compare {{ncog|grc|στῡλοειδής}}.",
+    "ipa": {
+      "uk": "/ˈstaɪ.lɔɪd/",
+      "us": "/ˈstaɪ.lɔɪd/"
+    }
+  },
+  "stylite": {
+    "url": "https://en.wiktionary.org/wiki/stylite",
+    "etymology": "===Etymology===\nFrom Ecclesiastical Greek {{m|grc|στυλίτης}}, from {{uder|en|grc|στῦλος||pillar}}.",
+    "ipa": {
+      "uk": "/ˈstʌɪlʌɪt/",
+      "us": "/ˈstaɪlaɪt/"
+    }
+  },
+  "cytokine": {
+    "url": "https://en.wiktionary.org/wiki/cytokine",
+    "etymology": "===Etymology===\nFrom {{af|en|cyto-|-kine}} from {{der|en|grc|κίνησις||movement}}.",
+    "ipa": {
+      "uk": "/ˈsaɪ.tə(ʊ)(ˌ)kaɪn/",
+      "us": "/ˈsaɪ.təˌkaɪn/"
+    }
+  },
+  "cytology": {
+    "url": "https://en.wiktionary.org/wiki/cytology",
+    "etymology": "===Etymology===\nFrom {{confix|en|cyto|gloss1=cell|logy}}.",
+    "ipa": {
+      "uk": "/saɪˈtɒləd͡ʒi/",
+      "us": "/saɪˈtɑləd͡ʒi/"
+    }
+  },
+  "cytoplasm": {
+    "url": "https://en.wiktionary.org/wiki/cytoplasm",
+    "etymology": "===Etymology===\nBorrowed from {{bor|en|de|Zytoplasma}}, {{m|de|Cytoplasma}}. Equivalent to {{confix|en|cyto|plasm|t1=cell|t2=contents of a cell}}.",
+    "ipa": {
+      "uk": "/ˈsaɪtəʊˌplæzəm/",
+      "us": "/ˈsaɪtoʊˌplæzəm/"
+    }
+  },
+  "leukocyte": {
+    "url": "https://en.wiktionary.org/wiki/leukocyte",
+    "etymology": "===Etymology===\n{{ety|en|:af|leuko-|-cyte|text=+|tree=1}}",
+    "ipa": {
+      "uk": "/ˈluːkə(ʊ)sʌɪt/",
+      "us": "/ˈluːkə(ʊ)sʌɪt/"
+    }
+  },
+  "phagocytosis": {
+    "url": "https://en.wiktionary.org/wiki/phagocytosis",
+    "etymology": "===Etymology===\nFrom {{der|en|de|Phagocytosis}}; equivalent to {{suffix|en|phagocyte|osis}}; compare {{cog|fr|phagocytose}}.",
+    "ipa": {
+      "uk": "/ˌfæɡ.əʊ.saɪˈtəʊ.sɪs/",
+      "us": "/ˌfæɡ.oʊ.saɪˈtəʊ.sɪs/"
+    }
+  },
+  "lateral": {
+    "url": "https://en.wiktionary.org/wiki/lateral",
+    "etymology": "===Etymology===\n{{bor+|en|la|laterālis||belonging to the side}}, from {{af|la|latus|-ālis|t1=the side or flank|t2=-al|pos2=adjectival suffix|nocat=1}}.",
+    "ipa": {
+      "uk": "/ˈlæt(ə)ɹəl/",
+      "us": "/ˈlætəɹəl/"
+    }
+  },
+  "bilateral": {
+    "url": "https://en.wiktionary.org/wiki/bilateral",
+    "etymology": "===Etymology===\n{{ety|en|:af|bi-<id:two>|lateral|tree=1|text=+}}",
+    "ipa": {
+      "uk": "/baɪˈlætəɹəl/",
+      "us": "/baɪˈlætəɹəl/"
+    }
+  },
+  "unilateral": {
+    "url": "https://en.wiktionary.org/wiki/unilateral",
+    "etymology": "===Etymology===\nA modern creation (circa 1802), from {{der|en|la-new|ūnilaterālis|t=one-sided}}, from {{der|en|la|ūnus|t=one}} + {{m|la|laterālis|t=sided, lateral}}, equivalent to {{af|en|uni-|lateral}}.",
+    "ipa": {
+      "uk": "/ˌjʉː.nɪˈlæt.ə.ɹɫ̩/",
+      "us": "/ˌjʉː.nəˈɫæɾ.ɚ.ɻɫ̩/"
+    }
+  },
+  "collateral": {
+    "url": "https://en.wiktionary.org/wiki/collateral",
+    "etymology": "===Etymology===\nRecorded since c.1378, from {{der|en|fro|-}}, from {{der|en|la-med|collaterālis}}, from {{der|en|la|col-|t=together with}} (a form of {{m|la|con-}}) + the stem of {{m|la|latus|t=side}}. {{surf|en|col-|lateral}}.",
+    "ipa": {
+      "uk": "/kəˈlætəɹəl/",
+      "us": "/kəˈlætəɹəl/"
+    }
+  },
+  "trilateral": {
+    "url": "https://en.wiktionary.org/wiki/trilateral",
+    "etymology": "===Etymology===\nBorrowed from {{bor|en|la-new|trilaterālis}} or from {{af|en|tri-|lateral}}.",
+    "ipa": {
+      "uk": "/ˌtrɪˈlæ.təɹ.əl/",
+      "us": "/ˌtrɪˈlæ.təɹ.əl/"
+    }
+  },
+  "carnival": {
+    "url": "https://en.wiktionary.org/wiki/carnival",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*(s)ker-|id=cut}}\nFrom {{bor|en|frm|carnaval}}, from {{der|en|it|carnevale}}, possibly from the {{der|en|la|-}} phrase {{m|la|[[carnis|carnem]] [[levāmen]]|t=meat dismissal}}. Other scholars suggest Latin {{m|la|carnuālia|t=meat-based country feast}} or {{m|la|[[carrus]] [[nāvālis]]|t=boat wagon; float}} instead.<ref>{{cite-web|it|url=https://www.etimo.it/?term=carnevale|author=Ottorino Pianigiani|title=Carnevale, Carnovale|work=Il Vocabolario Etimologico\n|year=1907|archiveurl=https://web.archive.org/web/20180918160826/https://www.etimo.it/?term=carnevale}}</ref> {{doublet|en|carnaval}}.",
+    "ipa": {
+      "uk": "/ˈkɑːnɪvəl/",
+      "us": "/ˈkɑɹnɪvəl/"
+    }
+  },
+  "carnivore": {
+    "url": "https://en.wiktionary.org/wiki/carnivore",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*(s)ker-|id=cut}}\n{{root|en|ine-pro|*gʷerh₃-}}\nBorrowed from {{bor|en|fr|carnivore}}, from {{der|en|la|carnivorus}}. In the zoological sense, {{coin|en|William Whewell|in=1840|nocap=1}} as an adaptation of {{w|Georges Cuvier|Cuvier}}'s coinage, {{der|en|fr|carnivore}}.",
+    "ipa": {
+      "uk": "/ˈkɑː.nɪ.vɔː/",
+      "us": "/ˈkɑɹ.nɪ.voɹ/"
+    }
+  },
+  "incarnation": {
+    "url": "https://en.wiktionary.org/wiki/incarnation",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*(s)ker-|id=cut}}\nFrom {{inh|en|enm|incarnacion}}, borrowed from {{der|en|fro|incarnacion}}, from {{der|en|la-med|-}}, {{der|en|la-ecc|incarnatio}}, from {{der|en|la-lat|incarnari||to be made flesh}}.",
+    "ipa": {
+      "uk": "/ˌɪŋ.kɑːˈneɪ.ʃən/",
+      "us": "/ˌɪŋ.kɑɹˈneɪ.ʃən/"
+    }
+  },
+  "carnage": {
+    "url": "https://en.wiktionary.org/wiki/carnage",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*(s)ker-|id=cut}}\nBorrowed from {{bor|en|frm|carnage}},<ref>{{R:Etymonline}}</ref> from a Norman or Picard variant {{der|en|fro-nor|-}}) of Old French {{m|fro|charnage}}, from {{m|fro|char||flesh}}, or from {{der|en|la-vul|*carnaticum||slaughter of animals}}, itself from Latin {{m|la|carnem}}, accusative of {{m|la|caro||flesh}}. {{surf|en|la:caro|alt1=carn-|-age}}.",
+    "ipa": {
+      "uk": "/ˈkɑː.nɪdʒ/",
+      "us": "/ˈkɑɹ.nɪd͡ʒ/"
+    }
+  },
+  "carnal": {
+    "url": "https://en.wiktionary.org/wiki/carnal",
+    "etymology": "===Etymology===\n{{ety|en|:inh|enm:carnal<ety:bor<fro:charnel>>|tree=1}}\n{{root|en|ine-pro|*(s)ker-|id=cut}}\nFrom {{inh|en|enm|carnal}}, from {{der|en|fro|charnel}}, from {{der|en|la-lat|carnālis||fleshy}}, from oblique stem of {{suf|la|la:carō|alt1=carō, carnis|t1=meat, flesh|-ālis<id:adjective>|nocat=1}} (whence {{m|en|-al}}).",
+    "ipa": {
+      "uk": "/ˈkɑɹnəl/",
+      "us": "/ˈkɑɹnəl/"
+    }
+  },
+  "society": {
+    "url": "https://en.wiktionary.org/wiki/society",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*sekʷ-|id=follow}}\n{{etymon|en|:bor|frm:societé<id:society>|id=companionship|tree=1}}\nBorrowed from {{bor|en|frm|societé}}, from {{der|en|fro|societé}}, from {{der|en|la|societas|societās, societātem|fellowship, association, alliance, union, community}}, from {{m|la|socius||associated, allied; partner, companion, ally}}, from {{der|en|ine-pro|*sokʷ-yo-||companion}}, from {{der|en|ine-pro|*sekʷ-||to follow}}. {{etydate|1530s}}.<ref>{{R:Etymonline}}</ref>",
+    "ipa": {
+      "uk": "/səˈsaɪ.ə.ti/",
+      "us": "/səˈsaɪ.ə.ti/"
+    }
+  },
+  "social": {
+    "url": "https://en.wiktionary.org/wiki/social",
+    "etymology": "===Etymology===\n{{etymon|en|:bor|frm:social|tree=1}}\nFrom {{bor|en|frm|social}}, from {{der|en|la|sociālis|t=of or belonging to a companion or companionship or association, social}}, from {{m|la|socius|t=a companion, fellow, partner, associate, ally}}, from {{m|la|sequor|t=follow}}. Cognate with {{cog|en|seg|t=man, companion, fellow}}. More at {{l|en|seg}}.",
+    "ipa": {
+      "uk": "/ˈsəʊ.ʃəl/",
+      "us": "/ˈsoʊ.ʃəl/"
+    }
+  },
+  "associate": {
+    "url": "https://en.wiktionary.org/wiki/associate",
+    "etymology": "===Etymology 1===\n{{root|en|ine-pro|*sekʷ-|id=follow}}\nFrom {{inh|en|enm|associat|alt=associat(e)}} (used [[participially]] as well as [[adjectively]] up to {{w|Early Modern English}}), from {{der|en|la|associātus|nocat=1}}, the {{glossary|perfect}} {{glossary|passive}} {{glossary|participle}} of {{m|la|associō||to join, unite}}, from {{af|la|ad-|sociō|nocat=1}}, from {{af|la|socius|-ō|t1=shared, common, kindred|id2=denominative|pos2=first conjugation verb-forming suffix|nocat=1}}.\n\n====Adjective====\n{{en-adj|-}}\n\n# Joined with another or others and having lower [[status]].\n#: {{ux|en|The '''associate''' editor is someone who has some experience in editing but not sufficient experience to qualify for a senior post.}}\n# Having [[partial]] status or [[privileges]].\n#: {{ux|en|He is an '''associate''' member of the club.}}\n# Following or accompanying; [[concomitant]].\n# {{lb|en|biology|dated}} Connected by [[habit]] or [[sympathy]].\n#: {{coi|en|'''associate''' motions|motions that occur sympathetically, in consequence of preceding motions}}\n#* {{quote-book|en|year=1794|author=Erasmus Darwin|title=Zoonomia; Or, The Laws of Organic Life|page=36|text=These '''associate''' ideas are gradually formed into habits of acting together, by frequent repetition, while they are yet separately obedient to the will; as is evident from the difficulty we experience in gaining so exact an idea of the front of St. Paul's church, as to be able to delineate it with accuracy, or in recollecting a poem of a few pages.}}\n\n=====Derived terms=====\n{{col2|en|associate professor|physician associate}}\n\n=====Translations=====\n{{trans-top|joined with others and having equal or near equal status}}\n* Danish: {{t|da|med-}}\n* Finnish: {{t|fi|apulais-}}, {{t+|fi|vara-}} {{q|near equal}}\n* Hungarian: {{t|hu|társ-}}\n* Japanese: [[一緒]][[に]][[やる|やって]][[いる]] ([[いっしょ]][[に]][[やる|やって]][[いる]], issho ni yatte iru), {{t+|ja|仲間|alt=仲間の|tr=[[なかま|なかまの]], nakama no}}, {{t+|ja|同僚|alt=同僚の|tr=[[どうりょう|どうりょうの]], dōryō no}}\n* Korean: {{t|ko|연합(聯合)하다}}, {{t|ko|[[한패(牌)]]-의}}, {{t|ko|[[동료(同僚)]]-의}}\n* Manx: {{t|gv|co-}}\n* Māori: {{t|mi|tuarua}}, {{t|mi|teputi}}, {{t|mi|tūhono}}\n* Portuguese: {{t+|pt|associado}}\n* Romanian: {{t+|ro|asociat}}\n* Russian: {{t+|ru|свя́занный}}\n* Ukrainian: {{t+|uk|пов'я́заний}}\n{{trans-bottom}}\n\n{{trans-top|having partial status or privileges}}\n* Danish: {{t|da|tilknyttet}}\n* Finnish: {{t|fi|apulais-}}, {{t+|fi|vara-}}, {{t+|fi|ulko-}}\n* Hungarian: {{t+|hu|társult}}, {{t+|hu|kül-}}\n* Japanese: {{t+|ja|準|tr=[[じゅん]], jun}}, {{t+|ja|副|tr=[[ふく]], fuku}}\n* Korean: {{t+|ko|준(準)}}\n* Portuguese: {{t+|pt|associado}}\n* Romanian: {{t+|ro|asociat}}\n{{trans-bottom}}\n\n{{trans-top|following or accompanying}}\n* Danish: {{t|da|ledsagende}}\n* Finnish: {{t+|fi|lisä-}}\n* Japanese: {{t+|ja|連想|alt=連想される|tr=[[れんそう|れんそうさせる]], rensōsaseru}}\n* Korean: {{t|ko|[[연상(聯想)]]-의}}\n* Māori: {{t|mi|whakapiri}}\n{{trans-bottom}}",
+    "ipa": {
+      "uk": "/əˈsəʊʃieɪt/",
+      "us": "/əˈsəʊsieɪt/"
+    }
+  },
+  "sociable": {
+    "url": "https://en.wiktionary.org/wiki/sociable",
+    "etymology": "===Etymology===\nFrom {{der|en|frm|sociable}}, from {{der|en|la|sociābilis}}.",
+    "ipa": {
+      "uk": "/ˈsoʊʃəbəl/",
+      "us": "/ˈsoʊʃəbəl/"
+    }
+  },
+  "dissociate": {
+    "url": "https://en.wiktionary.org/wiki/dissociate",
+    "etymology": "===Etymology===\n{{ety|en|:af|la:dissociō|-ate<id:verb>|tree=1}}\n\nFrom {{af|en|la:dissociō|-ate<id:verb><pos:verb-forming suffix>}}, from {{af|la|dis-<t:apart>|sociō<t:join>|nocat=1}}, from {{m|la|socius||related, leagued}}.",
+    "ipa": {
+      "uk": "/dɪˈsəʊ.ʃi.eɪt/",
+      "us": "/dɪˈsoʊ.ʃi.eɪt/"
+    }
+  },
+  "corner": {
+    "url": "https://en.wiktionary.org/wiki/corner",
+    "etymology": "===Etymology 1===\n{{ety|en|id=angle|:inh|enm:corner}}\nFrom {{inh|en|enm|corner}}, from {{der|en|xno|cornere}} (compare {{cog|fro|cornier}}, {{m|fro|corniere|t=corner}}), from {{der|en|fro|corne|t=corner, angle|lit=a horn, projecting point}}, from {{der|en|la-vul|*corna|t=horn}}, from {{der|en|la|cornua}}, plural of {{m|la|cornū|t=projecting point, end, horn}}. The sense of \"angle, corner\" in Old French is not found in Latin or other Romance languages. It was possibly calqued from {{cog|frk|*hurnijā|t=corner, angle}}, which is similar to, and derived from {{m|frk|*hurn}}, the Frankish word for \"horn\".\n\n* Displaced native cognate {{cog|enm|hirn}}, {{m|enm|herne}}, from {{cog|ang|hyrne}}, from {{cog|gem-pro|*hurnijǭ|t=little horn, hook, angle, corner}}, whence modern {{m+|en|hirn|t=nook, corner}}, itself related to {{m|en|horn}}. Also displaced native {{ncog|ang|sċēat}}.\n\n====Noun====\n{{en-noun}}\n[[File:Street corner (7419470322).jpg|right|thumb|A corner (junction of streets) in [[Cork]], [[Ireland]], circa 1910]]\n\n# The [[point]] where two converging lines meet; an [[angle]], either external or internal.\n#: {{ux|en|The '''corners''' of the wire mesh were reinforced with little blobs of solder.}}\n## The space in the angle between converging lines or walls which meet in a point.\n##: {{ux|en|The chimney '''corner''' was full of cobwebs.}}\n##* {{RQ:Jefferies Amateur Poacher|chapter=1|passage=They burned the old gun that used to stand in the dark '''corner''' up in the garret, close to the stuffed fox that always grinned so fiercely. Perhaps the reason why he seemed in such a ghastly rage was that he did not come by his death fairly. Otherwise his pelt would not have been so perfect. And why else was he put away up there out of sight?—and so magnificent a brush as he had too.}}\n##* {{quote-book\n|en\n|year=1982\n|title=The Desert Realm\n|url=https://archive.org/details/desertrealmlands00nati_0/\n|publisher=w:National Geographic Society\n|ISBN=0-87044-331-3\n|LCCN=80-7568\n|OCLC=8281437\n|OL=8343363M\n|page=221\n|pageurl=https://archive.org/details/desertrealmlands00nati_0/page/221/\n|passage=The Altay Mountains to the north prevent rain clouds from reaching the Gurbantünggüt Desert, which fills the center of the Junggar Basin in China's northwest '''corner'''.}}\n## The [[projection]] into space of an angle in a solid object.\n##: {{ux|en|Herbert bruised his shin on the '''corner''' of the coffee table.}}\n## An [[intersection]] of two streets; any of the four outer points off the street at that intersection.\n##: {{ux|en|The liquor store on the '''corner''' also sold lottery tickets.}}\n## {{lb|en|Maine}} The neighborhood surrounding an intersection of rural roads.\n## {{lb|en|attributive}} {{non-gloss|Denoting a premises that is in a convenient local location, notionally, but not necessarily literally, on the corner of two streets.}}\n##: {{ux|en|'''corner''' store'', '''''corner''' deli'', '''''corner''' newsagent}}\n# An edge or [[extremity]]; the part farthest from the center; hence, any [[quarter]] or part, or the direction in which it lies.\n#: {{ux|en|Shining a light in the dark '''corners''' of the mind.&emsp; {{nowrap|I took a trip out to his '''corner''' of town.}}}}\n#* {{RQ:Shakespeare Merchant of Venice|2|7|text=Why, that’s the lady: all the world desires her; / From the four '''corners''' of the earth they come, / To kiss this shrine, this mortal-breathing saint:}}\n#* {{quote-journal|en|year=2018|author=James Lambert|title=Anglo-Indian slang in dictionaries on historical principles|journal=World Englishes|volume=37|page=248|text=Indian English is today one of the most widespread and abundantly used varieties of English, in extensive use not only throughout South Asia but in virtually every '''corner''' of the globe.}}\n# A secret or [[secluded]] place; a remote or out of the way place; a [[nook]].\n#: {{ux|en|On weekends, Emily liked to find a quiet '''corner''' and curl up with a good book.}}\n# An [[embarrassing]] situation; a [[difficulty]].\n# {{lb|en|business|finance}} A [[sufficient]] [[interest]] in a salable [[security]] or commodity to allow the cornering party to influence prices.\n#: {{ux|en|In the 1970s, private investors tried to get a '''corner''' on the silver market, but were ultimately unsuccessful.}}\n#* {{quote-book|en|year=1955|year_published=1959|author=w:Ian Fleming|title={{w|Moonraker (novel)|Moonraker}}|volume=|location=London|publisher=Pan Books|chapter=The Columbite King|page=17|passage=He must have got hold of about £10,000 from somewhere because the Express says that in 1946 he'd bought three tons of Columbite, which cost him around £3000 a ton. He got a £5000 premium on this lot from an American aircraft firm who wanted it in a hurry. Then he started buying futures in the stuff, six months, nine months, a year forward. In three years he'd made a '''corner'''.}}\n## {{lb|en|figuratively}} Complete [[control]] or [[ownership]] of something.\n##* {{quote-journal|en|date=6 April 74|journal=Gay Community News|page=4|author=Sheri|title=Women's Oppression and Separatism vs. Gay Liberation for All|text=It's not my oppression, it's not your oppression but rather ''our'' oppression. No one of us has a '''corner''' on oppression.}}\n# {{lb|en|heading}} ''Relating to the playing field.''\n## {{lb|en|baseball}} One of the four vertices of the [[strike zone]].\n##: {{ux|en|The pitch was just off the '''corner''', low and outside.}}\n## {{lb|en|baseball}} [[first base|First base]] or [[third base]].\n##: {{ux|en|There are runners on the '''corners''' with just one out.}}\n## {{lb|en|football}} A [[corner kick]].\n##* {{quote-journal|en|date=2 December 2026|author=Grace McGrory|title=Boy removed from stadium over alleged racial abuse|journal=w:BBC News|text=Colchester United's Moses Sesay reported hearing discriminatory language as he prepared to take a '''corner''' towards the end of the first half of his club's match at Grimsby Town's Blundell Park on Tuesday night.|accessdate=2 December 2026|archiveurl=https://web.archive.org/web/20261202133426/https://www.bbc.co.uk/news/articles/cm1dvzz7pxw6o}}\n## {{lb|en|American football}} A [[cornerback]].\n## {{lb|en|boxing}} The corner of the [[ring]], which is where the boxer rests before and during a fight.\n## {{lb|en|boxing|by extension}} The group of people who assist a boxer during a [[bout]].\n# A place where people meet for a particular purpose.\n#: {{ux|en|Welcome to our English '''corner'''.}}\n# {{lb|en|obsolete}} A [[point]] scored in a [[rubber]] at [[whist]].\n\n=====Quotations=====\n* '''2006''', Kelly K. Chappell, ''Effects of Concept-based Instruction on Calculus Students’ Acquisition of Conceptual Understanding and Procedural Skill'', in John Dossey, Solomon Friedberg, Glenda Lappan, W. James Lewis (editorial committee), ''Research in Collegiate Mathematics Education VI'', [http://books.google.com/books?id=09UAoCkMa8UC&pg=PA41&dq=%22derivative+at+a+corner%22&hl=en&ei=fzT6TYXqCorEvQP6ht26Aw&sa=X&oi=book_result&ct=result&resnum=1&ved=0CCkQ6AEwAA#v=onepage&q=%22derivative%20at%20a%20corner%22&f=false page 41],\n*: Of the students enrolled in a traditional learning environment, 65% (42 of 65) correctly answered that the function <math>f(x) =|x-3|+4</math> was not differentiable (or had no derivative) at <math>x=3</math>. Of those, 55% (23 of 42) argued that a function did not have a derivative at a '''corner'''.\n\n=====Synonyms=====\n{{col|en\n|angle\n|bend\n|cranny\n|hern\n|hideaway\n|hirn\n|nook\n|recess\n}}\n\n=====Derived terms=====\n{{col3|en|title=Terms derived from ''corner''\n|Bridgewater Corners\n|cater-corner\n|Clinton Corners\n|cornercap|cornerless|cornerlike|cornerman|cornerpiece|cornersome|tricorner\n|Dangerous Corner\n|coffin corner\n|cornerback|Neds Corner\n|corner case\n|corner flag\n|corner kick\n|corner shop\n|cornerstone\n|corner store|chimney-corner|happy corner|kitty wants a corner|pussy wants a corner\n|corner throw\n|corner time\n|corner tooth|photo corner\n|cornerways\n|cornerwise\n|cow corner|soft corner\n|Coxs Corner\n|Crooked Corner|red corner\n|cut corners\n|Dark Corner\n|fight one's corner|every nook and corner\n|Hell Corner|cornerball|cornerboard\n|Hyde Park Corner\n|kitty corner\n|long corner<!--Field hockey term-->\n|Newlands Corner\n|paint oneself into a corner\n|pick corners\n|Pye Corner|write oneself into a corner\n|round the corner\n|Scotch Corner\n|short corner<!--Field hockey term-->\n|street corner,streetcorner\n|Sunny Corner\n|Tattenham Corner\n|turn the corner\n|around the corner|at the corner|back oneself into a corner|boundary corner|box oneself into a corner|catty-corner|chimney corner|corner bath|corner boy|corner bracket|corner forward|corner infield|corner infielder|corner man|corner of the eye|corner of the mouth|corner office|corner pub|corner quote|corner solution|corner-stone|cut off a corner|Dutch corner|elephant in the corner|hole-and-corner|hospital corner|hot corner|in a corner|keystone corner|kitty-corner|nook and corner|out of the corner of one's eye|penalty corner|pincushion corner|puss in the corner|short-corner|turn a corner|in someone's corner|in one's corner}}\n\n=====Descendants=====\n* {{desc|de|Corner|bor=1}}\n* {{desc|ja|コーナー|tr=kōnā|bor=1}}\n* {{desc|ko|코너|bor=1}}\n\n=====Translations=====\n{{trans-see|point where two converging lines meet|angle|vertex}}\n\n{{trans-top-see|space in the angle between converging lines or walls|angle|nook}}\n* Afrikaans: {{t+|af|hoek}}\n* Albanian: {{t+|sq|cep}}, {{t+|sq|skaj}}\n* Arabic: {{t|ar|زَاوِيَة|f}}, {{t|ar|رُكْن|m}}\n*: Algerian Arabic: {{t|arq|قنت|tr=qent}}, {{t|arq|شوكة|tr=šūka}}\n*: Hijazi Arabic: {{t|acw|ركن|m|tr=rukun}}\n*: Moroccan Arabic: {{t|ary|قنت|tr=qunt}}\n*: Omani Arabic: {{t|acx|ربع|tr=rabuʕ}}\n*: Tunisian Arabic: {{t|aeb|تركينة|f|tr=tærkīna}}\n* Armenian: {{t+|hy|անկյուն}}\n* Azerbaijani: {{t+|az|guşə}}, {{t+|az|künc}}\n* Bashkir: {{t|ba|мөйөш}}\n* Basque: {{t|eu|izkina}}\n* Belarusian: {{t|be|кут|m}}\n* Bengali: {{t|bn|কোণার}}, {{t+|bn|কোণ}}\n* Bhojpuri: {{t|bho|कोना}}\n* Bislama: {{t|bi|kona}}\n* Bulgarian: {{t+|bg|ъ́гъл|m}}\n* Burmese: {{t+|my|ထောင့်}}\n* Catalan: {{t+|ca|racó|m}}\n* Chamicuro: {{t|ccc|itso'me}}\n* Chechen: {{t|ce|са}}\n* Chinese:\n*: Cantonese: {{t|yue|角落|tr=gok3 lok6 / gok3 lok1}}, {{t|yue|角落頭|tr=gok3 lok1 tau2}}\n*: Mandarin: {{t+|cmn|角落|tr=jiǎoluò}}, {{t+|cmn|拐角|tr=guǎijiǎo}}, {{t+|cmn|隅|tr=yú}}, {{t+|cmn|旮旯|tr=gālá}}, {{t+|cmn|牆角|tr=qiángjiǎo}} {{qualifier|formed by two walls}}\n* Czech: {{t+|cs|kout|m}}, {{t+|cs|roh|m}}\n* Danish: {{t|da|hjørne|n}}\n* Dutch: {{t+|nl|hoek|m}}\n* Esperanto: {{t+|eo|angulo}}\n* Estonian: {{t+|et|nurk}}\n* Finnish: {{t+|fi|nurkka}}, {{t+|fi|kulma}}\n* French: {{t+|fr|coin|m}}\n* Galician: {{t|gl|recuncho|m}}, {{t|gl|curruncho|m}}, {{t+|gl|canto|m}}\n* Georgian: {{t+|ka|კუთხე}}\n* German: {{t+|de|Ecke|f}}, {{t+|de|Winkel|m}}\n* Gothic: {{t|got|𐍅𐌰𐌹𐌷𐍃𐍄𐌰}}\n* Greek: {{t+|el|γωνία|f}}\n*: Ancient Greek: {{t|grc|γωνία|f}}\n* Hebrew: {{t+|he|פינה|f|tr=piná|alt=פינה \\ פִּנָּה}}\n* Hindi: {{t+|hi|कोना|m}}, {{t|hi|नुक्कड़|m}}\n* Hungarian: {{t+|hu|sarok}}, {{t+|hu|csücsök}}\n* Icelandic: {{t+|is|horn|n}}\n* Igbo: {{t|ig|nchinchi}}\n* Ingrian: {{t|izh|nurkka}}, {{t|izh|kolkka}}, {{t|izh|nukka}}\n* Ingush: {{t|inh|са}}\n* Irish: {{t|ga|cúinne|m}}\n* Italian: {{t+|it|angolo|m}}\n* Japanese: {{t+|ja|隅|tr=すみ, sumi}}, {{t+|ja|コーナー|tr=kōnā}}\n* Kabuverdianu: {{t|kea|béke}}, {{t|kea|béku}}, {{t|kea|kantu}}\n* Kazakh: {{t|kk|бұрыш}}\n* Khmer: {{t+|km|ជ្រុង}}, {{t+|km|កោណ}}\n* Komi:\n*: Komi-Zyrian: {{t|kpv|пельӧс}}\n* Korean: {{t+|ko|구석}}, {{t+|ko|모서리}}, {{t+|ko|코너}}\n* Kyrgyz: {{t+|ky|бурч}}\n* Lao: {{t+|lo|ມຸມ}}\n* Latgalian: {{t|ltg|styurs}}\n* Latin: {{t|la|angulus|m}}\n* Latvian: {{t+|lv|stūris|m}}, {{t|lv|kakts|m}}\n* Lithuanian: {{t|lt|kampas|m}}\n* Lutuv: {{t|clt|kiy}}\n* Macedonian: {{t|mk|агол|m}}, {{t+|mk|ќош|m}}, {{t|mk|ќоше|n}}\n* Malay: {{t+|ms|penjuru}}\n* Malayalam: {{t+|ml|മൂല}}\n* Maltese: {{t|mt|rokna|f}}\n* Manchu: {{t|mnc|ᡥᠣᡧᠣ}}\n* Mansi:\n*: Northern Mansi: {{t-check|mns-nor|ло̄х}} {{attention|mns-nor|check that this is Northern Mansi and not some other variety}}\n* Māori: {{t+|mi|poti}}\n* Mari:\n*: Eastern Mari: {{t|mhr|лук}}, {{t|mhr|пусак}}\n* Middle English: {{t|enm|corner}}, {{t|enm|herne}}\n* Mongolian:\n*: Cyrillic: {{t+|mn|булан}}\n* Norwegian:\n*: Bokmål: {{t+|nb|hjørne|n}}\n* Occitan: {{t+|oc|canton|m}}\n* Old Church Slavonic:\n*: Cyrillic: {{t|cu|кѫтъ|m}}, {{t|cu|ѫгълъ|m}}\n* Old English: {{t|ang|hyrne|f}}\n* Pannonian Rusyn: {{t|rsk|угел|m}}\n* Pashto: {{t+|ps|زاويه|f|tr=zāweyá}}\n* Persian:\n*: Dari: {{t|prs|گوشَه}}, {{t|prs|کُنْج}}\n*: Iranian Persian: {{t|fa-ira|گوشِه}}, {{t|fa-ira|کُنْج}}\n* Plautdietsch: {{t|pdt|Akj|f}}, {{t|pdt|Winkjel|n}}\n* Polish: {{t+|pl|kąt|m}}, {{t+|pl|kącik|m}}, {{t+|pl|węgieł|m}}, {{t+|pl|róg|m}}\n* Portuguese: {{t+|pt|canto|m}}\n* Romanian: {{t+|ro|ungher}}, {{t+|ro|colț}}\n* Russian: {{t+|ru|у́гол|m}}, {{t+|ru|уголо́к|m}}\n* Sanskrit: {{t+|sa|कोण|m}}, {{t+|sa|अश्रि|f}}\n* Scottish Gaelic: {{t|gd|oisinn|f}}\n* Serbo-Croatian:\n*: Cyrillic: {{t|sh|ку̑т|m}}\n*: Latin: {{t+|sh|kȗt|m}}\n* Shan: {{t|shn|ထွင်ႉ}}\n* Sicilian: {{t+|scn|agnuni|m}}, {{t+|scn|àngulu|m}}\n* Slovak: {{t|sk|kút|m}}, {{t|sk|roh|m}}\n* Slovene: {{t+|sl|vogal|m}}\n* Sorbian:\n*: Lower Sorbian: {{t|dsb|rog|m}}\n* Spanish: {{t+|es|rincón|m}} {{q|inside}}, {{t+|es|esquina|f}} {{q|outside}}, {{t+|es|ostugo|m}} {{q|inside}}, {{t+|es|sucucho|m}} {{q|inside}}\n* Subanen:\n*: Lapuyan Subanun: {{t|laa|shelengayan}}\n* Swahili: {{t+|sw|kona}}\n* Swedish: {{t+|sv|hörn|n}}\n* Tajik: {{t|tg|гӯша}}, {{t|tg|кунҷ}}\n* Tamil: {{t+|ta|மூலை}}, {{t+|ta|கோடி}}\n* Tatar: {{t+|tt|почмак}}, {{t|tt|мөеш}}\n* Telugu: {{t+|te|మూల}}\n* Thai: {{t+|th|มุม}}\n* Tibetan: {{t|bo|ཟུར}}\n* Tongan: {{t|to|tuliki}}\n* Turkish: {{t+|tr|köşe}}, {{t+|tr|bucak}}\n*: Ottoman Turkish: {{t|ota|بوجاق|tr=bucak}}, {{t|ota|كوشه|tr=köşe}}, {{t|ota|زاویه|tr=zâviye}}, {{t|ota|كنج|tr=künc}}\n* Turkmen: {{t|tk|künjek}}, {{t|tk|çüňk}}\n* Udmurt: {{t|udm|сэрег}}\n* Ukrainian: {{t|uk|кут|m}}, {{t|uk|куто́к|m}}\n* Urdu: {{t|ur|کونا|m}}, {{t|ur|نُکَّڑ|m}}, {{t|ur|گوشَہ|m}}\n* Uyghur: {{t|ug|بۇرجەك}}\n* Uzbek: {{t+|uz|burchak}}\n* Vietnamese: {{t+|vi|góc}}\n* Welsh: {{t|cy|congl|f}}, {{t+|cy|cornel|m|f}}\n* Yaghnobi: {{t|yai|бурҷ}}\n* Yiddish: {{t|yi|ווינקל|m|n}}\n{{trans-bottom}}\n\n{{trans-top|projection into space of an angular solid}}\n* Bulgarian: {{t+|bg|връх|m}}, {{t+|bg|ъ́гъл|m}}, {{t+|bg|ръб|m}}\n* Finnish: {{t+|fi|kulma}}\n* Georgian: {{t-needed|ka}}\n* German: {{t+|de|Ecke|f}}\n* Greek: {{t+|el|γωνία|f}}\n*: Ancient Greek: {{t|grc|γωνία|f}}\n* Hindi: {{t+|hi|कोण|m}}\n* Irish: {{t|ga|coirneál|m}}\n* Italian: {{t+|it|sporgenza|f}}, {{t|it|angolo sporgente}}, {{t|it|pietra d'angolo}}\n* Japanese: {{t+|ja|角|tr=かど, kado}}\n* Macedonian: {{t|mk|агол|m}}, {{t+|mk|ќош|m}}, {{t|mk|ќоше|n}}\n* Portuguese: {{t+|pt|quina|f}}\n* Russian: {{t+|ru|у́гол|m}}\n* Sorbian:\n*: Lower Sorbian: {{t|dsb|rog|m}}\n* Swahili: {{t+|sw|kona}}\n{{trans-bottom}}\n\n{{trans-top|intersection of two streets}}\n* Albanian: {{t+|sq|kënd|m}}\n* Armenian: {{t+|hy|անկյուն}}\n* Basque: {{t|eu|izkina}}\n* Belarusian: {{t|be|рог|m}}\n* Bulgarian: {{t+|bg|ъ́гъл|m}}\n* Catalan: {{t+|ca|cantonada|f}}\n* Chinese:\n*: Mandarin: {{t+|cmn|角|tr=jiǎo}}, {{t+|cmn|街角}}\n* Czech: {{t+|cs|roh|m}}\n* Danish: {{t|da|hjørne|n}}\n* Dutch: {{t+|nl|hoek}}\n* Esperanto: {{t|eo|stratangulo}}, {{t+|eo|angulo}}\n* Estonian: {{t+|et|nurk}}\n* Finnish: {{t+|fi|kulma}}, {{t|fi|kadunkulma}}\n* French: {{t+|fr|coin|m}}\n* Galician: {{t+|gl|esquina|f}}\n* Georgian: {{t+|ka|კუთხე}}\n* German: {{t+|de|Ecke|f}}\n* Greek: {{t+|el|γωνία|f}}, {{t+|el|γωνιά|f}}\n* Hebrew: {{t+|he|פינה|f|tr=piná|alt=פינה / פִּנָּה}}\n* Hindi: {{t|hi|नुक्कड़}}\n* Hungarian: {{t+|hu|sarok}}\n* Irish: {{t|ga|coirneál|m}}\n* Italian: {{t+|it|angolo|m}}\n* Japanese: {{t+|ja|街角|tr=まちかど, machikado}}, {{t+|ja|角|tr=かど, kado}}, {{t+|ja|コーナー|tr=kōnā}}\n* Kabuverdianu: {{t|kea|béke}}, {{t|kea|béku}}\n* Korean: {{t+|ko|모퉁이}}, {{t+|ko|가각(街角)}}, {{t+|ko|코너}}\n* Latvian: {{t+|lv|stūris|m}}\n* Lithuanian: {{t|lt|kampas|m}}\n* Macedonian: {{t|mk|а́гол|m}}, {{t+|mk|ќош|m}}, {{t|mk|ќо́ше|n}}\n* Norwegian:\n*: Bokmål: {{t+|nb|hjørne|n}}\n* Old English: {{t|ang|hyrne|f}}\n* Persian:\n*: Iranian Persian: {{t|fa-ira|نَبْش}}\n* Polish: {{t+|pl|róg|m}}\n* Portuguese: {{t+|pt|esquina|f}}\n* Romanian: {{t+|ro|colț}}\n* Russian: {{t+|ru|у́гол|m}}\n* Serbo-Croatian:\n*: Cyrillic: {{t|sh|у̏гао|m}}\n*: Latin: {{t+|sh|ȕgao|m}}\n* Slovak: {{t|sk|roh|m}}\n* Slovene: {{t+|sl|vogal|m}}\n* Spanish: {{t+|es|esquina|f}}\n* Swahili: {{t+|sw|kona}}\n* Swedish: {{t+|sv|korsning|c}}, {{t+|sv|hörn|n}}\n* Tamil: {{t+|ta|முனை}}\n* Telugu: {{t+|te|మూల}}\n* Turkish: {{t+|tr|kavşak}}\n* Ukrainian: {{t+|uk|ріг|m}}\n* Uzbek: {{t+|uz|muyush}}\n* Vietnamese: {{t+|vi|góc}}\n* Yiddish: {{t|yi|ראָג|m}}, {{t|yi|ווינקל|m|n}}\n{{trans-bottom}}\n\n{{trans-top|part or region farthest from the center}}\n* Albanian: {{t+|sq|skaj}}\n* Bulgarian: {{t+|bg|край|m}}, {{t+|bg|кът|m}}\n* Finnish: {{t+|fi|perä}} {{qualifier|geographically}}; {{t+|fi|sopukka}} {{qualifier|of mind}}\n* Galician: {{t+|gl|canto|m}}\n* Irish: {{t|ga|deireadh|m}}\n* Māori: {{t|mi|pī}} {{qualifier|of the eye or mouth}}, {{t|mi|pī o te kanohi}} {{qualifier|of the eye}}, {{t|mi|pī o te waha}} {{qualifier|of the mouth}}, {{t|mi|pito}} {{qualifier|of the Earth}}\n* Portuguese: {{t+|pt|canto|m}}\n* Russian: {{t+|ru|уголо́к|m}}, {{t+|ru|коне́ц|m}}\n* Swahili: {{t+|sw|kona}}\n* Tamil: {{t+|ta|கோடி}}\n{{trans-bottom}}\n\n{{trans-top|secret or secluded place}}\n* Armenian: {{t+|hy|անկյուն}}\n* Bulgarian: {{t+|bg|кътче|n}}, {{t+|bg|кът|m}}\n* Catalan: {{t+|ca|amagatall|m}}, {{t+|ca|racó|m}}\n* Finnish: {{t+|fi|soppi}}, {{t+|fi|sopukka}}, {{t+|fi|nurkkaus}}\n* French: {{t+|fr|coin|m}}\n* German: {{t+|de|Ecke|f}}\n* Greek: {{t+|el|γωνιά|f}}\n* Irish: {{t|ga|cearn|f}}\n* Japanese: {{t+|ja|コーナー|tr=kōnā}}\n* Latin: {{t|la|angulus|m}}\n* Macedonian: {{t|mk|ка́тче|n}}, {{t|mk|ќоше|n}}\n* Middle English: {{t|enm|corner}}, {{t|enm|herne}}\n* Portuguese: {{t+|pt|canto|m}}\n* Russian: {{t+|ru|у́гол|m}}, {{t+|ru|уголо́к|m}}, {{t+|ru|закуто́к|m}}\n* Sicilian: {{t+|scn|agnuni|m}}\n* Swahili: {{t+|sw|kona}}\n* Swedish: {{t+|sv|hörna|c}}\n* Telugu: {{t+|te|మూల}}\n* Turkish:\n*: Ottoman Turkish: {{t|ota|زاویه|tr=zâviye}}\n* Ukrainian: {{t|uk|куто́к|m}}, {{t|uk|за́куток|m}}\n* Yiddish: {{t|yi|ווינקל|m|n}}, {{t|yi|ווינקעלע|n}}\n{{trans-bottom}}\n\n{{trans-top|business: interest that is sufficient for price manipulation}}\n* Finnish: {{t+|fi|nurkka}}\n* Irish: {{t|ga|monaplacht|f}}\n* Swahili: {{t+|sw|kona}}\n{{trans-bottom}}\n\n{{trans-top|baseball: one of the four vertices of the strike zone}}\n{{trans-bottom}}\n\n{{trans-top|baseball: first or third base}}\n* Spanish: {{t+|es|esquina|f}}\n{{trans-bottom}}\n\n{{trans-see|football: corner kick|corner kick}}\n\n{{checktrans-top}}\n* Georgian: {{t+check|ka|კუთხე}}\n{{trans-bottom}}\n\n====Verb====\n{{en-verb}}\n\n# {{lb|en|transitive}} To [[drive]] (someone or something) into a corner or other [[confined]] space.\n#: {{ux|en|The cat had '''cornered''' a cricket between the sofa and the television stand.}}\n#* {{RQ:en:New York Times|date=2013-06-18|author=w:Simon Romero|title=Protests Widen as Brazilians Chide Leaders|url=http://www.nytimes.com/2013/06/19/world/americas/brazilian-leaders-brace-for-more-protests.html|accessdate=21 June 2013\n|passage=In Juazeiro do Norte, demonstrators '''cornered''' the mayor inside a bank for hours and called for his impeachment, while thousands of others protested teachers’ salaries.|archiveurl=https://web.archive.org/web/20250901064728/https://www.nytimes.com/2013/06/19/world/americas/brazilian-leaders-brace-for-more-protests.html|archivedate=1 September 2025}}\n# {{lb|en|transitive}} To [[trap]] in a position of great difficulty or hopeless embarrassment.\n#: {{ux|en|The reporter '''cornered''' the politician by pointing out the hypocrisy of his position on mandatory sentencing, in light of the politician's own actions in court.}}\n# {{lb|en|transitive}} To put (someone) in an [[awkward]] [[situation]].\n# {{lb|en|finance|business|transitive}} To get sufficient [[command]] of (a stock, [[commodity]], etc.), so as to be able to [[manipulate]] its [[price]].\n#: {{ux|en|The buyers attempted to '''corner''' the shares of the railroad stock, so as to facilitate their buyout.}}\n#: {{ux|en|It's extremely hard to '''corner''' the petroleum market because there are so many players.}}\n# {{lb|en|automotive|transitive}} To [[turn]] a corner or drive around a [[curve]].\n#: {{ux|en|As the stock car driver '''cornered''' the last turn, he lost control and spun out.}}\n#* {{quote-book|en|year=1955|year_published=1959|author=w:Ian Fleming|title={{w|Moonraker (novel)|Moonraker}}|volume=|location=London|publisher=Pan Books|chapter=Missing Person|page=143|passage=Could he hope to keep up with the Mercedes on A20? Drax had two passengers. His car might not be tuned. But with that independent springing he could '''corner''' better than Bond. The old Bentley was a bit high off the ground for this sort of work.}}\n# {{anchor|handle}}{{lb|en|automotive|intransitive}} To [[handle]] while moving around a corner in a road or otherwise turning.\n#: {{ux|en|That BMW '''corners''' well, but the suspension is too stiff.}}\n# {{lb|en|transitive}} To supply with corners.\n#* {{quote-book|en|year=1937|title=Mechanical World and Engineering Record|volume=102|page=208\n|passage=Tool for '''cornering''' and cutting off copper switch blades}}\n\n=====Derived terms=====\n{{col|en|corner the market|corner up|cornerer|outcorner|cornerable\n}}\n\n=====Translations=====\n{{trans-top|to drive into a corner}}\n* Catalan: {{t+|ca|arraconar}}, {{t+|ca|acular}}\n* Finnish: {{t+|fi|saartaa}}; {{t|fi|[[ajaa]] [[nurkkaan]]}}, {{t|fi|[[ahdistaa]] [[nurkkaan]]}}\n* French: {{t+|fr|rencogner}}\n* Galician: {{t+|gl|acantoar}}\n* Greek: {{t+|el|στριμώχνω}}\n* Portuguese: {{t+|pt|encurralar}}\n* Russian: {{t|ru|[[загонять]] [[в]] [[угол]]}} {{q|literally}}\n* Spanish: {{t+|es|acorralar}}\n* Swahili: {{t+|sw|kona}}\n* Swedish: {{t+|sv|tränga in}}\n* Ukrainian: {{t|uk|заганя́ти в кут|impf}}, {{t|uk|заганя́ти у ву́гол|impf}}\n{{trans-bottom}}\n\n{{trans-top|to trap in a difficult position}}\n* Catalan: {{t+|ca|acular}}\n* Dutch: {{t+|nl|klemzetten}}\n* Finnish: {{t|fi|[[ajaa]] [[nurkkaan]]}}, {{t+|fi|pussittaa}}\n* French: {{t+|fr|piéger}}, {{t+|fr|acculer}}\n* German: {{t|de|in die Enge treiben}}\n* Hebrew: {{t|he|דחק לפינה|tr=dakhák l'finá}}, {{t+|he|סגר|alt=סגר (על)|tr=sagár (al)}}\n* Hungarian: {{t+|hu|sarokba szorít}}\n* Polish: {{t|pl|zapędzać w kozi róg|impf}}, {{t+|pl|zapędzić w kozi róg|pf}}\n* Portuguese: {{t+|pt|encurralar}}\n* Russian: {{t+|ru|ставить в тупик}}, {{t|ru|загонять в у́гол}}\n* Spanish: {{t+|es|acorralar}}\n* Swahili: {{t+|sw|kona}}\n* Ukrainian: {{t|uk|заганя́ти у глухи́й кут|impf}}\n{{trans-bottom}}\n\n{{trans-top|business: to get sufficient command of a stock or commodity to be able to manipulate prices}}\n* Esperanto: {{t|eo|akapari}}\n* Finnish: {{t+|fi|nurkata}}\n* French: {{t-check|fr|[[négocier]] un [[prix de gros]]}}, {{t+|fr|cornériser}}\n* Swahili: {{t+|sw|kona}}\n{{trans-bottom}}\n\n{{trans-top|automotive: to turn a corner}}\n* Finnish: {{t+|fi|kääntää}}\n* French: {{t+|fr|tourner}}\n* Greek: {{t+|el|στρίβω}}\n* Portuguese: {{t+|pt|dobrar}}, {{t+|pt|virar}}\n* Spanish: {{t+|es|girar}}, {{t+|es|virar}}\n{{trans-bottom}}\n\n{{trans-top|automotive: to handle while turning}}\n* Finnish: {{t+|fi|kääntyä}}\n* French: {{t+|fr|manœuvrer}}\n* Spanish: {{t+|es|maniobrar}}\n* Swahili: {{t+|sw|kona}}\n{{trans-bottom}}\n\n====Interjection====\n{{en-intj}}\n\n# {{n-g|Spoken by service staff such as waiters when walking around a corner, to warn other staff and prevent a collision.}}",
+    "ipa": {
+      "uk": "/ˈkɔː.nə(ɹ)/",
+      "us": "/ˈkɔɹ.nɚ/"
+    }
+  },
+  "unicorn": {
+    "url": "https://en.wiktionary.org/wiki/unicorn",
+    "etymology": "===Etymology===\n{{ety|en|:inh|enm:unicorne|tree=1}}\nFrom {{inh|en|enm|unicorne}}, {{m|enm|unikorn}}, from {{der|en|xno|unicorne}}, {{der|en|fro|unicorne}}, and their source, {{der|en|la|ūnicornis}}, (from {{com|la|ūnus|t1=one|cornū|t2=horn|nocat=1}}), a {{clq|la|grc|μονόκερως|t=having one horn|pos=(from {{com|grc|μόνος|t1=one|κέρας|t2=horn|nocat=1}})|nocap=1|nocat=1}}. Displaced native {{ncog|ang|ānhorn}}, itself a calque of the Latin term. {{etydate|early 13th c.}} {{doublet|en|licorne}}.\n\n* Other senses from either rarity (''e.g.'', possessing multiple skills) or by physical resemblance to having a horn (''e.g.'', howitzer). The finance sense was {{coin|en|Q19663074|nocap=1|nobycat=1}} and first used in a 2013 article.<ref>{{cite-web|work={{w|TechCrunch}}|title=Welcome to the Unicorn Club: Learning from Billion-Dollar Startups|author=Aileen Lee|authorlink=Aileen Lee|date=2 November 2013|titleurl=https://techcrunch.com/2013/11/02/welcome-to-the-unicorn-club/|passage=We found 39 companies belong to what we call the “Unicorn Club” (by our definition, U.S.-based software companies started since 2003 and valued at over $1 billion by public or private market investors).|archiveurl=https://web.archive.org/web/20261006000818/https://techcrunch.com/2013/11/02/welcome-to-the-unicorn-club/|archivedate=6 October 2026}}</ref>",
+    "ipa": {
+      "uk": "/ˈjuː.nɪ.kɔːn/",
+      "us": "/ˈju.nɪ.kɔɹn/"
+    }
+  },
+  "cornea": {
+    "url": "https://en.wiktionary.org/wiki/cornea",
+    "etymology": "===Etymology===\nFrom {{uder|en|la|cornea tela||horny tissue}}, from {{m|la|cornu||horn}}.",
+    "ipa": {
+      "uk": "/ˈkɔː(ɹ)ni.ə/",
+      "us": "/ˈkɔː(ɹ)ni.ə/"
+    }
+  },
+  "cornucopia": {
+    "url": "https://en.wiktionary.org/wiki/cornucopia",
+    "etymology": "===Etymology===\n{{ety|en|:bor|la:cornūcōpia|text=+|tree=1}}",
+    "ipa": {
+      "uk": "/ˌkɔː.njəˈkəʊ.pi.ə/",
+      "us": "/ˌkɔɹ.nəˈkoʊ.pi.ə/"
+    }
+  },
+  "capricorn": {
+    "url": "https://en.wiktionary.org/wiki/Capricorn",
+    "etymology": "===Etymology===\nFrom {{der|en|la|Capricornus}}. {{surface analysis|en|capri-|corn|t2=horn}}.",
+    "ipa": {
+      "uk": "/ˈkæp.ɹɪˌkɔːn/",
+      "us": "/ˈkæp.ɹɪˌkɔɹn/"
+    }
+  },
+  "distich": {
+    "url": "https://en.wiktionary.org/wiki/distich",
+    "etymology": "===Etymology===\n{{ety|en|:bor|la:distichon|tree=1}}\nFrom {{bor|en|la|distichon|t=a poem of two verses, a distich consisting of a hexameter and a pentameter}}, from {{der|en|grc|δίστιχον}}.",
+    "ipa": {
+      "uk": "/ˈdɪstɪk/",
+      "us": "/ˈdɪstɪk/"
+    }
+  },
+  "monostich": {
+    "url": "https://en.wiktionary.org/wiki/monostich",
+    "etymology": "===Etymology===\nFrom {{der|en|grc|μόνος||alone, single}} + {{m|grc|στίχος||line}}. See {{m|en|stich}}.",
+    "ipa": {
+      "uk": "/məˈnɒstɪk/",
+      "us": "/məˈnɒstɪk/"
+    }
+  },
+  "hemistich": {
+    "url": "https://en.wiktionary.org/wiki/hemistich",
+    "etymology": "===Etymology===\nFrom {{bor|en|fr|hémistiche}}, from {{der|en|la|hēmistichium}}, from {{der|en|grc|ἡμιστίχιον}}, from {{affix|nocat=1|grc|ἡμι-|t1=half|στίχος|t2=verse}}.",
+    "ipa": {
+      "uk": "/ˈhɛmɪstiːʃ/",
+      "us": "/ˈhɛmɪstɪk/"
+    }
+  },
+  "stichomythia": {
+    "url": "https://en.wiktionary.org/wiki/stichomythia",
+    "etymology": "===Etymology===\nFrom {{uder|en|la|-}}, from {{uder|en|grc|στιχομυθία}}, from {{m|grc|στίχος||line of verse}} (see {{af|en|sticho-}}) + {{m|grc|μῦθος||speech}}.",
+    "ipa": {
+      "uk": "/stɪkəˈmɪθɪə/",
+      "us": "/stɪkəˈmɪθɪə/"
+    }
+  },
+  "distichous": {
+    "url": "https://en.wiktionary.org/wiki/distichous",
+    "etymology": "===Etymology===\n{{ety|en|:af|distich|-ous|tree=1}}\nFrom {{af|en|distich|-ous}}.",
+    "ipa": {
+      "uk": "/ˈdɪstɪkəs/",
+      "us": "/ˈdɪstɪkəs/"
+    }
+  },
+  "seminate": {
+    "url": "https://en.wiktionary.org/wiki/seminate",
+    "etymology": "===Etymology===\nFrom {{bor|en|la|seminatus|seminat-}}, perfect passive participial stem of {{m|la|seminō||to plant, sow}}. {{doublet|en|semé|semined}}.",
+    "ipa": {
+      "uk": "/ˈsɛmɪneɪt/",
+      "us": "/ˈsɛmɪneɪt/"
+    }
+  },
+  "disseminate": {
+    "url": "https://en.wiktionary.org/wiki/disseminate",
+    "etymology": "===Etymology===\n{{ety|en|:bor|la:dissēminātus|text=+|tree=1|nodot=1}}, the {{glossary|perfect}} {{glossary|passive}} {{glossary|participle}} of {{m|la|dissēminō||to broadcast, disseminate}} (see {{af|en|-ate|id1=verb|pos1=verb-forming suffix}}), further from {{m|la|dis-||asunder, in all directions}} + {{m|la|sēminō||to plant, sow}}, from {{m|la|sēmen||seed}} + {{m|la|-ō|id=denominative|pos=verb-forming suffix}}. See also {{cog|enm|disseminat|disseminat(e)|t=disseminated}}.",
+    "ipa": {
+      "uk": "/dɪˈsɛmɪˌneɪt/",
+      "us": "/dɪˈsɛmɪˌneɪt/"
+    }
+  },
+  "inseminate": {
+    "url": "https://en.wiktionary.org/wiki/inseminate",
+    "etymology": "===Etymology===\n{{bor+|en|la|inseminātus}}, the [[perfect passive participle]] of {{m|la|insemino|insemināre|to sow}}. {{surf|en|in-|seminate}}.",
+    "ipa": {
+      "uk": "/ɪnˈsɛmɪneɪt/",
+      "us": "/ɪnˈsɛmɪneɪt/"
+    }
+  },
+  "seminary": {
+    "url": "https://en.wiktionary.org/wiki/seminary",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*seh₁-|id=sow}}\nFrom {{bor|en|la|sēminārium}}, from {{m|la|sēmen||seed}}. Compare {{m|en|seminar}}. In the ground sense, from {{inh|en|enm|semynair}}, {{m|enm|semynary}}.",
+    "ipa": {
+      "uk": "/ˈsɛmɪnəɹi/",
+      "us": "/ˈsɛmənɛɹi/"
+    }
+  },
+  "seminal": {
+    "url": "https://en.wiktionary.org/wiki/seminal",
+    "etymology": "===Etymology===\n{{etymon|en|:inh|enm:seminal<ety:bor<fro:seminal<ety:inh<la:sēminālis>>>>|tree=1}}\nFrom {{inh|en|enm|seminal}}, {{m|enm|semynal}}, from {{der|en|fro|seminal}}, {{m|fro|seminale}}, from {{der|en|la|sēminālis}}, ultimately from oblique stem of {{der|en|la|sēmen|alt=sēmen, sēminis|t=seed}} {{suf|en||-al}}.",
+    "ipa": {
+      "uk": "/ˈsɛmɪnəl/",
+      "us": "/ˈsɛmɪnəl/"
+    }
+  },
+  "series": {
+    "url": "https://en.wiktionary.org/wiki/series",
+    "etymology": "===Etymology===\n{{etymon|en|:bor|la:seriēs|tree=1}}\nAttested from the 1610s;<ref>{{R:Etymonline|series}}</ref> {{bor+|nocap=1|en|la|seriēs}}, from {{m|la|sero|serere|t=to join together, bind}}, ultimately from {{der|en|ine-pro|*ser-|t=to bind, put together, to line up|id=bind}}. Related to {{m|en|desert}}, {{m|en|insert}}, {{m|en|sermon}}, and {{m|en|sorcerer}}.",
+    "ipa": {
+      "uk": "/ˈsɪə.ɹiːz/",
+      "us": "/ˈsɪɹ.iz/"
+    }
+  },
+  "desert": {
+    "url": "https://en.wiktionary.org/wiki/desert",
+    "etymology": "===Etymology 1===\n[[File:Gusev Spirit 01.jpg|thumb|A desert on [[Mars]]]]\n{{root|en|ine-pro|*ser- (bind)}}\nFrom {{inh|en|enm|desert|t=wilderness|id=wilderness}}, from {{der|en|fro|desert}}, from {{der|en|la|dēsertum}}, past participle of {{m|la|desero|dēserō|to abandon}}. Generally displaced native {{ncog|ang|wēsten}}. {{false cognate|egy|dšrt}}.\n\n====Pronunciation====\n* {{IPA|en|/ˈdɛz.ət/|a=RP}}\n* {{audio|en|LL-Q1860 (eng)-Vealhurl-desert.wav|a=Southern England}}\n* {{enPR|dĕz'ərt|a=GA}}, {{IPA|en|/ˈdɛz.ɚt/}}\n** {{audio|en|en-us-desert-noun.ogg|a=US|pos=noun}}\n* {{enPR|dəzärt'|a=Appalachians,obsolete}}, {{IPA|en|/dəˈzɑɹt/}}<ref>{{R:en:Hall:1942|1|12|42}}</ref>\n* {{rhymes|en|ɛzə(ɹ)t|s=2}}\n\n====Noun====\n{{en-noun|~}}\n\n# A [[barren]] area of land or [[desolate]] [[terrain]], especially one with little water or [[vegetation]]; a [[wasteland]].\n#* {{RQ:Spenser Daphnaida|sig=&#91;C4&#93;|page=28|passage=And [[ye]] [[poor]]e [[pilgrims|Pilgrimes]], that [[with|vvith]] [[restless|reſtleſſe]] [[toil|toyle]] <br> [[weary|VVearie]] [[yourselves|your ſelues]] in [[wandering|vvandring]] '''deſert''' [[ways|vvayes]] {{...}}}}\n#* {{RQ:Pope Windsor Forest|passage=Not thus the land [[appeared|appear'd]] in ages past, <br> A dreary '''desert''' and a gloomy waste.}}\n## In particular, a barren, [[arid]] area of land which is [[hot]], with [[sandy]], rocky, or [[parched]] ground.<!--in contrast to polar deserts covered in ice which are deserts in sense 1 but not 1.1-->\n##* {{quote-journal|en|year=1805|month=December|author=Julius Griffiths|title=A Journey across the Desert|journal=The Monthly Mirror|page=362\n|passage=It is wholly out of the power of language to convey any idea of the blissful enjoyment of obtaining water, after an almost total want of it, during eight and forty hours, in the scorching regions of an Arabian '''desert''', in the month of July.}}\n##* {{quote-book|en|year=1892|author=w:James Yoxall| chapter=5|title=The Lonely Pyramid|passage=The '''desert''' storm was riding in its strength; the travellers lay beneath the mastery of the fell [[simoom]]. Whirling wreaths and columns of burning wind, rushed around and over them.}}\n# {{lb|en|figuratively}} Any barren place or situation.\n#* {{quote-book|en|year=1858|author=William Howitt|title=Land, Labour, and Gold; Or, Two Years in Victoria|page=54|passage=He declared that the country was an intellectual '''desert'''; that he was famishing for spiritual aliment, and for discourse on matters beyond mere nuggets, prospectings, and the price of gold.}}\n#* {{quote-journal|en|year=1964|month=March|title=News and Comment: Which way to the West?|journal=Modern Railways|page=147|text=By contrast, the WR route is an economic '''desert''' between [[Newbury]] and [[Taunton]].}}\n#* {{quote-book|en|year=2006|author=Philip N. Cooke|title=Creative Industries in Wales: Potential and Pitfalls|page=34|passage=So the question that is commonly asked is, why put a media incubator in a media '''desert''' and have it managed by a civil servant?}}\n\n=====Derived terms=====\n{{col|en|Asian desert sparrow\n|Asian desert warbler\n|Central Desert\n|Chinese desert cat\n|concrete desert\n|daughter of the desert\n|deagle\n|desert apricot\n|desert bean\n|desert bloom\n|desert blue\n|desert boot\n|desert candle\n|desert cardinal\n|desert cat\n|Desert Center\n|desert chicory\n|desert cooler\n|desert cottontail|desert broomrape|desert fever|desert lemon|desert lime|desert dandelion\n|desert date\n|desert dolly\n|desert fox\n|desert fruit cake\n|desertful\n|desert glue\n|desert hare\n|desert holly\n|desertian\n|desertic\n|deserticole\n|deserticolous\n|desertification\n|desertify\n|desert ironwood\n|desert island\n|desert kite\n|desert kit fox\n|desertland\n|desert lark\n|desert lavender\n|desertlike\n|desert lily\n|desert locust\n|desert lynx\n|desert marigold\n|desert mistletoe\n|desert mole rat\n|desert monitor\n|desert mouse\n|desert oak\n|desert onion\n|desertophile\n|desert pavement\n|desert pea\n|desert peach\n|desert pear\n|desert physa\n|desert raisin\n|desert rat\n|desert rheumatism\n|desert rock\n|desert rose\n|desert rue\n|desert sand\n|desertscape\n|desert soil\n|desert sore\n|desert sparrow\n|desert tea\n|desert-thorn\n|desert tomato\n|desert tortoise\n|desert truffle\n|desert varnish\n|desertward\n|desertwards\n|desert whale\n|desert wheatear\n|desert willow\n|desertworthy\n|deserty\n|flowering desert\n|food desert\n|medical desert\n|Mojave Desert\n|nondesert\n|Nubian Desert\n|palaeodesert\n|paleodesert\n|Peruvian desert fox\n|polar desert\n|preach in the desert\n|Sahara Desert\n|Sechura desert fox\n|semi-desert,semidesert\n|ship of the desert\n|son of the desert\n|Sturt's desert pea\n|Sturt's desert rose\n|subdesert\n|sub-desert\n|transdesert\n}}\n\n=====Translations=====\n{{trans-top|barren area}}{{multitrans|data=\n* Abkhaz: {{tt|ab|ацәҳәыра}}\n* Afrikaans: {{tt+|af|woestyn}}\n* Akkadian: {{t|akk|idīnum|m}}\n* Albanian: {{tt+|sq|shkretëtirë|f}}\n* Altai:\n*: Southern Altai: {{t|alt|чӧл}}\n* Amharic: {{tt|am|በረሃ}}\n* Arabic: {{tt+|ar|صَحْرَاء|f}}\n*: Egyptian Arabic: {{tt|arz|صحرة|f|tr=ṣaḥara}}\n*: Hijazi Arabic: {{t|acw|صحرا|f|tr=ṣaḥra}}, {{t|acw|بَرّ|m|tr=barr}}\n*: South Levantine Arabic: {{t|ajp|صحرا|f|tr=ṣaḥra}}\n* Aramaic:\n*: Assyrian Neo-Aramaic: {{t|aii|ܡܲܕ݂ܒܪܵܐ|m}}\n*: Hebrew script: {{tt|arc|מדברא|m|tr=maḏbrā}}\n*: Syriac: {{tt|arc|ܡܕܒܪܐ|m|tr=maḏbrā}}\n* Armenian: {{tt+|hy|անապատ}}\n* Aromanian: {{tt|rup|irnjii|f}}, {{tt|rup|pundii|f}}, {{tt|rup|pustilii|f}}\n* Assamese: {{tt|as|মৰুভূমি}}\n* Asturian: {{tt+|ast|ermu|m}}, {{tt+|ast|desiertu|m}}\n* Azerbaijani: {{tt+|az|çöl}}, {{tt+|az|səhra}}\n* Bashkir: {{tt|ba|сүл}}, {{tt|ba|сүллек}}\n* Basque: {{tt+|eu|basamortu}}\n* Belarusian: {{tt|be|пусты́ня|f}}\n* Bengali: {{tt+|bn|মরুভূমি}}\n* Bhojpuri: {{tt|bho|रेगिस्तान}}\n* Bontoc:\n*: Eastern Bontoc: {{tt|ebk|potaw}}, {{tt|ebk|nakkaiang ay lota}}\n* Breton: {{tt|br|dezerzh|f}}\n* Bulgarian: {{tt+|bg|пусти́ня|f}}\n* Burmese: {{tt+|my|သဲကန္တာရ}}, {{tt+|my|ကန္တာရ}}\n* Buryat: {{tt|bua|сүл}}\n* Carpathian Rusyn: {{tt|rue|пустыня|f}}\n* Catalan: {{tt+|ca|desert|m}}\n* Chechen: {{tt|ce|гӏум-аре}}\n* Cherokee: {{tt|chr|ᎢᎾᎨ}}\n* Chichewa: {{tt|ny|chipalamba|7}}, {{tt|ny|chipululu|7}}, {{tt|ny|nkhwangala|7}}\n* Chinese:\n*: Cantonese: {{tt|yue|沙漠|tr=saa1 mok6}}\n*: Dungan: {{tt|dng|гуәбый}}, {{tt|dng|гуәбыйтан}}, {{tt|dng|кунтан}}, {{tt|dng|савә}}, {{tt|dng|сатан}}\n*: Eastern Min: {{tt|cdo|沙漠|tr=să-mŏk}}\n*: Hakka: {{tt|hak|沙漠|tr=sâ-mo̍k}}\n*: Hokkien: {{tt|nan-hbl|沙漠|tr=soa-bô͘, soa-bo̍k, see-bô͘, sa-bo̍k, sa-bô͘}}\n*: Mandarin: {{tt+|cmn|沙漠|tr=shāmò}}, {{tt+|cmn|砂漠|tr=shāmò}}\n*: Wu: {{tt|wuu|沙漠}}\n* Chuvash: {{tt|cv|пушхир}}\n* Circassian:\n*: West Circassian: {{tt|ady|бгынэн}}\n* Czech: {{tt+|cs|poušť|f}}\n* Danish: {{tt+|da|ørken|c}}\n* Dutch: {{tt+|nl|woestijn|f}}, {{tt+|nl|woestenij|f}}\n* Egyptian: {{t-egy|mrw|h=U7:D21-G43-N25}}\n* Emilian: {{tt|egl|desêrt|m}}\n* Esperanto: {{tt|eo|dezerto}}\n* Estonian: {{tt+|et|kõrb}}\n* Faroese: {{tt+|fo|oyðimørk|f}}, {{tt|fo|oyða|f}}\n* Fiji Hindi: {{tt|hif|desert}}\n* Finnish: {{tt+|fi|aavikko}}, {{tt+|fi|autiomaa}}\n* French: {{tt+|fr|désert|m}}\n* Frisian:\n*: North Frisian: {{tt|frr|wüüst|f}}\n*: West Frisian: {{tt+|fy|woastyn}}\n* Friulian: {{tt|fur|disiert}}\n* Galician: {{tt+|gl|deserto|m}}, {{tt+|gl|ermo|m}}\n* Georgian: {{tt|ka|უდაბნო}}\n* German: {{tt+|de|Wüste|f}}\n*: Alemannic German: {{tt|gsw|Wüeschti|f}}\n*: Bavarian: {{tt|bar|Wiastn|f}}\n* Gothic: {{tt|got|𐌰𐌿𐌸𐌹𐌳𐌰|f}}\n* Greek: {{tt+|el|έρημος|f}}\n*: Mycenaean Greek: {{t|gmy|𐀁𐀩𐀗}}\n* Guarani:\n*: Paraguayan Guarani: {{tt-check|gug|tave'ÿ}}, {{tt-check|gug|yvyku'ipasu}}\n* Haitian Creole: {{tt|ht|dezè}}\n* Hausa: {{tt+|ha|hamada}}\n* Hebrew: {{tt+|he|מִדְבָּר|m|tr=midbār}}, {{t+|he|יְשִׁימוֹן|m|tr=y'shimón}}\n* Hindi: {{tt+|hi|मरुस्थल|m}}, {{tt+|hi|मरुभूमि}}, {{tt+|hi|मरु|m}}, {{tt+|hi|रेगिस्तान|m}}, {{tt+|hi|सहरा|m}}, {{tt+|hi|वीराना|m}}, {{tt+|hi|बयाबान|m}}, {{tt+|hi|दश्त|m}}\n* Hungarian: {{tt+|hu|sivatag}}\n* Icelandic: {{tt+|is|eyðimörk|f}}, {{tt+|is|auðn|f}}, {{tt+|is|öræfi|n-p}}\n* Ido:  {{t-needed|io}}\n* Ifugao:\n*: Tuwali Ifugao: {{tt|ifk|mamaga}}\n* Ilocano: {{tt|ilo|kadaratan}}, {{tt|ilo|desierto}}\n* Indonesian: {{tt+|id|gurun}}\n* Ingrian: {{t|izh|liivikko}}\n* Interlingua:  {{t-needed|ia}}\n* Irish: {{tt+|ga|fásach}} ''m1'', {{tt|ga|gaineamhlach}} ''m1'' (sandy desert)\n* Istriot: {{tt|ist|dazierto|m}}\n* Italian: {{tt+|it|deserto|m}}\n* Japanese: {{tt+|ja|砂漠|tr=sabaku}}, {{tt+|ja|荒野|tr=kōya, arano}}\n* Javanese: {{tt|jv|segara wedhi}}\n* Kalinga:\n*: Lubuagan Kalinga: {{tt|knb|leglegen}}, {{tt|knb|igew un lappun tagu}}\n*: Southern Kalinga: {{tt|ksc|lagrakan}}\n* Kalmyk: {{tt|xal|көдә}}, {{tt|xal|цөл}}\n* Kannada: {{tt+|kn|ಮರುಭೂಮಿ}}\n* Karachay-Balkar: {{tt|krc|къуругъан тюз|tr=quruğan tüz}}\n* Karaim: {{tt|kdr|данъгъыл}}, {{tt|kdr|чӧл}}\n* Kashubian: {{tt|csb|pustiniowi}}, {{tt|csb|piôszczëzna|f}}\n* Kazakh: {{tt|kk|шөл}}\n* Khakas: {{tt|kjh|сӧл чазы}}\n* Khmer: {{tt+|km|វាលខ្សាច់}}\n* Korean: {{tt+|ko|사막(沙漠)}}\n* Kumyk: {{tt|kum|чёл}}\n* Kurdish:\n*: Central Kurdish: {{tt|ckb|دەشت}}\n*: Northern Kurdish: {{tt+|kmr|deşt}}, {{t|kmr|beyeban}}, {{t+|kmr|çol}}, {{t+|kmr|sehra}}\n* Kyrgyz: {{tt+|ky|чөл}}\n* Ladino: {{tt|lad|desyerto|m}}\n* Lak: {{tt|lbe|чул}}\n* Lao: {{tt+|lo|ທະເລຊາຍ}}\n* Latin: {{tt+|la|dēsertum|n}}\n* Latvian: {{tt|lv|tuksnesis|m}}\n* Limburgish: {{tt|li|wósdje|f}}, {{tt|li|weuste|f}}\n* Lithuanian: {{tt+|lt|dykuma|f}}\n* Lombard: {{tt|lmo|desert|m}}\n* Low German:\n*: Dutch Low Saxon: {{tt|nds-nl|weuste|f}}\n*: German Low German: {{tt|nds-de|Wööst|f}}\n* Luxembourgish: {{tt|lb|Wüst|f}}\n* Macedonian: {{tt|mk|пустина|f}}\n* Malagasy: {{tt+|mg|efitra}}\n* Malay: {{tt|ms|padang pasir}}, {{tt|ms|gurun}}\n* Malayalam: {{tt+|ml|മരുഭൂമി}}\n* Maltese: {{tt|mt|deżert|m}}\n* Manchu: {{tt|mnc|ᡤᠣᠪᡳ}}\n* Māori: {{tt|mi|koraha}}\n* Marathi: {{tt+|mr|वाळवंट|n}}\n* Middle English: {{tt|enm|desert}}\n* Mirandese: {{tt|mwl|zerto|m}}\n* Mongolian:\n*: Cyrillic: {{tt+|mn|цөл}}\n*: Mongolian script: {{tt|mn|ᠴᠥᠯ}}\n* Nahuatl: {{tt|nah|huāccāīxtlāhuatl}}\n* Navajo: {{tt|nv|doo nidahałtingóó}}\n* Ndonga: {{tt|ng|ombuga|9}}\n* Nepali: {{tt|ne|मरुभूमि}}\n* Newar: {{tt|new|फिसःबुँ}}\n* Norman: {{tt|nrf|desert}}\n* Norman: {{qualifier|Jersey}} {{tt|nrf|d'sèrt|m}}, {{qualifier|Guernsey}} {{tt|nrf|désaert|m}}, {{qualifier|continental Normandy}} {{tt|nrf|desert|m}}\n* Norwegian:\n*: Bokmål: {{tt+|nb|ørken|m}}\n*: Nynorsk: {{tt|nn|ørken|m}}\n* Occitan: {{tt+|oc|desèrt|m}}, {{tt+|oc|èrm|m}}\n* Old Church Slavonic:\n*: Cyrillic: {{tt|cu|поустꙑни|f}}\n*: Glagolitic: {{tt|cu|ⱂⱆⱄⱅⱏⰻⱀⰻ|f}}, {{tt|cu|ⱂⱆⱄⱅⱏⰹⱀⰻ|f}}\n* Old English: {{tt|ang|wēsten}}\n* Ossetian: {{tt|os|ӕдзӕрӕгран}}\n* Pannonian Rusyn: {{t|rsk|пустиня|f}}\n* Pashto: {{tt+|ps|صحرا|f|tr=sahrā}}, {{t+|ps|بيابان|m|tr=byābān}}\n* Persian:\n*: Dari: {{tt|prs|بِیَابَان}}, {{tt|prs|صَحْرَا}}\n*: Iranian Persian: {{tt|fa-ira|بِیابان}}, {{tt|fa-ira|صَحْرا}}\n* Plautdietsch: {{tt|pdt|Eed}}\n* Polish: {{tt+|pl|pustynia|f}}\n* Portuguese: {{tt+|pt|deserto|m}}\n* Punjabi:\n*: Gurmukhi: {{tt|pa|ਮਾਰੂਥਲ}}, {{tt|pa|ਰੇਗਿਸਤਾਨ|m}}, {{tt+|pa|ਸਹਿਰਾ|m}}\n*: Shahmukhi: {{tt|pa|ریگِسْتان|m}}, {{tt|pa|صَحِرا|m}}\n* Quechua: {{tt|qu|ch'in pacha}}\n* Romanian: {{tt+|ro|deșert}}, {{tt+|ro|pustiu}}\n* Romansh: {{tt|rm|desert|m}}, {{tt|rm|desiert|m}}, {{tt|rm|dasiert|m}}\n* Russian: {{tt+|ru|пусты́ня|f}}\n* Samoan: {{tt|sm|toafa}}\n* Samogitian: {{tt|sgs|dīkīnė|f}}\n* Sanskrit: {{tt+|sa|मरुभूमि|f}}, {{tt+|sa|मरु|m}}, {{tt+|sa|वालुकाब्धि}}\n* Scottish Gaelic: {{tt|gd|fàsach|m|f}}\n* Serbo-Croatian:\n*: Cyrillic: {{tt+|sh|пу́стиња|f}}\n*: Latin: {{tt+|sh|pústinja|f}}\n* Shona: {{tt|sn|gwenga}}\n* Shor: {{tt|cjs|шӧл}}\n* Sicilian: {{tt+|scn|disertu}}\n* Silesian: {{tt|szl|půstyńijo}}\n* Sinhalese: {{tt|si|කාන්තාර}}\n* Slovak: {{tt|sk|púšť|f}}\n* Slovene: {{tt+|sl|puščava|f}}, {{tt|sl|pustínja|f}}\n* Somali: {{tt|so|bataax|m}}\n* Sorbian:\n*: Upper Sorbian: {{tt|hsb|pusćina|f}}\n* Spanish: {{tt+|es|desierto|m}}\n*: Old Spanish: {{tt|osp|desierto|m}}, {{tt|osp|deserto|m}}, {{tt|osp|disierto|m}}\n* Sranan Tongo: {{t|srn|dreisabana}}\n* Swahili: {{tt+|sw|jangwa}}\n* Swedish: {{tt+|sv|öken|c}}\n* Tagalog: {{tt|tl|disyerto}}\n* Tajik: {{tt+|tg|биёбон}}, {{tt|tg|чӯл}}, {{tt+|tg|саҳро}}\n* Tamil: {{tt+|ta|பாலைவனம்}}\n* Tarantino: {{tt|roa-tar|deserte|m}}\n* Tatar: {{tt+|tt|чүл}}\n* Telugu: {{tt+|te|ఎడారి}}, {{tt+|te|మరుభూమి}}\n* Thai: {{tt+|th|ทะเลทราย}}\n* Tibetan: {{tt|bo|བྱེ་ཐང}}\n* Tocharian B: {{tt|txb|pälkiye}}\n* Tongan: {{t|to|lala}}\n* Tuareg: {{tt|tmh|tenere|f}}\n* Turkish: {{tt+|tr|çöl}}\n*: Ottoman Turkish: {{t|ota|چول|tr=çöl}}\n* Turkmen: {{tt|tk|çöl}}\n* Tuvan: {{tt|tyv|кум}}\n* Udmurt: {{t|udm|бушкыр}}, {{t|udm|такырму}}, {{t|udm|пустыня}}\n* Ugaritic: {{tt|uga|𐎎𐎄𐎁𐎗}}\n* Ukrainian: {{tt+|uk|пусте́ля|f}}, {{tt|uk|пусти́ня|f}}\n* Urdu: {{tt|ur|ریگِسْتان|m}}, {{tt|ur|صَحْرا|m}}, {{tt+|ur|دَشْت|m}}, {{tt|ur|بَیابان|m}}, {{tt|ur|بِیابان|m}}, {{tt|ur|وِیرانَہ|m}}, {{t|ur|مَرُوسْتَھل|m}}\n* Uyghur: {{tt|ug|چۆل}}, {{tt|ug|باياۋان}}\n* Uzbek: {{tt+|uz|choʻl}}, {{tt+|uz|sahro}}, {{tt+|uz|biyobon}}\n* Vietnamese: {{tt+|vi|sa mạc}} ({{tt|vi|沙漠}}), {{tt+|vi|hoang mạc}} ({{tt|vi|荒漠}})\n* Volapük: {{tt+|vo|däsärt}}\n* Võro: {{tt|vro|kõrbõ}}\n* Waray-Waray: {{tt|war|desyerto}}\n* Welsh: {{tt+|cy|anialwch}}, {{tt|cy|diffeithdir}}, {{tt+|cy|anialdir|m}}\n* Wolof: {{tt|wo|yay}}\n* Xhosa: {{tt|xh|intlango|c9|c10}}\n* Yakut: {{tt|sah|кумах куйаар}}\n* Yiddish: {{tt|yi|מדבר|m|tr=midber}}\n* Yoruba: {{tt|yo|aṣálẹ̀}}\n* Zulu: {{tt|zu|umqothu|c3|c4}}, {{tt|zu|ugwadule|c11|c10}}\n}}\n{{trans-bottom}}\n\n{{trans-top|figuratively: any barren place or situation}}{{multitrans|data=\n* German: {{t+|de|Wüste|f}}\n* Hungarian: {{tt+|hu|puszta}}, {{tt+|hu|pusztaság}}, {{tt+|hu|posvány}}\n}}\n{{trans-bottom}}\n\n====Adjective====\n{{en-adj|-}}\n\n# ''Usually of a place'': [[abandoned#Adjective|abandoned]], [[deserted#Adjective|deserted]], or [[uninhabited]].\n#: {{syn|en|forsaken|peopleless|vacant|Thesaurus:abandoned|Thesaurus:uninhabited}}\n#: {{ux|en|They were marooned on a '''desert''' island in the Pacific.}}\n#* {{RQ|en|KJV|MRK|6:31|passage=And he said vnto them, Come yee your selues apart into a '''desert''' place, and rest a while. For there were many comming and going, and they had no leisure so much as to eate.}}\n#* {{RQ|en|KJV|LUK|9:10|passage=He {{...}} went aside privately into a '''desert''' place.}}\n#* {{RQ:Dryden Virgil|chapter=The Eighth Book of the [[w:Aeneid|Æneis]]|page=441|lines=252–255|passage=See, from afar, yon Rock that mates the Sky, / About whoſe Feet ſuch Heaps of Rubbiſh lye: / Such indigeſted Ruin; bleak and bare, / How '''deſart''' now it ſtands, expos'd in Air!}}\n#* {{quote-book|en|year=1750|author=Thomas Gray|title=Elegy Written in a Country Churchyard|section=Stanza 14\n|passage=Full many a flower is born to blush unseen, / And waste its sweetness on the '''desert''' air.}}\n\n=====Translations=====\n{{trans-top|abandoned, deserted, or uninhabited}}{{multitrans|data=\n* Albanian: {{t+|sq|shkretuar}}\n* Bulgarian: {{tt+|bg|пуст}}, {{tt+|bg|пусти́нен}}\n* Catalan: {{tt+|ca|desert}}\n* French: {{tt+|fr|désert}}\n* Galician: {{tt+|gl|deserto}}, {{tt+|gl|ermo}}\n* German: {{tt+|de|wüst}}, {{t+|de|verlassen}}, {{t+|de|einsam}}\n* Hungarian: {{t+|hu|lakatlan}}, {{t+|hu|kietlen}}, {{t+|hu|elhagyatott}}, {{t+|hu|puszta}}\n* Italian: {{tt+|it|deserto}}\n* Middle English: {{tt|enm|desert}}\n* Polish: {{t+|pl|pustynny}}\n* Portuguese: {{tt+|pt|deserto}}\n* Russian: {{tt+|ru|пусто́й}}, {{tt+|ru|пусты́нный}}\n* Slovene: {{tt+|sl|samoten}}\n* Spanish: {{tt+|es|desierto}}\n* Swedish: {{t+|sv|öde}}\n* Turkish:\n*: Ottoman Turkish: {{t|ota|قیصیر|tr=kısır}}, {{t|ota|قیراچ|tr=kıraç}}, {{t|ota|چوراق|tr=çorak}} {{qualifier|barren, infertile}}\n}}\n* Wolaytta: {{t|wal|bazzuwa}}\n{{trans-bottom}}\n\n====References====\n{{reflist}}",
+    "ipa": {
+      "uk": "/ˈdɛz.ət/",
+      "us": "/ˈdɛz.ɚt/"
+    }
+  },
+  "assert": {
+    "url": "https://en.wiktionary.org/wiki/assert",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*ser- (bind)}}\nFrom {{der|en|la|assertus}}, perfect passive participle of {{m|la|asserō||declare someone free or a slave by laying hands upon him; hence free from, protect, defend; lay claim to, assert, declare}}, from {{m|la|ad||to}} + {{m|la|serō||join, range in a row}}.",
+    "ipa": {
+      "uk": "/əˈsɜːt/",
+      "us": "/əˈsɝt/"
+    }
+  },
+  "insert": {
+    "url": "https://en.wiktionary.org/wiki/insert",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*ser- (bind)}}\nFrom {{der|en|la|insertus}}, past participle of {{m|la|inserō}}, from {{affix|la|in-|serō|t2=join, bind together, connect, entwine, interweave|id1=in|nocat=1}}, ultimately from {{der|en|ine-pro|*ser-|t=to bind, put together, to line up|id=bind}}. Compare [[exsert]].",
+    "ipa": {
+      "uk": "/ɪnˈsɜːt/",
+      "us": "/ɪnˈsɝt/"
+    }
+  },
+  "dissertation": {
+    "url": "https://en.wiktionary.org/wiki/dissertation",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*ser- (bind)}}\nFrom {{bor|en|la|dissertātiō}}, from {{m|la|dissertō}}.",
+    "ipa": {
+      "uk": "/ˌdɪsəˈteɪʃən/",
+      "us": "/ˌdɪsɚˈteɪʃən/"
+    }
+  },
+  "gastric": {
+    "url": "https://en.wiktionary.org/wiki/gastric",
+    "etymology": "===Etymology===\nFrom {{bor|en|la-new|gastricus}}, from {{der|en|grc|γαστήρ|γαστήρ, γαστρός|t=stomach}}. {{surf|en|gastr-|-ic}}; {{doublet|en|gastrique}}.",
+    "ipa": {
+      "uk": "/ˈɡæstɹɪk/",
+      "us": "/ˈɡæstɹɪk/"
+    }
+  },
+  "gastronomy": {
+    "url": "https://en.wiktionary.org/wiki/gastronomy",
+    "etymology": "===Etymology===\nFrom {{derived|en|fr|gastronomie}}, from {{derived|en|grc|γαστρονομία}}, from {{m|grc|γαστήρ||stomach}} + {{m|grc|νόμος||knowledge, law}}; {{surf|en|gastro-|t1=cooking|-nomy|t2=a system of rules or laws about a particular field|nocap=1}}.",
+    "ipa": {
+      "uk": "/ɡæˈstɹɒnəmi/",
+      "us": "/ɡæˈstɹɒnəmi/"
+    }
+  },
+  "gastropod": {
+    "url": "https://en.wiktionary.org/wiki/gastropod",
+    "etymology": "===Etymology===\nFrom {{der|en|fr|gastéropode}},<ref>{{cite-journal |fr |last=Cuvier |first=G |authorlink=Georges Cuvier |year=1795 |title=Second mémoire sur l'organisation et les rapports des animaux à sang blanc, dans lequel on traite de la structure des Mollusques et de leur division en ordres, lu à la Société d'histoire naturelle de Paris, le 11 Prairial, an III |journal=Magazin Encyclopédique, ou Journal des Sciences, des Lettres et des Arts |volume=2 |page=448 |url=https://archive.org/stream/magazinencyclop12pari#page/448/mode/1up |archiveurl=https://web.archive.org/web/20170725031628/https://archive.org/stream/magazinencyclop12pari#page/448/mode/1up |archivedate=2017-07-25}}</ref> from {{confix|mul|gastro-|-poda|nocat=1}}, {{der|en|la-new|-}}, from {{der|en|grc|γαστήρ||stomach}} and {{m|grc|πούς||foot}}.\n{{rfe|en|If descended from French, why isn't the internal -e- retained from Greek γαστήρ? Likely rather a direct borrowing from {{cog|mul|Gastropoda}}.}}",
+    "ipa": {
+      "uk": "/ˈɡæstɹəˌpɑd/",
+      "us": "/ˈɡæstɹəˌpɑd/"
+    }
+  },
+  "gastroenterology": {
+    "url": "https://en.wiktionary.org/wiki/gastroenterology",
+    "etymology": "===Etymology===\nFrom {{der|en|grc|γαστήρ||belly}} + {{der|en|grc|ἔντερον||intestine}} + {{der|en|grc|-λογία}}. {{surf|en|gastro-|enterology}}.",
+    "ipa": {
+      "uk": "/ˌɡæstɹɔ.entəɹˈɑləd͡ʒi/",
+      "us": "/ˌɡæstɹɔ.entəɹˈɑləd͡ʒi/"
+    }
+  },
+  "gastroschisis": {
+    "url": "https://en.wiktionary.org/wiki/gastroschisis",
+    "etymology": "===Etymology===\n{{ety|en|:af|gastro-|schisis|text=+|tree=1}}",
+    "ipa": {
+      "uk": "/ɡæˈstrɑs.kə.səs/",
+      "us": "/ɡæˈstrɑs.kə.səs/"
+    }
+  },
+  "topic": {
+    "url": "https://en.wiktionary.org/wiki/topic",
+    "etymology": "===Etymology===\nFrom {{der|en|la|topica}}, from {{der|en|grc|τοπικός||pertaining to a place, local, pertaining to a common place, or topic, topical}}, from {{m|grc|τόπος||a place}}.",
+    "ipa": {
+      "uk": "/ˈtɒpɪk/",
+      "us": "/ˈtɑpɪk/"
+    }
+  },
+  "utopia": {
+    "url": "https://en.wiktionary.org/wiki/utopia",
+    "etymology": "===Etymology===\n{{etymon|en|:der|la-new:Ūtopia|tree=1}}\nFrom {{der|en|la-new|Ūtopia}}, the name of a fictional island possessing a seemingly perfect socio-politico-legal system in the book ''{{w|Utopia (book)|Utopia}}'' (1516) by {{w|Sir Thomas More}}. Coined from {{der|en|grc|οὐ||not}} + {{m|grc|τόπος|t=place, region}} + {{m|grc|-ία}}.<ref>Craig, John (F.G.S.). [https://books.google.com/books?id=vuAOaDdR5IEC&pg=PA1001&dq=%22eu%22+%22topos%22+%22utopia%22&hl=en&sa=X&ved=0ahUKEwjPxo-xjaTXAhWK2BoKHbFEAR4Q6AEIQDAE#v=onepage&q=%22eu%22%20%22topos%22%20%22utopia%22&f=false ''A New Universal Etymological, Technological, and Pronouncing Dictionary of the English Language, Embracing All the Terms Used in Science, Literature and Art'']. Vol. II. George Routledge & Company, London 1858, p. 1001.</ref> Compare {{cog|en|topos}} and {{m|en|-ia}}.",
+    "ipa": {
+      "uk": "/juːˈtəʊ.pi.ə/",
+      "us": "/juˈtoʊ.pi.ə/"
+    }
+  },
+  "dystopia": {
+    "url": "https://en.wiktionary.org/wiki/dystopia",
+    "etymology": "===Etymology===\nFrom {{af|en|dys-|-topia}}, as if from {{der|en|grc|δυσ-||bad}} + {{m|grc|τόπος||place, region}} + {{m|grc|-ία}}, based on {{m|en|utopia}} being reinterpreted as {{m|en|[[eu-]][[-topia|topia]]}}.",
+    "ipa": {
+      "uk": "/dɪsˈtəʊ.pi.ə/",
+      "us": "/dɪsˈtoʊ.pi.ə/"
+    }
+  },
+  "isotope": {
+    "url": "https://en.wiktionary.org/wiki/isotope",
+    "etymology": "===Etymology 1===\nFrom {{confix|en|iso|tope|gloss1=equal|gloss2=place}}, because the different isotopes of an element always occupy the same place in the [[periodic table]]. The term was {{coin|en|nocap=1|nobycat=1|nat=Scottish|occ=doctor|w=Margaret Todd (doctor)|Margaret Todd|in=1909}} and first used publicly on February 27, 1913 by English chemist {{w|Frederick Soddy}}.\n\n====Pronunciation====\n* {{IPA|en|/ˈaɪ.sə.təʊp/|a=RP}}\n* {{enPR|ī'sətōp|a=US}}, {{IPA|en|/ˈaɪ.sə.toʊp/}}\n* {{audio|en|en-us-isotope.ogg|a=US}}\n\n====Noun====\n{{en-noun}}\n\n# {{lb|en|nuclear physics}} Any of two or more forms of an [[element]] where the [[atom]]s have the same number of [[proton]]s, but a different number of [[neutron]]s within their [[nuclei]]. Thus, isotopes have the same [[atomic number]] but a different [[mass number]].\n\n=====Usage notes=====\nTechnically, isotopes are [[nuclide]]s having the same atomic number but different mass number. In practice, the term ''isotope'' is often used instead of ''nuclide''.\n\n=====Derived terms=====\n{{col|en|clumped isotope\n|daughter isotope\n|deisotope\n|isoscape\n|isotope analysis\n|isotope dilution\n|isotope effect\n|isotope exchange\n|isotope geochemistry\n|isotope hydrology\n|isotope map\n|isotope separation\n|isotope shift\n|isotope signature\n|isotope table\n|isotopics\n|isotopism\n|isotopologue\n|isotopometry\n|medical isotope\n|monoisotope\n|nonisotope\n|radio-isotope\n|radioisotope\n\n}}\n\n=====Translations=====\n{{trans-top|atoms of the same element having a different number of neutrons}}\n* Arabic: {{t+|ar|نَظِير|m}}\n* Armenian: {{t+|hy|իզոտոպ}}\n* Asturian: {{t|ast|isótopu|m}}\n* Basque: {{t+|eu|isotopo}}\n* Belarusian: {{t|be|ізато́п|m}}\n* Breton: {{t+|br|izotop|m}}\n* Bulgarian: {{t+|bg|изото́п|m}}\n* Catalan: {{t+|ca|isòtop|m}}\n* Chinese:\n*: Hokkien: {{t|nan-hbl|tông-ūi-sò͘}}\n*: Mandarin: {{t+|cmn|同位素|tr=tóngwèisù}}\n* Czech: {{t+|cs|izotop|m}}\n* Danish: {{t|da|isotop|c}}\n* Dutch: {{t+|nl|isotoop|m}}\n* Esperanto: {{t|eo|izotopo}}\n* Estonian: {{t|et|isotoop}}\n* Finnish: {{t+|fi|isotooppi}}\n* French: {{t+|fr|isotope|m}}\n* Galician: {{t+|gl|isótopo|m}}\n* Georgian: {{t|ka|იზოტოპი}}\n* German: {{t+|de|Isotop|n}}\n* Greek: {{t+|el|ισότοπο|n}}\n* Hindi: {{t|hi|समस्थानिक}}\n* Hungarian: {{t+|hu|izotóp}}\n* Icelandic: {{t|is|samsæta|f}}, {{t|is|ísótópur|m}}\n* Ido: {{t+|io|izotopo}}\n* Irish: {{t|ga|iseatóp|m}}\n* Italian: {{t+|it|isotopo|m}}\n* Japanese: {{t+|ja|同位体|tr=どういたい, dōitai}}\n* Khmer: {{t|km|អ៊ីសូតូប}}\n* Korean: {{t|ko|동위 원소}}\n* Lithuanian: {{t|lt|izotopas|m}}\n* Malay: {{t+|ms|isotop}}\n* Māori: {{t|mi|kanoirite}}\n* Norwegian:\n*: Bokmål: {{t+|nb|isotop|m}}\n*: Nynorsk: {{t|nn|isotop|m}}\n* Persian: {{t+|fa|ایزوتوپ|tr=izotop}}\n* Polish: {{t+|pl|izotop|m}}\n* Portuguese: {{t+|pt|isótopo|m}}\n* Romanian: {{t+|ro|izotop|m}}\n* Russian: {{t+|ru|изото́п|m}}\n* Slovene: {{t+|sl|izotop|m}}\n* Spanish: {{t+|es|isótopo|m}}\n* Swedish: {{t+|sv|isotop|c}}\n* Tagalog: {{t|tl|kahasik}}\n* Ukrainian: {{t|uk|ізото́п|m}}\n* Vietnamese: {{t+|vi|đồng vị}}\n{{trans-bottom}}\n\n====See also====\n* {{l|en|isobar}}\n* {{l|en|isotone}}",
+    "ipa": {
+      "uk": "/ˈaɪ.sə.təʊp/",
+      "us": "/ˈaɪ.sə.toʊp/"
+    }
+  },
+  "topiary": {
+    "url": "https://en.wiktionary.org/wiki/topiary",
+    "etymology": "===Etymology===\nFrom {{uder|en|la|topiarius||of or relating to ornamental gardening; an ornamental garden, an ornamental gardener}}, from {{uder|en|la|topia||ornamental gardening, landscape painting}}, from {{uder|en|grc|τόπια||artistic representation in which natural or artificial features of a place are used as the medium}}, plural of {{uder|en|grc|τόπιον||field, landscape}}, from {{m|grc|τόπος||place}}. The adjective use dates to 1592, the noun use dates to 1908.",
+    "ipa": {
+      "uk": "/ˈtəʊpjəɹi/",
+      "us": "/ˈtoʊpiˌɛəɹi/"
+    }
+  },
+  "crucial": {
+    "url": "https://en.wiktionary.org/wiki/crucial",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*(s)ker- (turn)}}\n1706, from {{bor|en|fr|crucial}}, a medical term for ligaments of the knee (which cross each other), from Latin {{m|la|crux|crux, crucis|cross}} (English {{m|en|crux}}), from the {{der|en|ine-pro|*(s)ker-||to turn, to bend}}.\n\nThe meaning “decisive, critical” is extended from a logical term, ''Instantias [[Crucis]]'', adopted by {{w|Francis Bacon}} in his influential ''{{w|Novum Organum}}'' (1620); the notion is of cross fingerboard signposts at forking roads, thus a requirement to choose.<ref>{{cite-book|la|year=1620|title={{w|Novum Organum}}|trans-title=New Organon|author={{w|Francis Bacon}}|volume=Two|section=XXXVI|passage=Inter praerogativas instantiarum, ponemus loco decimo quarto '''Instantias Crucis;''' translato vocabulo a Crucibus, quae erectae in biviis indicant et signant viarum separationes.}}</ref>",
+    "ipa": {
+      "uk": "/ˈkɹuː.ʃəl/",
+      "us": "/ˈkɹuː.ʃəl/"
+    }
+  },
+  "crucify": {
+    "url": "https://en.wiktionary.org/wiki/crucify",
+    "etymology": "===Etymology===\nFrom {{inh|en|enm|crucifien}}, from {{der|en|fro|crucefier}}, from {{der|en|la-lat|crucificō}}, from {{der|en|la|crucifigō}}.",
+    "ipa": {
+      "uk": "/ˈkɹuːsɪfaɪ/",
+      "us": "/ˈkɹuːsɪfaɪ/"
+    }
+  },
+  "crucifixion": {
+    "url": "https://en.wiktionary.org/wiki/crucifixion",
+    "etymology": "===Etymology===\nFrom {{inh|en|enm|crucifixioun}}, from {{der|en|la-lat|-}} noun of process {{m|la|crucifīxiō}}, from perfect passive participle {{m|la|crucifīxus||fixed to a cross}}, from {{m|la|crux||cross}} + {{m|la|fīgō}}.",
+    "ipa": {
+      "uk": "/ˌkɹuːsɪˈfɪkʃən/",
+      "us": "/ˌkɹuːsɪˈfɪkʃən/"
+    }
+  },
+  "excruciate": {
+    "url": "https://en.wiktionary.org/wiki/excruciate",
+    "etymology": "===Etymology===\nFrom {{uder|en|la|excruciatus|excruciātus}}, past participle of {{m|la|excrucio|excruciō}}, from {{prefix|la|ex|crucio|alt2=cruciō|nocat=1}}, from the base of {{m|la|crux||cross}}.",
+    "ipa": {
+      "uk": "/ɪkˈskɹuːʃi.eɪt/",
+      "us": "/ɪkˈskɹuʃi.eɪt/"
+    }
+  },
+  "cruciferous": {
+    "url": "https://en.wiktionary.org/wiki/cruciferous",
+    "etymology": "===Etymology===\nFrom {{suffix|en|la-lat:crucifer<t:cross-bearing>|ous}}.<ref>{{R:Dictionary.com|pos=adj}}</ref><ref>{{R:OED Online|pos=adj|id=9752527946}}</ref> {{surf|en|crucifer|-ous}}.",
+    "ipa": {
+      "uk": "/kɹuˈsɪfəɹəs/",
+      "us": "/kɹuˈsɪfəɹəs/"
+    }
+  },
+  "stereotype": {
+    "url": "https://en.wiktionary.org/wiki/stereotype",
+    "etymology": "===Etymology===\n{{ety|en|:bor|fr:stéréotype|tree=1}}\n{{bor+|en|fr|stéréotype|pos=adjective}},<ref name=\"OED\">{{R:OED Online|pos=''n.'' and ''adj.''|noformat=1|id=7045181567}}</ref> equivalent to {{af|en|stereo-|type}}. Printing sense is from 1817; the “conventional, formulaic, and oversimplified conception, opinion, or image” sense is recorded from 1922 in {{w|Walter Lippmann}}’s book ''[[w:Public Opinion (book)|Public Opinion]]''.<ref>{{R:Etymonline|accessdate=12 November 2020}}</ref>",
+    "ipa": {
+      "uk": "/ˈstɛɹ.i.əˌtaɪp/",
+      "us": "/ˈstɛɹ.i.əˌtaɪp/"
+    }
+  },
+  "stereoscope": {
+    "url": "https://en.wiktionary.org/wiki/stereoscope",
+    "etymology": "===Etymology===\nFrom {{confix|en|stereo|scope}}.",
+    "ipa": {
+      "uk": "/ˈstɛɹioʊ̯skoʊ̯p/",
+      "us": "/ˈstɛɹioʊ̯skoʊ̯p/"
+    }
+  },
+  "stereophonic": {
+    "url": "https://en.wiktionary.org/wiki/stereophonic",
+    "etymology": "===Etymology===\nFrom {{con|en|stereo|phonic}}, by analogy with [[stereoscopic]].",
+    "ipa": {
+      "uk": "/ˌstɛɹi.əˈfɒnɪk/",
+      "us": "/ˌstɛɹi.əˈfɑnɪk/"
+    }
+  },
+  "stereotomy": {
+    "url": "https://en.wiktionary.org/wiki/stereotomy",
+    "etymology": "===Etymology===\nFrom {{uder|en|fr|stéréotomie}}, equivalent to {{af|en|stereo-|-tomy}}.",
+    "ipa": {
+      "uk": "/stɛɹiːˈɒtəmi/",
+      "us": "/stɛɹiːˈɒtəmi/"
+    }
+  },
+  "stereometry": {
+    "url": "https://en.wiktionary.org/wiki/stereometry",
+    "etymology": "===Etymology===\nFrom {{uder|en|la-lat|-}}, from {{uder|en|grc|στερεομετρία}}, from {{m|grc|στερεός||solid}}.",
+    "ipa": {
+      "uk": "/stɛɹiːˈɒmətɹi/",
+      "us": "/stɛɹiːˈɒmətɹi/"
+    }
+  },
+  "diuretic": {
+    "url": "https://en.wiktionary.org/wiki/diuretic",
+    "etymology": "===Etymology===\nFrom {{inh|en|enm|diuretyk}}, from {{der|en|fro|diuretique}}; ultimately from {{der|en|grc|διουρητικός}}. {{surf|en|diuresis|-etic}}.",
+    "ipa": {
+      "uk": "/daɪ(j)əˈɹɛtɪk/",
+      "us": "/daɪ(j)əˈɹɛtɪk/"
+    }
+  },
+  "diuresis": {
+    "url": "https://en.wiktionary.org/wiki/diuresis",
+    "etymology": "===Etymology===\nFrom {{der|en|la-new|diūrēsis}}, from {{der|en|grc|διουρέω|t=to urinate}} + {{m|grc|-σις}}.\n\nMorphologically, {{m|grc|δῐουρέω}} can be analysed as {{m|grc|δι-}} + {{m|grc|οὐρέω}}.",
+    "ipa": {
+      "uk": "/ˌdaɪjʊˈɹiːsɪs/",
+      "us": "/ˌdaɪjʊˈɹiːsɪs/"
+    }
+  },
+  "urea": {
+    "url": "https://en.wiktionary.org/wiki/urea",
+    "etymology": "===Etymology===\n{{etymon|en|:der|la-new:-<ety:der<fr:urée<ety:der<grc:οὖρον<id:urine>>>>>|tree=1}}\nFrom {{der|en|la-new|-}}, from {{der|en|fr|urée}}, from {{der|en|grc|οὖρον||urine}}.",
+    "ipa": {
+      "uk": "/jʊˈɹiːə/",
+      "us": "/jʊˈɹiə/"
+    }
+  },
+  "urethra": {
+    "url": "https://en.wiktionary.org/wiki/urethra",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*h₁wers-}}\n{{ety|en|:lbor|la:ūrēthra|tree=1}}\n{{lbor|en|la|ūrēthra}}, from {{der|en|grc|οὐρήθρα|t=the passage for urine}}, from {{m|grc|οὐρέω|t=to make water}}. Recorded in English since 1634.",
+    "ipa": {
+      "uk": "/jʊəˈɹiːθɹə/",
+      "us": "/jʊˈɹiθɹə/"
+    }
+  },
+  "urology": {
+    "url": "https://en.wiktionary.org/wiki/urology",
+    "etymology": "===Etymology===\n{{ety|en|:af|uro-<id:urine>|-logy|text=+|tree=1}}",
+    "ipa": {
+      "uk": "/jʊəˈɹɒlədʒi/",
+      "us": "/jʊəˈɹɒlədʒi/"
+    }
+  },
+  "endemic": {
+    "url": "https://en.wiktionary.org/wiki/endemic",
+    "etymology": "===Etymology===\n{{ety|en|:af|grc:ἐν<l:in>|grc:δῆμος<l:people>|-ic|tree=1}}\nFrom {{der|en|grc|ἐν||in}} + {{m|grc|δῆμος||people}} {{suffix|en||ic}}.<ref>{{R:OED Online|pos=''adj.'' and ''n.''|noformat=1|id=1049319916}}</ref> Possibly via {{der|en|grc|ἔνδημος||among one's people, at home, native}}<ref>{{R:Online Etymology Dictionary|pos=adj}}</ref> and/or {{der|en|fr|endémique}}. {{surf|en|en-|demic}}.",
+    "ipa": {
+      "uk": "/ɛnˈdɛm.ɪk/",
+      "us": "/ɛnˈdɛm.ɪk/"
+    }
+  },
+  "epidemic": {
+    "url": "https://en.wiktionary.org/wiki/epidemic",
+    "etymology": "===Etymology===\nFrom {{der|en|fr|épidémique}}, from {{m|fr|épidémie}}, from {{der|en|la-med|epidēmia}}, reanalysis of plural {{der|en|la-lat|epidēmia}}, from {{der|en|grc|ἐπιδήμιος}}, from {{m|grc|ἐπί|t=upon}} + {{m|grc|δῆμος|t=people}}. {{surf|en|epi-|t1=on|demic|t2=of the people}}.",
+    "ipa": {
+      "uk": "/ˌɛpɪˈdɛmɪk/",
+      "us": "/ˌɛpɪˈdɛmɪk/"
+    }
+  },
+  "pandemic": {
+    "url": "https://en.wiktionary.org/wiki/pandemic",
+    "etymology": "===Etymology 1===\n{{root|en|ine-pro|*peh₂-|*deh₂-}}\nFrom {{der|en|grc|πάνδημος|t=of or belonging to all the people, public}} + {{m+|en|-ic|w=1|pos=suffix forming {{glossary|adjective}}s from {{glossary|noun}}s with the sense ‘of or pertaining to’}}. {{lang|grc|πάνδημος}} is derived from {{m|grc|παν-|pos=prefix meaning ‘all, every’}} (ultimately from {{der|en|ine-pro|*peh₂-|t=to protect, shepherd}}) + {{m|grc|δῆμος|t=the common people; free citizens, sovereign people}} (ultimately from {{der|en|ine-pro|*deh₂-|t=to divide, share}}). Compare {{cog|la-lat|pandēmus|t=affecting all the people, general, public}}.<ref>{{R:OED Online|pos=adj.'' and ''n|id=136746|date=March 2005|nodot=yes}}; {{R:Lexico|pos=adj.'' and ''n}}</ref>\n\n====Adjective====\n{{en-adj}}\n\n# {{lb|en|epidemiology}} Of a [[disease#Noun|disease]]: [[epidemic#Adjective|epidemic]] over a [[wide]] [[geographical]] [[area]] and [[affect#Verb|affecting]] a [[large]] [[proportion]] of the [[population]]; also, of or pertaining to a disease of this [[nature]].\n#: {{synonyms|en|pandemial|q1=obsolete|pandemical|q2=obsolete|panepidemic}}\n#: {{antonyms|en|nonpandemic}}\n#: {{cot|en|q=humans|subepidemic#Adjective|epidemic#Adjective|hyperepidemic#Adjective|q4=nonhuman animals|enzootic#Adjective|epizootic#Adjective|panzootic#Adjective|;|q7=plants|enphytotic#Adjective|epiphytotic#Adjective|panphytotic#Adjective}}\n#: {{ux|en|The chaotic breakdown of public health as World War I dragged on is widely recognized as exacerbating the disease burden of the '''pandemic''' outbreak of influenza in 1918.}}\n#* {{quote-book|en|author=Gideon Harvey|chapter=Of the Original and Contagion of Consumptions|title=Morbus Anglicus, or A Theoretick and Practical Discourse of Consumptions, and Hypochondriack Melancholy.{{nb...|Comprizing Their Nature, Subject, Kinds, Causes, Signs, Prognosticks, and Cures. Likewise a Discourse of Spitting of Blood, Its Differences, Causes, Signs, Prognosticks, and Cure.}}|location=London|publisher=Printed for William Thackeray,{{nb...|bookseller in Duck-Lane.}}|year=[1672?]|pages=1–2|pageurl=https://archive.org/details/BIUSante_38152/page/n9/mode/1up|oclc=81325032|passage=Among diſeaſes, ſome do more generally haunt a Country, by reaſon of a certain property in the air, produced through a particular influence of the climat; and the fuming of malign ſtreams out of the earth; whence ſuch diſeaſes are termed ''Endemick'' or '''''Pandemick''''': Others, though they are general, do only rage at a certain ſeaſon of the year, and are therefore called ''Epidemick''; [...]|footer={{small|A use of the word as a synonym of {{m|en|endemic}}.}}|brackets=on}}\n#* {{quote-book|en|author=[[w:Richard Brookes|R[ichard] Brookes]]|chapter=Of Pathology|title=An Introduction to Physic and Surgery:{{nb...|Containing I. Medicinal Institutions, or Physiology, Hygieine, Pathology, Semiotice, and Therapeutice. II. A Compendious System of Anatomy. III. A General Account of Wounds, Ulcers, Tumors, Operations, and Dressings; as also, the Meditines Used in Surgery. IV. Botany, and the Materia Medica. V. Pharmacy, as well Chemical as Galenical. VI. A Dispensatory, Containing a Great Variety of the Most Efficacious Officinal Compositions, and Extemporaneous Prescriptions. Vii. A Syllabus of the Symptoms of All the Diseases Incident to the Human Body. VIII. An Index of Diseases and Their Remedies. IX. A Posologic Table, Containing the Doses of All the Simples and Compounds. X. An Explanation of the Terms of Art, Accented as They are to be Pronounced.}}|location=London|publisher=Printed for [[w:John Newbery|J[ohn] Newbery]],{{nb...|at the Bible and Sun, in St. Paul’s Church-yard.}}|year=1754|page=41|pageurl=https://books.google.com/books?id=akFWAAAAYAAJ&pg=PA41|oclc=642229646|passage=''Diſeaſes'' are likewise {{smallcaps|endemic}} and '''{{smallcaps|pandemic}}'''. [...] The '''''pandemic''''' affect the ''People in general'' at one and the ſame Time, without Regard to ''Sex'', ''Age'', ''Condition'', or ''Temperament''; ſuch as ''peſtilential Diſeaſes''.}}\n#* {{quote-book|en|author=John Treanor; Brian Murphy|chapter=Genes Involved in the Restriction of Replication of Avian Influenza A Viruses in Primates|editors=Edouard Kerstak; R. G. Marusyk; F. A. Murphy; [[w:Marc H. V. van Regenmortel|M[arc] H[ubert] V[ictor] van Regenmortel]]|title=Virus Variability, Epidemiology, and Control|series=Applied Virology Research|seriesvolume=2|location=New York, N.Y.; London|publisher=[[w:Springer Science+Business Media|Plenum Medical Book Company]]|year=1990|page=165|pageurl=https://books.google.com/books?id=8IqP-MqI36MC&pg=PA165|isbn=978-0-306-43359-7|passage=Avian–human influenza A reassortant viruses with the phenotype of restricted replication in primates would not be able to spread efficiently from human to human, and therefore viruses with these gene constellations would not be expected to give rise to '''pandemic''' human influenza viruses. This represents one possible obstacle to the emergence of new '''pandemic''' influenza A viruses in humans, namely, the presence of avian–human influenza gene constellations that restrict viral replication in primates.}}\n#* {{RQ:Atlantic|url=https://www.theatlantic.com/business/archive/2018/01/more-taxes-less-death/551519/|title=More Taxes, Less Death?|date=2018-01-25|author=Annie Lowrey|passage=The rate of obesity has tripled in lower-income countries that have adopted Western diets and lifestyles, with doctors warning that the threat of diabetes has become '''pandemic'''.|archiveurl=https://web.archive.org/web/20260318102712/https://www.theatlantic.com/business/archive/2018/01/more-taxes-less-death/551519/|archivedate=18 March 2026}}\n# {{lb|en|usually|derogatory}} [[general#Adjective|General]], [[widespread]].\n#: {{synonyms|en|common|ubiquitous|universal|Thesaurus:widespread}}\n#* {{quote-journal|en|title=Art. VI.—''On Superstitions Connected with the History and Practice of Medicine and Surgery.'' By John Joseph Pettigrew, {{...|F.R.S, F.S.A., Doctor of Philosophy of the University of Göttingen, &c. &c. &c.}} London: Churchill. [book review]|journal=[[w:Monthly Review (London)|The Monthly Review]]|location=London|publisher=G. Henderson,{{nb...|2 Old Bailey, Ludgate-Hill.}}|month=May|year=1844|volume=II (New and Improved Series)|pages=70–71|pageurl=https://books.google.com/books?id=UJIeAQAAMAAJ&pg=PA70|oclc=977712396|passage=A former age insisted upon the efficacy of scarlet curtains and red broad-cloth in small-pox—a succeeding age thinks it has proved the practice superstitious,—or they refer to it ''fancy''. Now that said ''fancy'' is an element in the constitution of man, possibly more powerful in its effects upon the cure or aggravation of disease, than all the drugs in all the chemists' laboratories in all the towns of the world. For it is universal and not partial, '''pandemic''' and not solitary.}}\n#* {{quote-book|en|author=w:Yakov Malkiel|chapter=The Transmission into Romance of Latin NŌDUS, NǓPTIAE, NǓRUS, and NǓX: Diachronic Interplay of Phonetic and Semantic Analogies|title=General Linguistics|year=1987|volume=27|issue=4|pages=239–260|newversion=republished in|title2=Diachronic Studies in Lexicology, Affixation, Phonology|series2=Edita and Inedita, 1979–1988|seriesvolume2=II|location2=Amsterdam; Philadelphia, Pa.|publisher2=w:John Benjamins Publishing Company|year2=1992|page2=207|pageurl2=https://books.google.com/books?id=icxBAAAAQBAJ&pg=PA207|isbn2=978-90-272-2072-1|passage=Allow Class[ical] Ō and Ǔ to merge into a single phoneme, namely {{IPAchar|/o/}}, [...] and the specimens under investigation will emerge as {{IPAchar|/nodo/}}, {{IPAchar|/nokʼe/}}, and {{IPAchar|/noro/}}, the last-mentioned driven by an early '''pandemic''' tendency to change into {{IPAchar|/nora/}} as, inherently, the designation of a female.}}\n\n=====Derived terms=====\n{{col|en|antipandemic|pancession|pandemicky|tridemic\n|nonpandemic\n|pandemical<ll:obsolete>\n|pandemically\n|pandemicity\n|quademic\n|tripledemic\n|twindemic\n|scamdemic\n|shamdemic\n|pandemic baby\n|xandemic\n}}\n\n=====Related terms=====\n{{col|en\n|endemic\n|epidemic\n|hyperepidemic<pos:adj>\n|nonendemic\n|nonepidemic\n|pandemia<ll:rare>\n|pandemial<ll:obsolete>\n|pandemian\n|Pandemic\n|pingdemic\n}}\n\n=====Translations=====\n{{trans-top|epidemic over a wide geographical area and affecting a large proportion of the population}}\n* Arabic: {{t+check|ar|جَائِحَة|f}}<!--it's an adjective sense translation, not noun-->\n* Azerbaijani: {{t|az|pandemik}}\n* Belarusian: {{t|be|пандэмі́чны}}\n* Bulgarian: {{t|bg|пандеми́чен}}\n* Catalan: {{t+|ca|pandèmic}}\n* Chinese:\n*: Mandarin: {{t+|cmn|瘟疫}}, {{t|cmn|大流行|tr=dàliúxíng}}\n* Czech: {{t|cs|pandemický}}\n* Danish: {{t|da|pandemisk}}\n* Finnish: {{t|fi|pandeeminen}}\n* French: {{t+|fr|pandémique}}\n* Galician: {{t+|gl|pandémico}}\n* German: {{t+|de|pandemisch}}\n* Greek: {{t+|el|πανδημικός}}\n* Hindi: {{t|hi|सर्वव्यापी महामारी|f}}\n* Hungarian: {{t+|hu|pandémia}}, {{t+|hu|világjárvány}}\n* Icelandic: {{t+|is|heimsfaraldur}}\n* Italian: {{t+|it|pandemico}}\n* Lithuanian: {{t|lt|pandeminis}}\n* Macedonian: {{t|mk|панде́мичен}}\n* Norwegian:\n*: Bokmål: {{t|nb|pandemisk}}\n*: Nynorsk: {{t|nn|pandemisk}}\n* Occitan: {{t|oc|pandemic}}\n* Persian:\n*: Iranian Persian: {{t+|fa-ira|دُنْیاگیر}}\n* Polish: {{t+|pl|pandemiczny}}\n* Portuguese:\n*: Brazilian Portuguese: {{t+|pt|pandêmico}}\n*: European Portuguese: {{t|pt|pandémico}}\n* Romanian: {{t+|ro|pandemic}}\n* Russian: {{t+|ru|пандеми́ческий|tr=pandɛmíčeskij}}\n* Sicilian: {{t|scn|pannìmicu|m}}\n* Slovak: {{t|sk|pandemický}}\n* Spanish: {{t+|es|pandémico}}\n* Swedish: {{t+|sv|pandemisk}}\n* Telugu: {{t+|te|మహామ్మారి}}\n* Thai: {{t|th|ระบาดทั่ว}}\n* Tok Pisin: {{t|tpi|pandemik}}\n* Turkish: {{t+|tr|pandemi}}, {{t|tr|dayık}}\n* Ukrainian: {{t|uk|пандемі́чний}}\n* Vietnamese: (thuộc) {{t+|vi|đại dịch}}\n* Welsh: {{t+|cy|pandemig|m}}\n* Yiddish: {{t|yi|פּאַנדעמיש}}\n{{trans-bottom}}\n\n{{trans-see|general, widespread|general|widespread}}\n\n====Noun====\n{{en-noun}}\n\n# {{lb|en|epidemiology}} A [[#Adjective|pandemic]] [[disease#Noun|disease]]; a disease that [[affect#Verb|affects]] a [[wide]] [[geographical]] [[area]] and a [[large]] [[proportion]] of the [[population]].\n#: {{synonyms|en|pandemia|Thesaurus:pandemic}}\n#: {{cot|en|q=humans|endemic#Noun|epidemic#Noun|q3=nonhuman animals|enzootic#Noun|epizootic#Noun|panzootic#Noun|;|q6=plants|enphytotic#Noun|epiphytotic#Noun}}\n#* {{quote-journal|en|author=J. A. Allen|title=Epidemics. Remarks on the Etiology and Character of Epidemics.|journal=[[w:The New England Journal of Medicine|The Boston Medical and Surgical Journal]]|location=Boston, Mass.|publisher=Printed and published by Clapp & Hull,{{nb...|184 Washington Street, Boston.}}|date=5 September 1832|volume=VII|issue=4|page=53|pageurl=https://books.google.com/books?id=5co9AQAAMAAJ&pg=PA53|oclc=191121705|passage=Those diseases which have some strong resemblance in their general characters, and attack many individuals in a large extent of country at about the same time, are commonly called ''epidemics''. If all, or about all the inhabitants of a country be similarly attacked, at or near the same time, with a particular complaint, it is more properly called a '''''pandemic'''''.}}\n#* {{quote-book|en|author=w:Charles Creighton|chapter=Influenzas and Epidemic Agues|title=A History of Epidemics in Britain|location=Cambridge, Cambridgeshire|publisher=At the [[w:Cambridge University Press|University Press]]|year=1894|volume=II (From the Extinction of Plague to the Present Time)|page=431|pageurl=https://archive.org/details/historyofepidemi02unse/page/431/mode/1up|oclc=1080919601|passage=The full and correct theory of influenza will not be reached by the great '''pandemics''' only. On the other hand some very localized epidemics may prove to be signal instances for the pathology, although they do not bear upon the source of the great historic waves of influenza.}}\n#* {{quote-journal|en|author=Jessie I. Wood|title=Three Billion Dollars a Year|editor=Alfred Stefferud|journal=The Yearbook of Agriculture 1953: Plant Diseases|series=83d [[w:United States Congress|Congress]], 1st Session, [[w:United States House of Representatives|House]] Document|seriesvolume=no. 122|location=Washington, D.C.|publisher=w:United States Department of Agriculture|year=1953|page=6|pageurl=https://books.google.com/books?id=8WNRAQAAMAAJ&pg=PA6|column=1|oclc=439699869|passage=The outbreak [of potato blight] in Ireland was part of a '''pandemic'''—that is, the disease suddenly became widespread and destructive almost simultaneously in several European countries and in the United States as well. [...] [T]he pathogen increased and became widely distributed, so that when the weather became generally and extremely favorable, as happened during the years of the '''pandemic''', it could attack rapidly and in force over a wide area at once.}}\n#* {{quote-book|en|author=w:Jackson Katz|chapter=The Sounds of Silence: Notes on the Personal Politics of Men’s Leadership in Gender-based Violence Prevention Education|editor=Nancy Lesko|title=Masculinities at School|series=Research on Men and Masculinities|seriesvolume=11|location=Thousand Oaks, Calif.; London|publisher=w:SAGE Publications|year=2000|section=part 4 (Pedagogies, Polices, and Leadership)|page=283|pageurl=https://books.google.com/books?id=L_RyAwAAQBAJ&pg=PA283|isbn=978-0-7619-1493-8|passage=The American '''pandemic''' of men's violence against women is one of the greatest tragedies of our time.}}\n#* {{quote-journal|en|author=Katie L. Burke|title=Ecological Dependency [review of ''Spillover: Animal Infections and the Next Human Pandemic'' (2012) by David Quammen]|archiveurl=https://web.archive.org/web/20161110104154/http://www.americanscientist.org/bookshelf/pub/ecological-dependency|archivedate=10 November 2016|magazine=w:American Scientist|location=New Haven, Conn.|publisher=[[w:Sigma Xi|Sigma Xi, the Scientific Research Society]]|month=January–February|year=2013|volume=101|issue=1|page=64|issn=0003-0996|oclc=891112584|passage=In his first book since the 2008 essay collection ''Natural Acts: A Sidelong View of Science and Nature'', {{w|David Quammen}} looks at the natural world from yet another angle: the search for the next human '''pandemic''', what epidemiologists call \"the next big one.\"}}\n#* {{RQ:Wired|year=2016|month=October|title=Barack Obama Talks AI, Robo Cars, and the Future of the World|quotee=Barack Obama|author=Scott Dadich|url=https://www.wired.com/2016/10/president-obama-mit-joi-ito-interview/|passage=What I spend a lot of time worrying about are things like '''pandemics'''. You can’t build walls in order to prevent the next airborne lethal flu from landing on our shores.|archiveurl=https://web.archive.org/web/20261012075542/https://www.wired.com/2016/10/president-obama-mit-joi-ito-interview/|archivedate=12 October 2026}}\n#* {{quote-web|en|author=[[w:Tedros Adhanom|Tedros Adhanom Ghebreyesus]]|title=WHO Director-General’s Opening Remarks at the Media Briefing on COVID-19|archiveurl=https://web.archive.org/web/20200311204240/https://www.who.int/dg/speeches/detail/who-director-general-s-opening-remarks-at-the-media-briefing-on-covid-19---11-march-2020|archivedate=11 March 2020|work=w:World Health Organization|date=11 March 2020|passage=WHO has been assessing this outbreak around the clock and we are deeply concerned both by the alarming levels of spread and severity, and by the alarming levels of inaction. We have therefore made the assessment that COVID-19 can be characterized as a '''pandemic'''. [...] We have never before seen a '''pandemic''' sparked by a coronavirus. This is the first '''pandemic''' caused by a coronavirus. And we have never before seen a '''pandemic''' that can be controlled, at the same time.}}\n#* {{quote-journal|en|date=2020 April 8|author=Dr David Turner|title=How railway staff were conduits and victims of a '''pandemic'''|journal=Rail|page=31|text=When the '''pandemic''' broke out, transport as a site of transmission was therefore at the forefront of medical experts' minds. And it was something they were not afraid to address publicly.}}\n#* {{quote-av\n|en\n|date=April 26, 2022\n|author=w:Anthony Fauci\n|title=Dr. Fauci on why the U.S. is ‘out of the pandemic phase’\n|archiveurl=https://web.archive.org/web/20220428000205/https://www.youtube.com/watch?v=EytCayckVtw\n|archivedate=28 April 2022\n|publisher=w:PBS NewsHour\n|time=6:12\n|text=We are certainly right now, in this country, out of the '''pandemic''' phase- namely, we don't have 900,000 new infections a day and tens and tens and tens of thousands of hospitalizations and thousands of deaths. We are at a low level right now. So if you're saying, 'are we out of the '''pandemic''' phase in this country?', we are.}}\n## {{lb|en|specifically}} The [[COVID-19]] pandemic.\n\n=====Derived terms=====\n{{col|en\n|interpandemic\n|intrapandemic\n|pandumbic\n|plandemic\n|postpandemic,post-pandemic\n|prepandemic,pre-pandemic\n}}\n\n=====Related terms=====\n{{col|en\n|hyperepidemic<pos:n>\n|interepidemic\n|infodemic\n|interepidemic\n|intraepidemic\n|panepidemic\n|postepidemic\n|preepidemic\n}}\n\n=====Translations=====\n{{trans-top|disease that affects a wide geographical area and a large proportion of the population}}\n* Afrikaans: {{t|af|pandemie}}\n* Albanian: {{t|sq|pandemi|f}}\n* Arabic: {{t+|ar|جَائِحَة|f}}\n* Armenian: {{t|hy|պանդեմիա}}, {{t|hy|համավարակ}}\n* Azerbaijani: {{t|az|pandemiya}}\n* Basque: {{t+|eu|pandemia}}\n* Belarusian: {{t|be|пандэмі́я|f}}\n* Bengali: {{t+|bn|অতিমারী|tr=otimari}}\n* Bulgarian: {{t|bg|панде́мия|f}}\n* Burmese: {{t|my|ကမ္ဘာကပ်ရောဂါ}}\n* Carpathian Rusyn: {{t|rue|пандемія|f}}\n* Catalan: {{t+|ca|pandèmia|f}}\n* Chinese:\n*: Cantonese: {{t|yue|瘟疫|tr=wan1 jik6}}\n*: Hokkien: {{t+|nan-hbl|瘟疫|tr=un-e̍k}}\n*: Mandarin: {{t+|cmn|大流行病|tr=dà liúxíngbìng}}, {{t+|cmn|瘟疫|tr=wēnyì}}\n* Czech: {{t+|cs|pandemie|f}}\n* Danish: {{t+|da|pandemi|c}}\n* Dutch: {{t+|nl|pandemie|f}}\n* Esperanto: {{t|eo|pandemio}}\n* Estonian: {{t+|et|pandeemia}}\n* Faroese: {{t|fo|heimsfarsótt|f}}\n* Finnish: {{t+|fi|pandemia}}\n* French: {{t+|fr|pandémie|f}}\n* Galician: {{t+|gl|pandemia|f}}\n* Georgian: {{t|ka|პანდემია}}\n* German: {{t+|de|Pandemie|f}}\n* Greek: {{t+|el|πανδημία|f}}\n* Hebrew: {{t|he|פַּנְדֶּמְיָה|f|tr=pandemyá}}\n* Hindi: {{t+|hi|महामारी|f}}\n* Hungarian: {{t+|hu|pandémia}}, {{t+|hu|világjárvány}}\n* Icelandic: {{t+|is|heimsfaraldur|m}}\n* Indonesian: {{t+|id|pandemi}}\n* Irish: {{t|ga|paindéim|f}}\n* Italian: {{t+|it|pandemia|f}}\n* Japanese: {{t+|ja|パンデミック|tr=pandemikku}}, {{t|ja|汎流行|tr=はんりゅうこう, hanryūkō}}\n* Kazakh: {{t|kk|індет}}, {{t|kk|пандемия}}\n* Khmer: {{t|km|ជំងឺរាតត្បាត}}\n* Korean: {{t|ko|범유행(汎流行)}}, {{t|ko|팬데믹}}\n* Kyrgyz: {{t|ky|пандемия}}\n* Ladino: {{t|lad|pandemia|f}}\n* Latvian: {{t|lv|pandēmija|f}}\n* Lithuanian: {{t|lt|pandemija|f}}\n* Macedonian: {{t|mk|панде́мија|f}}\n* Malay: {{t+|ms|pandemik}}\n* Maltese: {{t|mt|pandemija|f}}\n* Mongolian:\n*: Cyrillic: {{t|mn|пандеми}}, {{t|mn|цар тахал}}\n* Norwegian:\n*: Bokmål: {{t|nb|pandemi|m}}\n*: Nynorsk: {{t|nn|pandemi|m}}\n* Occitan: {{t|oc|pandemia|f}}\n* Persian:\n*: Iranian Persian: {{t+|fa-ira|دُنْیاگیری}}, {{t+|fa-ira|پانْدِمی}}\n* Polish: {{t+|pl|pandemia|f}}\n* Portuguese: {{t+|pt|pandemia|f}}\n* Romanian: {{t+|ro|pandemie|f}}\n* Russian: {{t+|ru|пандеми́я|f|tr=pandɛmíja}}\n* Serbo-Croatian:\n*: Cyrillic: {{t|sh|пандѐмија|f}}\n*: Latin: {{t+|sh|pandèmija|f}}\n* Sicilian: {{t|scn|pannimìa|f}}\n* Silesian: {{t|szl|pandymijŏ|f}}\n* Slovak: {{t+|sk|pandémia}}\n* Slovene: {{t+|sl|pandemija|f}}\n* Spanish: {{t+|es|pandemia|f}}\n* Swahili: {{t|sw|pandemia}}\n* Swedish: {{t+|sv|pandemi|c}}\n* Tagalog: {{t|tl|pandemya}}\n* Tajik: {{t|tg|пандемия}}, {{t|tg|дунёгирӣ}}\n* Tamil: {{t|ta|பெருந்தொற்று}}\n* Tatar: {{t|tt|пандемия}}\n* Thai: {{t|th|โรคระบาดทั่ว}}\n* Turkish: {{t+|tr|pandemi}}\n* Turkmen: {{t|tk|pandemiýa}}\n* Ukrainian: {{t|uk|пандемі́я|f}}, {{t|uk|панде́мія|f}}\n* Urdu: {{t|ur|عالَم گِیر وَبا|f}}, {{t|ur|عالَمی وَبا|f}}\n* Uzbek: {{t+|uz|pandemiya}}\n* Vietnamese: {{t+|vi|đại dịch}} ({{t|vi|大疫}})\n* Yiddish: {{t|yi|פּאַנדעמיע|f}}\n{{trans-bottom}}\n\n====See also====\n* {{l|en|Black Death}}\n* {{l|en|bubonic plague}}\n* {{l|en|COVID-19}} ({{l|en|coronavirus}}, {{l|en|Chinese virus}}, {{l|en|Wuhan virus}})\n* {{l|en|plague}}\n* {{l|en|Spanish flu}}",
+    "ipa": {
+      "uk": "/pænˈdɛmɪk/",
+      "us": "/pænˈdɛmɪk/"
+    }
+  },
+  "demography": {
+    "url": "https://en.wiktionary.org/wiki/demography",
+    "etymology": "===Etymology===\nFrom {{confix|en|demo|graphy|gloss1=people|gloss2=written representation of}} (From {{der|en|grc|δῆμος||people}} and {{borrowed|en|grc|-γραφία||}}, from {{m|grc|γραφή||writing, drawing, description}}).",
+    "ipa": {
+      "uk": "/dɪˈmɒɡɹəfi/",
+      "us": "/dɪˈmɒɡɹəfi/"
+    }
+  },
+  "demonym": {
+    "url": "https://en.wiktionary.org/wiki/demonym",
+    "etymology": "===Etymology===\nFrom {{confix|en|demo-|-onym<id:word/name>}}, from {{der|en|grc|δῆμος||people}} + {{m|grc|ὄνυμα||name}}.<ref>{{R:OED Online|pos=n|id=7155529824}}</ref> Possibly revived in 1997 by Paul Dickson of [[w:Merriam-Webster|Merriam-Webster]].",
+    "ipa": {
+      "uk": "/ˈdɛmənɪm/",
+      "us": "/ˈdɛmənɪm/"
+    }
+  },
+  "dome": {
+    "url": "https://en.wiktionary.org/wiki/dome",
+    "etymology": "===Etymology===\nBorrowed from {{bor|en|frm|dome}}, {{m|frm|domme}} (modern {{cog|fr|dôme}}), from {{der|en|it|duomo}}, from {{der|en|la|[[domus]] ([[ecclesiae]])|lit=house (of the church)}}, a {{cal|en|grc|[[οἶκος]] [[τῆς]] [[ἐκκλησία|ἐκκλησίας]]|nocat=1|nocap=1}}. {{doublet|en|domus|duomo}}.",
+    "ipa": {
+      "uk": "/dəʊm/",
+      "us": "/dəʊm/"
+    }
+  },
+  "domain": {
+    "url": "https://en.wiktionary.org/wiki/domain",
+    "etymology": "===Etymology===\n{{ety|en|:inh|enm:demayne<ety:bor<fro:demaine<id:domain>>>|tree=+}}\nFrom {{inh|en|enm|demayne}}, {{m|enm|demain||rule}}, from {{der|en|fro|demeine}}, {{m|fro|demaine}}, {{m|fro|demeigne}}, {{m|fro|domaine||power}}, ({{cog|fr|domaine}}), from {{der|en|la|dominium||property, right of ownership}}, from {{m|la|dominus||master, proprietor, owner}}. {{doublet|en|demesne|dominium}}, and closely related to {{m|en|dominion}} and {{m|en|domino}}. See also {{m|en|dame}}, and compare {{m|en|demain}}, {{m|en|danger}}, {{m|en|dungeon}}.",
+    "ipa": {
+      "uk": "/ˌdəʊˈmeɪ̯n/",
+      "us": "/ˌdoʊ̯ˈmeɪ̯n/"
+    }
+  },
+  "domestic": {
+    "url": "https://en.wiktionary.org/wiki/domestic",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*dem-}}\nFrom {{uder|en|frm|domestique}}, from {{uder|en|la|domesticus}}, from {{m|la|domus||house, home}}.",
+    "ipa": {
+      "uk": "/dəˈmɛs.tɪk/",
+      "us": "/dəˈmɛs.tɪk/"
+    }
+  },
+  "domicile": {
+    "url": "https://en.wiktionary.org/wiki/domicile",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*dem-}}\n{{inh+|en|enm|domicelle}}, {{m|enm|domicylie}}, from {{der|en|frm|domicile}} and directly from {{der|en|la|domicilium}}.",
+    "ipa": {
+      "uk": "/ˈdɒm.ɪ.saɪl/",
+      "us": "/ˈdɑ.mɪ.saɪl/"
+    }
+  },
+  "domiciliary": {
+    "url": "https://en.wiktionary.org/wiki/domiciliary",
+    "etymology": "===Etymology===\nFrom {{bor|en|fr|domiciliaire}}, from {{der|en|la-med|domiciliārius}}, from {{der|en|la|domicilium|t=dwelling}}.<ref>{{R:Lexico}}</ref>",
+    "ipa": {
+      "uk": "/ˌdɒm.ɪˈsɪl.jə.ɹi/",
+      "us": "/ˌdɑ.mɪˈsɪl.jə.ɹi/"
+    }
+  },
+  "mountain": {
+    "url": "https://en.wiktionary.org/wiki/mountain",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*men-|id=stand out}}\nFrom {{inh|en|enm|mountayne}}, {{m|enm|mountain}}, {{m|enm|montaigne}}, from {{der|en|xno|montaigne|muntaine}}, {{m|fro|montaigne|muntaigne}}, from {{der|en|la-eme|montānia}}, a collective based on {{der|en|la|mōns|montem|t=mountain}}, from {{der|en|ine-pro|*monti}} (compare {{cog|cy|mynydd||mountain}}, {{cog|sq|mat||bank, shore}}, {{cog|ae|𐬨𐬀𐬙𐬌|t=promontory}}), from {{m|ine-pro|*men-||to project, stick out}}. Displaced native {{ncog|en|barrow}} (from {{ncog|ang|beorg}}) and {{m|en|down}} (from {{ncog|ang|dūn}}), and partially displaced non-native {{cog|ang|munt}}, from Latin {{m|la|mōns}} (whence {{cog|en|mount}}).",
+    "ipa": {
+      "uk": "/ˈmaʊn.tɪn/",
+      "us": "/ˈmaʊn.t(ə)n/"
+    }
+  },
+  "mount": {
+    "url": "https://en.wiktionary.org/wiki/mount",
+    "etymology": "===Etymology 1===\n{{root|en|ine-pro|*men-|id=stand out}}\nFrom {{inh|en|enm|mount}}, {{m|enm|munt}}, from {{inh|en|ang|munt}}, from {{der|en|la|mōns|t=a hill, mountain}}, from a root seen also in {{m|la|ēmineō||to project, to protrude}} (English {{m|en|eminent}}). {{doublet|en|mons}}. Not related to {{m|en|mound}}.\n\n====Noun====\n{{en-noun}}\n\n# A [[hill]] or [[mountain]].\n# {{lb|en|palmistry}} Any of seven [[fleshy]] [[prominence]]s in the [[palm]] of the [[hand]], taken to represent the [[influence]]s of various [[heavenly body|heavenly bodies]].\n#: {{ux|en|the '''mount''' of Jupiter}}\n# {{lb|en|obsolete}} A [[bulwark]] for offence or defence; a [[mound]].\n#* {{RQ|en|KJV|JER|6:6|passage=⸿ For thus hath the {{smc|Lord}} of hoſtes said&nbsp;; Hew yee downe trees and ‖ caſt a '''mount''' againſt Jeruſalem&nbsp;: this is the citie to be viſited, ſhe {{small|is}} wholly oppreſſion in the midſt of her.|columns=2–1|page=823}}\n# {{lb|en|obsolete}} A [[bank]]; a [[fund]].\n# {{lb|en|heraldry}} A [[green]] [[hillock]] in the [[base]] of a [[shield]].\n#: {{coordinate terms|en|trimount|coupeaux}}\n\n=====Usage notes=====\nAs with the names of {{m|en|river|rivers}} and {{m|en|lake|lakes}}, the names of mountains are typically formed by adding the word before or after the unique term. {{m|en||Mount}} is used in situations where the word precedes the unique term: {{m|en|Mount Everest}}, {{m|en|Mount Rushmore}}, {{m|en|Mount Tai}}. Except in the misunderstood translation of foreign names (as with China's {{m|en|Mount Hua}}), the terms used with {{m|en||mount}} will therefore usually be nouns: {{m|en|Mount Olympus}} but {{m|en|Rugged Mountain}} and {{m|en|Crowfoot Mountain}}. It thus corresponds to the earlier {{m|en||the mount}} or {{m|en||mountain of ~}}.\n\n{{m|en||Mount}} is no longer used as a generic synonym for {{m|en|mountain}} except in poetry and other literary contexts. An example is the [[fossil word|fossilized]] form within the phrase ''{{w|Sermon on the Mount}}''.\n\n=====Synonyms=====\n* {{sense|palmistry}} {{l|en|mons}} {{q|obsolete}}\n\n=====Derived terms=====\n{{col|en|Boona Mount\n|Dehiwala-Mount Lavinia\n|Fitzgeralds Mount\n|Lower Mount Walker\n|marchmount\n|Marshall Mount\n|Marys Mount\n|montuous\n|Mount Abundance\n|Mount Adams\n|Mount Adrah\n|Mount Alexander\n|Mount Alford\n|Mount Alfred\n|Mount Alma\n|Mount Anketell\n|Mount Annan\n|Mount Aquila\n|Mount Archer\n|Mount Arlington\n|Mount Arthur\n|Mount Atkinson\n|Mount Austin\n|Mount Ayr\n|Mount Barker\n|Mount Barker Junction\n|Mount Barker Springs\n|Mount Barker Summit\n|Mount Barney\n|Mountbatten\n|Mount Batten\n|Mount Beauty\n|Mount Beckworth\n|Mount Benson\n|Mount Beppo\n|Mount Berryman\n|Mount Best\n|Mount Bethel\n|Mount Bindango\n|Mount Binga\n|Mount Bolton\n|Mount Borah\n|Mount Britton\n|Mount Bruno\n|Mount Bryan\n|Mount Bryan East\n|Mount Budd\n|Mount Buffalo\n|Mount Buller\n|Mount Bundey\n|Mount Bures\n|Mount Burges\n|Mount Burnett\n|Mount Burr\n|Mount Burrell\n|Mount Bute\n|Mount Byron\n|Mount Camel\n|Mount Cameron\n|Mount Carbine\n|Mount Carmel\n|Mount Caroline\n|Mount Carroll\n|Mount Catherine\n|Mount Chalmers\n|Mount Charles\n|Mount Claremont\n|Mount Clarence\n|Mount Clear\n|Mount Clemens\n|Mount Colah\n|Mount Cole\n|Mount Cole Creek\n|Mount Colliery\n|Mount Collins\n|Mount Compass\n|Mount Coolon\n|Mount Cooper\n|Mount Coot-tha\n|Mount Cotton\n|Mount Cottrell\n|Mount Crawford\n|Mount Crested Butte\n|Mount Crosby\n|Mount Currie\n|Mount Dampier\n|Mount Dandenong\n|Mount Darragh\n|Mount Darry\n|Mount Data\n|Mount David\n|Mount Debateable\n|Mount Dee\n|Mount Delaney\n|Mount Deli\n|Mount Desert\n|Mount Direction\n|Mount Dora\n|Mount Doran\n|Mount Druitt\n|Mount Drummond\n|Mount Dryden\n|Mount Duneed\n|Mount Eccle\n|Mount Edwards\n|Mount Egerton\n|Mount Eisenhower\n|Mount Elbert\n|Mount Eliza\n|Mount Elliot\n|Mount Elphinstone\n|Mount Emlyn\n|Mount Emu\n|Mount Enniskillen\n|Mount Ephraim\n|Mount Erebus\n|Mount Erin\n|Mount Etna\n|Mount Evelyn\n|Mount Everest\n|Mount Fairy\n|Mount Fern\n|Mountfield,Mount Field\n|Mount Florida\n|Mount Forbes\n|Mount Foster\n|Mount Fox\n|Mount Franklin\n|Mount Freedom\n|Mount French\n|Mount Frome\n|Mount Gambier\n|Mount Gardiner\n|Mount Garnet\n|Mount George\n|Mount Gerdine\n|Mount Gilead\n|Mount Gipps\n|Mount Glasgow\n|Mount Glorious\n|Mount Godwin-Austen\n|Mount Gould\n|Mount Gravatt\n|Mount Gravatt East\n|Mount Hallen\n|Mount Hampden\n|Mount Hampton\n|Mount Hardey\n|Mount Hardman\n|Mount Harris\n|Mount Hawthorn\n|Mount Helen\n|Mount Helena\n|Mount Hicks\n|Mount Hill\n|Mount Holland\n|Mount Holly\n|Mount Hooghly\n|Mount Hope\n|Mount Horeb\n|Mount Horner\n|Mount Howe\n|Mount Hubbard\n|Mount Hunter\n|Mount Hutton\n|Mount Ida\n|Mount Iliamna\n|Mount Irvine\n|Mount Irving\n|Mount Isa\n|Mount Isa City\n|Mount Ive\n|Mount Ivy\n|Mount Jackson\n|Mount Jagged\n|Mount Jewett\n|Mount Johns\n|Mount Joy\n|Mount Jukes\n|Mount Julian\n|Mount Keira\n|Mount Kelly\n|Mount Kelsey\n|Mount Kembla\n|Mount Kilcoy\n|Mount Kingiman\n|Mount Kisco\n|Mount Knowles\n|Mount Kuring-Gai\n|Mount Kynoch\n|Mount Lambie\n|Mount Larcom\n|Mount Laurel\n|Mount Lawless\n|Mount Lawley\n|Mount Lebanon\n|mountlet\n|Mount Lewis\n|Mount Liebig\n|Mount Light\n|Mount Lindesay\n|Mount Lindsey\n|Mount Lloyd\n|Mount Lofty\n|Mount Logan\n|Mount Lonarch\n|Mount Louisa\n|Mount Low\n|Mount Luke\n|Mount Macarthur\n|Mount Macedon\n|Mount Mackay\n|Mount Madden\n|Mount Magnet\n|Mount Magnificent\n|Mount Major\n|Mount Marcus Baker\n|Mount Maria\n|Mount Marlow\n|Mount Marrow\n|Mount Marsden\n|Mount Marsh\n|Mount Marshall\n|Mount Martha\n|Mount Martin\n|Mount Mary\n|Mount Maunganui\n|Mount McEuen\n|Mount McIntyre\n|Mount McKenzie\n|Mount Mee\n|Mount Mellum\n|Mount Melville\n|Mount Mercer\n|Mount Mitchell\n|Mount Moffatt\n|Mount Molar\n|Mount Molloy\n|Mount Morgan\n|Mount Moriac\n|Mount Moriah\n|Mount Morris\n|Mount Mort\n|Mount Mulgrave\n|Mount Mulligan\n|Mount Murchison\n|Mount Murray\n|Mount Napier\n|Mount Nasura\n|Mount Nathan\n|Mount Nebo\n|Mount Nelson\n|Mount Ney\n|Mount Observation\n|Mount of Olives\n|Mount of the Holy Cross\n|mount of Venus\n|Mount Olive\n|Mount Olivet\n|Mount Olympus\n|Mount Ommaney\n|Mount Osmond\n|Mount Ossa\n|Mount Ousley\n|Mount Palmer\n|Mount Panorama\n|Mount Pavlof\n|Mount Pelion\n|Mount Perry\n|Mount Peter\n|Mount Pleasant\n|Mount Pluto\n|Mount Poinsur\n|Mount Pritchard\n|Mount Prospect\n|Mount Rankin\n|Mount Rascal\n|Mount Remarkable\n|Mount Richmond\n|Mount Richon\n|Mount Rivers\n|Mount Riverview\n|Mount Roland\n|Mount Romance\n|Mount Rooper\n|Mount Rowan\n|Mount Royal\n|Mount Ruapehu\n|Mount Rumney\n|Mount Russell\n|Mount Sabine\n|Mount Saint Thomas\n|Mount Samson\n|Mount Schank\n|Mount Seaview\n|Mount Serle\n|Mount Seymour\n|Mount Sharp\n|Mount Sheila\n|Mount Sheridan\n|Mount Sinai\n|Mount Solon\n|Mount Sovereign\n|Mount Spurr\n|Mount Stanley\n|Mount Steadman\n|Mount Stephen\n|Mount Sterling\n|Mount St. Helens\n|Mount Stirling\n|Mount St John\n|Mount Stuart\n|Mount Sturt\n|Mount Sunapee\n|Mount Surprise\n|Mount Surround\n|Mount Sustina\n|Mount Sylvia\n|Mount Tabor\n|Mount Tarampa\n|Mount Tarcoola\n|Mount Tassie\n|Mount Taylor\n|Mount Templeton\n|Mount Tenandra\n|Mount Thorley\n|Mount Tom\n|Mount Tomah\n|Mount Toolebewong\n|Mount Torbert\n|Mount Torrens\n|Mount Tully\n|Mount Tyson\n|Mount Union\n|Mount Urah\n|Mount Vernon\n|Mount Victoria\n|Mount View\n|Mount Vincent\n|Mount Walker\n|Mount Walker West\n|Mount Wallace\n|Mount Warning\n|Mount Warren Park\n|Mount Warrigal\n|Mount Washington\n|Mount Waverley\n|Mount Wedge\n|Mount Wells\n|Mount Werong\n|Mount White\n|Mount Whitestone\n|Mount Whitney\n|Mount William\n|Mount Willoughby\n|Mount Wilson\n|Mount Wrangell\n|Mount Wyatt\n|Mount Zeil\n|Mount Zion\n|Mt.<ll:abbreviation>\n|Rocky Mount\n|Rosemount\n|seamount\n|South Mount Cameron\n|Stewarts Mount\n|St Michael's Mount\n|Tannas Mount\n|trimount\n|Upper Mount Gravatt\n|Westmount\n\n}}\n\n=====Translations=====\n{{trans-top-see|mountain}}\n* Spanish: {{t+|es|monte|m}}, {{t+|es|peñón|m}} {{q|rocky}}\n{{trans-bottom}}\n\n{{trans-top|palmistry: prominence}}\n* Finnish: {{t+|fi|kukkula}}\n* French: {{t+|fr|éminence|f}}\n* German: {{t+|de|Auffälligkeit|f}}, {{t|de|erhöhte Stelle|f}}\n* Hungarian: {{t+|hu|domb}}\n{{trans-bottom}}\n\n====See also====\n* {{l|en|mont}}",
+    "ipa": {
+      "uk": "/maʊnt/",
+      "us": "/maʊnt/"
+    }
+  },
+  "montane": {
+    "url": "https://en.wiktionary.org/wiki/montane",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*men-|id=stand out}}\nThe {{glossary|adjective}} is derived from {{der|en|la|montānus|t=of or pertaining to a mountain}}. Synchronically, it can be seen to have the suffix {{m+|en|-ane|w=1}} (variant of {{m|en|-an|pos=suffix meaning ‘of or pertaining to’ forming adjectives}}).<ref>{{R:OED Online|pos=adj|id=121775|date=December 2002|nodot=1}}; {{R:Lexico|pos=adj}}</ref> ''Montānus'' is derived from {{m|la|mōns|t=mount, mountain}} (from {{der|en|ine-pro|*men-|t=to stand out, to tower}}) + {{m|la|-ānus|pos=suffix meaning ‘of or pertaining to’}}.\n\nThe {{glossary|noun}} is probably derived from the adjective.",
+    "ipa": {
+      "uk": "/ˈmɒnteɪn/",
+      "us": "/mɑnˈteɪn/"
+    }
+  },
+  "montage": {
+    "url": "https://en.wiktionary.org/wiki/montage",
+    "etymology": "===Etymology===\n[[File:I.K. Bonset 001.jpg|thumb|I. K. Bonset [pseudonym; {{w|Theo van Doesburg}}], ''La matière denaturalisée. Destruction 2.'' (''Denatured Matter. Destruction 2.''; {{circa2|1923|short=yes}}), from the collection of the {{w|Fries Museum}} in [[Leeuwarden]], [[Friesland]], [[Netherlands]]. The work is a [[collage]], a type of montage.]]\n{{dercat|en|fro|la-vul|la|ine-pro}}\n{{ubor|en|fr|montage|t=assembly, set-up}}.",
+    "ipa": {
+      "uk": "/mɒnˈtɑːʒ/",
+      "us": "/mɑnˈtɑʒ/"
+    }
+  },
+  "piedmont": {
+    "url": "https://en.wiktionary.org/wiki/piedmont",
+    "etymology": "===Etymology===\nFrom {{m|en|Piedmont}}, ultimately from {{uder|en|it|piemonte||foot of a mountain}}; cognate with {{cog|fr|piémont}}.",
+    "ipa": {
+      "uk": "/ˈpiːdmɒnt/",
+      "us": "/ˈpiːdmɒnt/"
+    }
+  },
+  "phosphorus": {
+    "url": "https://en.wiktionary.org/wiki/phosphorus",
+    "etymology": "===Etymology===\n{{etymon|en|:bor|la:phōsphorus|tree=1}}\nBorrowed from {{bor|en|la|phōsphorus}}, from {{der|en|grc|φωσφόρος|t=the bearer of light}}, from {{m|grc|φῶς|t=light}} + {{m|grc|φέρω|t=to bear, carry}}.",
+    "ipa": {
+      "uk": "/ˈfɒs.fə.ɹəs/",
+      "us": "/ˈfɒs.fɹəs/"
+    }
+  },
+  "phosphor": {
+    "url": "https://en.wiktionary.org/wiki/phosphor",
+    "etymology": "===Etymology===\nFrom {{der|en|la-med|-}} {{m|la|phosphorus}}.",
+    "ipa": {
+      "uk": "/ˈfɒsfə/",
+      "us": "/ˈfɑsfɚ/"
+    }
+  },
+  "photon": {
+    "url": "https://en.wiktionary.org/wiki/photon",
+    "etymology": "===Etymology===\nFrom {{affix|en|photo-|-on}}. {{coin|en|Leonard Troland|nobycat=1|nat=American|occ=physicist|in=1916}} as a unit of light hitting the retina, and later popularized in a more modern sense by {{w|Gilbert N. Lewis}}, with the term gaining acceptance in the physics community by the late 1920s.",
+    "ipa": {
+      "uk": "/ˈfəʊtɒn/",
+      "us": "/ˈfəʊtɒn/"
+    }
+  },
+  "photosynthesis": {
+    "url": "https://en.wiktionary.org/wiki/photosynthesis",
+    "etymology": "===Etymology===\n{{ety|en|:af|photo-|synthesis|text=+|tree=1}}",
+    "ipa": {
+      "uk": "/ˌfəʊ.təʊˈsɪn.θə.sɪs/",
+      "us": "/ˌfoʊ.toʊˈsɪn.θə.sɪs/"
+    }
+  },
+  "phosphorescent": {
+    "url": "https://en.wiktionary.org/wiki/phosphorescent",
+    "etymology": "===Etymology===\nFrom {{af|en|phosphorus|-escent}}.<br>\nIt's interesting to note that phosphorus is not phosphorescent. Some phosphoric mixtures can be [[luminescent]] through chemical reactions, but none exhibit literal [[phosphorescence]].<ref>John Emsley, ''The Shocking History of Phosphorus'', {{ISBN|0-330-39005-8}}.</ref>",
+    "ipa": {
+      "uk": "/ˌfɑs.fɔɹ.ˈɛ.sənt/",
+      "us": "/ˌfɑs.fɔɹ.ˈɛ.sənt/"
+    }
+  },
+  "hydrogen": {
+    "url": "https://en.wiktionary.org/wiki/hydrogen",
+    "etymology": "===Etymology===\n{{etymon|en|:bor|fr:hydrogène|tree=1}}\nBorrowed from {{bor|en|fr|hydrogène|t=hydrogen}}, {{lg|coined}} by the French chemists {{w|Louis-Bernard Guyton de Morveau}} (1737–1816) and {{w|Antoine Lavoisier}} (1743–1794) from {{m|fr|hydro-|pos={{lg|prefix}} meaning ‘water’}} + {{m|fr|-gène|pos={{lg|suffix}} denoting a producer of something}},<ref>Compare {{R:OED Online|pos=n|id=1557804719|date=September 2024|nodot=1}}; {{R:Lexico|pos=n}}</ref> from the fact that water is produced as a compound when hydrogen is oxidized.\n\n* The prefix {{m|fr||hydro-}} is borrowed from {{der|en|grc|ῠ̔δρο-}}, from {{m|grc|ῡ̆̔́δωρ|t=water}}, ultimately from {{der|en|ine-pro|*wed-|t=water}}.\n* The suffix {{m|fr||-gène}} is borrowed from {{der|en|grc|-γενής|pos=suffix meaning ‘born in a certain condition or place’}}, from {{m|grc|γένος|t=descendant, offspring; race; etc.}} (ultimately from {{der|en|ine-pro|*ǵenh₁-|t=to beget, produce; to give birth}}) + {{m|grc|-ης|pos=suffix forming some third-{{lg|declension}} {{lg|adjective}}s}}.\n\n{{surf|en|hydro-|pos1=prefix meaning ‘water’|id1=water|-gen|pos2=suffix denoting a producer of something}}.",
+    "ipa": {
+      "uk": "/ˈhaɪdɹəd͡ʒ(ə)n/",
+      "us": "/ˈhɑɪdɹəd͡ʒ(ə)n/"
+    }
+  },
+  "hydraulic": {
+    "url": "https://en.wiktionary.org/wiki/hydraulic",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*wed-}}<!--component 2 is {{word|en|ine|h₂ewlós}}-->\n{{ety|en|:bor|fr:hydraulique}}\nFrom {{bor|en|fr|hydraulique}}, from {{der|en|la|hydraulicus}}, from {{der|en|grc|ὑδραυλικός||of a water organ}}, from {{m|grc|ὕδραυλις||water organ}}, from {{af|grc|ὕδωρ|gloss1=water|αὐλός|gloss2=pipe|nocat=1}}.<ref>{{R:Etymonline}}</ref>",
+    "ipa": {
+      "uk": "/haɪˈdɹɒlɪk/",
+      "us": "/haɪˈdɹɔːlɪk/"
+    }
+  },
+  "dehydrate": {
+    "url": "https://en.wiktionary.org/wiki/dehydrate",
+    "etymology": "===Etymology===\n{{ety|en|:af|de-|hydrate|text=+|tree=1}}",
+    "ipa": {
+      "uk": "/diːhaɪˈdɹeɪt/",
+      "us": "/ˌdihaɪˈdɹeɪt/"
+    }
+  },
+  "hydrate": {
+    "url": "https://en.wiktionary.org/wiki/hydrate",
+    "etymology": "===Etymology===\n{{etymon|en|:bor|fr:hydrate|tree=1}}\nFrom {{bor|en|fr|hydrate}}, from {{uder|en|grc|ὕδωρ||water}} + {{m|fr|-ate}}.",
+    "ipa": {
+      "uk": "/haɪˈdɹeɪt/",
+      "us": "/haɪˈdɹeɪt/"
+    }
+  },
+  "hydrophobia": {
+    "url": "https://en.wiktionary.org/wiki/hydrophobia",
+    "etymology": "===Etymology===\nFrom {{inh|en|enm|idroforbia||hydrophobia}}, from {{der|en|la|hydrophobia}},<ref>{{R:MED Online|entry=idroforbia|part of speech=n|id=MED21709|accessdate=13 November 2018}}</ref> from {{der|en|grc|ὑδροφοβία}},<ref>{{R:Lexico}}</ref> from {{m|grc|ὑδρο-}}, combining form of {{m|grc|ῠ̔́δωρ||water}}, + {{m|grc|φοβία||phobia}}. The word is analysable as {{confix|en|hydro|phobia}}.",
+    "ipa": {
+      "uk": "/ˌhaɪ.dɹə(ʊ)ˈfəʊ.bi.ə/",
+      "us": "/ˌhaɪ.dɹəˈfoʊ.bi.ə/"
+    }
+  },
+  "calligraphy": {
+    "url": "https://en.wiktionary.org/wiki/calligraphy",
+    "etymology": "===Etymology===\nBorrowed from {{bor|en|fr|calligraphie}}, from {{der|en|grc|καλλιγραφία|lit=pretty writing}}, from {{m|grc|κάλλος||beauty}} + {{m|grc|γράφω||to draw}}.",
+    "ipa": {
+      "uk": "/kəˈlɪɡɹəfi/",
+      "us": "/kəˈlɪɡɹəfi/"
+    }
+  },
+  "kaleidoscope": {
+    "url": "https://en.wiktionary.org/wiki/kaleidoscope",
+    "etymology": "===Etymology===\n{{multiple images\n|direction = vertical\n|image1 = 800px-Kaleidoscope-tube-modified.jpg\n|caption1 = A [[toy#Noun|toy]] kaleidoscope ''(sense 1)''.\n|image2 = Kaleidoscope 2.JPG\n|caption2 = [[colourful|Colourful]] [[pattern#Noun|patterns]] [[see#Verb|seen]] inside a kaleidoscope ''(sense 1)''.\n}}\n\n{{root|en|ine-pro|*weyd-|*speḱ-}}\n{{ety|en|:af|grc:καλός|grc:εἶδος|-scope|tree=1}}\nThe {{glossary|noun}} is derived from {{der|en|grc|καλός|t=beautiful, lovely}} + {{m|grc|εἶδος|t=form, image, shape}} + {{m+|en|-scope|w=1|pos={{glossary|suffix}} denoting an instrument used for examination or viewing}}, {{coinage|en|David Brewster|nat=the British|occ=scientist|nobycat=1|nocap=1}} (1781–1868) in his 1817 patent for the invention:<ref>{{R:OED Online|pos=n|id=102387|date=March 2022|nodot=1}}; {{R:Lexico|pos=n}}</ref> see the quotation.\n\nThe {{glossary|verb}} is derived from the noun.<ref>{{R:OED Online|pos=v|id=102388|date=March 2022}}</ref>",
+    "ipa": {
+      "uk": "/kəˈlaɪ.dəˌskəʊp/",
+      "us": "/kəˈlaɪ.dəˌskoʊp/"
+    }
+  },
+  "calisthenics": {
+    "url": "https://en.wiktionary.org/wiki/calisthenics",
+    "etymology": "===Etymology===\n{{ety|en|:af|grc:κάλλος<t:beauty>|grc:σθένος<t:strength>|-ics|text=+|tree=1}}",
+    "ipa": {
+      "uk": "/ˌkæ.lɪsˈθɛ.nɪks/",
+      "us": "/ˌkæ.lɪsˈθɛ.nɪks/"
+    }
+  },
+  "callisto": {
+    "url": "https://en.wiktionary.org/wiki/Callisto",
+    "etymology": "===Etymology===\nFrom {{der|en|grc|Καλλιστώ}}.",
+    "ipa": {
+      "uk": "/kəˈlɪs.toʊ̯/",
+      "us": "/kəˈlɪs.toʊ̯/"
+    }
+  },
+  "calliope": {
+    "url": "https://en.wiktionary.org/wiki/Calliope",
+    "etymology": "===Etymology===\nFrom {{bor|en|la|Calliope}}, from {{der|en|grc|Καλλιόπη}}, from {{m|grc|κᾰλλῐ-||[[beautiful]]}} + {{m|grc|ὄψ||[[voice]]}}.",
+    "ipa": {
+      "uk": "/kəˈlaɪ.ə.pi/",
+      "us": "/kəˈliː.ə.pi/"
+    }
+  },
+  "calorie": {
+    "url": "https://en.wiktionary.org/wiki/calorie",
+    "etymology": "===Etymology===\nBorrowed from {{bor|en|fr|calorie}}, formed from {{der|en|la|calor}}. It was originally defined as the large calorie in the early 19th century, with the small calorie being defined some decades later.",
+    "ipa": {
+      "uk": "/ˈkæləɹi/",
+      "us": "/ˈkæləɹi/"
+    }
+  },
+  "calorimeter": {
+    "url": "https://en.wiktionary.org/wiki/calorimeter",
+    "etymology": "===Etymology===\nFrom {{der|en|la|calor|t=warmth, heat}} + {{affix|en|-meter}}.",
+    "ipa": {
+      "uk": "/ˌkæləˈɹɪmɪtə(ɹ)/",
+      "us": "/ˌkæləˈɹɪmɪtɚ/"
+    }
+  },
+  "caldarium": {
+    "url": "https://en.wiktionary.org/wiki/caldarium",
+    "etymology": "===Etymology===\n{{ubor|en|la|caldārium||room containing warm water for bathing}}, substantive of {{m|la|caldārius||of, pertaining to or suitable for bathing}}, from {{m|la|caldus||warm, hot}} + {{m|la|-ārius}}, alternative form of {{m|la|calidus}}, from {{m|la|caleō||to be warm or hot; glow}}.",
+    "ipa": {
+      "uk": "/kælˈdɛəɹi.əm/",
+      "us": "/kælˈdɛɹi.əm/"
+    }
+  },
+  "caldera": {
+    "url": "https://en.wiktionary.org/wiki/caldera",
+    "etymology": "===Etymology===\n{{wp}}\n[[File:Pinatubo92pinatubo caldera crater lake.jpg|thumb|The '''caldera''' of Mt. Pinatubo in the Philippines.]]\n{{bor+|en|es|caldera|t=cauldron}}, from {{der|en|la-lat|caldāria|t=warm bath}}, from {{der|en|la|caldārium}}. {{doublet|en|chowder}}.",
+    "ipa": {
+      "uk": "/kælˈdɛə.ɹə/",
+      "us": "/kælˈdɛɹ.ə/"
+    }
+  },
+  "calefaction": {
+    "url": "https://en.wiktionary.org/wiki/calefaction",
+    "etymology": "===Etymology===\n{{ety|en|:bor|la:calefactio<alt:calefactiō, calefactiōnem>|text=+|tree=1}}",
+    "ipa": {
+      "uk": "/ˌkælɪˈfækʃən/",
+      "us": "/ˌkælɪˈfækʃən/"
+    }
+  },
+  "colony": {
+    "url": "https://en.wiktionary.org/wiki/colony",
+    "etymology": "===Etymology===\n{{etymon|en|:inh|enm:colane<ety:der<la:colōnia>>|tree=1}}\n{{root|en|ine-pro|*kʷel-}}\nFrom {{inh|en|enm|colane}}, {{m|enm|colonye}}, from {{der|en|la|colōnia||colony}}, from {{m|la|colōnus||farmer; colonist}}, from {{m|la|colō||till, cultivate, worship}}, from earlier *{{m|la||quelō}}, from {{der|en|ine-pro|*kʷel-||to move; to turn (around)}}. {{doublet|en|Cologne|Colonia|Köln}}.",
+    "ipa": {
+      "uk": "/ˈkɒl.ə.ni/",
+      "us": "/ˈkɔl.ə.ni/"
+    }
+  },
+  "culture": {
+    "url": "https://en.wiktionary.org/wiki/culture",
+    "etymology": "===Etymology===\n{{etymon|en|:der|frm:culture<ety:der<la:cultūra>>|tree=1}}\nFrom {{der|en|frm|culture|t=cultivation; culture}}, from {{der|en|la|cultūra|t=cultivation; culture}}, from {{m|la|cultus}}, perfect passive participle of {{m|la|colō|t=till, cultivate, to grow, worship}} (related to {{m|la|colōnus}} and {{m|la|colōnia}}), from {{der|en|ine-pro|*kʷel-|t=to move; to turn (around)}}.",
+    "ipa": {
+      "uk": "/ˈkʌlt͡ʃə/",
+      "us": "/ˈkʌlt͡ʃɚ/"
+    }
+  },
+  "colonial": {
+    "url": "https://en.wiktionary.org/wiki/colonial",
+    "etymology": "===Etymology===\n{{ety|en|:af|colony|-al<id:adjectival suffix>|text=+|tree=1}}",
+    "ipa": {
+      "uk": "/kəˈləʊ.ni.əl/",
+      "us": "/kəˈloʊ.njəl/"
+    }
+  },
+  "cultivate": {
+    "url": "https://en.wiktionary.org/wiki/cultivate",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*kʷel-}}\n{{ety|en|:der|la-med:cultivātus<ety:from<la:cultivō>>|tree=1}}\nFrom {{der|en|la-med|cultivātus}}, {{glossary|perfect}} {{glossary|passive}} {{glossary|participle}} of {{m|la|cultivō|t=till, cultivate}} (see {{af|en|-ate|id1=verb|pos1=verb-forming suffix}} for more), from {{m|la|cultīvus|t=tilled}}, from {{der|en|la|cultus}}, perfect passive participle of {{m|la|colō|t=till, cultivate}}, which comes from earlier {{m|la||*quelō}}, from {{der|en|ine-pro|*kʷel-|t=to move; to turn (around)}}. Cognates include {{cog|grc|πέλω}} and {{cog|sa|चरति|tr=cárati}}. The same [[Proto-Indo-European]] root also gave {{cog|la|inquilinus|in-quil-īnus|t=inhabitant}} and {{m|la|anculus|t=servant}}.",
+    "ipa": {
+      "uk": "/ˈkʌltɪveɪt/",
+      "us": "/ˈkʌltɪveɪt/"
+    }
+  },
+  "colonize": {
+    "url": "https://en.wiktionary.org/wiki/colonize",
+    "etymology": "===Etymology===\n{{ety|en|:af|colony|-ize|text=+|tree=1}}",
+    "ipa": {
+      "uk": "/ˈkɒlənaɪz/",
+      "us": "/ˈkɑlənaɪz/"
+    }
+  },
+  "illuminate": {
+    "url": "https://en.wiktionary.org/wiki/illuminate",
+    "etymology": "===Etymology 1===\nFrom {{inh|en|enm|illuminaten}}, borrowed from {{bor|en|la|illūminātus}}, {{glossary|perfect}} {{glossary|passive}} {{glossary|participle}} of {{m|la|illūminō||lighten, light up, show off}} (see {{af|en|-ate|id1=verb|pos1=verb-forming suffix}} for more), from {{af|la|in|lūminō|t2=light up|nocap=1|nocat=1}}, from {{m|la|lumen|lūmen|light}}. Cognate with {{cog|ang|lȳman||to glow, shine}}. More at {{l|en|leam}}.\n\n====Verb====\n{{en-verb}}\n\n# {{lb|en|transitive}} To [[shine]] [[light]] on something.\n#* {{RQ:Haggard She|passage=Nero '''illuminated''' his gardens with live Christians soaked in tar, and we were now treated to a similar spectacle, probably for the first time since his day, only happily our lamps were not living ones.}}\n#* {{quote-book|en|title=Lighting and the Dramatic Portrait|publisher=Amphoto Books|author=w:Michael Grecco|year=2006|ISBN=9780817442279|page=40\n|passage=A light that is one foot away from the subject's face will completely '''illuminate''' the face, but leave the rest of the body softer and darker.}}\n#* {{RQ:en:CNN|author=Tamara Hardingham-Gill|title=‘Everyone I know in the US who has a conscience wants to leave’: Why this American woman relocated to Bali|url=https://www.cnn.com/travel/why-this-american-woman-relocated-to-bali|date=2025-07-31|passage=Riding along the busy, narrow roads of Bali on her scooter with the sun '''illuminating''' her face, Victoria Kjos has a clear destination in sight — the beach.|archiveurl=https://web.archive.org/web/20250802061020/https://www.cnn.com/travel/why-this-american-woman-relocated-to-bali}}\n# {{lb|en|transitive}} To [[decorate]] something with lights.\n# {{lb|en|transitive|figurative}} To [[clarify]] or make something [[understandable]].\n#* {{quote-book|en|year=1986|title=In The Life: A Black Gay Anthology|editor=Joseph Beam|chapter=Weekend Plans|author=Craig G. Harris|page=138|text=The situation, as it was, made it more difficult for him to leave. Yet it '''illuminated''' the very reasons why he had to go.}}\n# {{lb|en|transitive}} To decorate the [[page]] of a [[manuscript]] [[book]] with [[ornamental]] [[design]]s.\n# {{lb|en|transitive|figurative}} To make [[spectacular]].\n#* {{quote-web\n|en\n|date=June 2, 2012\n|author=Phil McNulty\n|title=England 1-0 Belgium\n|work=BBC Sport\n|url=http://www.bbc.co.uk/sport/0/football/18294160\n|page=\n|passage=Hodgson's approach may not '''illuminate''' proceedings in Poland and Ukraine but early evidence suggests they will be tough to break down.|archiveurl=https://web.archive.org/web/20160125104126/http://www.bbc.co.uk/sport/0/football/18294160|archivedate=25 January 2016}}\n# {{lb|en|intransitive}} To [[glow]]; to [[light up]].\n#* {{quote-book|en|year=1994|author=Sylvia Carlson; Verne Carlson|title=Professional Cameraman's Handbook|isbn=024080080X|page=494\n|passage=Red diode in button '''illuminates''' when camera runs at speed set in five-digit speed selector.}}\n#* '''2011'''/'''2012''', \"Spectrum\", written by Florence Welch and Paul Epworth, performed by {{w|Florence and the Machine}}, released on the album ''Ceremonials'' (2011):\n#*: Say my name / and every color illuminates. / We are shining / {{...}}\n# {{lb|en|intransitive}} To be [[exposed]] to light.\n# {{lb|en|transitive|military}} To direct a {{w|radar}} beam toward.\n\n=====Synonyms=====\n* {{sense|shine light on something}} {{l|en|belight}}, {{l|en|enlighten}}, {{l|en|illumine}}; See also [[Thesaurus:illuminate]]\n* {{sense|decorate something with lights}} See also [[Thesaurus:decorate]]\n* {{sense|make something understandable}} {{l|en|bring home}}, {{l|en|clarify}}, {{l|en|elucidate}}, {{l|en|explicitize}}, {{l|en|sort out}}, {{l|en|straighten out}}\n* {{sense|decorate the page of a manuscript book}} {{l|en|illustrate}}, {{l|en|quill}}; See also [[Thesaurus:decorate]]\n* {{sense|to glow; to light up}} {{l|en|gleam}}, {{l|en|illumine}}, {{l|en|shine}}; See also [[Thesaurus:shine]]\n\n=====Derived terms=====\n{{col|en|counterilluminate|disilluminate|illuminative|interilluminate|preilluminate|reilluminate|retroilluminate\n|transilluminate|illuminator||illuminatory}}\n\n=====Related terms=====\n* {{l|en|luminous#Adjective}}\n* {{l|en|lumen#Noun|lumens}}\n\n=====Translations=====\n{{trans-top|to shine light on something}}\n* Armenian: {{t+|hy|լուսավորել}}\n* Azerbaijani: {{t|az|işıqlandırmaq}}\n* Bulgarian: {{t+|bg|осветя́вам|impf}}, {{t|bg|осветя́|pf}}, {{t+|bg|осветля́вам|impf}}, {{t|bg|осветля́|pf}}\n* Catalan: {{t+|ca|il·luminar}}\n* Chinese:\n*: Mandarin: {{t+|cmn|照亮|tr=zhàoliàng}}, {{t+|cmn|照明|tr=zhàomíng}}\n* Czech: {{t|cs|osvětlit}}, {{t+|cs|osvětlovat}}\n* Dutch: {{t+|nl|belichten}}\n* Esperanto: {{t+|eo|lumigi}}\n* Estonian: {{t|et|valgustama}}\n* Finnish: {{t+|fi|valaista}}\n* French: {{t+|fr|illuminer}}\n* Galician: {{t+|gl|iluminar}}, {{t+|gl|alumear}}\n* German: {{t+|de|beleuchten}}, {{t+|de|erhellen}}\n* Greek:\n*: Ancient Greek: {{t|grc|φωτίζω}}\n* Guarani:\n*: Paraguayan Guarani: {{t-check|gug|hesape}}\n* Hungarian: {{t+|hu|megvilágít}}\n* Ido: {{t+|io|lumizar}}\n* Interlingua: {{t|ia|illuminar}}\n* Italian: {{t+|it|illuminare}}\n* Japanese: {{t+|ja|照らす|tr=てらす, terasu}}, {{t+|ja|照明|tr=しょうめいする, shōmei-suru|alt=照明する}}\n* Kazakh: {{t|kk|жарықтандыру}}\n* Latin: {{t|la|illuminare}}\n* Lithuanian: {{t|lt|apšviesti}}\n* Māori: {{t|mi|tūrama}}\n* Mirandese: {{t|mwl|alhumbrar}}\n* Norman: {{t|nrf|illeuminner}}\n* Polish: {{t|pl|iluminować}}, {{t+|pl|oświetlać}}\n* Portuguese: {{t+|pt|iluminar}}\n* Quechua: {{t+|qu|achikyay}}\n* Romanian: {{t+|ro|ilumina}}, {{t+|ro|lumina}}\n* Russian: {{t+|ru|освеща́ть|impf}}, {{t+|ru|освети́ть|pf}}\n* Spanish: {{t+|es|iluminar}}\n* Swedish: {{t+|sv|belysa}}, {{t|sv|lysa upp}}\n* Tocharian A: {{t|xto|luk-}}\n* Tocharian B: {{t|txb|luk-}}\n* Turkish: {{t+|tr|ışıklandırmak}}, {{t+|tr|aydınlatmak}}\n* Ukrainian: {{t|uk|осві́тлювати|impf}}, {{t|uk|освітли́ти|pf}}\n* Welsh: {{t+|cy|goleuo}}\n{{trans-bottom}}\n\n{{trans-top|to decorate something with lights}}\n* Bulgarian: {{t-needed|bg}}\n* Dutch: {{t+|nl|verlichten}}, {{t+|nl|illumineren}}\n* Esperanto: {{t|eo|ilumini}}\n* German: {{t+|de|illuminieren}}\n* Ido: {{t+|io|iluminar}}\n* Kazakh: {{t|kk|астыңғы жағынан жарық түсіру}}, {{t|kk|бүйірден сəулелендіру}}\n* Portuguese: {{t+|pt|iluminar}}\n* Romanian: {{t+|ro|ilumina}}\n* Russian: {{t+|ru|подсвети́ть}}\n* Turkish: {{t+|tr|ışıklandırmak}}\n{{trans-bottom}}\n\n{{trans-top|to clarify or make something understandable}}\n* Bulgarian: {{t+|bg|разясня́вам|impf}}, {{t+|bg|разясня́|pf}}, {{t+|bg|поясня́вам|impf}}, {{t+|bg|поясня́|pf}}\n* Dutch: {{t+|nl|verhelderen}}\n* Finnish: {{t+|fi|valaista}}\n* Hungarian: {{t+|hu|megvilágít}}, {{t+|hu|megmagyaráz}}, {{t+|hu|megértet}}\n* Ido: {{t+|io|klarigar}}\n* Italian: {{t+|it|illuminare}}, {{t+|it|chiarire}}\n* Kazakh: {{t|kk|түсіндіру}}, {{t|kk|ағарту}}\n* Portuguese: {{t+|pt|clarificar}}, {{t+|pt|clarear}}\n* Romanian: {{t+|ro|clarifica}}\n* Russian: {{t+|ru|разъясня́ть|impf}}, {{t+|ru|разъясни́ть|pf}}, {{t+|ru|просвети́ть|pf}}\n* Spanish: {{t+|es|iluminar}}\n* Ukrainian: {{t|uk|осві́тлювати|impf}}, {{t|uk|освітли́ти|pf}}\n{{trans-bottom}}\n\n{{trans-top|to decorate the page of a manuscript book with ornamental designs}}\n* Bulgarian: {{t|bg|украсявам с рисунки}}\n* Dutch: {{t+|nl|verluchten}}, {{t+|nl|verluchtigen}}\n* Galician: {{t+|gl|iluminar}}\n* German: {{t+|de|illuminieren}}\n* Hungarian: {{t|hu|ábrákkal díszít}}\n* Ido: {{t+|io|enluminar}}\n* Irish: {{t|ga|maisigh}}\n* Italian: {{t+|it|miniare}}\n* Portuguese: {{t+|pt|iluminar}}\n* Romanian: {{t+|ro|decora}}\n* Welsh: {{t|cy|goliwio}}, {{t+|cy|addurno}}\n{{trans-bottom}}\n\n{{checktrans-top}}\n* Esperanto: {{t-check|eo|lumigi}}\n{{trans-bottom}}",
+    "ipa": {
+      "uk": "/ɪˈl(j)umɪneɪt/",
+      "us": "/ɪˈl(j)umɪneɪt/"
+    }
+  },
+  "luminous": {
+    "url": "https://en.wiktionary.org/wiki/luminous",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*lewk-}}\nBorrowed from {{bor|en|frm|lumineus}}, from {{der|en|la|lūminōsus}}.",
+    "ipa": {
+      "uk": "/ˈluːmɪnəs/",
+      "us": "/ˈluːmɪnəs/"
+    }
+  },
+  "luminary": {
+    "url": "https://en.wiktionary.org/wiki/luminary",
+    "etymology": "===Etymology===\nFrom Late {{inh|en|enm|lūminārī}}, {{m|enm|lūminārīe||lamp; source of spiritual light, example of holiness; glory}}, borrowed from {{der|en|fro|luminarie||lamp, lights, lighting; candles; brightness, illumination}}, variant of {{m|fro|luminaire||light fixture}} (modern {{noncog|fr|luminaire}}), from {{der|en|la-med|lūminārium}},<ref>{{R:MED Online|entry=lūminārī(e|pos=n|id=MED26323|accessdate=25 April 2018}}</ref> from {{m|la|lūmināre||that which gives light; light; lamp; body giving light, ''especially'' a heavenly body}}, from {{m|la|lūmen||light; brightness}} (ultimately from {{der|en|ine-pro|*lewk-||bright; to shine}})<ref>{{R:Lexico}}</ref> + {{m|la|-āris|pos=suffix forming adjectives indicating a relationship or a pertaining to}}. {{doublet|en|luminaire}}.",
+    "ipa": {
+      "uk": "/ˈluːmɪn(ə)ɹi/",
+      "us": "/ˈluməˌnɛɹi/"
+    }
+  },
+  "luminescence": {
+    "url": "https://en.wiktionary.org/wiki/luminescence",
+    "etymology": "===Etymology===\n{{ety|en|:af|la:lumen|-escence|text=+|tree=1}}",
+    "ipa": {
+      "uk": "/ˌluː.məˈnɛs.əns/",
+      "us": "/ˌluː.məˈnɛs.əns/"
+    }
+  },
+  "luminaire": {
+    "url": "https://en.wiktionary.org/wiki/luminaire",
+    "etymology": "===Etymology===\n{{ubor|en|fr|luminaire}}. {{doublet|en|luminary}}.",
+    "ipa": {
+      "uk": "/ˌluːməˈnɛɹ/",
+      "us": "/ˌluːməˈnɛɹ/"
+    }
+  },
+  "thermometer": {
+    "url": "https://en.wiktionary.org/wiki/thermometer",
+    "etymology": "===Etymology===\n{{ety|en|:bor|fr:thermomètre|tree=1}}\n{{root|en|ine-pro|*gʷʰer-|*meh₁-}}\n{{bor+|en|fr|thermomètre}}; equivalent to {{af|en|thermo-|-meter}}.",
+    "ipa": {
+      "uk": "/θəˈmɒm.ɪ.tə/",
+      "us": "/θɚˈmɑ.mɪ.tɚ/"
+    }
+  },
+  "thermal": {
+    "url": "https://en.wiktionary.org/wiki/thermal",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*gʷʰer-}}\nFrom {{der|en|fr|thermal}}, from {{der|en|la-new|*thermalis}}, from {{der|en|grc|θέρμη||heat}}, from {{der|en|ine-pro|*gʷʰer-||to heat, warm}}.",
+    "ipa": {
+      "uk": "/ˈθɜːməl/",
+      "us": "/ˈθɝməl/"
+    }
+  },
+  "thermostat": {
+    "url": "https://en.wiktionary.org/wiki/thermostat",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*gʷʰer-}}\nFrom {{confix|en|thermo-|-stat}}.",
+    "ipa": {
+      "uk": "/ˈθɝməstæt/",
+      "us": "/ˈθɝməstæt/"
+    }
+  },
+  "hypothermia": {
+    "url": "https://en.wiktionary.org/wiki/hypothermia",
+    "etymology": "===Etymology===\nFrom {{der|en|la-new|-}}, from {{der|en|grc|-}} {{af|grc|ὑπο-|θέρμη|-ία|gloss1=under|gloss2=heat|gloss3=feminine suffix|nocat=1}} . {{surf|en|hypo-|therm-|-ia}}.",
+    "ipa": {
+      "uk": "/ˌhaɪpəʊˈθɜː(ɹ)mi.ə/",
+      "us": "/ˌhaɪpəˈθɜː(ɹ)mi.ə/"
+    }
+  },
+  "thermodynamic": {
+    "url": "https://en.wiktionary.org/wiki/thermodynamic",
+    "etymology": "===Etymology===\n{{etymon|en|:af|thermo-|dynamic|tree=1|text=+}}",
+    "ipa": {
+      "uk": "/ˌθɝmoʊdaɪˈnæmɪk/",
+      "us": "/ˌθɝmoʊdaɪˈnæmɪk/"
+    }
+  },
+  "geography": {
+    "url": "https://en.wiktionary.org/wiki/geography",
+    "etymology": "===Etymology===\n{{etymon|en|:uder|frm:géographie<ety:uder<la:geōgraphia>>|tree=1}}\nFrom {{uder|en|frm|géographie}}, from {{uder|en|la|geōgraphia}}, from {{uder|en|grc|γεωγραφία||a [[description]] of the [[earth]]}}, from {{m|grc|γῆ||[[earth]]}} + {{m|grc|γράφω||[[write]]}}. {{doublet|en|geographia}}.\n\nUse in reference to lavatories derives from the mid-20th century euphemism \"show one the geography of the house\" in reference to pointing out the toilets.",
+    "ipa": {
+      "uk": "/dʒiˈɒɡɹəfi/",
+      "us": "/d͡ʒiˈɑɡɹəfi/"
+    }
+  },
+  "geometry": {
+    "url": "https://en.wiktionary.org/wiki/geometry",
+    "etymology": "===Etymology===\n{{etymon|en|:inh|enm:gemetry<ety:bor<fro:geometrie<ety:der<la:geōmetria>>>>|tree=1}}\nFrom {{inh|en|enm|gemetry}}, {{m|enm|geometrie}}, from {{der|en|fro|geometrie}} (modern {{cog|fr|géométrie}}),<ref>{{R:MED|id=MED18350|entry=ǧēmetrī(e|pos=n}}</ref> from {{der|en|la|geōmetria}}, from {{der|en|grc|γεωμετρία||geometry, land-survey}}, from {{m|grc|γεωμέτρης||geometer, land measurer}}, from {{m|grc|γῆ||earth, land, country}} + {{m|grc|-μετρία||measurement}}, from {{m|grc|μέτρον||a measure}}. {{surf|en|geometer|-y|id2=abstract noun}} or {{af|en|geo-|-metry}}. {{doublet|en|gematria}}. Displaced native {{noncog|ang|eorþcræft}}, literally, \"''[[earth]]-[[craft]]''\".",
+    "ipa": {
+      "uk": "/d͡ʒiːˈɒm.ɪ.tɹi/",
+      "us": "/d͡ʒiˈɑ.mə.tɹi/"
+    }
+  },
+  "geology": {
+    "url": "https://en.wiktionary.org/wiki/geology",
+    "etymology": "===Etymology===\nFrom {{confix|en|geo|logy}}, partly after {{der|en|la-ren|geōlogia}}, from {{der|en|grc|γεω-||earth}} + {{der|en|la|-logia||the study of}}, from {{der|en|grc|-λογία}}.<ref>{{R:OED Online|pos=n|id=5248334874}}</ref>",
+    "ipa": {
+      "uk": "/d͡ʒiˈɒləd͡ʒi/",
+      "us": "/d͡ʒɪjɔləd͡ʒɪj/"
+    }
+  },
+  "geocentric": {
+    "url": "https://en.wiktionary.org/wiki/geocentric",
+    "etymology": "===Etymology===\n{{ety|en|:af|geo-|-centric|text=+|tree=1}}",
+    "ipa": {
+      "uk": "/ˌdʒiːəʊˈsɛntɹɪk/",
+      "us": "/ˌd͡ʒioʊˈsɛntɹɪk/"
+    }
+  },
+  "geophysics": {
+    "url": "https://en.wiktionary.org/wiki/geophysics",
+    "etymology": "===Etymology===\n{{ety|en|:af|geo-|physics|text=+|tree=1}}",
+    "ipa": {
+      "uk": "/ˌdʒiː.əʊˈfɪz.ɪks/",
+      "us": "/ˌdʒiː.əʊˈfɪz.ɪks/"
+    }
+  },
+  "monolith": {
+    "url": "https://en.wiktionary.org/wiki/monolith",
+    "etymology": "===Etymology===\n{{etymon|en|id=stone}}\n[[File:Baalbek-stoneofpregnantwoman.jpg|thumb|The {{w|Stone of the Pregnant Woman}} in [[Baalbek]], [[Lebanon]]. At an estimated 1,000.12 [[tonne]]s (1,102.44 [[ton]]s), the [[Roman#Adjective|Roman]] monolith ''(noun sense 1)'' is one of the largest of such structures ever [[quarry#Verb|quarried]].]]\n\n{{root|en|ine-pro|*men- (small)}}\nThe {{glossary|noun}} is borrowed from {{bor|en|fr|monolithe|t=object made from a single block of stone}}, from {{der|en|frm|monolythe|t=made from a single block of stone}} {{qualifier|rare}}, and from their {{glossary|etymon}} {{bor|en|la|monolithus|t=made from a single block of stone}}, from {{der|en|grc|μονόλιθος|t=made from a single block of stone}}, from {{m|grc|μονο-|pos=prefix meaning ‘alone; single’}} (from {{m|grc|μόνος|t=alone; only, unique}}, ultimately from {{der|en|ine-pro|*mey-|t=little, small}}) + {{m|grc|λίθος|t=a stone; stone as a substance}}; analysable as {{confix|en|mono|lith}}. The English word is cognate with {{cog|de|monolith|t=made from a single block of stone}}.<ref>{{R:OED Online|pos=adj.'' and ''n|id=121455|date=December 2002|nodot=1}}; {{R:Lexico|pos=n}}</ref>\n\nThe {{glossary|verb}} is derived from the noun.\n\n{{senseno|en|heightism|t=a heightist woman|cap=y}} is a parodic reference to the common adage that \"women aren't a monolith\".",
+    "ipa": {
+      "uk": "/ˈmɒn.ə.lɪθ/",
+      "us": "/ˈmɑn.əˌlɪθ/"
+    }
+  },
+  "neolithic": {
+    "url": "https://en.wiktionary.org/wiki/Neolithic",
+    "etymology": "===Etymology===\n{{wp}}\nFrom {{affix|en|neo-|-lithic}}. {{coinage|en|Q312503|in=1865}} as a refinement of the {{w|three-age system}}.",
+    "ipa": {
+      "uk": "/ˌniː.əˈlɪθ.ɪk/",
+      "us": "/ˌni.əˈlɪθ.ɪk/"
+    }
+  },
+  "megalith": {
+    "url": "https://en.wiktionary.org/wiki/megalith",
+    "etymology": "===Etymology===\n{{PIE word|en|méǵh₂s}}\n[[File:Avebury (8660389919).jpg|thumb|Megaliths ({{senseno|en|stone slab}}) of [[Avebury]] in [[Wiltshire]], [[England]], United Kingdom.]]\n\nFrom {{confix|en|mega|pos1={{glossary|prefix}} meaning ‘very large, great’|lith|pos2={{glossary|suffix}} meaning ‘stone’}}, a {{back-formation|en|megalithic|nocap=1}}<ref>{{R:Lexico|pos=n}}</ref> probably modelled after {{m|en|monolith}}.<ref name=\"OED\">{{R:OED Online|pos=n|id=1138294570|date=July 2023}}</ref> from {{der|en|grc|λίθος|t=stone}}",
+    "ipa": {
+      "uk": "/ˈmɛɡəlɪθ/",
+      "us": "/ˈmɛɡəˌlɪθ/"
+    }
+  },
+  "lithography": {
+    "url": "https://en.wiktionary.org/wiki/lithography",
+    "etymology": "===Etymology===\nFrom {{bor|en|de|Lithographie}}, from {{af|grc|λίθος|gloss1=stone|γράφειν|gloss2=to write|nocat=1}}. Originally the printing surface was a flat piece of limestone that was treated with grease to form a surface that would selectively transfer ink to the paper; the stone has now been replaced, in general, with a metal plate. {{surf|en|litho-|-graphy}}.",
+    "ipa": {
+      "uk": "/lɪθˈɒɡɹəfi/",
+      "us": "/lɪθˈɒɡɹəfi/"
+    }
+  },
+  "lithic": {
+    "url": "https://en.wiktionary.org/wiki/lithic",
+    "etymology": "===Etymology===\nFrom {{confix|en|lith|ic}}.",
+    "ipa": {
+      "uk": "/ˈlɪθɪk/",
+      "us": "/ˈlɪθɪk/"
+    }
+  },
+  "zoo": {
+    "url": "https://en.wiktionary.org/wiki/zoo",
+    "etymology": "===Etymology===\n{{clip|en|zoological garden,zoological park}}, now the usual form. See {{m|en|zoology}}.\n\n* {{senseno|en|zoophile|uc=1}} is a {{clip|en|zoophile,zoophilia|nocap=1}}.",
+    "ipa": {
+      "uk": "/zuː/",
+      "us": "/zʉw/"
+    }
+  },
+  "zodiac": {
+    "url": "https://en.wiktionary.org/wiki/zodiac",
+    "etymology": "===Etymology 1===\n{{root|en|ine-pro|*gʷeyh₃-}}\n{{dercat|en|grk-pro}}\nFrom {{inh|en|enm|zodiak}} (late 14th century), from {{der|en|fro|zodiaque}}, from {{der|en|la|zōdiacus}}, from {{der|en|grc|[[ζῳδιακός]] [κύκλος]||[circle] of little animals}}, from {{m|grc|ζῴδιον}}, the diminutive of {{m|grc|ζῷον||animal}}.\n\n====Alternative forms====\n* {{alt|en|zodiack||obsolete}}\n* {{alt|en|Zodiac}}\n\n====Noun====\n{{en-noun}}\n\n# {{lb|en|astrology}} The [[beltlike|belt-like]] [[region]] of the [[celestial sphere]], [[approximately]] [[eight#Numeral|eight]] [[degree]]s [[north#Adjective|north]] and [[south#Adjective|south]] of the [[ecliptic#Noun|ecliptic]], which includes the [[apparent]] [[path#Noun|path]] of the [[sun#Noun|sun]], [[moon#Noun|moon]], and [[visible#Adjective|visible]] [[planet]]s.\n#: {{synonyms|en|baldric<q:figurative, obsolete>}}\n#* {{quote-book|en|year=1769|author=w:Firishta|tlr=w:Alexander Dow|title=Tales translated from the Persian of Inatulla of Delhi|volume=I|publisher=P. and W. Wilson et al.|location=Dublin|page=iv|text=Tremulous on the bladed graſs ſhone bright the pearly drops, like an aſſembly of ſparkling ſtars dancing on the plains of the '''zodiac'''; vocal was every bending ſpray, every reed was inſpired, each vvarbling throat ſeemed to emulate the melodious voice of the bird of a thouſand ſongs.}}\n# {{lb|en|astrology}} The twelve equal divisions of the zodiacal region into [[sign]]s or [[house]]s, each named for a prominent [[constellation]] in the region.\n#: {{syn|en|star sign}}\n## {{lb|en|astrology}} The [[Chinese zodiac]]. \n# {{lb|en|astronomy}} The [[ecliptic]]: the belt-like region of the celestial sphere corresponding to the apparent path of the sun over the course of a year.\n# Any of various astrological systems considered similar to the above.\n#* {{quote-book|en|year=1893|author={{w|E. W. Bullinger}}|title=Witness of the Stars|publisher=The author|location=London|page=125|text=He is so pictured in the ancient Denderah '''Zodiac''', where we see a man coming forth pointing to the three bright stars (''Rigel'', ''Bellatrix'', and ''Betelguez'') as his.}}\n#* {{quote-book|en|year=1998|author=Sylvia Sikundar; Barbara DuMoulin|title=Celebrating Our Cultures|publisher=Pembroke Publishers Limited|isbn=978-1-55138-102-2|pageurl=http://books.google.com/books?id=QysY7lNWnPkC&pg=PA58&dq=zodiacs|page=58|passage=Discussing both Chinese and Western '''zodiacs''' might be a prewriting activity.}}\n#* {{quote-journal|en|year=1998|author=John H. Roger|title=Origins of the ancient constellations: I. The Mesopotamian traditions|journal=Journal of the British Astronomy Association|location=|page=10|column=1|volume=108|issue=1|text=So the Dendera '''Zodiac''' seems to be a complete copy of the Mesopotamian '''zodiac'''.}}\n# {{lb|en|countable}} A [[circle]] [[decorate]]d with the signs of the zodiac.\n\n=====Derived terms=====\n{{col4|en\n|zodiacal\n|zodiacal light\n|zodiac sign\n|Dendera zodiac,Denderah zodiac\n|Chinese zodiac\n|Mesopotamian zodiac\n|sign of the zodiac\n}}\n\n=====Translations=====\n{{trans-top|belt-like region in the sky}}\n* Arabic: {{t|ar|أَبْرَاجُ السَّمَاء|f-p}}\n* Armenian: {{t+|hy|կենդանակերպ}}\n* Bulgarian: {{t|bg|зодиак|m}}\n* Catalan: {{t|ca|zodíac|m}}\n* Chinese:\n*: Mandarin: {{t+|cmn|黃道帶|tr=huángdàodài}}\n* Czech: {{t+|cs|zvěrokruh|m}}, {{t+|cs|zvířetník|m}}\n* Danish: {{t|da|zodiak|c}}, {{t|da|dyrekredsj|c}}\n* Dutch: {{t+|nl|dierenriem|m}}, {{t|nl|Zodiak|m}}\n* Esperanto: {{t|eo|zodiako}}\n* Finnish: {{t+|fi|eläinrata}}, {{t+|fi|zodiakki}}\n* French: {{t+|fr|zodiaque|m}}\n* Galician: {{t+|gl|zodíaco|m}}\n* Georgian: {{t|ka|ზოდიაქო}}\n* German: {{t|de|Zodiac|m}}, {{t+|de|Zodiak|m}}\n* Greek:\n*: Ancient Greek: {{t|grc|ζῳδιακός|m}}\n* Hindi: {{t+|hi|चक्र|m}}, {{t+|hi|राशिचक्र|m}}, {{t+|hi|भचक्र|m}}\n* Hungarian: {{t+|hu|állatöv}}, {{t+|hu|zodiákus}}\n* Indonesian: {{t+|id|zodiak}}, {{t+|id|zodiak}}\n* Irish: {{t|ga|stoidiaca|m}}\n* Italian: {{t+|it|zodiaco|m}}\n* Japanese: {{t+|ja|黄道帯|tr=こうどうたい, kōdōtai}}, {{t|ja|ゾディアック|tr=zodiakku}}\n* Kazakh: {{t|kk|зодиак}}\n* Korean: {{t|ko|황도대(黃道帶)}}, {{t|ko|수대(獸帶)}}\n* Macedonian: {{t|mk|зо́дијак|m}}\n* Maltese: {{t|mt|żodjaku|m}}\n* Māori: {{t|mi|poutiriao}}, {{t|mi|tātua poutiriao}}\n* Norman: {{t|nrf|zodiaque|m}}\n* Occitan: {{t+|oc|zodiac|m}}\n* Pali: {{t|pi|rāsicakka|n}}\n* Persian: {{t+|fa|منطقةالبروج|tr=mantaqt-olboruj}}\n* Polish: {{t+|pl|zodiak|m}}, {{t|pl|zwierzyniec niebieski|m}}\n* Portuguese: {{t+|pt|zodíaco|m}}\n* Romanian: {{t+|ro|zodiac|n}}\n* Russian: {{t+|ru|зодиа́к|m}}\n* Sanskrit: {{t+|sa|चक्र|m|n}}, {{t+|sa|राशिचक्र|n}}\n* Scottish Gaelic: {{t|gd|grian-chrios|m}}\n* Slovak: {{t+|sk|zvieratník|m}}, {{qualifier|obsolete}} {{t|sk|zverokruh|m}}\n* Spanish: {{t+|es|zodíaco}}\n* Swedish: {{t+|sv|zodiaken}}\n* Tagalog: {{t|tl|tahaklaw}}\n* Thai: {{t+|th|จักรราศี}}\n{{trans-bottom}}\n\n{{trans-top|twelve signs in astrology}}\n* Afrikaans: {{t+|af|diereriem}}\n* Arabic: {{t|ar|أَبْرَاجُ السَّمَاء|f-p}}\n* Armenian: {{t+|hy|կենդանակերպ}}\n* Bulgarian: {{t|bg|зодия|f}}\n* Catalan: {{t|ca|zodíac|m}}\n* Chinese:\n*: Mandarin: {{qualifier|Chinese zodiac}} {{t+|cmn|生肖|tr=shēngxiào}}, {{t+|cmn|屬相|tr=shǔxiàng}}, {{t+|cmn|十二宮|tr=shí'èrgōng}}\n* Czech: {{t+|cs|zvěrokruh|m}}\n* Danish: {{t|da|zodiak|c}}, {{t|da|dyrekreds|c}}\n* Dutch: {{t+|nl|dierenriem|m}}, {{t+|nl|zodiak|m}}\n* Esperanto: {{t|eo|zodiako}}\n* Estonian: {{t+|et|sodiaak}}\n* Finnish: {{t|fi|([[eläinrata|eläinradan]]) [[merkki]]}}\n* French: {{t+|fr|zodiaque|m}}\n* Georgian: {{t|ka|ზოდიაქო}}\n* German: {{t+|de|Tierkreis|m}}\n* Greek:\n*: Ancient Greek: {{t|grc|ζῳδιακός|m}}\n* Hindi: {{t+|hi|राशि|f}}, {{t+|hi|राशिचक्र|m}}, {{t+|hi|चक्र|m}}, {{t+|hi|भचक्र|m}}, {{t+|hi|बुर्ज|m}}\n* Hungarian: {{t+|hu|állatöv}}, {{t+|hu|zodiákus}}\n* Icelandic: {{t+|is|stjörnumerki|n}}\n* Indonesian: {{t+|id|rasi}}, {{t+|id|zodiak}}\n* Irish: {{t|ga|comhartha an Stoidiaca|m}}\n* Italian: {{t+|it|zodiaco|m}}\n* Japanese: {{t+|ja|星座|tr=seiza}}, {{t+|ja|十二宮|tr=じゅうにきゅう, jūnikyū}}\n* Kazakh: {{t|kk|зодиак}}\n* Korean: {{t|ko|황도 십이궁(黃道十二宮)}}, {{t|ko|십이궁(十二宮)}}, {{t|ko|십이 성좌(十二星座)}}\n* Latvian: {{t-needed|lv}}\n* Lithuanian: {{t-needed|lt}}\n* Macedonian: {{t|mk|зо́дијак|m}}, {{t|mk|хо́роскоп|m}}\n* Malay: {{t|ms|zodiak}}\n* Maltese: {{t|mt|żodjaku|m}}\n* Norman: {{t|nrf|zodiaque|m}}\n* Norwegian: {{t|no|zodiak|m}}, {{t+|no|dyrekrets|m}}, {{t|no|stjernetegnene|n-p}} {{q|definite}}\n* Odia: {{t+|or|ଚକ୍ର|tr=chakra}}\n* Old English: {{t|ang|circulcræft|m}}\n* Pali: {{t|pi|rāsi|m}}\n* Polish: {{t+|pl|zodiak|m}}, {{t|pl|zwierzyniec niebieski|m}}\n* Portuguese: {{t+|pt|zodíaco|m}}\n* Romanian: {{t+|ro|zodiac|n}}\n* Russian: {{t+|ru|зодиа́к|m}}\n* Sanskrit: {{t+|sa|चक्र|m|n}}, {{t+|sa|राशिचक्र|n}}, {{t+|sa|राशि|m|f}}\n* Scottish Gaelic: {{t|gd|grian-chrios|m}}, {{t|gd|casan na grèine|f-p}}\n* Slovak: {{t+|sk|zvieratník|m}}, {{qualifier|obsolete}} {{t|sk|zverokruh|m}}\n* Spanish: {{t+|es|zodíaco}}\n* Swedish: {{t+|sv|stjärntecken|n}}, {{t|sv|zodiak|c}}\n* Tagalog: {{t|tl|tahaklaw}}\n* Thai: {{t+|th|จักรราศี}}, {{t+|th|ราศี}}\n* Ukrainian: {{t|uk|зодіа́к|m}}\n{{trans-bottom}}\n\n{{checktrans-top}}\n* Chinese:\n*: Mandarin: {{t+check|cmn|黃道|tr=huáng dào}}\n* Dutch: {{t+check|nl|dierenriem|m}}, {{t+check|nl|zodiak|m}}\n* Hebrew: {{t+check|he|גַּלְגַּל הַמַּזָּלוֹת|m}}\n{{trans-bottom}}\n\n====See also====\n* {{l|en|ecliptic}}\n* {{l|en|zodiacal}}",
+    "ipa": {
+      "uk": "/ˈzəʊ.dɪˌæk/",
+      "us": "/ˈzoʊ.diˌæk/"
+    }
+  },
+  "zoology": {
+    "url": "https://en.wiktionary.org/wiki/zoology",
+    "etymology": "===Etymology===\n{{etymon|en|:af|grc:ζῷον|grc:λόγος<id:explanation>|tree=1}}\nFrom {{uder|en|grc|ζῷον||animal}} + {{m|grc|λόγος||knowledge}}. {{surf|en|zoo-|-logy}}. {{piecewise doublet|en|biology}}.",
+    "ipa": {
+      "uk": "/zəʊˈɒlədʒi/",
+      "us": "/zoʊˈɑləd͡ʒi/"
+    }
+  },
+  "zoonosis": {
+    "url": "https://en.wiktionary.org/wiki/zoonosis",
+    "etymology": "===Etymology===\nFrom {{prefix|en|zoo}} (itself from {{der|en|grc|ζῷον|t=animal}}) + {{der|en|grc|νόσος||disease}} (compare also {{m|en|nosology#Etymology}}); the surface analysis is almost, although not quite, {{confix|en|zoo|osis}}; compare also {{m|en|anthroponosis#Etymology}}.",
+    "ipa": {
+      "uk": "/zəʊˈɒn.ə.sɪs/",
+      "us": "/zoʊˈɒn.ə.sɪs/"
+    }
+  },
+  "zoophyte": {
+    "url": "https://en.wiktionary.org/wiki/zoophyte",
+    "etymology": "===Etymology===\nFrom {{confix|en|zoo|phyte}}, after {{uder|en|frm|zoophyte}}; later reinforced by scientific Latin {{taxfmt|Zoophyta|order}}.",
+    "ipa": {
+      "uk": "/ˈzəʊəfaɪt/",
+      "us": "/ˈzuːfaɪt/"
+    }
+  },
+  "granite": {
+    "url": "https://en.wiktionary.org/wiki/granite",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*ǵerh₂-}}\nFrom {{bor|en|fr|granit||granite}}, from {{der|en|it|granito||granite}}, from {{m|it|granire||to granulate}}, from {{m|it|grano||grain}}, from {{der|en|la|grānum||grain}}. Compare {{m|en|granita}}.",
+    "ipa": {
+      "uk": "/ˈɡɹæn.ɪt/",
+      "us": "/ˈɡɹæn.aɪt/"
+    }
+  },
+  "granola": {
+    "url": "https://en.wiktionary.org/wiki/granola",
+    "etymology": "===Etymology===\n{{gentrade|en}} from ''Granola'', a brand of breakfast cereal registered in 1886 by {{w|Will Keith Kellogg}} and in use into the early 20th century.<ref name=\"Etymonline\"/> It was initially known as ''Granula'' and renamed ''Granola'' to avoid legal problems with {{w|James Caleb Jackson}}, who invented a similar cereal in 1863,<ref>{{cite-book|author=Cindy Perman|title=New York Curiosities: Quirky Characters, Roadside Oddities & Other Offbeat Stuff|series=Curiosities Series|location=Guilford, Conn.|publisher={{w|Globe Pequot Press}}|year=2008|page=17|pageurl=https://archive.org/details/newyorkcuriositi0000perm/page/17/mode/1up|isbn=978-0-7627-4339-1}}.</ref> named ''{{w|Granula}}'' after the {{l|en|granule|granules}} of {{w|Graham flour}}, the main ingredient.<ref>{{cite-web|title=The History Of Granola|work=The Nibble|titleurl=http://www.thenibble.com/reviews/main/cereals/granola-girl-cereal.asp|accessdate=November 20, 2015|archiveurl=https://web.archive.org/web/20260316023803/https://www.thenibble.com/REVIEWS/main/cereals/granola-girl-cereal.asp|archivedate=16 March 2026}}</ref>\n\nThe food and name were revived in the 1960s.<!-- per Etymonline and Wikipedia --> By 1967, it appears in American English, probably from {{der|en|it|grano|t=grain}} or {{m|en|granular}} + the commercial suffix {{af|en|-ola}}.<ref name=\"Etymonline\">{{R:Online Etymology Dictionary|pos=n|v=11910}}</ref>",
+    "ipa": {
+      "uk": "/ɡɹəˈnoʊlə/",
+      "us": "/ɡɹəˈnoʊlə/"
+    }
+  },
+  "pomegranate": {
+    "url": "https://en.wiktionary.org/wiki/pomegranate",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*h₁em-|*ǵerh₂-}}\n{{multiple images\n|direction = vertical\n|image1 = Pomegranate.jpg\n|caption1 = A pomegranate [[fruit#Noun|fruit]] ''(sense 1)''.\n|image2 = Pommegranate tree01.JPG\n|caption2 = A pomegranate [[tree]] ''(sense 2)''.\n}}\n\nThe {{glossary|noun}} is derived from {{inh|en|enm|pome-garnet}}, {{m|enm|pome-garnete}}, {{m|enm|pome garnate}}, {{m|enm|pome granat}}, {{m|enm|pome-granate|t=pomegranate fruit; pomegranate tree; pomegranate seeds (?)}}{{nb...|(Late Middle English) bamegarnade, (Middle English) pomegarnade, pome-garnade, pomegarnard, pome-garnard, pomegarnarde, pomegarnat, pome-garnat, pomegarnate, pome-garnate, pomegarned, pome-garned, pomegarnet, pomegarnete, pomegernade, pome-gernade, pomegernat, pome-gernat, pomegranarde, pome-granarde, pomegranate, pomegyrnat, pomgarnad, pomgarnade, pomgarnat, pomgarnate, pomgarnet, pomgarnett, pomgernad, pommegarnat, pommegarnet, pomogarnard, pongarnet, poomgarnet, poomgernett, poumbegarnet, poumegarnate, poumegarnet, poumegarnete, poumgarnet, poumgrene, poummegarnade, poungarnard, poungarned, poungarnet, poungarnett, pounkarnet, povmegarnat, powmbegarnet, powmegarnate, powmgarnet, powmgarnett, powngarned, powngarnet, poun-garnette, pumgarnade, pumgarnarde, pumgranat, pumgranate, pummegarnet, pungarnet|otherforms=1}},<ref>{{R:MED Online|entry=pō̆me-garnet(e|pos=n|id=MED33956}}</ref> from {{der|en|xno|pome gernate}}, {{m|xno|pomme gernette}}, {{der|en|frm|pomme granade}}, {{m|frm|pomme granate}}, {{m|frm|pomme grenade}}, and {{der|en|fro|pome grenade}}, {{m|fro|pome grenate}}, {{m|fro|pomme grenate}}{{nb...|pome gernete, pome granee, pume grenate|otherforms=1}} (modern {{cog|fr|grenade}}), probably from {{der|en|it|pomogranato}}, {{m|it|pomo granato}} (though apparently first attested later), and then either:<ref name=\"OED\">{{R:OED Online|pos=n.'' and ''adj|id=147479|date=March 2021|nodot=1}}; {{R:Lexico|pos=n}}</ref>\n\n* from {{der|en|it|pomo|t=fruit, pome; apple}} + {{der|en|la|mālum grānātum|(mālum) grānātum}}, {{m|la|mālogrānātum|(mālo)grānātum|pomegranate}}; or\n* directly from {{der|en|la-med|pōmum garnātum}}, {{m|la-med|pōmum grānātum|t=pomegranate}}, from {{der|en|la|pōmum|t=fruit; fruit tree}} + {{m|la|grānātum|t=pomegranate}}. {{m|la||Pōmum}} is possibly ultimately derived from {{der|en|ine-pro|*h₂po-h₁ém-os|t=taken off}} (in the sense of being picked off a plant), from {{m|ine-pro|*h₂epó|t=away; off}} + {{m|ine-pro|*h₁em-|t=to distribute; to take}}; while {{m|la||grānātum}} is derived from {{m|la|grānātus|t=having many grains or seeds}}, from {{m|la|grānum|t=grain, seed, small kernel}} (possibly ultimately from {{der|en|ine-pro|*ǵerh₂-|t=to mature, grow old}} + {{m|ine-pro|*-nós|pos=suffix forming {{glossary|verb}}al {{glossary|adjective}}s}}) + {{m|la|-ātus|pos={{glossary|suffix}} forming adjectives indicating the possession of a quality or thing from {{glossary|noun}}s}}.\n\nDisplaced earlier {{noncog|ang|æppelcyrnel}} (literally: ''[[apple]]'' + ''[[kernel]]''), itself a calque of the Latin term. The {{glossary|adjective}} is derived from the noun.<ref name=\"OED\"/>",
+    "ipa": {
+      "uk": "/ˈpɒmɪ(ˌ)ɡɹænɪt/",
+      "us": "/ˈpɑmɪˌɡɹænɪt/"
+    }
+  },
+  "granary": {
+    "url": "https://en.wiktionary.org/wiki/granary",
+    "etymology": "===Etymology===\n{{root|en|ine-pro|*ǵerh₂-}}\n{{bor+|en|la|grānārium}} (16th century). Equivalent to {{af|en|grain|-ary}}. {{doublet|en|garner}}.",
+    "ipa": {
+      "uk": "/ˈɡɹan(ə)ɹi/",
+      "us": "/ˈɡɹænəɹi/"
+    }
+  },
+  "granular": {
+    "url": "https://en.wiktionary.org/wiki/granular",
+    "etymology": "===Etymology===\nFrom {{der|en|la-lat|grānulum|t=granule, little grain}}, diminutive of {{der|en|la|grānum|t=grain, seed}}, + {{af|en|-ar|id1=adjective}}.<ref>{{R:Online Etymology Dictionary|pos=adj|v=11912}}</ref><ref>{{R:OED Online|pos=adj|id=3537196428}}</ref> {{surf|en|granule|-ar}}. Compare {{cog|fr|granulaire}}.",
+    "ipa": {
+      "uk": "/ˈɡɹæn.jə.lə(ɹ)/",
+      "us": "/ˈɡɹæn.jə.lɚ/"
+    }
+  },
+  "helium": {
+    "url": "https://en.wiktionary.org/wiki/helium",
+    "etymology": "===Etymology===\n{{etymon|en|:bor|la-new:helium|tree=1}}\nFrom {{bor|en|la-new|helium}}, from {{der|en|grc|ἥλιος||sun}} (because its presence was first theorised in the [[Sun]]'s atmosphere) with the suffix {{suffix|en||ium}}. Probably coined by {{w|Norman Lockyer}}. This suffix is unusual, because  it is usually used only for metallic elements. It is likely that Lockyer, being an astronomer, was unaware of the usual chemical conventions.<ref>{{cite-journal |author=w:William B. Jensen |title=Why Helium Ends in '-ium' |journal=w:Journal of Chemical Education |year=2004 |volume=81|issue=7|page=944}}</ref>",
+    "ipa": {
+      "uk": "/ˈhiː.li.əm/",
+      "us": "/ˈhiː.li.əm/"
+    }
+  },
+  "heliocentric": {
+    "url": "https://en.wiktionary.org/wiki/heliocentric",
+    "etymology": "===Etymology===\n{{ety|en|:af|helio-|-centric|text=+|tree=1}}",
+    "ipa": {
+      "uk": "/ˌhiːli.əʊˈsɛntɹɪk/",
+      "us": "/ˌhiːlioʊˈsɛntɹɪk/"
+    }
+  },
+  "perihelion": {
+    "url": "https://en.wiktionary.org/wiki/perihelion",
+    "etymology": "===Etymology===\n{{PIE word|en|sóh₂wl̥}}{{root|en|ine-pro|*per-|id=before}}\n[[File:Aphelion (PSF).svg|thumb|A diagram illustrating a [[planet]] at [[aphelion]] ''(position 1)'' and perihelion ''(position 2)'' from the [[Sun]] ''(3)''.]]\n\nFrom {{affix|en|perihelium|t1=perihelion|qq1=obsolete|-ion|id2=apsis|pos2={{glossary|suffix}} used for other names of [[apsides]]}}. {{m|en||Perihelium}} is borrowed from {{bor|en|la-lat|perihelium}}, from {{der|en|grc|περι-|t=around; surrounding}}, ultimately from {{der|en|ine-pro|*per-|id=before|t=before, in front; first}}) + {{m|grc|ἥλιος|t=sun}} (ultimately from {{der|en|ine-pro|*sóh₂wl̥|t=sun}}), which was modelled after {{m|la|perigeum|t=point in an orbit about the Earth that is closest to the Earth, perigee}}.<ref>{{R:OED Online|pos=n|id=140930|date=December 2005|nodot=1}}; {{R:Lexico|pos=n}}</ref>",
+    "ipa": {
+      "uk": "/ˌpɛɹ.ɪˈhiː.lɪ.ən/",
+      "us": "/ˌpɛɹ.əˈhiː.li.ən/"
+    }
+  },
+  "heliograph": {
+    "url": "https://en.wiktionary.org/wiki/heliograph",
+    "etymology": "===Etymology===\nFrom {{confix|en|helio|graph}}.",
+    "ipa": {
+      "uk": "/ˈhiː.li.əˌɡɹæf/",
+      "us": "/ˈhiː.li.əˌɡɹæf/"
+    }
+  },
+  "heliotrope": {
+    "url": "https://en.wiktionary.org/wiki/heliotrope",
+    "etymology": "===Etymology===\n{{PIE word|en|sóh₂wl̥}}{{root|en|ine-pro|*trep-}}\n{{multiple images\n|direction = vertical\n|image1 = Heliotropium arborescens1.jpg\n|caption1 = The [[purple#Adjective|purple]] [[scented#Adjective|scented]] [[flower#Noun|flowers]] of the [[common heliotrope]] ({{taxlink|Heliotropium arborescens|species}}; ''{{senseno|en|common heliotrope}}'').\n|image2 = Heliotrope2-2.jpg\n|caption2 = A {{circa2|1878|short=1}} [[photograph#Noun|photograph]] of a [[surveying#Noun|surveying]] of a heliotrope ({{senseno|en|instrument}}).{{ref|group=n|name=n1|From the B. A. Colonna collection, {{w|National Oceanic and Atmospheric Administration}}, U.S.A.}}\n|image3 = Bloodstone 1 (49035782298).jpg\n|caption3 = A heliotrope ({{senseno|en|bloodstone}}) or [[bloodstone]].\n}}\n\nThe {{glossary|noun}} is borrowed from {{bor|en|fr|héliotrope}}, from {{der|en|la|hēliotropium|t=plant which turns to face the sun; bloodstone}}, from {{der|en|grc|ἡλῐοτρόπῐον|t=European heliotrope (''Heliotropium europaeum''); bloodstone; solar clock, sundial}}, from {{m|grc|ἥλῐος|t=the sun}} (ultimately from {{der|en|ine-pro|*sóh₂wl̥|t=the sun}}) + {{m|grc|τρόπος|t=a turn}} (from {{m|grc|τρέπω|t=to rotate; to turn}} (from {{der|en|ine-pro|*trep-|t=to turn}}) + {{m|grc|-ος|pos={{glossary|suffix}} forming nouns from {{glossary|verb}}s}}) + {{m|grc|-ῐον|pos={{glossary|diminutive}} suffix forming nouns}}.<ref name=\"OED\">Compare {{R:OED Online|pos=n|id=85617|date=March 2023|nodot=1}}; {{R:Lexico|pos=n}}</ref> {{surf|en|helio-|-trope}}.\n\nThe French-derived spelling displaced {{cog|enm|elitrope}}, {{m|enm|eliotropius}}, {{m|enm|elitropium|t=plant which turns to face the sun; bloodstone}}{{nb...|eliscrope, eliotropia, elitrepie, elitropius|otherforms=1}},<ref>{{R:MED Online|entry=elitrōpe|pos=n|id=MED13278}}</ref> from {{cog|ang|eliotropus}}, from {{der|en|la|hēliotropium}} (see above); and {{noncog|ang|siġelhweorfa}}, {{m|ang|sōlsece}}, and {{m|ang|sunnfolgend|t=heliotrope flower}}.\n\n{{senseno|en|bloodstone|uc=1}} (“''synonym of'' bloodstone”) is from the fact that a piece of the mineral placed in water is said to change the sun’s rays to a [[blood-red]] colour: see the 1601 quotation.<ref name=\"OED\"/>\n\nThe {{glossary|adjective}} is probably derived from the noun.",
+    "ipa": {
+      "uk": "/ˈhiː.li.ə.tɹəʊp/",
+      "us": "/ˈhi.li.əˌtɹoʊp/"
+    }
   }
 }

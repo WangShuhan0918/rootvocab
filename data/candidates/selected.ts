@@ -1,4 +1,6 @@
 /**
+ * M4 wave-8（2026-12-08）追加 30 根 / 150 词（ledger 单写者）。
+ * M4 wave-8（2026-12-08）证据前置审计完成：64 候选根逐根证据率探测（每根 5 词 Etymology+UK/US IPA，≥4/5 入单、满 5 词定根；5 轮补充约 400 次请求，零 429；teg/nod/dors/col-strain 等 4-词根与 20 余根医学 stub 根探测淘汰），按 order 取 30 根（jung@202–heli@244，anth/greg 溢出 wave-9）；权威 batch:fetch 6s 间隔 150/150 PASS（assert 瞬时失败复抓）；新增 fallback 登记 8 根（jung/ser-sow/dem-build/mont/phos/cal-beautiful/col/zo，累计 92）。
  * M4 wave-7（2026-12-07）追加 30 根 / 150 词（ledger 单写者）。
  * M4 wave-6（2026-12-06）追加 30 根 / 150 词（ledger 单写者）。
  * M4 wave-6（2026-12-06）证据前置审计完成：150 词 batch:fetch（6s 间隔，1 次瞬时 fetch 失败复抓即清），16 词缺英语 Etymology/IPA 或页无 Pronunciation → 换词 15 处（14 根）+ 1 词复抓（moderate）；15 换入词逐一探测首个 Etymology 属 English、English Pronunciation 有 uk+us IPA：PASS 15/15；新增 fallback 登记 5 根（trud/hod/pter/hed/sorb，wave-6 累计 15 根）。
@@ -1620,6 +1622,219 @@ export const SELECTED_CANDIDATES: SelectedCandidate[] = [
   { rootId: 'poli', surface: 'politics', pos: 'n', cefr: 'B1', origin: 'harvest' },
   { rootId: 'poli', surface: 'metropolis', pos: 'n', cefr: 'B1', origin: 'harvest' },
   { rootId: 'poli', surface: 'cosmopolitan', pos: 'adj', cefr: 'B1', origin: 'harvest' },
+
+
+  // ── M4 wave-8（2026-12-08）追加 30 根 / 150 词 ──
+
+  // ── jung（order 202，连接·接合（Latin iungo / junctus））池 1，5 fallback ──
+  { rootId: 'jung', surface: 'join', pos: 'v', cefr: 'B1', origin: 'claude-fallback' },
+  { rootId: 'jung', surface: 'junction', pos: 'n', cefr: 'B2', origin: 'claude-fallback' },
+  { rootId: 'jung', surface: 'adjoin', pos: 'v', cefr: 'B2', origin: 'claude-fallback' },
+  { rootId: 'jung', surface: 'conjugal', pos: 'adj', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'jung', surface: 'rejoin', pos: 'v', cefr: 'B2', origin: 'claude-fallback' },
+
+  // ── styl（order 207，石柱·支柱（Ancient Greek στῦλος / στυλόω））池 25，5 harvest ──
+  { rootId: 'styl', surface: 'stylus', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'styl', surface: 'peristyle', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'styl', surface: 'stylobate', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'styl', surface: 'styloid', pos: 'adj', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'styl', surface: 'stylite', pos: 'n', cefr: 'C2', origin: 'harvest' },
+
+  // ── cyt（order 208，细胞·腔（Ancient Greek κύτος））池 23，5 harvest ──
+  { rootId: 'cyt', surface: 'cytokine', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'cyt', surface: 'cytology', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'cyt', surface: 'cytoplasm', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'cyt', surface: 'leukocyte', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'cyt', surface: 'phagocytosis', pos: 'n', cefr: 'C1', origin: 'harvest' },
+
+  // ── later（order 211，侧身·旁侧（Latin latus / lateris））池 21，5 harvest ──
+  { rootId: 'later', surface: 'lateral', pos: 'adj', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'later', surface: 'bilateral', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'later', surface: 'unilateral', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'later', surface: 'collateral', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'later', surface: 'trilateral', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+
+  // ── carn（order 212，肉身·血肉（Latin caro / carnis））池 17，5 harvest ──
+  { rootId: 'carn', surface: 'carnival', pos: 'n', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'carn', surface: 'carnivore', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'carn', surface: 'incarnation', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'carn', surface: 'carnage', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'carn', surface: 'carnal', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+
+  // ── soci（order 213，同伴·结社（Latin socius / socio））池 21，5 harvest ──
+  { rootId: 'soci', surface: 'society', pos: 'n', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'soci', surface: 'social', pos: 'adj', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'soci', surface: 'associate', pos: 'v', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'soci', surface: 'sociable', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'soci', surface: 'dissociate', pos: 'v', cefr: 'C1', origin: 'harvest' },
+
+  // ── corn（order 214，牛角·号角（Latin cornū））池 21，5 harvest ──
+  { rootId: 'corn', surface: 'corner', pos: 'n', cefr: 'A2', origin: 'harvest' },
+  { rootId: 'corn', surface: 'unicorn', pos: 'n', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'corn', surface: 'cornea', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'corn', surface: 'cornucopia', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'corn', surface: 'Capricorn', pos: 'n', cefr: 'C2', origin: 'harvest' },
+
+  // ── stich（order 216，行列·诗行（Ancient Greek στείχω / στίχος））池 18，5 harvest ──
+  { rootId: 'stich', surface: 'distich', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'stich', surface: 'monostich', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'stich', surface: 'hemistich', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'stich', surface: 'stichomythia', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'stich', surface: 'distichous', pos: 'adj', cefr: 'C2', origin: 'harvest' },
+
+  // ── ser-sow（order 217，播种·植栽（Latin sero / satus））池 33，5 fallback ──
+  { rootId: 'ser-sow', surface: 'seminate', pos: 'v', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'ser-sow', surface: 'disseminate', pos: 'v', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'ser-sow', surface: 'inseminate', pos: 'v', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'ser-sow', surface: 'seminary', pos: 'n', cefr: 'B2', origin: 'claude-fallback' },
+  { rootId: 'ser-sow', surface: 'seminal', pos: 'adj', cefr: 'C1', origin: 'claude-fallback' },
+
+  // ── ser（order 217，连缀·串接（Latin sero / sertus））池 33，5 harvest ──
+  { rootId: 'ser', surface: 'series', pos: 'n', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'ser', surface: 'desert', pos: 'n', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'ser', surface: 'assert', pos: 'v', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'ser', surface: 'insert', pos: 'v', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'ser', surface: 'dissertation', pos: 'n', cefr: 'C1', origin: 'harvest' },
+
+  // ── gastr（order 221，胃·腹腔（Ancient Greek γαστήρ））池 17，5 harvest ──
+  { rootId: 'gastr', surface: 'gastric', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'gastr', surface: 'gastronomy', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'gastr', surface: 'gastropod', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'gastr', surface: 'gastroenterology', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'gastr', surface: 'gastroschisis', pos: 'n', cefr: 'C2', origin: 'harvest' },
+
+  // ── top（order 222，地点·场所（Ancient Greek τόπος））池 21，5 harvest ──
+  { rootId: 'top', surface: 'topic', pos: 'n', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'top', surface: 'utopia', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'top', surface: 'dystopia', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'top', surface: 'isotope', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'top', surface: 'topiary', pos: 'n', cefr: 'C2', origin: 'harvest' },
+
+  // ── cruc（order 223，十字·交叉（Latin crux / crucis））池 11，5 harvest ──
+  { rootId: 'cruc', surface: 'crucial', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'cruc', surface: 'crucify', pos: 'v', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'cruc', surface: 'crucifixion', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'cruc', surface: 'excruciate', pos: 'v', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'cruc', surface: 'cruciferous', pos: 'adj', cefr: 'C2', origin: 'harvest' },
+
+  // ── stere（order 225，坚实·立体（Ancient Greek στερεός））池 14，5 harvest ──
+  { rootId: 'stere', surface: 'stereotype', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'stere', surface: 'stereoscope', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'stere', surface: 'stereophonic', pos: 'adj', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'stere', surface: 'stereotomy', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'stere', surface: 'stereometry', pos: 'n', cefr: 'C2', origin: 'harvest' },
+
+  // ── ur（order 226，排尿·尿（Ancient Greek οὐρέω / οὖρον / οὔρησις））池 30，5 harvest ──
+  { rootId: 'ur', surface: 'diuretic', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'ur', surface: 'diuresis', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'ur', surface: 'urea', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'ur', surface: 'urethra', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'ur', surface: 'urology', pos: 'n', cefr: 'C1', origin: 'harvest' },
+
+  // ── dem（order 228，民众·人口（Ancient Greek δῆμος））池 14，5 harvest ──
+  { rootId: 'dem', surface: 'endemic', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'dem', surface: 'epidemic', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'dem', surface: 'pandemic', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'dem', surface: 'demography', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'dem', surface: 'demonym', pos: 'n', cefr: 'C2', origin: 'harvest' },
+
+  // ── dem-build（order 228，建造·筑成（Ancient Greek δέμω / δῶμα / δομή））池 14，5 fallback ──
+  { rootId: 'dem-build', surface: 'dome', pos: 'n', cefr: 'B1', origin: 'claude-fallback' },
+  { rootId: 'dem-build', surface: 'domain', pos: 'n', cefr: 'B2', origin: 'claude-fallback' },
+  { rootId: 'dem-build', surface: 'domestic', pos: 'adj', cefr: 'B1', origin: 'claude-fallback' },
+  { rootId: 'dem-build', surface: 'domicile', pos: 'n', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'dem-build', surface: 'domiciliary', pos: 'adj', cefr: 'C1', origin: 'claude-fallback' },
+
+  // ── mont（order 231，山峦·峰（Latin mons / montis））池 23，3 harvest + 2 fallback ──
+  { rootId: 'mont', surface: 'mountain', pos: 'n', cefr: 'A2', origin: 'claude-fallback' },
+  { rootId: 'mont', surface: 'mount', pos: 'n', cefr: 'B1', origin: 'claude-fallback' },
+  { rootId: 'mont', surface: 'montane', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'mont', surface: 'montage', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'mont', surface: 'piedmont', pos: 'n', cefr: 'C1', origin: 'harvest' },
+
+  // ── phos（order 232，光·照亮（Ancient Greek φῶς / φωτός））池 2，2 harvest + 3 fallback ──
+  { rootId: 'phos', surface: 'phosphorus', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'phos', surface: 'phosphor', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'phos', surface: 'photon', pos: 'n', cefr: 'C1', origin: 'claude-fallback' },
+  { rootId: 'phos', surface: 'photosynthesis', pos: 'n', cefr: 'B2', origin: 'claude-fallback' },
+  { rootId: 'phos', surface: 'phosphorescent', pos: 'adj', cefr: 'C1', origin: 'claude-fallback' },
+
+  // ── hydr（order 233，水·洪流（Ancient Greek ὕδωρ / ὕδρα））池 27，5 harvest ──
+  { rootId: 'hydr', surface: 'hydrogen', pos: 'n', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'hydr', surface: 'hydraulic', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'hydr', surface: 'dehydrate', pos: 'v', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'hydr', surface: 'hydrate', pos: 'v', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'hydr', surface: 'hydrophobia', pos: 'n', cefr: 'C1', origin: 'harvest' },
+
+  // ── cal-beautiful（order 234，美丽·华美（Ancient Greek καλός / κάλλος / κάλλιστος））池 28，3 harvest + 2 fallback ──
+  { rootId: 'cal-beautiful', surface: 'calligraphy', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'cal-beautiful', surface: 'kaleidoscope', pos: 'n', cefr: 'B2', origin: 'claude-fallback' },
+  { rootId: 'cal-beautiful', surface: 'calisthenics', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'cal-beautiful', surface: 'Callisto', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'cal-beautiful', surface: 'Calliope', pos: 'n', cefr: 'C2', origin: 'claude-fallback' },
+
+  // ── cal（order 234，灼热·暖（Latin caleo / calor））池 28，5 harvest ──
+  { rootId: 'cal', surface: 'calorie', pos: 'n', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'cal', surface: 'calorimeter', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'cal', surface: 'caldarium', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'cal', surface: 'caldera', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'cal', surface: 'calefaction', pos: 'n', cefr: 'C2', origin: 'harvest' },
+
+  // ── col（order 235，耕作·栖居（Latin colo / cultus））池 9，2 harvest + 3 fallback ──
+  { rootId: 'col', surface: 'colony', pos: 'n', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'col', surface: 'culture', pos: 'n', cefr: 'B1', origin: 'claude-fallback' },
+  { rootId: 'col', surface: 'colonial', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'col', surface: 'cultivate', pos: 'v', cefr: 'B2', origin: 'claude-fallback' },
+  { rootId: 'col', surface: 'colonize', pos: 'v', cefr: 'B2', origin: 'claude-fallback' },
+
+  // ── lumin（order 236，光亮·照明（Latin lumen / luminis / luminare））池 26，5 harvest ──
+  { rootId: 'lumin', surface: 'illuminate', pos: 'v', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'lumin', surface: 'luminous', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'lumin', surface: 'luminary', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'lumin', surface: 'luminescence', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'lumin', surface: 'luminaire', pos: 'n', cefr: 'C2', origin: 'harvest' },
+
+  // ── therm（order 237，温热·暖流（Ancient Greek θέρω / θέρμη / θερμός））池 26，5 harvest ──
+  { rootId: 'therm', surface: 'thermometer', pos: 'n', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'therm', surface: 'thermal', pos: 'adj', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'therm', surface: 'thermostat', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'therm', surface: 'hypothermia', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'therm', surface: 'thermodynamic', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+
+  // ── ge（order 239，大地·土地（Ancient Greek γῆ / γαῖα / γεω-））池 27，5 harvest ──
+  { rootId: 'ge', surface: 'geography', pos: 'n', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'ge', surface: 'geometry', pos: 'n', cefr: 'B1', origin: 'harvest' },
+  { rootId: 'ge', surface: 'geology', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'ge', surface: 'geocentric', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'ge', surface: 'geophysics', pos: 'n', cefr: 'C1', origin: 'harvest' },
+
+  // ── lith（order 240，石头·岩（Ancient Greek λίθος））池 22，5 harvest ──
+  { rootId: 'lith', surface: 'monolith', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'lith', surface: 'Neolithic', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'lith', surface: 'megalith', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'lith', surface: 'lithography', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'lith', surface: 'lithic', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+
+  // ── zo（order 241，动物·生灵（Ancient Greek ζῶ / ζῷον））池 28，4 harvest + 1 fallback ──
+  { rootId: 'zo', surface: 'zoo', pos: 'n', cefr: 'A2', origin: 'harvest' },
+  { rootId: 'zo', surface: 'zodiac', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'zo', surface: 'zoology', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'zo', surface: 'zoonosis', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'zo', surface: 'zoophyte', pos: 'n', cefr: 'C2', origin: 'claude-fallback' },
+
+  // ── gran（order 243，谷粒·颗粒（Latin grānum））池 15，5 harvest ──
+  { rootId: 'gran', surface: 'granite', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'gran', surface: 'granola', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'gran', surface: 'pomegranate', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'gran', surface: 'granary', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'gran', surface: 'granular', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+
+  // ── heli（order 244，太阳·日光（Ancient Greek ἥλιος））池 23，5 harvest ──
+  { rootId: 'heli', surface: 'helium', pos: 'n', cefr: 'B2', origin: 'harvest' },
+  { rootId: 'heli', surface: 'heliocentric', pos: 'adj', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'heli', surface: 'perihelion', pos: 'n', cefr: 'C1', origin: 'harvest' },
+  { rootId: 'heli', surface: 'heliograph', pos: 'n', cefr: 'C2', origin: 'harvest' },
+  { rootId: 'heli', surface: 'heliotrope', pos: 'n', cefr: 'C2', origin: 'harvest' },
 ];
 /** Claude fallback 登记（根枯竭或同形异义语义错位，附证据级理由） */
 export const FALLBACK_ROOTS: FallbackRootEntry[] = [
@@ -2051,5 +2266,47 @@ export const FALLBACK_ROOTS: FallbackRootEntry[] = [
     rootId: 'oec',
     reason:
       '机械池 19 全为 archaic 拼写（oecology/oeconomus/oecumenic）与植物学 -ecious 系（autoecious/monoecious/dioecious…）→ 留 monoecious/dioecious；缺口 3 词 Claude 依 originForm οἶκος「家宅·居所」补：economy（οἰκονομία 家宅管理→经济）、ecology（οἶκος + -logia 家宅之学→生态学）、ecumenical（οἰκουμενικός 普天下的→大公的·世界性的），英语读音 + 英文 Etymology 审计 PASS',
+  },
+
+  // ── M4 wave-8（2026-12-08）追加 8 根 ─────────────────────────────
+  {
+    rootId: 'jung',
+    reason:
+      "机械池 1（sejungible，页面不存在 no wikitext）→ 5 词全部 Claude 依 originForm iungo/junctus「连接·接合」补：join（Old French joindre < iungere 连接，经法语借入，decomposition 回指需 lang:'other' 同 settle 先例）、junction（iunctiō 接合处）、adjoin（ad+iungere 附连）、rejoin（re+iungere 再连接）、conjugal（coniugālis 婚姻·共轭的），英语读音 + 英文 Etymology 审计 PASS",
+  },
+  {
+    rootId: 'ser-sow',
+    reason:
+      '机械池 33 全为 serere 连缀 / sērus 迟晚 / σήρ 蚕丝 / serum 乳清四族混居，播种义 0 命中 → 5 词 Claude 依 originForm sero/satus「播种·植栽」补，纯拉丁 sēmin- 链：seminate（sēmināre 播种）、disseminate（dis+sēmināre 撒播）、inseminate（in+sēmināre 授精·植入种子）、seminary（sēminārium 种子床→培育所→神学院）、seminal（sēminālis 种子的→有深远影响的）；与 ser 连缀族或为同动词异义项（roots.sample 待 B 核验），本根只取播种链，英语读音 + 英文 Etymology 审计 PASS',
+  },
+  {
+    rootId: 'dem-build',
+    reason:
+      '共享池 12 全为 δῆμος 民众义（apodeme/deme/demographic…），建造义 0 命中 → 5 词 Claude 依 originForm δέμω/δῶμα/δομή「建造·筑成」补，走拉丁 domus 认同源链（同出 PIE *dem-「建造」）：dome（δῶμα 圆顶）、domain（dominium 屋产→领域）、domestic（domesticus 家内的）、domicile（domicilium 住处）、domiciliary（住处的），英语读音 + 英文 Etymology 审计 PASS',
+  },
+  {
+    rootId: 'mont',
+    reason:
+      '机械池 23 取 montane/montage/piedmont 3 词（cismontane/intermontane 缺 IPA 废弃）→ 缺口 2 词 Claude 依 originForm mons/montis「山峦」补：mountain（montāna 山地）、mount（Old French monter < montem 山→登顶），英语读音 + 英文 Etymology 审计 PASS',
+  },
+  {
+    rootId: 'phos',
+    reason:
+      '机械池 2（phosphor/phosphorus）→ 缺口 3 词 Claude 依 originForm φῶς/φωτός「光·照亮」补：photon（phōs 光子）、photosynthesis（phōs+synthesis 光合作用）、phosphorescent（phōs+phoros 带光的→发磷光的），英语读音 + 英文 Etymology 审计 PASS',
+  },
+  {
+    rootId: 'cal-beautiful',
+    reason:
+      '共享池 28 按义分流，καλός 美丽义取 calligraphy/calisthenics/Callisto 3 词（Callista 页无词源、calophyllous 页不存在废弃；calendar/intercalate 归 cal-call，caldarium/calorie 系归 cal-heat）→ 缺口 2 词 Claude 依 originForm καλός/kallos「美丽·华美」补：kaleidoscope（kalos+eidos 美丽之形→万花筒）、Calliope（Kalliope 美丽之声，缪斯），英语读音 + 英文 Etymology 审计 PASS',
+  },
+  {
+    rootId: 'col',
+    reason:
+      '共享池 9 按义分流，colo 耕作·栖居义取 colony/colonial 2 词（colander/percolate 归 col-strain，collide 为 colidere 撞击噪声剔除）→ 缺口 3 词 Claude 依 originForm colo/cultus「耕作·栖居」补：culture（cultūra 耕作→培育→文化）、cultivate（cultivāre 耕作→栽培）、colonize（colōnus 殖民者→殖民），英语读音 + 英文 Etymology 审计 PASS',
+  },
+  {
+    rootId: 'zo',
+    reason:
+      '机械池 28 取 zoo/zodiac/zoology/zoonosis 4 词（Mesozoic/zoomorphism 缺 IPA 废弃）→ 第 5 词 Claude 依 originForm ζῶον「动物·生灵」补 zoophyte（zōon+phyton 动植体→植形动物），英语读音 + 英文 Etymology 审计 PASS',
   },
 ];
