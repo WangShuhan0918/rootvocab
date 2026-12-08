@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RootVocab · 移动端 App 设计稿 v0.1</title>
+<link rel="icon" href="data:,">
+<style>
+  :root{
+    --blue:#2563EB; --blue-d:#1D4ED8; --blue-l:#EFF6FF; --blue-b:#BFDBFE;
+    --t1:#111827; --t2:#374151; --t3:#6B7280; --t4:#9CA3AF;
+    --line:#E5E7EB; --line2:#D1D5DB; --bg:#F9FAFB; --bg2:#F3F4F6;
+    --ok:#15803D; --ok-l:#F0FDF4; --ok-b:#BBF7D0;
+    --err:#B91C1C; --err-l:#FEF2F2; --err-b:#FECACA;
+    --warn:#B45309; --warn-l:#FFFBEB; --warn-b:#FDE68A;
+    --r:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","PingFang SC","Helvetica Neue",Arial,sans-serif;background:#E5E5E5;color:var(--t1);-webkit-font-smoothing:antialiased}
+  .topbar{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid var(--line);padding:14px 32px;display:flex;align-items:center;justify-content:space-between}
+  .topbar h1{font-size:15px;font-weight:700;letter-spacing:.2px}
+  .topbar .meta{font-size:12px;color:var(--t3)}
+  .board{display:flex;flex-wrap:wrap;gap:52px 44px;padding:44px 40px 80px;align-items:flex-start}
+  .art{display:flex;flex-direction:column;gap:10px}
+  .name{font-size:12px;font-weight:600;color:#4B5563;letter-spacing:.3px}
+  .phone{width:390px;height:844px;background:#fff;border-radius:44px;position:relative;overflow:hidden;box-shadow:0 10px 34px rgba(17,24,39,.20);border:1px solid #C9CDD4;flex:none}
+  .scr{position:absolute;inset:0;display:flex;flex-direction:column}
+  .sbar{height:54px;flex:none;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 9px;font-size:15px;font-weight:600;color:var(--t1)}
+  .sbar .sig{display:flex;align-items:center;gap:6px}
+  .body{flex:1;overflow:hidden;position:relative;display:flex;flex-direction:column}
+  .pad{padding:0 16px}
+  .scroll{flex:1;overflow:hidden;padding-bottom:6px}
+
+  /* nav / header */
+  .navbar{display:flex;align-items:center;gap:10px;padding:6px 16px 8px;flex:none}
+  .navbar .ttl{font-size:17px;font-weight:700;flex:1}
+  .navbar .sub{font-size:12px;color:var(--t3);font-weight:500}
+  .iconbtn{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;color:var(--t2);flex:none}
+  .homehdr{display:flex;align-items:flex-start;justify-content:space-between;padding:10px 16px 12px;flex:none}
+  .homehdr h2{font-size:22px;font-weight:800;letter-spacing:-.3px}
+  .homehdr p{font-size:12px;color:var(--t3);margin-top:3px}
+
+  /* cards */
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px}
+  .card + .card{margin-top:10px}
+  .card.blue{background:var(--blue-l);border-color:var(--blue-b)}
+  .card.tint{background:var(--bg)}
+  .card.ok{background:var(--ok-l);border-color:var(--ok-b)}
+  .card.warn{background:var(--warn-l);border-color:var(--warn-b)}
+  .card.err{background:var(--err-l);border-color:var(--err-b)}
+  .sec{font-size:13px;font-weight:700;color:var(--t2);margin:14px 2px 7px;display:flex;justify-content:space-between;align-items:center}
+  .sec .more{font-size:12px;font-weight:500;color:var(--blue)}
+
+  /* text */
+  .big{font-size:28px;font-weight:800;letter-spacing:-.4px}
+  .lbl{font-size:11px;color:var(--t3);font-weight:600;letter-spacing:.4px;text-transform:uppercase}
+  .muted{color:var(--t3)}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .row{display:flex;align-items:center;gap:8px}
+  .between{display:flex;align-items:center;justify-content:space-between}
+
+  /* buttons */
+  .btn{display:flex;align-items:center;justify-content:center;gap:6px;height:46px;border-radius:12px;font-size:15px;font-weight:700;border:1px solid transparent;width:100%}
+  .btn.pri{background:var(--blue);color:#fff}
+  .btn.sec{background:#fff;color:var(--t1);border-color:var(--line2)}
+  .btn.ghost{background:var(--blue-l);color:var(--blue-d);border-color:var(--blue-b)}
+  .btn.danger{background:#fff;color:var(--err);border-color:var(--err-b)}
+  .btn.sm{height:34px;font-size:12.5px;border-radius:9px;font-weight:600}
+  .btns2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+  /* chips */
+  .chips{display:flex;gap:8px;flex:none}
+  .chip{flex:1;height:34px;border-radius:999px;border:1px solid var(--line2);background:#fff;color:var(--t3);font-size:12.5px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:5px}
+  .chip.on{background:var(--blue-l);border-color:var(--blue-b);color:var(--blue-d)}
+  .pill{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:600;border:1px solid var(--line);background:var(--bg2);color:var(--t3)}
+  .pill.warn{background:var(--warn-l);border-color:var(--warn-b);color:var(--warn)}
+  .pill.ok{background:var(--ok-l);border-color:var(--ok-b);color:var(--ok)}
+  .pill.red{background:var(--err-l);border-color:var(--err-b);color:var(--err)}
+  .pill.blue{background:var(--blue-l);border-color:var(--blue-b);color:var(--blue-d)}
+
+  /* progress */
+  .bar{height:8px;border-radius:99px;background:var(--bg2);overflow:hidden}
+  .bar > i{display:block;height:100%;background:var(--blue);border-radius:99px}
+  .bar.thin{height:5px}
+
+  /* forecast */
+  .fc{display:flex;align-items:flex-end;gap:9px;height:74px;margin-top:10px;padding-top:4px}
+  .fc > div{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;justify-content:flex-end;height:100%}
+  .fc b{width:100%;border-radius:4px 4px 2px 2px;background:var(--blue-b);display:block}
+  .fc .hi b{background:var(--blue)}
+  .fc span{font-size:9.5px;color:var(--t4)}
+
+  /* root card */
+  .rootcard{padding:13px}
+  .rootcard h3{font-size:17px;font-weight:800}
+  .rootcard .form{font-size:12px;color:var(--t3);margin-top:2px}
+  .wordline{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+  .wtag{font-size:11.5px;padding:3px 8px;border-radius:7px;background:var(--bg2);color:var(--t2);border:1px solid var(--line)}
+  .rootmeta{font-size:11px;color:var(--t4);margin-bottom:10px}
+
+  /* question options */
+  .opt{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff;font-size:13.5px;font-weight:500}
+  .opt + .opt{margin-top:8px}
+  .opt .k{width:24px;height:24px;border-radius:7px;background:var(--bg2);color:var(--t3);font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+  .opt.on{border-color:var(--ok);background:var(--ok-l);color:#14532D}
+  .opt.on .k{background:var(--ok);color:#fff}
+  .opt.dim{border-color:var(--err-b);background:var(--err-l)}
+  .opt.dim .k{background:var(--err);color:#fff}
+
+  /* cloze */
+  .cloze{font-size:15.5px;line-height:1.75;color:var(--t1)}
+  .blank{display:inline-block;min-width:74px;border-bottom:2px solid var(--blue);text-align:center;font-weight:700;color:var(--blue);padding:0 4px}
+  .blank.inp{border:1.5px dashed var(--line2);border-radius:8px;border-bottom-width:1.5px;color:var(--t1);background:var(--bg)}
+  .caret{display:inline-block;width:1.5px;height:16px;background:var(--blue);vertical-align:-3px;animation:bl 1s steps(1) infinite}
+  @keyframes bl{50%{opacity:0}}
+
+  /* ipa / quotes */
+  .ipa{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;font-size:13.5px;padding:8px 0}
+  .ipa + .ipa{border-top:1px solid var(--line)}
+  .quote{font-size:12.5px;line-height:1.7;color:var(--t2);background:var(--bg);border-left:3px solid var(--blue-b);padding:10px 11px;border-radius:0 10px 10px 0}
+  .src{font-size:10.5px;color:var(--t4);margin-top:6px}
+
+  /* list rows */
+  .lrow{display:flex;align-items:center;gap:10px;padding:8px 0}
+  .lrow + .lrow{border-top:1px solid var(--line)}
+  .lrow .pos{font-size:10.5px;color:var(--t3);background:var(--bg2);border:1px solid var(--line);padding:2px 6px;border-radius:6px;flex:none}
+  .lrow .en{font-size:13.5px;font-weight:650;flex:1}
+  .lrow .zh{font-size:12px;color:var(--t3);text-align:right;max-width:150px}
+
+  /* segmented */
+  .seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--bg2);border-radius:11px;padding:3px;border:1px solid var(--line)}
+  .seg span{text-align:center;font-size:13px;font-weight:600;padding:8px 0;border-radius:8px;color:var(--t3)}
+  .seg span.on{background:#fff;color:var(--blue-d);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+
+  .stepper{display:flex;align-items:center;gap:12px}
+  .stepper b{width:28px;height:28px;border-radius:8px;border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--t2);background:#fff}
+  .stepper strong{font-size:14px;min-width:26px;text-align:center}
+
+  /* input */
+  .field{height:44px;border:1.5px solid var(--line2);border-radius:11px;background:#fff;padding:0 12px;font-size:14px;display:flex;align-items:center;color:var(--t1)}
+  .field.hint{border-color:var(--blue-b);background:var(--blue-l)}
+
+  /* tabbar */
+  .tabbar{height:83px;flex:none;background:rgba(255,255,255,.96);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:22px;backdrop-filter:blur(8px)}
+  .tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:10.5px;font-weight:600;color:var(--t4);text-decoration:none}
+  .tabbar a.on{color:var(--blue)}
+  .homebar{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:99px;background:#111;opacity:.85;z-index:5;pointer-events:none}
+
+  .kbd{display:flex;gap:6px;justify-content:center;margin-top:12px}
+  .kbd span{font-size:10.5px;color:var(--t4);border:1px solid var(--line);border-radius:6px;padding:2px 7px;background:#fff}
+
+  .footbtn{padding:10px 16px 0;flex:none}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <h1>RootVocab · 移动端 App 设计稿 <span style="color:#9CA3AF;font-weight:500">v0.1</span></h1>
+  <div class="meta">9 屏 · 390 × 844 pt · 数据 = M4 实况（1300 词 / 4160 题） · 导入 Figma 方法见 README.md</div>
+</div>
+
+<div class="board">
+
+  <!-- 01 HOME -->
+  <div class="art"><div class="name">01 · home 首页</div>
+  <div class="phone" id="home" role="region" aria-label="frame 01 home"><div class="scr">
+    <div class="sbar"><span>9:41</span><span class="sig">
+      <svg width="17" height="11" viewBox="0 0 17 11"><path d="M1 8.5h2v2H1zM5 6h2v4.5H5zM9 3.5h2V10.5H9zM13 1h2v9.5h-2z" fill="#111827"/></svg>
+      <svg width="16" height="11" viewBox="0 0 16 11"><path d="M8 9.6a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" fill="#111827"/><path d="M4.4 6.4a5.2 5.2 0 017.2 0M2 3.9a8.5 8.5 0 0112 0" stroke="#111827" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.2" stroke="#111827" fill="none"/><rect x="2" y="2" width="16" height="8" rx="2" fill="#111827"/><path d="M23 4v4a2.2 2.2 0 000-4z" fill="#111827"/></svg>
+    </span></div>
+
+    <div class="body">
+      <div class="homehdr">
+        <div><h2>RootVocab</h2><p>词根记忆训练器 · 从理解词义入手，而非死记硬背</p></div>
+        <div class="row" style="gap:6px">
+          <span class="pill red">数据警告 1829</span>
+          <div class="iconbtn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.6v.2a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.6 1.7 1.7 0 00-1.9.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.6-1H2a2 2 0 110-4h.1a1.7 1.7 0 001.6-1.1 1.7 1.7 0 00-.3-1.9l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.9.3H8a1.7 1.7 0 001-1.6V2a2 2 0 114 0v.1a1.7 1.7 0 001 1.6 1.7 1.7 0 001.9-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.9V8a1.7 1.7 0 001.6 1h.2a2 2 0 110 4H20a1.7 1.7 0 00-1.6 1z"/></svg></div>
+        </div>
+      </div>
+
+      <div class="pad scroll">
+        <div class="card blue" style="padding:15px">
+          <div class="between"><span style="font-size:14px;font-weight:800;color:#1E3A8A">今日复习</span><span class="pill blue">r = 0.90</span></div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0 4px;text-align:center">
+            <div><div style="font-size:19px;font-weight:800;color:#1E3A8A">10</div><div style="font-size:10px;color:#3B5BA5">复习 10/100</div></div>
+            <div><div style="font-size:19px;font-weight:800;color:#1E3A8A">15</div><div style="font-size:10px;color:#3B5BA5">新词 15/15</div></div>
+            <div><div style="font-size:19px;font-weight:800;color:#1E3A8A">25′</div><div style="font-size:10px;color:#3B5BA5">预计分钟</div></div>
+            <div><div style="font-size:19px;font-weight:800;color:#1E3A8A">1290</div><div style="font-size:10px;color:#3B5BA5">余 词</div></div>
+          </div>
+          <div class="lbl" style="color:#3B5BA5">未来 7 日到期</div>
+          <div class="fc">
+            <div class="hi"><b style="height:42px"></b><span>12/8</span></div>
+            <div><b style="height:20px"></b><span>12/9</span></div>
+            <div><b style="height:30px"></b><span>12/10</span></div>
+            <div><b style="height:14px"></b><span>12/11</span></div>
+            <div><b style="height:24px"></b><span>12/12</span></div>
+            <div><b style="height:36px"></b><span>12/13</span></div>
+            <div><b style="height:10px"></b><span>12/14</span></div>
+          </div>
+          <div class="between" style="margin:6px 0 11px"><span style="font-size:11.5px;color:#3B5BA5">近 7 日答对率 <b style="color:#1E3A8A">89%</b>（57 次作答）</span><span style="font-size:10.5px;color:#6B7DB8">到期取满 100 即止</span></div>
+          <button class="btn pri" style="background:#1D4ED8">开始复习（10 词）</button>
+        </div>
+
+        <div class="chips" style="margin:14px 0 4px">
+          <div class="chip on">全部 260</div><div class="chip">未学习 258</div><div class="chip">已学习 2</div>
+        </div>
+
+        <div class="sec">未学习 · 258 个词根<span class="more">按 order</span></div>
+
+        <div class="card rootcard">
+          <div class="between"><div class="row" style="gap:8px"><h3>noc-know</h3><span class="pill warn">根未核验</span></div><span class="pill">Latin</span></div>
+          <div class="form">知道 · noscere（知道）</div>
+          <div class="wordline"><span class="wtag">notice</span><span class="wtag">notify</span><span class="wtag">notion</span><span class="wtag">noble</span><span class="wtag">notorious</span></div>
+          <div class="rootmeta">5 词 · 题库 4160 题 · CEFR B2 · 起始层级</div>
+          <div class="chips"><div class="chip on">L1 盲测</div><div class="chip">L2 语境</div><div class="chip">L3 全词</div></div>
+          <button class="btn ghost sm" style="margin-top:9px">开始训练</button>
+        </div>
+
+        <div class="card rootcard">
+          <div class="between"><div class="row" style="gap:8px"><h3>spect</h3><span class="pill ok">已核验</span></div><span class="pill">Latin</span></div>
+          <div class="form">看 · specere / spectāre（看）</div>
+          <div class="wordline"><span class="wtag">circumspect</span><span class="wtag">introspection</span><span class="wtag">retrospect</span><span class="wtag">suspect</span><span class="wtag">prospect</span></div>
+          <div class="rootmeta">5 词 · CEFR C1 · 继续未完成</div>
+          <div class="btns2"><button class="btn sec sm">重新开始</button><button class="btn pri sm">继续训练</button></div>
+        </div>
+      </div>
+
+      <div class="tabbar">
+        <a class="on" href="#"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z"/></svg>首页</a>
+        <a href="#"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 108-8"/><path d="M4 5v4h4"/><path d="M12 8v4l3 2"/></svg>复习</a>
+        <a href="#"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>词库</a>
+        <a href="#"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg>设置</a>
+      </div>
+    </div>
+    <div class="homebar"></div>
+  </div></div></div>
+
+  <!-- 02 TRAIN L1 -->
+  <div class="art"><div class="name">02 · train-l1 训练 · L1 盲测</div>
+  <div class="phone" role="region" aria-label="frame 02 train-l1"><div class="scr">
+    <div class="sbar"><span>9:41</span><span class="sig">
+      <svg width="17" height="11" viewBox="0 0 17 11"><path d="M1 8.5h2v2H1zM5 6h2v4.5H5zM9 3.5h2V10.5H9zM13 1h2v9.5h-2z" fill="#111827"/></svg>
+      <svg width="16" height="11" viewBox="0 0 16 11"><path d="M8 9.6a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" fill="#111827"/><path d="M4.4 6.4a5.2 5.2 0 017.2 0M2 3.9a8.5 8.5 0 0112 0" stroke="#111827" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.2" stroke="#111827" fill="none"/><rect x="2" y="2" width="16" height="8" rx="2" fill="#111827"/><path d="M23 4v4a2.2 2.2 0 000-4z" fill="#111827"/></svg>
+    </span></div>
+
+    <div class="body">
+      <div class="navbar">
+        <div class="iconbtn">‹</div>
+        <div style="flex:1"><div class="ttl" style="font-size:15px">gen · 出生·产生</div><div class="sub">L1 盲测 · 6 / 25</div></div>
+        <span class="pill blue">L1</span>
+      </div>
+      <div class="pad"><div class="bar"><i style="width:24%"></i></div></div>
+
+      <div class="scroll pad" style="padding-top:18px">
+        <div class="card" style="text-align:center;padding:22px 16px">
+          <div class="row" style="justify-content:center;gap:8px"><span class="pill">adj</span><span class="pill">C1</span></div>
+          <div class="big" style="margin:12px 0 4px">congenital</div>
+          <div style="font-size:13px;color:var(--t4)">/ kənˈdʒenɪtl /</div>
+          <div class="lbl" style="margin-top:18px;color:var(--t3)">选择词义</div>
+        </div>
+
+        <div style="margin-top:14px">
+          <div class="opt"><span class="k">1</span>先天性的，出生即存在的</div>
+          <div class="opt"><span class="k">2</span>基因的，与 DNA 有关的</div>
+          <div class="opt"><span class="k">3</span>表面的，皮肤外层的</div>
+          <div class="opt"><span class="k">4</span>衰退的，退化的</div>
+        </div>
+
+        <div class="card tint" style="margin-top:16px">
+          <div class="row" style="gap:7px;margin-bottom:6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg><b style="font-size:12px;color:#1D4ED8">L1 盲测</b></div>
+          <div style="font-size:11.5px;line-height:1.6;color:var(--t3)">不给语境、不给词源，先凭词形与已知词根直判词义。蒙对与使用提示都不算通过——这是「理解入手」的第一道门。</div>
+        </div>
+
+        <div class="kbd"><span>1–4 选择</span><span>Enter 确认</span><span>H 提示</span><span>Esc 退出</span></div>
+      </div>
+    </div>
+    <div class="homebar"></div>
+  </div></div></div>
+
+  <!-- 03 TRAIN L2 -->
+  <div class="art"><div class="name">03 · train-l2 训练 · L2 语境（已作答）</div>
+  <div class="phone" role="region" aria-label="frame 03 train-l2"><div class="scr">
+    <div class="sbar"><span>9:41</span><span class="sig">
+      <svg width="17" height="11" viewBox="0 0 17 11"><path d="M1 8.5h2v2H1zM5 6h2v4.5H5zM9 3.5h2V10.5H9zM13 1h2v9.5h-2z" fill="#111827"/></svg>
+      <svg width="16" height="11" viewBox="0 0 16 11"><path d="M8 9.6a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" fill="#111827"/><path d="M4.4 6.4a5.2 5.2 0 017.2 0M2 3.9a8.5 8.5 0 0112 0" stroke="#111827" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.2" stroke="#111827" fill="none"/><rect x="2" y="2" width="16" height="8" rx="2" fill="#111827"/><path d="M23 4v4a2.2 2.2 0 000-4z" fill="#111827"/></svg>
+    </span></div>
+
+    <div class="body">
+      <div class="navbar">
+        <div class="iconbtn">‹</div>
+        <div style="flex:1"><div class="ttl" style="font-size:15px">nat · 出生·天生</div><div class="sub">L2 语境 · 9 / 25</div></div>
+        <span class="pill blue">L2</span>
+      </div>
+      <div class="pad"><div class="bar"><i style="width:36%"></i></div></div>
+
+      <div class="scroll pad" style="padding-top:16px">
+        <div class="card ok">
+          <div class="row" style="gap:7px;margin-bottom:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="#15803D"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm-1.2 14.5l-4-4 1.5-1.5 2.5 2.5 5.5-5.5 1.5 1.5-7 7z"/></svg><b style="font-size:13.5px;color:#14532D">答对 · Good</b></div>
+          <div class="cloze">A <span class="blank" style="color:#14532D;border-color:#15803D">innate</span> talent for music showed itself before she turned three.</div>
+          <div style="font-size:12.5px;color:#3F6212;margin-top:8px">她三岁前就显露出与生俱来的音乐天赋。</div>
+        </div>
+
+        <div class="card" style="margin-top:10px">
+          <div class="lbl" style="margin-bottom:8px">词源拆解</div>
+          <div class="row" style="gap:6px;flex-wrap:wrap">
+            <span class="pill" style="background:#F3F4F6">in- 在…之内</span><span style="color:var(--t4)">+</span>
+            <span class="pill blue">nat- 出生（nāscī）</span><span style="color:var(--t4)">+</span>
+            <span class="pill">-e 动词收尾</span>
+          </div>
+          <div style="font-size:12.5px;line-height:1.65;color:var(--t2);margin-top:9px"><b>组合义：</b>生下来就在里面的 → <b>与生俱来的</b>。nat 同时撑起 nascent（新生的）、prenatal（产前的）、denature（去天然性质）。</div>
+        </div>
+
+        <div class="card tint" style="margin-top:10px">
+          <div class="lbl" style="margin-bottom:7px">辨析 · 为什么不是其他候选</div>
+          <div style="font-size:12px;line-height:1.7;color:var(--t2)"><b>prenatal</b> 指出生<b>之前</b>的时间段，产检语境；<b>congenital</b> 是医学「先天性」诊断用语；<b>innate</b> 最宽，可指性格、能力等抽象的「天生」，正是本句 a talent 的搭配。</div>
+        </div>
+
+        <div class="kbd"><span>1–4 重选</span><span>Enter 继续</span><span>↑ 原句</span></div>
+      </div>
+
+      <div class="footbtn" style="padding-bottom:14px"><button class="btn pri">继续（16 题）</button></div>
+    </div>
+    <div class="homebar"></div>
+  </div></div></div>
+
+  <!-- 04 TRAIN L3 -->
+  <div class="art"><div class="name">04 · train-l3 训练 · L3 全词（拼写）</div>
+  <div class="phone" role="region" aria-label="frame 04 train-l3"><div class="scr">
+    <div class="sbar"><span>9:41</span><span class="sig">
+      <svg width="17" height="11" viewBox="0 0 17 11"><path d="M1 8.5h2v2H1zM5 6h2v4.5H5zM9 3.5h2V10.5H9zM13 1h2v9.5h-2z" fill="#111827"/></svg>
+      <svg width="16" height="11" viewBox="0 0 16 11"><path d="M8 9.6a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" fill="#111827"/><path d="M4.4 6.4a5.2 5.2 0 017.2 0M2 3.9a8.5 8.5 0 0112 0" stroke="#111827" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.2" stroke="#111827" fill="none"/><rect x="2" y="2" width="16" height="8" rx="2" fill="#111827"/><path d="M23 4v4a2.2 2.2 0 000-4z" fill="#111827"/></svg>
+    </span></div>
+
+    <div class="body">
+      <div class="navbar">
+        <div class="iconbtn">‹</div>
+        <div style="flex:1"><div class="ttl" style="font-size:15px">gen · 出生·产生</div><div class="sub">L3 全词 · 12 / 25</div></div>
+        <span class="pill blue">L3</span>
+      </div>
+      <div class="pad"><div class="bar"><i style="width:48%"></i></div></div>
+
+      <div class="scroll pad" style="padding-top:18px">
+        <div class="card tint" style="text-align:center">
+          <div class="lbl">拼出完整单词</div>
+          <div style="font-size:20px;font-weight:700;margin:10px 0 3px">使变性，去除天然性质</div>
+          <div style="font-size:12px;color:var(--t3)">The heat broke down the protein and <u>______</u> it.</div>
+        </div>
+
+        <div class="card" style="margin-top:12px;text-align:center;padding:18px">
+          <div style="font-size:26px;font-weight:700;letter-spacing:3px;font-family:ui-monospace,Menlo,monospace">denat<span class="caret"></span>ure</div>
+          <div style="font-size:11px;color:var(--t4);margin-top:8px">已输入 7 / 9 · 区分大小写</div>
+        </div>
+
+        <div class="row" style="gap:8px;margin-top:12px">
+          <button class="btn sec sm">提示（H）</button><button class="btn sec sm">跳过（S）</button>
+        </div>
+
+        <div class="card warn" style="margin-top:14px">
+          <div class="row" style="gap:7px;margin-bottom:6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2"><path d="M12 9v4M12 17h.01M10.3 3.9L2.4 18a2 2 0 001.7 3h15.8a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg><b style="font-size:12px;color:#92400E">严判分</b></div>
+          <div style="font-size:11.5px;line-height:1.6;color:#A16207">蒙对与查看提示的作答记 <b>Hard</b>，不计为独立通过；一次过才记 Good。理解优先于肌肉记忆。</div>
+        </div>
+
+        <div class="kbd"><span>字母输入</span><span>Backspace 删</span><span>Enter 提交</span></div>
+      </div>
+    </div>
+    <div class="homebar"></div>
+  </div></div></div>
+
+  <!-- 05 SUMMARY -->
+  <div class="art"><div class="name">05 · summary 总结</div>
+  <div class="phone" role="region" aria-label="frame 05 summary"><div class="scr">
+    <div class="sbar"><span>9:41</span><span class="sig">
+      <svg width="17" height="11" viewBox="0 0 17 11"><path d="M1 8.5h2v2H1zM5 6h2v4.5H5zM9 3.5h2V10.5H9zM13 1h2v9.5h-2z" fill="#111827"/></svg>
+      <svg width="16" height="11" viewBox="0 0 16 11"><path d="M8 9.6a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" fill="#111827"/><path d="M4.4 6.4a5.2 5.2 0 017.2 0M2 3.9a8.5 8.5 0 0112 0" stroke="#111827" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.2" stroke="#111827" fill="none"/><rect x="2" y="2" width="16" height="8" rx="2" fill="#111827"/><path d="M23 4v4a2.2 2.2 0 000-4z" fill="#111827"/></svg>
+    </span></div>
+
+    <div class="body">
+      <div class="scroll pad" style="padding-top:34px;text-align:center">
+        <svg width="72" height="72" viewBox="0 0 72 72"><circle cx="36" cy="36" r="36" fill="#F0FDF4"/><path d="M21 37l10 10 20-22" stroke="#15803D" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div style="font-size:21px;font-weight:800;margin-top:14px">词根已完成</div>
+        <div style="font-size:14px;color:var(--t3);margin-top:4px">nat · 出生·天生 · 25 题</div>
+
+        <div class="card" style="margin-top:24px;text-align:left">
+          <div class="between" style="margin-bottom:12px"><span style="font-size:13px;font-weight:700">本组表现</span><span style="font-size:11.5px;color:var(--t3)">L1 → L2 → L3</span></div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center">
+            <div style="background:var(--ok-l);border:1px solid var(--ok-b);border-radius:12px;padding:10px 4px"><div style="font-size:20px;font-weight:800;color:#14532D">18</div><div style="font-size:10.5px;color:#3F6212">一次通过</div></div>
+            <div style="background:var(--warn-l);border:1px solid var(--warn-b);border-radius:12px;padding:10px 4px"><div style="font-size:20px;font-weight:800;color:#92400E">5</div><div style="font-size:10.5px;color:#A16207">强化后过</div></div>
+            <div style="background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 4px"><div style="font-size:20px;font-weight:800;color:var(--t2)">2</div><div style="font-size:10.5px;color:var(--t3)">仍有提示</div></div>
+          </div>
+        </div>
+
+        <div class="card blue" style="margin-top:12px;text-align:left">
+          <div class="row" style="gap:7px;margin-bottom:6px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M19.1 4.9l-2.8 2.8M7.7 16.3l-2.8 2.8"/></svg><b style="font-size:12.5px;color:#1E3A8A">已加入今日复习</b></div>
+          <div style="font-size:12px;line-height:1.65;color:#3B5BA5">5 张 FSRS 卡片按本次表现播种（r=0.90）。下次到期会自动出现在首页「今日复习」，无需手动排程。</div>
+        </div>
+
+        <div class="card tint" style="margin-top:12px;text-align:left">
+          <div class="between"><span style="font-size:11.5px;color:var(--t3)">用时</span><b style="font-size:12px">6 分 42 秒</b></div>
+          <div class="between" style="margin-top:6px"><span style="font-size:11.5px;color:var(--t3)">蒙对 / 提示</span><b style="font-size:12px;color:var(--warn)">3 次（已计 Hard）</b></div>
+        </div>
+      </div>
+
+      <div class="footbtn" style="padding-bottom:14px">
+        <div class="btns2"><button class="btn sec">再练一次</button><button class="btn pri">返回首页</button></div>
+      </div>
+    </div>
+    <div class="homebar"></div>
+  </div></div></div>
+
+  <!-- 06 REVIEW -->
+  <div class="art"><div class="name">06 · review 今日复习（主测 + 条件辅测）</div>
+  <div class="phone" role="region" aria-label="frame 06 review"><div class="scr">
+    <div class="sbar"><span>9:41</span><span class="sig">
+      <svg width="17" height="11" viewBox="0 0 17 11"><path d="M1 8.5h2v2H1zM5 6h2v4.5H5zM9 3.5h2V10.5H9zM13 1h2v9.5h-2z" fill="#111827"/></svg>
+      <svg width="16" height="11" viewBox="0 0 16 11"><path d="M8 9.6a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" fill="#111827"/><path d="M4.4 6.4a5.2 5.2 0 017.2 0M2 3.9a8.5 8.5 0 0112 0" stroke="#111827" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.2" stroke="#111827" fill="none"/><rect x="2" y="2" width="16" height="8" rx="2" fill="#111827"/><path d="M23 4v4a2.2 2.2 0 000-4z" fill="#111827"/></svg>
+    </span></div>
+
+    <div class="body">
+      <div class="navbar">
+        <div class="iconbtn">‹</div>
+        <div style="flex:1"><div class="ttl" style="font-size:15px">今日复习</div><div class="sub">3 / 10 · 到期优先</div></div>
+        <span class="pill">Learning</span>
+      </div>
+      <div class="pad"><div class="bar"><i style="width:30%"></i></div></div>
+
+      <div class="scroll pad" style="padding-top:14px">
+        <div class="card">
+          <div class="between"><span class="pill">cloze 主测</span><span class="pill blue">spect 看</span></div>
+          <div class="cloze" style="margin:12px 0">The report urged <span class="blank inp">______</span> of the old policy before the trial began.</div>
+          <div class="row" style="gap:8px"><div class="field" style="flex:1">retrosp</div><button class="btn pri sm" style="width:88px">提交</button></div>
+          <div class="kbd" style="margin-top:10px"><span>Enter 提交</span><span>H 提示</span><span>Esc 暂停</span></div>
+        </div>
+
+        <div class="card tint" style="margin-top:10px">
+          <div class="between"><span style="font-size:11.5px;color:var(--t3)">遮蔽档位（按回忆次数）</span><div class="row" style="gap:4px"><span class="pill blue" style="height:20px;font-size:10px">1 次：给词根</span></div></div>
+          <div style="font-size:11.5px;color:var(--t3);margin-top:7px">本卡 lapses = 0，首档遮蔽：保留 ≤1 词根提示 + 词性，考语境重建。</div>
+        </div>
+
+        <div class="sec" style="margin-top:14px">条件辅测 · 将在主测后出现<span class="pill warn" style="height:20px;font-size:10px">本词有混淆对</span></div>
+        <div class="card" style="opacity:.96">
+          <div class="row" style="gap:7px;margin-bottom:8px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2"><path d="M8 7h8M8 12h8M8 17h5"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg><b style="font-size:12px;color:#92400E">辨析辅测 · 不参与排期</b></div>
+          <div style="font-size:12.5px;color:var(--t2);line-height:1.6">你此前把 <b>orthographic</b>（正字法的）误选成了 <b>orthopedic</b>（矫形外科的）。二者都含 orth-「正·直」，后半段分家：</div>
+          <div class="opt sm" style="margin-top:9px;padding:8px 10px;font-size:12.5px"><span class="k">1</span>graph = 写 → 与拼写规则有关</div>
+          <div class="opt dim" style="margin-top:6px;padding:8px 10px;font-size:12.5px"><span class="k">2</span>ped = 儿童 → 与儿科有关</div>
+        </div>
+
+        <div class="card tint" style="margin-top:10px">
+          <div class="between"><span style="font-size:11.5px;color:var(--t3)">FSRS 状态</span><b style="font-size:12px">Review · due 今天 · S 12.4d</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="homebar"></div>
+  </div></div></div>
+
+  <!-- 07 ROOT DETAIL -->
+  <div class="art"><div class="name">07 · root-detail 词根详情</div>
+  <div class="phone" role="region" aria-label="frame 07 root-detail"><div class="scr">
+    <div class="sbar"><span>9:41</span><span class="sig">
+      <svg width="17" height="11" viewBox="0 0 17 11"><path d="M1 8.5h2v2H1zM5 6h2v4.5H5zM9 3.5h2V10.5H9zM13 1h2v9.5h-2z" fill="#111827"/></svg>
+      <svg width="16" height="11" viewBox="0 0 16 11"><path d="M8 9.6a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" fill="#111827"/><path d="M4.4 6.4a5.2 5.2 0 017.2 0M2 3.9a8.5 8.5 0 0112 0" stroke="#111827" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.2" stroke="#111827" fill="none"/><rect x="2" y="2" width="16" height="8" rx="2" fill="#111827"/><path d="M23 4v4a2.2 2.2 0 000-4z" fill="#111827"/></svg>
+    </span></div>
+
+    <div class="body">
+      <div class="navbar"><div class="iconbtn">‹</div><div class="ttl">词根详情</div><div class="iconbtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2"><path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M12 3v13M7 8l5-5 5 5"/></svg></div></div>
+
+      <div class="scroll pad">
+        <div class="card blue" style="text-align:center;padding:14px">
+          <div class="row" style="justify-content:center;gap:7px"><span class="pill ok">已核验</span><span class="pill">Latin</span></div>
+          <div class="big" style="color:#1E3A8A;margin:10px 0 2px">gen</div>
+          <div style="font-size:13.5px;font-weight:650">出生·产生</div>
+          <div style="font-size:12px;color:#3B5BA5;margin-top:4px">gignere / genus, generis</div>
+          <div style="font-size:11px;color:#6B7DB8;margin-top:10px">一次「生」，既产出个体（congenital），也划出族类（genus）</div>
+        </div>
+
+        <div class="card" style="margin-top:10px">
+          <div class="lbl" style="margin-bottom:9px">联想记忆 rootMemory</div>
+          <div style="font-size:12.5px;line-height:1.7;color:var(--t2)">「生」的两个方向：向个体走是 <b>congenital</b> 先天的、<b>progeny</b> 后代；向类别走是 <b>homogeneous</b> 同类的、<b>heterogeneous</b> 异类的。走到底就是 <b>degenerate</b> 退化——生出来却往下掉。</div>
+          <div class="row" style="gap:6px;margin-top:10px"><span class="pill">5 个义项</span><span class="pill">5 条类比</span></div>
+        </div>
+
+        <div class="sec">本根 5 词<span class="more">CEFR C1 起</span></div>
+        <div class="card" style="padding:6px 14px">
+          <div class="lrow"><span class="pos">形</span><span class="en">congenital</span><span class="zh">先天性的（出生即存在）</span></div>
+          <div class="lrow"><span class="pos">名</span><span class="en">progeny</span><span class="zh">后代，子嗣</span></div>
+          <div class="lrow"><span class="pos">形</span><span class="en">homogeneous</span><span class="zh">同质的，由同类组成的</span></div>
+          <div class="lrow"><span class="pos">形</span><span class="en">heterogeneous</span><span class="zh">异质的，由不同类组成的</span></div>
+          <div class="lrow"><span class="pos">动</span><span class="en">degenerate</span><span class="zh">退化，堕落</span></div>
+        </div>
+
+        <div class="card tint" style="margin-top:10px">
+          <div class="between"><span style="font-size:11.5px;color:var(--t3)">题库</span><b style="font-size:12px">4160 题 · verified 仅 3 根</b></div>
+          <div class="between" style="margin-top:6px"><span style="font-size:11.5px;color:var(--t3)">词源证据</span><b style="font-size:12px;color:var(--ok)">cache 齐（Etymology + UK/US IPA）</b></div>
+        </div>
+      </div>
+
+      <div class="footbtn" style="padding-bottom:14px"><button class="btn pri">开始训练（5 词 · 25 题）</button></div>
+    </div>
+    <div class="homebar"></div>
+  </div></div></div>
+
+  <!-- 08 WORD DETAIL -->
+  <div class="art"><div class="name">08 · word-detail 单词详情</div>
+  <div class="phone" role="region" aria-label="frame 08 word-detail"><div class="scr">
+    <div class="sbar"><span>9:41</span><span class="sig">
+      <svg width="17" height="11" viewBox="0 0 17 11"><path d="M1 8.5h2v2H1zM5 6h2v4.5H5zM9 3.5h2V10.5H9zM13 1h2v9.5h-2z" fill="#111827"/></svg>
+      <svg width="16" height="11" viewBox="0 0 16 11"><path d="M8 9.6a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" fill="#111827"/><path d="M4.4 6.4a5.2 5.2 0 017.2 0M2 3.9a8.5 8.5 0 0112 0" stroke="#111827" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.2" stroke="#111827" fill="none"/><rect x="2" y="2" width="16" height="8" rx="2" fill="#111827"/><path d="M23 4v4a2.2 2.2 0 000-4z" fill="#111827"/></svg>
+    </span></div>
+
+    <div class="body">
+      <div class="navbar"><div class="iconbtn">‹</div><div class="ttl">单词详情</div><span class="pill">B1 单词卡</span></div>
+
+      <div class="scroll pad">
+        <div style="padding:0 2px 9px">
+          <div class="big">congenital</div>
+          <div class="row" style="gap:7px;margin-top:7px"><span class="pill">形 adj</span><span class="pill">C1</span><span class="pill blue">gen 出生·产生</span></div>
+          <div style="font-size:14.5px;font-weight:600;margin-top:10px">先天性的，出生即存在的；（比喻）与生俱来的</div>
+        </div>
+
+        <div class="card" style="padding:8px 14px">
+          <div class="ipa"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7"/></svg><span class="mono">英 kənˈdʒenɪtl̩</span><span class="lbl">UK</span></div>
+          <div class="ipa"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7"/></svg><span class="mono">美 kənˈdʒenɪtl</span><span class="lbl">US</span></div>
+        </div>
+
+        <div class="card" style="margin-top:10px">
+          <div class="lbl" style="margin-bottom:9px">词素拆解</div>
+          <div class="row" style="gap:6px;flex-wrap:wrap">
+            <span class="pill">con- 共同·加强</span><span class="pill blue">genit- 出生（gignere）</span><span class="pill">-al …的</span>
+          </div>
+          <div style="font-size:12.5px;line-height:1.65;color:var(--t2);margin-top:9px"><b>串讲：</b>与出生捆在一起的 → 出生那一刻就带着的 → 先天性的。</div>
+        </div>
+
+        <div class="card tint" style="margin-top:10px">
+          <div class="lbl" style="margin-bottom:8px">词源引文</div>
+          <div class="quote">congenital < Latin <i>congenitus</i> “born with” < <i>congignere</i> con- + <i>gignere</i> “to beget”.</div>
+          <div class="src">来源 Wiktionary · 英语 Etymology 节 · 管线抽取原文，未改写</div>
+        </div>
+
+        <div class="card" style="margin-top:5px">
+          <div class="lbl" style="margin-bottom:8px">例句</div>
+          <div style="font-size:13px;line-height:1.65">She has a <b>congenital</b> heart defect that was repaired when she was three.</div>
+          <div style="font-size:12px;color:var(--t3);margin-top:6px">她有先天性心脏缺陷，三岁时做了修复手术。</div>
+        </div>
+
+        <div class="sec">同根词（本根 5 词）<span class="more">左右滑动</span></div>
+        <div class="row" style="gap:6px;overflow:hidden"><span class="pill" style="flex:none">progeny 后代</span><span class="pill" style="flex:none">homogeneous 同质</span><span class="pill" style="flex:none">heterogeneous 异质</span><span class="pill" style="flex:none">degenerate 退化</span></div>
+      </div>
+
+      <div class="footbtn" style="padding-bottom:14px"><button class="btn pri">开始训练这个词</button></div>
+    </div>
+    <div class="homebar"></div>
+  </div></div></div>
+
+  <!-- 09 SETTINGS -->
+  <div class="art"><div class="name">09 · settings 设置</div>
+  <div class="phone" role="region" aria-label="frame 09 settings"><div class="scr">
+    <div class="sbar"><span>9:41</span><span class="sig">
+      <svg width="17" height="11" viewBox="0 0 17 11"><path d="M1 8.5h2v2H1zM5 6h2v4.5H5zM9 3.5h2V10.5H9zM13 1h2v9.5h-2z" fill="#111827"/></svg>
+      <svg width="16" height="11" viewBox="0 0 16 11"><path d="M8 9.6a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" fill="#111827"/><path d="M4.4 6.4a5.2 5.2 0 017.2 0M2 3.9a8.5 8.5 0 0112 0" stroke="#111827" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.2" stroke="#111827" fill="none"/><rect x="2" y="2" width="16" height="8" rx="2" fill="#111827"/><path d="M23 4v4a2.2 2.2 0 000-4z" fill="#111827"/></svg>
+    </span></div>
+
+    <div class="body">
+      <div class="navbar"><div class="iconbtn">‹</div><div class="ttl">设置</div></div>
+
+      <div class="scroll pad">
+        <div class="sec" style="margin-top:4px">调度（FSRS-6）<span class="pill blue" style="height:20px;font-size:10px">≥1000 次后可调权</span></div>
+        <div class="card">
+          <div class="between" style="margin-bottom:9px"><span style="font-size:12.5px;font-weight:600">期望记忆率 r</span><span style="font-size:11.5px;color:var(--t3)">改后仅影响新排程</span></div>
+          <div class="seg"><span>0.85</span><span class="on">0.90</span><span>0.95</span></div>
+          <div style="font-size:11px;color:var(--t4);line-height:1.6;margin-top:8px">r 越高间隔越短、复习越密。默认 0.90：到期时约 90% 概率仍记得。</div>
+        </div>
+
+        <div class="card" style="margin-top:10px">
+          <div class="between" style="margin-bottom:10px"><span style="font-size:12.5px;font-weight:600">每日配额</span></div>
+          <div class="between" style="padding:7px 0"><span style="font-size:12.5px;color:var(--t2)">新词 / 日</span><div class="stepper"><b>−</b><strong>15</strong><b>+</b></div></div>
+          <div class="between" style="padding:7px 0;border-top:1px solid var(--line)"><span style="font-size:12.5px;color:var(--t2)">复习 / 日（到期取满即止）</span><div class="stepper"><b>−</b><strong>100</strong><b>+</b></div></div>
+        </div>
+
+        <div class="sec">数据与审核</div>
+        <div class="card" style="padding:6px 14px">
+          <div class="lrow"><span class="en" style="flex:1">审核队列</span><span class="pill red">1829</span></div>
+          <div class="lrow"><span class="en" style="flex:1">证据封锁根</span><span class="pill warn">40 / 300</span></div>
+          <div class="lrow"><span class="en" style="flex:1">导出学习数据（JSON）</span><span style="color:var(--t4)">›</span></div>
+          <div class="lrow"><span class="en" style="flex:1">导入 FSRS 优化权重</span><span style="color:var(--t4)">›</span></div>
+        </div>
+        <button class="btn danger sm" style="margin-top:10px">清除本地学习数据</button>
+
+        <div class="sec">关于</div>
+        <div class="card tint">
+          <div class="between"><span style="font-size:11.5px;color:var(--t3)">内容规模（M4 实况）</span><b style="font-size:12px">260 有词根 · 1300 词 · 4160 题</b></div>
+          <div class="between" style="margin-top:6px"><span style="font-size:11.5px;color:var(--t3)">词源来源</span><b style="font-size:12px">Wiktionary 抽取（IPA 启发式）</b></div>
+          <div class="between" style="margin-top:6px"><span style="font-size:11.5px;color:var(--t3)">诚实声明</span><b style="font-size:12px;color:var(--warn)">不交付语义准确性</b></div>
+        </div>
+        <div style="text-align:center;font-size:10.5px;color:var(--t4);margin:8px 0 4px">RootVocab D15 · M4 · build 2026-12-08</div>
+      </div>
+    </div>
+    <div class="homebar"></div>
+  </div></div></div>
+
+</div>
+</body>
+</html>
