@@ -6,7 +6,6 @@ import { DecompositionChips } from '@/components/DecompositionChips';
 import { HintPanel } from '@/components/HintPanel';
 import { LevelProgress } from '@/components/LevelProgress';
 import { OptionGrid } from '@/components/OptionGrid';
-import { RootStatusBadge } from '@/components/RootStatusBadge';
 import { SpellInput } from '@/components/SpellInput';
 import { useSession } from '@/hooks/useSession';
 import { getDataBundle, type DataBundle } from '@/lib/data';
@@ -165,7 +164,6 @@ export default function QuizScreen() {
       <View style={styles.header}>
         <View style={styles.headerLeft}>
           <Text style={styles.rootId}>{state.rootId}</Text>
-          <RootStatusBadge rootId={state.rootId} />
         </View>
         <Pressable onPress={() => router.back()} hitSlop={8}>
           <Text style={styles.exit}>退出</Text>
@@ -497,9 +495,6 @@ function Feedback({
           <Text style={styles.clozeNoteText}>{clozeNote.translation}</Text>
           <Text style={[styles.clozeNoteTitle, styles.clozeNoteTitleSecond]}>理解</Text>
           <Text style={styles.clozeNoteText}>{clozeNote.explanation}</Text>
-          {clozeNote.reviewStatus !== 'verified' ? (
-            <Text style={styles.clozeNoteDraft}>解析为 ai-draft，仅供教学参考</Text>
-          ) : null}
         </View>
       ) : null}
       {wrongChoice ? (
@@ -626,7 +621,6 @@ const styles = StyleSheet.create({
   clozeNoteTitle: { fontSize: 13, fontWeight: '700', color: '#0369A1' },
   clozeNoteTitleSecond: { marginTop: 10 },
   clozeNoteText: { marginTop: 6, fontSize: 13, color: '#0C4A6E', lineHeight: 19 },
-  clozeNoteDraft: { marginTop: 8, fontSize: 11, color: '#64748B' },
   discrimination: {
     marginTop: 12,
     backgroundColor: '#FFF7ED',

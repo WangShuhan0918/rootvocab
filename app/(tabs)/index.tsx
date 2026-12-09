@@ -1,8 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useRouter, useFocusEffect } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { RootStatusBadge } from '@/components/RootStatusBadge';
-import { WarningBanner } from '@/components/WarningBanner';
 import {
   DataValidationError,
   getDataBundle,
@@ -295,7 +293,6 @@ export default function HomeScreen() {
   };
   const visibleSections =
     category === 'all' ? sections : sections.filter((section) => section.key === category);
-  const warnings = bundle.report.warnings;
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
@@ -303,8 +300,6 @@ export default function HomeScreen() {
         <Text style={styles.title}>RootVocab</Text>
         <Text style={styles.subtitle}>词根记忆训练器 · L1 盲测 → L2 语境 → L3 强化</Text>
       </View>
-
-      <WarningBanner warnings={warnings} onPress={() => router.push('/debug')} />
 
       {/* D22 3a/3b/3c：今日复习状态卡（计数 + 7 日 forecast + 答对率 + 开始复习） */}
       {plan ? (
@@ -364,7 +359,6 @@ export default function HomeScreen() {
                     <Text style={styles.rootLemma}>{root.id}</Text>
                   </Pressable>
                 </Link>
-                <RootStatusBadge rootId={root.id} />
                 {learnedAt ? (
                   <Text style={styles.learnedBadge}>
                     已学习{learnedDate ? ` ${learnedDate}` : ''}
@@ -485,11 +479,6 @@ export default function HomeScreen() {
         </Text>
       )}
 
-      <Link href="/debug" asChild>
-        <Pressable style={styles.debugLink}>
-          <Text style={styles.debugText}>调试 · 事件表 / 闸门报告 →</Text>
-        </Pressable>
-      </Link>
     </ScrollView>
   );
 }
@@ -641,8 +630,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   todayBtnText: { color: '#FFFFFF', fontSize: 14, fontWeight: '700' },
-  debugLink: { marginTop: 24, alignItems: 'center', padding: 10 },
-  debugText: { fontSize: 13, color: '#6B7280' },
   loadingHint: { marginTop: 36, textAlign: 'center', fontSize: 14, color: '#6B7280' },
   errorWrap: { padding: 20 },
   errorTitle: { fontSize: 18, fontWeight: '800', color: '#B91C1C', marginBottom: 12 },

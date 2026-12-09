@@ -3,7 +3,6 @@ import { Link, useLocalSearchParams, useRouter } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import * as Speech from 'expo-speech';
 import { DecompositionChips } from '@/components/DecompositionChips';
-import { RootStatusBadge } from '@/components/RootStatusBadge';
 import { getDataBundle, resolveCognates } from '@/lib/data';
 
 const POS_LABEL: Record<string, string> = {
@@ -129,11 +128,6 @@ export default function WordDetailScreen() {
 
       <View style={styles.titleRow}>
         <Text style={styles.surface}>{card.surface}</Text>
-        <View style={styles.badges}>
-          {card.rootIds.map((rid) => (
-            <RootStatusBadge key={rid} rootId={rid} />
-          ))}
-        </View>
       </View>
       <View style={styles.rootRow}>
         {card.rootIds.map((rid) => (

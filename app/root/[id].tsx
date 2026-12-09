@@ -1,8 +1,7 @@
 import { useMemo } from 'react';
 import { Link, useLocalSearchParams, useRouter } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { RootStatusBadge } from '@/components/RootStatusBadge';
-import { UNVERIFIED_ROOT_IDS, getDataBundle } from '@/lib/data';
+import { getDataBundle } from '@/lib/data';
 
 const POS_LABEL: Record<string, string> = {
   n: '名',
@@ -32,9 +31,6 @@ export default function RootDetailScreen() {
     );
   }
 
-  const unverified =
-    UNVERIFIED_ROOT_IDS.has(root.id) || (memory?.reviewStatus ?? 'ai-draft') !== 'verified';
-
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       <Link href="/" asChild>
@@ -45,20 +41,11 @@ export default function RootDetailScreen() {
 
       <View style={styles.titleRow}>
         <Text style={styles.lemma}>{root.id}</Text>
-        <RootStatusBadge rootId={root.id} />
       </View>
       <Text style={styles.coreImage}>{root.coreImage}</Text>
       <Text style={styles.origin}>
         {root.originForm} · {root.sourceLang}
       </Text>
-
-      {unverified ? (
-        <View style={styles.disclaimer}>
-          <Text style={styles.disclaimerText}>
-            词根记忆扩展与主干尚未走外包核验（等效 ai-draft），仅作教学骨架参考。
-          </Text>
-        </View>
-      ) : null}
 
       {memory ? (
         <>

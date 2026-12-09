@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useLocalSearchParams, useRouter } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { RootStatusBadge } from '@/components/RootStatusBadge';
-import { UNVERIFIED_ROOT_IDS, getDataBundle } from '@/lib/data';
+import { getDataBundle } from '@/lib/data';
 import { finishActiveSessions, getLastSession, initStorage } from '@/lib/storage';
 import {
   parseStartLevel,
@@ -89,8 +88,7 @@ export default function SummaryScreen() {
         <View>
           <Text style={styles.title}>训练完成</Text>
           <Text style={styles.rootLine}>
-            {state.rootId} · {root?.coreImage ?? ''}{' '}
-            <RootStatusBadge rootId={state.rootId} />
+            {state.rootId} · {root?.coreImage ?? ''}
           </Text>
         </View>
       </View>
@@ -135,14 +133,6 @@ export default function SummaryScreen() {
         </View>
       ) : null}
 
-      {UNVERIFIED_ROOT_IDS.has(state.rootId) ? (
-        <View style={styles.disclaimer}>
-          <Text style={styles.disclaimerText}>
-            词根 {state.rootId} 主干尚未外包核验（等效 ai-draft），本结果仅作教学骨架参考。
-          </Text>
-        </View>
-      ) : null}
-
       <View style={styles.actions}>
         <Pressable style={({ pressed }) => [styles.btn, pressed ? styles.pressed : null]} onPress={restart}>
           <Text style={styles.btnText}>再来一轮</Text>
@@ -153,12 +143,6 @@ export default function SummaryScreen() {
           </Pressable>
         </Link>
       </View>
-
-      <Text style={styles.bookBoundary}>
-        方法边界：联想记忆、对比辨析、渐进遮蔽、模块化组合的依据来自《科学之路》（LeCun，2019
-        截面）；L1→L2→L3、重试上限与三遍拼写是本项目工程裁决，不归因于该书。间隔重复与遗忘曲线
-        归 Ebbinghaus→FSRS 一系（D22 裁决），现由 FSRS-6 调度内核负责每日复习计划。
-      </Text>
     </ScrollView>
   );
 }
@@ -215,15 +199,6 @@ const styles = StyleSheet.create({
   pill: { borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 },
   pillText: { fontSize: 12, fontWeight: '600' },
   wrongList: { fontSize: 14, color: '#374151', lineHeight: 20 },
-  disclaimer: {
-    marginTop: 16,
-    backgroundColor: '#FFFBEB',
-    borderColor: '#FCD34D',
-    borderWidth: 1,
-    borderRadius: 12,
-    padding: 12,
-  },
-  disclaimerText: { fontSize: 12, color: '#78350F', lineHeight: 18 },
   actions: { flexDirection: 'row', gap: 10, marginTop: 22 },
   btn: {
     flex: 1,
@@ -243,11 +218,4 @@ const styles = StyleSheet.create({
   },
   btnSecondaryText: { color: '#374151', fontWeight: '600', fontSize: 15 },
   pressed: { opacity: 0.7 },
-  bookBoundary: {
-    marginTop: 22,
-    fontSize: 11,
-    color: '#9CA3AF',
-    lineHeight: 16,
-    textAlign: 'center',
-  },
 });

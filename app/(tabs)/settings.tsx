@@ -269,13 +269,14 @@ export default function SettingsScreen() {
               </Text>
             </View>
           ) : null}
-
-          <Text style={styles.boundary}>
-            归因边界：间隔重复与遗忘曲线由 FSRS（Ebbinghaus → SuperMemo → open-spaced-repetition）负责；
-            《科学之路》只贡献 cloze（自监督遮词）与「参数从数据学」两项原则，不涉及排期公式。
-          </Text>
         </>
       )}
+
+      <Link href="/debug" asChild>
+        <Pressable style={({ pressed }) => [styles.debugRow, pressed && styles.pressed]}>
+          <Text style={styles.debugText}>调试 · 事件表 / 闸门报告 →</Text>
+        </Pressable>
+      </Link>
     </ScrollView>
   );
 }
@@ -354,6 +355,7 @@ const styles = StyleSheet.create({
   msgOkText: { fontSize: 12, color: '#15803D', lineHeight: 17 },
   msgErrText: { fontSize: 12, color: '#B91C1C', lineHeight: 17 },
   exportText: { fontSize: 10, color: '#374151', lineHeight: 14 },
-  boundary: { marginTop: 16, fontSize: 11, color: '#9CA3AF', lineHeight: 16 },
+  debugRow: { marginTop: 18, alignItems: 'center', padding: 10 },
+  debugText: { fontSize: 13, color: '#6B7280' },
   pressed: { opacity: 0.7 },
 });

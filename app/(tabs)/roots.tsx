@@ -8,7 +8,6 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
-import { RootStatusBadge } from '@/components/RootStatusBadge';
 import { getDataBundle, type DataBundle } from '@/lib/data';
 import type { RootDefinition } from '@/types/schema';
 
@@ -93,7 +92,6 @@ export default function RootsScreen() {
               <>
                 <View style={styles.rowTop}>
                   <Text style={styles.rootId}>{root.id}</Text>
-                  <RootStatusBadge rootId={root.id} />
                   {wordCount > 0 ? (
                     <Text style={styles.wordsBadge}>{wordCount} 词</Text>
                   ) : (
