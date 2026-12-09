@@ -49,7 +49,12 @@ export default function SummaryScreen() {
     // 不再 createSession：层级只经路由参数透传给 quiz（startLevel 零持久化，D11）
     router.replace({
       pathname: '/quiz/[rootId]',
-      params: { rootId: state.rootId, level: String(startLevel) },
+      params: {
+        rootId: state.rootId,
+        level: String(startLevel),
+        // 复用本轮词集（专项复练时是子集，普通轮是全根 5 词）
+        words: Object.keys(state.wordStatuses).join(','),
+      },
     });
   }, [state, router, startLevel]);
 
@@ -129,7 +134,27 @@ export default function SummaryScreen() {
           <Text style={styles.cardTitle}>
             {startLevel === 3 ? '本轮强化词' : '本轮踩坑词'}
           </Text>
-          <Text style={styles.wrongList}>{state.wrongWords.join('、')}</Text>
+          <Text style={styles.cardHint}>点一个词，对该词重跑一轮 L1 → L2 → L3</Text>
+          <View style={styles.wrongWrap}>
+            {state.wrongWords.map((wid) => {
+              const w = bundle.wordById.get(wid);
+              return (
+                <Link
+                  key={wid}
+                  href={{
+                    pathname: '/quiz/[rootId]',
+                    params: { rootId: state.rootId, words: wid, level: '1' },
+                  }}
+                  asChild
+                >
+                  <Pressable style={({ pressed }) => [styles.wrongWord, pressed && styles.pressed]}>
+                    <Text style={styles.wrongWordText}>{w?.surface ?? wid}</Text>
+                    <Text style={styles.wrongWordHint}>再练 →</Text>
+                  </Pressable>
+                </Link>
+              );
+            })}
+          </View>
         </View>
       ) : null}
 
@@ -198,7 +223,21 @@ const styles = StyleSheet.create({
   gloss: { marginTop: 2, fontSize: 12, color: '#6B7280' },
   pill: { borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 },
   pillText: { fontSize: 12, fontWeight: '600' },
-  wrongList: { fontSize: 14, color: '#374151', lineHeight: 20 },
+  cardHint: { fontSize: 12, color: '#9CA3AF', marginTop: 2, marginBottom: 10 },
+  wrongWrap: { gap: 8 },
+  wrongWord: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    borderWidth: 1.5,
+    borderColor: '#BFDBFE',
+    backgroundColor: '#EFF6FF',
+    borderRadius: 12,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+  },
+  wrongWordText: { fontSize: 15, fontWeight: '700', color: '#1D4ED8' },
+  wrongWordHint: { fontSize: 12, fontWeight: '600', color: '#2563EB' },
   actions: { flexDirection: 'row', gap: 10, marginTop: 22 },
   btn: {
     flex: 1,

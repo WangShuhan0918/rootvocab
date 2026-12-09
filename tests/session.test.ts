@@ -143,6 +143,36 @@ describe('buildGroup 组词结构', () => {
   });
 });
 
+describe('专项复练词子集（踩坑词再练入口）', () => {
+  const sub = ['congenital', 'progeny'];
+
+  it('buildGroup(wordIds) 只组指定词，L1 队列不含其余词', () => {
+    const g = buildGroup('gen', { wordIds: sub }, bundle);
+    expect([...g.wordIds].sort()).toEqual([...sub].sort());
+    expect(g.mcqIds).toHaveLength(2);
+    expect(g.spellIds).toHaveLength(2);
+    expect(g.clozeIds).toHaveLength(2);
+    // 2 mcq + 1 mm + 4 spell（每词前两遍相邻）+ 2 spell 尾段 = 9 槽
+    expect(g.l1Queue).toHaveLength(9);
+    expect(g.l1Queue.every((id) => !id.includes('homogeneous'))).toBe(true);
+  });
+
+  it('createSession(wordIds) 会话只覆盖子集词，起始 L1 全 pending', () => {
+    const s = createSession('gen', { startLevel: 1, wordIds: sub, now: NOW, id: 'sub-1' }, bundle);
+    expect(Object.keys(s.wordStatuses).sort()).toEqual([...sub].sort());
+    expect(s.levelQueue).toHaveLength(9);
+    expect(getCurrentQuestion(s, bundle)).toBeTruthy();
+    // 队列里的题全部指向子集词
+    const qids = new Set(s.levelQueue);
+    for (const q of bundle.questions) {
+      if (qids.has(q.id)) {
+        const target = q.wordIds[0];
+        if (target) expect(sub).toContain(target);
+      }
+    }
+  });
+});
+
 describe('parseStartLevel 路由参数解析', () => {
   it("'1'/'2'/'3' / ['2'] → 对应层级", () => {
     expect(parseStartLevel('1')).toBe(1);

@@ -27,8 +27,13 @@ const POS_LABEL: Record<string, string> = {
 
 export default function QuizScreen() {
   // D11：起始层级走路由参数，不落 SessionState；恢复分支会忽略它（D6）
-  const { rootId, level } = useLocalSearchParams<{ rootId: string; level?: string }>();
+  const { rootId, level, words } = useLocalSearchParams<{
+    rootId: string;
+    level?: string;
+    words?: string;
+  }>();
   const startLevel = parseStartLevel(level);
+  const wordIds = words && words.trim() ? words.split(',').map((s) => s.trim()).filter(Boolean) : undefined;
   const router = useRouter();
   const bundle = useMemo<DataBundle>(() => getDataBundle(), []);
   const {
@@ -42,7 +47,7 @@ export default function QuizScreen() {
     resumed,
     submit,
     dismissResult,
-  } = useSession(rootId, { startLevel });
+  } = useSession(rootId, { startLevel, wordIds });
 
   const question = state ? getCurrentQuestion(state, bundle) : null;
   // 多遍拼写共用同一个 qid，必须把出现次序并进 key，否则后一遍不会清空前一遍的输入

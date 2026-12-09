@@ -65,6 +65,8 @@ export interface CreateSessionOptions {
   includeL1b?: boolean;
   /** 用户自选起始层级；缺省 1（D11）。仅 createSession 消费，不落 SessionState */
   startLevel?: StartLevel;
+  /** 专项复练的词子集（id）；缺省 = 该根全部词条。不落 SessionState——在途以 wordStatuses 键集还原 */
+  wordIds?: string[];
   now?: string;
   id?: string;
 }
@@ -95,11 +97,13 @@ export function makeId(): string {
  */
 export function buildGroup(
   rootId: string,
-  options: { includeL1b?: boolean } = {},
+  options: { includeL1b?: boolean; wordIds?: string[] } = {},
   bundle: DataBundle = getDataBundle(),
 ): GroupDefinition {
   const includeL1b = options.includeL1b ?? true;
-  const words = bundle.wordsByRoot.get(rootId) ?? [];
+  const allWords = bundle.wordsByRoot.get(rootId) ?? [];
+  const wanted = options.wordIds ? new Set(options.wordIds) : null;
+  const words = wanted ? allWords.filter((w) => wanted.has(w.id)) : allWords;
   const wordIds = words.map((w) => w.id);
   const wordIdSet = new Set(wordIds);
 
@@ -234,7 +238,7 @@ export function createSession(
   bundle: DataBundle = getDataBundle(),
 ): SessionState {
   const includeL1b = options.includeL1b ?? true;
-  const group = buildGroup(rootId, { includeL1b }, bundle);
+  const group = buildGroup(rootId, { includeL1b, wordIds: options.wordIds }, bundle);
   if (group.wordIds.length === 0) {
     throw new Error(`词根 ${rootId} 没有可用词条`);
   }
@@ -421,7 +425,7 @@ function cloneBase(state: SessionState): SessionState {
 }
 
 function advanceFromL1(state: SessionState, bundle: DataBundle): SessionState {
-  const group = buildGroup(state.rootId, { includeL1b: state.includeL1b }, bundle);
+  const group = buildGroup(state.rootId, { includeL1b: state.includeL1b, wordIds: Object.keys(state.wordStatuses) }, bundle);
   const base = cloneBase(state);
   const l1ByWord = l1GradesByWord(state, group, bundle);
 
@@ -494,7 +498,7 @@ function advanceFromL1(state: SessionState, bundle: DataBundle): SessionState {
 }
 
 function advanceFromL2(state: SessionState, bundle: DataBundle): SessionState {
-  const group = buildGroup(state.rootId, { includeL1b: state.includeL1b }, bundle);
+  const group = buildGroup(state.rootId, { includeL1b: state.includeL1b, wordIds: Object.keys(state.wordStatuses) }, bundle);
   const base = cloneBase(state);
   const l2ByWord = l2GradesByWord(state, bundle);
   const wordStatuses = { ...state.wordStatuses };
@@ -574,7 +578,7 @@ function advanceFromL2(state: SessionState, bundle: DataBundle): SessionState {
 }
 
 function advanceFromL3(state: SessionState, bundle: DataBundle): SessionState {
-  const group = buildGroup(state.rootId, { includeL1b: state.includeL1b }, bundle);
+  const group = buildGroup(state.rootId, { includeL1b: state.includeL1b, wordIds: Object.keys(state.wordStatuses) }, bundle);
   const wordId = state.currentDrillWordId;
   if (!wordId) return finish(state);
 

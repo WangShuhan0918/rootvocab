@@ -50,7 +50,7 @@ export interface UseSession {
  */
 export function useSession(
   rootId: string,
-  options?: { startLevel?: StartLevel },
+  options?: { startLevel?: StartLevel; wordIds?: string[] },
 ): UseSession {
   const [state, setState] = useState<SessionState | null>(null);
   const [loading, setLoading] = useState(true);
@@ -67,6 +67,9 @@ export function useSession(
   // render 期定格（见上）：effect 与 restart 通过 ref 取值，不闭包捕获 options
   const startLevelRef = useRef<StartLevel | undefined>(options?.startLevel);
   startLevelRef.current = options?.startLevel;
+  const wordIdsRef = useRef<string[] | undefined>(options?.wordIds);
+  wordIdsRef.current = options?.wordIds;
+  const wordsKey = (options?.wordIds ?? []).join(',');
 
   useEffect(() => {
     // 效果开始时快照：后续异步流程只认本次 rootId 变化对应的起点
@@ -82,18 +85,29 @@ export function useSession(
     (async () => {
       try {
         await initStorage();
-        const existing = await getActiveSession(rootId);
-        if (cancelled) return;
-        if (existing) {
-          setState(existing);
-          setResumed(true);
-        } else {
-          // 开新轮：旧 active 标 finished（同根组）
-          // startLevel 只在这条新建分支消费；恢复分支（上方 existing）忽略它（D6）
+        if (wordIdsRef.current && wordIdsRef.current.length > 0) {
+          // 指定词的专项复练：不开恢复，关掉该根在途会话后直接开新轮
           await finishActiveSessions(rootId);
-          const fresh = createSession(rootId, { startLevel: requestedLevel });
+          const fresh = createSession(rootId, {
+            startLevel: requestedLevel,
+            wordIds: wordIdsRef.current,
+          });
           await saveSession(fresh);
           if (!cancelled) setState(fresh);
+        } else {
+          const existing = await getActiveSession(rootId);
+          if (cancelled) return;
+          if (existing) {
+            setState(existing);
+            setResumed(true);
+          } else {
+            // 开新轮：旧 active 标 finished（同根组）
+            // startLevel 只在这条新建分支消费；恢复分支（上方 existing）忽略它（D6）
+            await finishActiveSessions(rootId);
+            const fresh = createSession(rootId, { startLevel: requestedLevel });
+            await saveSession(fresh);
+            if (!cancelled) setState(fresh);
+          }
         }
       } catch (e) {
         if (!cancelled) setError(e instanceof Error ? e : new Error(String(e)));
@@ -105,7 +119,7 @@ export function useSession(
     return () => {
       cancelled = true;
     };
-  }, [rootId]);
+  }, [rootId, wordsKey]);
 
   const submit = useCallback(
     async (input: string | number, meta: SubmitMeta): Promise<GradeResult | null> => {
@@ -164,7 +178,7 @@ export function useSession(
   const restart = useCallback(async () => {
     await finishActiveSessions(rootId);
     // 重新开始 = 用户显式动作，尊重当前选中的起始层级（D11）
-    const fresh = createSession(rootId, { startLevel: startLevelRef.current });
+    const fresh = createSession(rootId, { startLevel: startLevelRef.current, wordIds: wordIdsRef.current });
     await saveSession(fresh);
     stateRef.current = fresh;
     setState(fresh);
