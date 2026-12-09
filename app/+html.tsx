@@ -6,7 +6,7 @@
  * bodyNodes 承载 app 的 script 注入。漏掉它会导致整页无 JS（App 变静态死页）。
  * 此文件 server-only，client bundle 会剥离。
  */
-import { useServerDocumentContext } from 'expo-router/html';
+import { ScrollViewStyleReset, useServerDocumentContext } from 'expo-router/html';
 
 export default function Root({ children }: { children: React.ReactNode }) {
   const { bodyAttributes, bodyNodes, htmlAttributes, headNodes } = useServerDocumentContext();
@@ -21,6 +21,9 @@ export default function Root({ children }: { children: React.ReactNode }) {
           content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"
         />
 
+        {/* RNW 全高根链：#root/body/html{height:100%} + #root{display:flex}——
+            漏掉它会导致 Tabs 场景高度为 0，页面只剩底部 tab 栏（文字在 DOM 里但不可见）。 */}
+        <ScrollViewStyleReset />
         {headNodes}
 
         {/* PWA / iOS 添加到主屏幕 */}
