@@ -16,9 +16,13 @@ import { normalizeSessionState, type SessionState } from './session';
 import { reviewCardMigrationSql, SCHEMA_SQL } from './storage-schema';
 
 const DB_NAME = 'rootvocab.db';
+/** OPFS 同文件只允许一个 sync access handle——多标签打开冲突的特征串 */
+const HANDLE_CONFLICT = 'Access Handles cannot be created';
 
 let dbPromise: Promise<SQLiteDatabase> | null = null;
 let schemaReady: Promise<void> | null = null;
+
+const sleep = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
 
 export function getDb(): Promise<SQLiteDatabase> {
   if (!dbPromise) dbPromise = openDatabaseAsync(DB_NAME);
@@ -28,16 +32,93 @@ export function getDb(): Promise<SQLiteDatabase> {
 export async function initStorage(): Promise<void> {
   if (!schemaReady) {
     // 失败即释放缓存的 promise，下次调用可重试（迁移/建表失败不应被永久锁死）
-    schemaReady = (async () => {
-      const db = await getDb();
-      await db.execAsync(SCHEMA_SQL);
-      await migrateReviewCards(db);
-    })().catch((err) => {
+    schemaReady = openWithRetry().catch((err) => {
       schemaReady = null;
       throw err;
     });
   }
   return schemaReady;
+}
+
+/**
+ * 建表+迁移，带「数据库被其他标签页占用」的退避重试。
+ * OPFS 同一文件只允许一个 sync access handle：另一标签隐藏时释放、
+ * 前台接管都发生在几百毫秒内，故短退避即可成功；始终失败则给可执行的中文指引。
+ */
+async function openWithRetry(): Promise<void> {
+  let lastErr: unknown;
+  for (let attempt = 0; attempt < 4; attempt++) {
+    if (attempt > 0) {
+      await sleep(300 * 2 ** (attempt - 1));
+      // 重置单例，让 worker 重新走 VFS 初始化（上次失败处已释放）
+      dbPromise = null;
+      schemaReady = null;
+    }
+    try {
+      const db = await getDb();
+      await db.execAsync(SCHEMA_SQL);
+      await migrateReviewCards(db);
+      return;
+    } catch (e) {
+      lastErr = e;
+      const msg = e instanceof Error ? e.message : String(e);
+      if (!msg.includes(HANDLE_CONFLICT)) throw e;
+      // 彻底放手：关掉可能半开的连接（成功取到句柄后又失败的自锁场景），再丢弃单例
+      if (dbPromise) {
+        const db = await dbPromise.catch(() => null);
+        await db?.closeAsync().catch(() => undefined);
+      }
+      dbPromise = null;
+      schemaReady = null;
+    }
+  }
+  const detail = lastErr instanceof Error ? lastErr.message : String(lastErr);
+  throw new Error(
+    `数据库正被另一个 RootVocab 标签页/窗口占用。请关闭其余页面后重试。（OPFS: ${detail}）`,
+  );
+}
+
+/**
+ * PWA 多标签共存（2026-12-09）：OPFS 同一数据库文件只允许一个 sync access handle。
+ * 标签页隐藏 800ms 后释放连接交出句柄；重新可见时重置单例，下次查询重开。
+ * 效果=前台标签永远可用、后台不占坑。SSR/Node 无 document，不注册监听。
+ */
+if (typeof document !== 'undefined') {
+  let hideTimer: ReturnType<typeof setTimeout> | null = null;
+  let released = false;
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') {
+      hideTimer = setTimeout(() => {
+        hideTimer = null;
+        void releaseDbInBackground().then(() => {
+          released = true;
+        });
+      }, 800);
+    } else {
+      if (hideTimer !== null) {
+        clearTimeout(hideTimer);
+        hideTimer = null;
+      }
+      if (released) {
+        released = false;
+        dbPromise = null;
+        schemaReady = null;
+      }
+    }
+  });
+}
+
+async function releaseDbInBackground(): Promise<void> {
+  try {
+    if (dbPromise) {
+      const db = await dbPromise.catch(() => null);
+      await db?.closeAsync().catch(() => undefined);
+    }
+  } finally {
+    dbPromise = null;
+    schemaReady = null;
+  }
 }
 
 /**
