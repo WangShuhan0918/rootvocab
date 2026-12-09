@@ -3,6 +3,10 @@
  *  - 页面导航 → 网络优先（拿最新版），失败回退缓存（离线可用）
  *  - 其余同源 GET（bundle、字体、图标）→ 缓存优先，未命中走网络并写入缓存
  *  - 跳过 expo 开发态请求（dev=true / hot=），不干扰本地热更新
+ * 升级纪律：不 skipWaiting、不 clients.claim——新 SW 等旧页面全部关闭后才生效，
+ * 避免在线切换时清旧缓存砸落在途的 chunk eval（iOS 曾因此弹「Script error.」）。
+ * ⚠️ 改本文件后：同时更新 PwaRegister 的注册 URL 查询参数（如 ?v=日期b）——
+ * EAS 给 sw.js 的 cache-control 是 max-age=3600，URL 不变时 CDN 边缘会缓存旧版最长 1 小时。
  * 升级内容后把 CACHE 版本号 +1，旧缓存会在 activate 时清除。 */
 const CACHE = 'rootvocab-v4';
 const PRECACHE = ['/', '/manifest.json', '/apple-touch-icon.png', '/icon-192.png', '/icon-512.png', '/favicon.png'];
@@ -12,7 +16,6 @@ self.addEventListener('install', (event) => {
     caches
       .open(CACHE)
       .then((cache) => cache.addAll(PRECACHE).catch(() => undefined))
-      .then(() => self.skipWaiting())
   );
 });
 
@@ -21,7 +24,6 @@ self.addEventListener('activate', (event) => {
     caches
       .keys()
       .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
   );
 });
 

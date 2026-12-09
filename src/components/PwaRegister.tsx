@@ -11,7 +11,7 @@ export function PwaRegister() {
     if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return;
     const host = window.location.hostname;
     if (host === 'localhost' || host === '127.0.0.1') return;
-    navigator.serviceWorker.register('/sw.js').catch(() => {
+    navigator.serviceWorker.register('/sw.js?v=20261209b').catch(() => {
       /* 注册失败不阻断使用（无 SW 时退化为普通网页） */
     });
   }, []);

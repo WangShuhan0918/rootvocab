@@ -23,6 +23,11 @@ export function GlobalErrorOverlay() {
         setMsg(`脚本加载失败：${src}`);
         return;
       }
+      if (e.message === 'Script error.' && !e.filename) {
+        // eval 动态代码块失败的通用签名（多为 SW 缓存切换竞态），无更多细节可展示
+        setMsg('页面加载时发生一次性脚本错误（多为缓存更新竞态）。内容正常即可关闭；刷新后仍反复出现再截图。');
+        return;
+      }
       if (e.message) setMsg(`JS 错误：${e.message}\n${e.filename ?? ''}:${e.lineno ?? ''}`);
     };
     const onRejection = (e: PromiseRejectionEvent) => {
