@@ -2,6 +2,8 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { PwaRegister } from '@/components/PwaRegister';
+
 export const unstable_settings = {
   anchor: '(tabs)',
 };
@@ -10,6 +12,7 @@ export default function RootLayout() {
   return (
     <>
       <StatusBar style="auto" />
+      <PwaRegister />
       <Stack>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="word/[id]" options={{ title: '词条详情', headerBackTitle: '返回' }} />
