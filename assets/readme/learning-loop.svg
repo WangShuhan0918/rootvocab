@@ -1,93 +1,93 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" width="1000" height="620"
-     font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC','Source Han Sans SC',sans-serif"
+     font-family="Georgia,'Songti SC','STSong','Noto Serif CJK SC','Source Han Serif SC','SimSun',serif"
      role="img" aria-labelledby="ll-title ll-desc">
   <title id="ll-title">RootVocab 学习闭环：L1 → L2 → L3</title>
   <desc id="ll-desc">L1 盲测全对进入 L2 语境填空，全对即通关；任一层出错进入 L3 靶向强化，全对通关，仍有错则重出三题，三轮仍错标记 hard。</desc>
 
   <defs>
     <marker id="ll-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-      <path d="M0,0 L10,5 L0,10 Z" fill="#16A34A"/>
+      <path d="M0,0 L10,5 L0,10 Z" fill="#2F634E"/>
     </marker>
     <marker id="ll-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-      <path d="M0,0 L10,5 L0,10 Z" fill="#DC2626"/>
+      <path d="M0,0 L10,5 L0,10 Z" fill="#C2410C"/>
     </marker>
     <marker id="ll-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-      <path d="M0,0 L10,5 L0,10 Z" fill="#EA580C"/>
+      <path d="M0,0 L10,5 L0,10 Z" fill="#E2703F"/>
     </marker>
   </defs>
 
-  <rect width="1000" height="620" fill="#FFFFFF"/>
+  <rect width="1000" height="620" fill="#FCF7E6"/>
 
   <!-- 标题 -->
-  <text x="500" y="50" text-anchor="middle" font-size="26" font-weight="700" fill="#0F172A">RootVocab 学习闭环：L1 → L2 → L3</text>
-  <text x="500" y="76" text-anchor="middle" font-size="14" fill="#64748B">客观判分驱动层级流转 · 错题靶向强化 · 运行时零实时 LLM 调用</text>
+  <text x="500" y="50" text-anchor="middle" font-size="26" font-weight="700" fill="#3B2F2A">RootVocab 学习闭环：L1 → L2 → L3</text>
+  <text x="500" y="76" text-anchor="middle" font-size="14" fill="#8A7F73">客观判分驱动层级流转 · 错题靶向强化 · 运行时零实时 LLM 调用</text>
 
   <!-- 判分信号横幅 -->
-  <rect x="175" y="96" width="650" height="36" rx="18" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>
-  <text x="500" y="119" text-anchor="middle" font-size="13.5" fill="#92400E">判分信号：grade &lt; 1 即「有错」—— 蒙对 0.5 / 提示后对 0.5 同样触发 L3</text>
+  <rect x="175" y="96" width="650" height="36" rx="18" fill="#FBF2DA" stroke="#D9A54E" stroke-width="1.5"/>
+  <text x="500" y="119" text-anchor="middle" font-size="13.5" fill="#7A5C24">判分信号：grade &lt; 1 即「有错」—— 蒙对 0.5 / 提示后对 0.5 同样触发 L3</text>
 
   <!-- L1 盲测 -->
-  <rect x="50" y="150" width="260" height="130" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
-  <rect x="68" y="166" width="42" height="24" rx="12" fill="#2563EB"/>
-  <text x="89" y="183" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">L1</text>
-  <text x="122" y="184" font-size="18" font-weight="700" fill="#1E3A8A">盲测</text>
-  <text x="68" y="220" font-size="12.5" fill="#334155">4 选 1 释义 · 同根易混干扰</text>
-  <text x="68" y="242" font-size="12.5" fill="#334155">拼写三遍：脚手架 → 盲拼 → 打乱</text>
-  <text x="68" y="264" font-size="12.5" fill="#334155">词素匹配 1 题</text>
+  <rect x="50" y="150" width="260" height="130" rx="14" fill="#E9F0F4" stroke="#2D4B61" stroke-width="2"/>
+  <rect x="68" y="166" width="42" height="24" rx="12" fill="#2D4B61"/>
+  <text x="89" y="183" text-anchor="middle" font-size="13" font-weight="700" fill="#FCF7E6">L1</text>
+  <text x="122" y="184" font-size="18" font-weight="700" fill="#1F3B4D">盲测</text>
+  <text x="68" y="220" font-size="12.5" fill="#4A443D">4 选 1 释义 · 同根易混干扰</text>
+  <text x="68" y="242" font-size="12.5" fill="#4A443D">拼写三遍：脚手架 → 盲拼 → 打乱</text>
+  <text x="68" y="264" font-size="12.5" fill="#4A443D">词素匹配 1 题</text>
 
   <!-- L2 语境填空 -->
-  <rect x="370" y="150" width="260" height="130" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
-  <rect x="388" y="166" width="42" height="24" rx="12" fill="#059669"/>
-  <text x="409" y="183" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">L2</text>
-  <text x="442" y="184" font-size="18" font-weight="700" fill="#065F46">语境填空</text>
-  <text x="388" y="220" font-size="12.5" fill="#334155">无提示英文句，6 词 6 空</text>
-  <text x="388" y="242" font-size="12.5" fill="#334155">词性隔离保证唯一解</text>
-  <text x="388" y="264" font-size="12.5" fill="#334155">答后给中文句意 + 理解解析</text>
+  <rect x="370" y="150" width="260" height="130" rx="14" fill="#E7F0E6" stroke="#2F634E" stroke-width="2"/>
+  <rect x="388" y="166" width="42" height="24" rx="12" fill="#2F634E"/>
+  <text x="409" y="183" text-anchor="middle" font-size="13" font-weight="700" fill="#FCF7E6">L2</text>
+  <text x="442" y="184" font-size="18" font-weight="700" fill="#234C38">语境填空</text>
+  <text x="388" y="220" font-size="12.5" fill="#4A443D">无提示英文句，6 词 6 空</text>
+  <text x="388" y="242" font-size="12.5" fill="#4A443D">词性隔离保证唯一解</text>
+  <text x="388" y="264" font-size="12.5" fill="#4A443D">答后给中文句意 + 理解解析</text>
 
   <!-- 通关 -->
-  <rect x="690" y="150" width="260" height="130" rx="14" fill="#F0FDF4" stroke="#16A34A" stroke-width="2"/>
-  <circle cx="722" cy="178" r="14" fill="#16A34A"/>
-  <path d="M715,178 L720,183 L729,172" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="746" y="184" font-size="18" font-weight="700" fill="#14532D">本轮通关</text>
-  <text x="708" y="222" font-size="12.5" fill="#334155">全部词 clean / 强化通过</text>
-  <text x="708" y="244" font-size="12.5" fill="#334155">进入下一组词</text>
-  <text x="708" y="266" font-size="12.5" fill="#334155">总结页可「再来一轮」</text>
+  <rect x="690" y="150" width="260" height="130" rx="14" fill="#E7F0E6" stroke="#2F634E" stroke-width="2"/>
+  <circle cx="722" cy="178" r="14" fill="#2F634E"/>
+  <path d="M715,178 L720,183 L729,172" fill="none" stroke="#FCF7E6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="746" y="184" font-size="18" font-weight="700" fill="#234C38">本轮通关</text>
+  <text x="708" y="222" font-size="12.5" fill="#4A443D">全部词 clean / 强化通过</text>
+  <text x="708" y="244" font-size="12.5" fill="#4A443D">进入下一组词</text>
+  <text x="708" y="266" font-size="12.5" fill="#4A443D">总结页可「再来一轮」</text>
 
   <!-- L3 靶向强化 -->
-  <rect x="370" y="370" width="260" height="130" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
-  <rect x="388" y="386" width="42" height="24" rx="12" fill="#EA580C"/>
-  <text x="409" y="403" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">L3</text>
-  <text x="442" y="404" font-size="18" font-weight="700" fill="#9A3412">靶向强化</text>
-  <text x="388" y="440" font-size="12.5" fill="#334155">每错词 3 题 = 1 释义 + 2 拼写</text>
-  <text x="388" y="462" font-size="12.5" fill="#334155">同 3 题重轮，attempt ≤ 3</text>
-  <text x="388" y="484" font-size="12.5" fill="#334155">mm 不进 L3</text>
+  <rect x="370" y="370" width="260" height="130" rx="14" fill="#FBEFE3" stroke="#E2703F" stroke-width="2"/>
+  <rect x="388" y="386" width="42" height="24" rx="12" fill="#E2703F"/>
+  <text x="409" y="403" text-anchor="middle" font-size="13" font-weight="700" fill="#FCF7E6">L3</text>
+  <text x="442" y="404" font-size="18" font-weight="700" fill="#9A4A22">靶向强化</text>
+  <text x="388" y="440" font-size="12.5" fill="#4A443D">每错词 3 题 = 1 释义 + 2 拼写</text>
+  <text x="388" y="462" font-size="12.5" fill="#4A443D">同 3 题重轮，attempt ≤ 3</text>
+  <text x="388" y="484" font-size="12.5" fill="#4A443D">mm 不进 L3</text>
 
   <!-- 连线：成功路径 -->
-  <line x1="314" y1="215" x2="366" y2="215" stroke="#16A34A" stroke-width="2.5" marker-end="url(#ll-green)"/>
-  <text x="340" y="203" text-anchor="middle" font-size="13" font-weight="700" fill="#15803D">全对</text>
+  <line x1="314" y1="215" x2="366" y2="215" stroke="#2F634E" stroke-width="2.5" marker-end="url(#ll-green)"/>
+  <text x="340" y="203" text-anchor="middle" font-size="13" font-weight="700" fill="#2F634E">全对</text>
 
-  <line x1="634" y1="215" x2="686" y2="215" stroke="#16A34A" stroke-width="2.5" marker-end="url(#ll-green)"/>
-  <text x="660" y="203" text-anchor="middle" font-size="13" font-weight="700" fill="#15803D">全对</text>
+  <line x1="634" y1="215" x2="686" y2="215" stroke="#2F634E" stroke-width="2.5" marker-end="url(#ll-green)"/>
+  <text x="660" y="203" text-anchor="middle" font-size="13" font-weight="700" fill="#2F634E">全对</text>
 
   <!-- 连线：错误路径 L1 → L3 -->
   <path d="M180,280 L180,320 Q180,330 190,330 L390,330 Q400,330 400,340 L400,366"
-        fill="none" stroke="#DC2626" stroke-width="2.5" marker-end="url(#ll-red)"/>
-  <text x="196" y="310" font-size="13" font-weight="700" fill="#B91C1C">有错</text>
+        fill="none" stroke="#C2410C" stroke-width="2.5" marker-end="url(#ll-red)"/>
+  <text x="196" y="310" font-size="13" font-weight="700" fill="#B44A2C">有错</text>
 
   <!-- 连线：错误路径 L2 → L3 -->
-  <line x1="500" y1="284" x2="500" y2="366" stroke="#DC2626" stroke-width="2.5" marker-end="url(#ll-red)"/>
-  <text x="514" y="328" font-size="13" font-weight="700" fill="#B91C1C">有错</text>
+  <line x1="500" y1="284" x2="500" y2="366" stroke="#C2410C" stroke-width="2.5" marker-end="url(#ll-red)"/>
+  <text x="514" y="328" font-size="13" font-weight="700" fill="#B44A2C">有错</text>
 
   <!-- 连线：L3 → 通关 -->
   <path d="M634,435 L810,435 Q820,435 820,425 L820,286"
-        fill="none" stroke="#16A34A" stroke-width="2.5" marker-end="url(#ll-green)"/>
-  <text x="652" y="424" font-size="13" font-weight="700" fill="#15803D">本轮通关</text>
+        fill="none" stroke="#2F634E" stroke-width="2.5" marker-end="url(#ll-green)"/>
+  <text x="652" y="424" font-size="13" font-weight="700" fill="#2F634E">本轮通关</text>
 
   <!-- 连线：L3 自循环 -->
   <path d="M555,504 C555,552 445,552 445,504"
-        fill="none" stroke="#EA580C" stroke-width="2.5" marker-end="url(#ll-orange)"/>
-  <text x="500" y="574" text-anchor="middle" font-size="13" font-weight="700" fill="#C2410C">仍有错 → 重出 3 题 · 3 轮仍错则标记 hard</text>
+        fill="none" stroke="#E2703F" stroke-width="2.5" marker-end="url(#ll-orange)"/>
+  <text x="500" y="574" text-anchor="middle" font-size="13" font-weight="700" fill="#B44A2C">仍有错 → 重出 3 题 · 3 轮仍错则标记 hard</text>
 
   <!-- 页脚 -->
-  <text x="500" y="604" text-anchor="middle" font-size="12.5" fill="#94A3B8">题目全部离线批量入库并经形状闸门校验；答题事件写入 SQLite，调试页可查最近 50 条</text>
+  <text x="500" y="604" text-anchor="middle" font-size="12.5" fill="#9A8F83">题目全部离线批量入库并经形状闸门校验；答题事件写入 SQLite，调试页可查最近 50 条</text>
 </svg>
