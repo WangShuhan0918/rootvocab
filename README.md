@@ -1,5 +1,9 @@
 # RootVocab
 
+<p align="center">
+  <img src="./assets/images/icon.png" alt="RootVocab app icon" width="240">
+</p>
+
 > 词根图谱 × AI 交互评测 × 自适应间隔复习的进阶词汇训练器
 
 RootVocab 是一个面向中文高阶英语学习者（GRE / GMAT / 考研）的词汇训练 App。它不按字母表背单词，而是以**词根**为单位组织学习：先把词根的「核心意象」讲清楚，再通过结构化词素拆解、四选一盲测、拼写检验、语境填空和靶向强化，把同根词串成一条可推理的记忆链。
