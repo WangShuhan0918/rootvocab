@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 1040 710" width="1040" height="710"
+     font-family="Georgia,'Songti SC','STSong','Noto Serif CJK SC','Source Han Serif SC','SimSun',serif"
+     role="img" aria-labelledby="df-title">
+  <title id="df-title">RootVocab 与市面上常见背单词 App 的差异</title>
+
+  <defs>
+    <symbol id="df-bad" viewBox="-12 -12 24 24">
+      <circle r="10" fill="#F6D8CB" stroke="#D96B45" stroke-width="1.5"/>
+      <path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#B44A2C" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="df-good" viewBox="-12 -12 24 24">
+      <circle r="10" fill="#CFE3D0" stroke="#4E8B62" stroke-width="1.5"/>
+      <path d="M-4.5,0.5 L-1.5,3.5 L5,-4" fill="none" stroke="#2F634E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+
+  <rect width="1040" height="710" fill="#FCF7E6"/>
+
+  <!-- 标题 -->
+  <text x="520" y="44" text-anchor="middle" font-size="26" font-weight="700" fill="#3B2F2A">RootVocab 与市面上常见背单词 App 的差异</text>
+  <text x="520" y="70" text-anchor="middle" font-size="14" fill="#8A7F73">从「背一个词」到「理解一个词族」：组织方式、质量控制与掌握度信号的系统性差异</text>
+
+  <!-- 表头 -->
+  <rect x="30" y="90" width="980" height="50" rx="10" fill="#3B2F2A"/>
+  <text x="105" y="120" text-anchor="middle" font-size="15" font-weight="700" fill="#FCF7E6">对比维度</text>
+  <text x="385" y="120" text-anchor="middle" font-size="15" font-weight="700" fill="#F2B8A6">市面上常见做法</text>
+  <text x="800" y="120" text-anchor="middle" font-size="15" font-weight="700" fill="#A9D4B4">RootVocab 的做法</text>
+
+  <!-- 列背景 -->
+  <rect x="30" y="148" width="150" height="504" fill="#F3EDDC" stroke="#E0D4B8"/>
+  <rect x="190" y="148" width="390" height="504" fill="#FBEBE3" stroke="#F2C7B6"/>
+  <rect x="590" y="148" width="420" height="504" fill="#E8F1E7" stroke="#C1D9C2"/>
+
+  <!-- 行分隔线 -->
+  <g stroke-width="1">
+    <g stroke="#E0D4B8">
+      <line x1="30" x2="180" y1="220" y2="220"/><line x1="30" x2="180" y1="292" y2="292"/>
+      <line x1="30" x2="180" y1="364" y2="364"/><line x1="30" x2="180" y1="436" y2="436"/>
+      <line x1="30" x2="180" y1="508" y2="508"/><line x1="30" x2="180" y1="580" y2="580"/>
+    </g>
+    <g stroke="#F2C7B6">
+      <line x1="190" x2="580" y1="220" y2="220"/><line x1="190" x2="580" y1="292" y2="292"/>
+      <line x1="190" x2="580" y1="364" y2="364"/><line x1="190" x2="580" y1="436" y2="436"/>
+      <line x1="190" x2="580" y1="508" y2="508"/><line x1="190" x2="580" y1="580" y2="580"/>
+    </g>
+    <g stroke="#C1D9C2">
+      <line x1="590" x2="1010" y1="220" y2="220"/><line x1="590" x2="1010" y1="292" y2="292"/>
+      <line x1="590" x2="1010" y1="364" y2="364"/><line x1="590" x2="1010" y1="436" y2="436"/>
+      <line x1="590" x2="1010" y1="508" y2="508"/><line x1="590" x2="1010" y1="580" y2="580"/>
+    </g>
+  </g>
+
+  <!-- 第 1 行：组织单位 -->
+  <text x="105" y="189" text-anchor="middle" font-size="14.5" font-weight="700" fill="#5A4F47">组织单位</text>
+  <use xlink:href="#df-bad" href="#df-bad" x="204" y="172" width="24" height="24"/>
+  <text x="238" y="179" font-size="14" fill="#9A4A30">按字母表或乱序词表推进，</text>
+  <text x="238" y="203" font-size="14" fill="#9A4A30">词与词之间互不相关</text>
+  <use xlink:href="#df-good" href="#df-good" x="604" y="172" width="24" height="24"/>
+  <text x="638" y="179" font-size="14" fill="#2F5E43">以词根核心意象为单位，</text>
+  <text x="638" y="203" font-size="14" fill="#2F5E43">同根词串成可推理的记忆链</text>
+
+  <!-- 第 2 行：内容质量 -->
+  <text x="105" y="261" text-anchor="middle" font-size="14.5" font-weight="700" fill="#5A4F47">内容质量</text>
+  <use xlink:href="#df-bad" href="#df-bad" x="204" y="244" width="24" height="24"/>
+  <text x="238" y="251" font-size="14" fill="#9A4A30">AI 生成后直接入库，</text>
+  <text x="238" y="275" font-size="14" fill="#9A4A30">错误被缓存、被反复学到</text>
+  <use xlink:href="#df-good" href="#df-good" x="604" y="244" width="24" height="24"/>
+  <text x="638" y="251" font-size="14" fill="#2F5E43">两车道核验：Wiktionary 引文</text>
+  <text x="638" y="275" font-size="14" fill="#2F5E43">比对 + 人工教学审核才入库</text>
+
+  <!-- 第 3 行：掌握度信号 -->
+  <text x="105" y="333" text-anchor="middle" font-size="14.5" font-weight="700" fill="#5A4F47">掌握度信号</text>
+  <use xlink:href="#df-bad" href="#df-bad" x="204" y="316" width="24" height="24"/>
+  <text x="238" y="323" font-size="14" fill="#9A4A30">自评「认识 / 不认识」，</text>
+  <text x="238" y="347" font-size="14" fill="#9A4A30">「好像会了」污染记忆模型</text>
+  <use xlink:href="#df-good" href="#df-good" x="604" y="316" width="24" height="24"/>
+  <text x="638" y="323" font-size="14" fill="#2F5E43">客观判分：蒙对、提示后对</text>
+  <text x="638" y="347" font-size="14" fill="#2F5E43">均降分，拼写是硬指标</text>
+
+  <!-- 第 4 行：运行时开销 -->
+  <text x="105" y="405" text-anchor="middle" font-size="14.5" font-weight="700" fill="#5A4F47">运行时开销</text>
+  <use xlink:href="#df-bad" href="#df-bad" x="204" y="388" width="24" height="24"/>
+  <text x="238" y="395" font-size="14" fill="#9A4A30">每次查询实时调用 LLM，</text>
+  <text x="238" y="419" font-size="14" fill="#9A4A30">有延迟、有成本、难审计</text>
+  <use xlink:href="#df-good" href="#df-good" x="604" y="388" width="24" height="24"/>
+  <text x="638" y="395" font-size="14" fill="#2F5E43">题目离线批量入库，</text>
+  <text x="638" y="419" font-size="14" fill="#2F5E43">运行时零实时 LLM 调用</text>
+
+  <!-- 第 5 行：词素呈现 -->
+  <text x="105" y="477" text-anchor="middle" font-size="14.5" font-weight="700" fill="#5A4F47">词素呈现</text>
+  <use xlink:href="#df-bad" href="#df-bad" x="204" y="460" width="24" height="24"/>
+  <text x="238" y="467" font-size="14" fill="#9A4A30">只给整词释义与例句，</text>
+  <text x="238" y="491" font-size="14" fill="#9A4A30">词源停留在一段文字</text>
+  <use xlink:href="#df-good" href="#df-good" x="604" y="460" width="24" height="24"/>
+  <text x="638" y="467" font-size="14" fill="#2F5E43">结构化拆解，词素可检索；</text>
+  <text x="638" y="491" font-size="14" fill="#2F5E43">前缀 / 词根 / 后缀三色高亮</text>
+
+  <!-- 第 6 行：未核验内容 -->
+  <text x="105" y="549" text-anchor="middle" font-size="14.5" font-weight="700" fill="#5A4F47">未核验内容</text>
+  <use xlink:href="#df-bad" href="#df-bad" x="204" y="532" width="24" height="24"/>
+  <text x="238" y="539" font-size="14" fill="#9A4A30">静默展示未审核内容，</text>
+  <text x="238" y="563" font-size="14" fill="#9A4A30">或加载失败直接报错</text>
+  <use xlink:href="#df-good" href="#df-good" x="604" y="532" width="24" height="24"/>
+  <text x="638" y="539" font-size="14" fill="#2F5E43">fail-safe 核验账本 + 降级</text>
+  <text x="638" y="563" font-size="14" fill="#2F5E43">展示「属于 X 家族」，宁缺毋滥</text>
+
+  <!-- 第 7 行：数据飞轮 -->
+  <text x="105" y="621" text-anchor="middle" font-size="14.5" font-weight="700" fill="#5A4F47">数据飞轮</text>
+  <use xlink:href="#df-bad" href="#df-bad" x="204" y="604" width="24" height="24"/>
+  <text x="238" y="611" font-size="14" fill="#9A4A30">千人一面的通用词表，</text>
+  <text x="238" y="635" font-size="14" fill="#9A4A30">错题数据不留存</text>
+  <use xlink:href="#df-good" href="#df-good" x="604" y="604" width="24" height="24"/>
+  <text x="638" y="611" font-size="14" fill="#2F5E43">真实错题聚合混淆词对，</text>
+  <text x="638" y="635" font-size="14" fill="#2F5E43">为靶向干扰项持续供料</text>
+
+  <!-- 页脚 -->
+  <text x="520" y="684" text-anchor="middle" font-size="13" fill="#8A7F73">结论：RootVocab 把「词源正确性」与「掌握度真实性」当作产品地基，而不是可选项。</text>
+</svg>
