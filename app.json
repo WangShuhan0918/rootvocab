@@ -8,9 +8,11 @@
     "scheme": "rootvocab",
     "userInterfaceStyle": "automatic",
     "ios": {
+      "bundleIdentifier": "com.wangshuhan.rootvocab",
       "supportsTablet": true
     },
     "android": {
+      "package": "com.wangshuhan.rootvocab",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -46,6 +48,21 @@
     ],
     "experiments": {
       "typedRoutes": true
-    }
+    },
+    "extra": {
+      "router": {
+        "headers": {
+          "Cross-Origin-Embedder-Policy": "credentialless",
+          "Cross-Origin-Opener-Policy": "same-origin"
+        },
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "4b7c21c6-7d7e-403c-9624-5bdb3fc0e2fa"
+      }
+    },
+    "owner": "shuhan0918"
   }
 }
