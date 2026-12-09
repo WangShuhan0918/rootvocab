@@ -258,7 +258,19 @@ export default function HomeScreen() {
     );
   }
 
-  if (!bundle) return null;
+  if (!bundle) {
+    // 服务端渲染与 JS 首帧都走这里——绝不能返回 null：
+    // 返回 null 会让 SSR HTML 只剩底部 tab 栏，iPhone 上 JS 未接管时表现为「全空白」。
+    return (
+      <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+        <View style={styles.header}>
+          <Text style={styles.title}>RootVocab</Text>
+          <Text style={styles.subtitle}>词根记忆训练器 · L1 盲测 → L2 语境 → L3 强化</Text>
+        </View>
+        <Text style={styles.loadingHint}>正在载入词库…</Text>
+      </ScrollView>
+    );
+  }
 
   // 有词条的根按 root.order 升序（spect 有词后自动出现，无需改入口）
   const allRoots = [...bundle.wordsByRoot.keys()]
@@ -631,6 +643,7 @@ const styles = StyleSheet.create({
   todayBtnText: { color: '#FFFFFF', fontSize: 14, fontWeight: '700' },
   debugLink: { marginTop: 24, alignItems: 'center', padding: 10 },
   debugText: { fontSize: 13, color: '#6B7280' },
+  loadingHint: { marginTop: 36, textAlign: 'center', fontSize: 14, color: '#6B7280' },
   errorWrap: { padding: 20 },
   errorTitle: { fontSize: 18, fontWeight: '800', color: '#B91C1C', marginBottom: 12 },
   errorLine: { fontSize: 13, color: '#7F1D1D', lineHeight: 20 },
