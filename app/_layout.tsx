@@ -2,6 +2,7 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { GlobalErrorOverlay } from '@/components/GlobalErrorOverlay';
 import { PwaRegister } from '@/components/PwaRegister';
 
 export const unstable_settings = {
@@ -12,6 +13,7 @@ export default function RootLayout() {
   return (
     <>
       <StatusBar style="auto" />
+      <GlobalErrorOverlay />
       <PwaRegister />
       <Stack>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />

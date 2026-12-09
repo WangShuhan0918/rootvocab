@@ -4,7 +4,7 @@
  *  - 其余同源 GET（bundle、字体、图标）→ 缓存优先，未命中走网络并写入缓存
  *  - 跳过 expo 开发态请求（dev=true / hot=），不干扰本地热更新
  * 升级内容后把 CACHE 版本号 +1，旧缓存会在 activate 时清除。 */
-const CACHE = 'rootvocab-v2';
+const CACHE = 'rootvocab-v3';
 const PRECACHE = ['/', '/manifest.json', '/apple-touch-icon.png', '/icon-192.png', '/icon-512.png', '/favicon.png'];
 
 self.addEventListener('install', (event) => {
