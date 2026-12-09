@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useRouter, useFocusEffect } from 'expo-router';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { FlatList, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import {
   DataValidationError,
   getDataBundle,
@@ -294,14 +294,25 @@ export default function HomeScreen() {
   const visibleSections =
     category === 'all' ? sections : sections.filter((section) => section.key === category);
 
-  return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+  // FlatList 虚拟化：此前 ScrollView 全量渲染 260 张根卡 = 1.2 万 DOM 节点，
+  // 手机上任何状态更新都要 reconcile 整树，表现为「按键点了半天没反应」（390px WebKit 实测 12386 节点）。
+  type ListRow =
+    | { kind: 'section'; key: string; title: string }
+    | { kind: 'root'; key: string; root: RootDefinition };
+
+  const listData: ListRow[] = [];
+  for (const section of visibleSections) {
+    listData.push({ kind: 'section', key: `section-${section.key}`, title: section.title });
+    for (const root of section.roots) listData.push({ kind: 'root', key: root.id, root });
+  }
+
+  const listHeader = (
+    <>
       <View style={styles.header}>
         <Text style={styles.title}>RootVocab</Text>
         <Text style={styles.subtitle}>词根记忆训练器 · L1 盲测 → L2 语境 → L3 强化</Text>
       </View>
 
-      {/* D22 3a/3b/3c：今日复习状态卡（计数 + 7 日 forecast + 答对率 + 开始复习） */}
       {plan ? (
         <TodayReviewPanel
           plan={plan}
@@ -340,12 +351,18 @@ export default function HomeScreen() {
         })}
       </View>
 
-      {visibleSections.map((section) => (
-        <View key={section.title}>
-          <View style={styles.sectionHeader}>
-            <Text style={styles.sectionTitle}>{section.title}</Text>
-          </View>
-          {section.roots.map((root) => {
+    </>
+  );
+
+  const renderRow = ({ item }: { item: ListRow }) => {
+    if (item.kind === 'section') {
+      return (
+        <View style={styles.sectionHeader}>
+          <Text style={styles.sectionTitle}>{item.title}</Text>
+        </View>
+      );
+    }
+    const root = item.root;
             const words = bundle.wordsByRoot.get(root.id) ?? [];
             const isActive = activeRootId === root.id;
             const learnedAt = completedAtByRoot[root.id];
@@ -467,19 +484,28 @@ export default function HomeScreen() {
             </View>
           </View>
         );
-          })}
-        </View>
-      ))}
+  };
 
-      {visibleSections.length === 0 && (
+  return (
+    <FlatList
+      style={styles.container}
+      contentContainerStyle={styles.content}
+      data={listData}
+      keyExtractor={(item) => item.key}
+      ListHeaderComponent={listHeader}
+      renderItem={renderRow}
+      ListEmptyComponent={
         <Text style={styles.emptyState}>
           {category === 'learned'
             ? '还没有已学习的词根 —— 完成任意一轮训练后会归到这里'
             : '所有词根都已学习，去「已学习」温故，或切「全部」查看'}
         </Text>
-      )}
-
-    </ScrollView>
+      }
+      initialNumToRender={6}
+      maxToRenderPerBatch={6}
+      windowSize={7}
+      removeClippedSubviews
+    />
   );
 }
 

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useLocalSearchParams, useRouter } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { getDataBundle } from '@/lib/data';
@@ -23,7 +23,8 @@ export default function SummaryScreen() {
   // D11：startLevel 不持久化，总结页的层级来自路由参数（手输无参回退 L1）
   const startLevel: StartLevel = parseStartLevel(level) ?? 1;
   const router = useRouter();
-  const bundle = getDataBundle();
+  // 每次渲染重建 1300 词数据包会让总结页交互卡顿——与 root/word/quiz 一致用 memo
+  const bundle = useMemo(() => getDataBundle(), []);
   const [state, setState] = useState<SessionState | null>(null);
   const [loading, setLoading] = useState(true);
 
