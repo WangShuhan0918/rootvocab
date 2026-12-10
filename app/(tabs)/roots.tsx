@@ -2,7 +2,7 @@
  * 词库（M5 · 2026-12-08 · /roots）：全量词根浏览与检索。
  *
  * 与首页分工：首页 = 今日任务 + 分区学习入口；词库 = 查阅/检索（搜索 id、核心意象、原语言词形）。
- * 全 300 根均列出：260 有词根可进详情；40 证据封锁根标注「未编词」（诚实呈现，不隐藏）。
+ * 在编 260 根全部可进详情（每根 5 词）；40 证据封锁根 D15 M5 已退役，原样档案见 RETIRED_ROOTS。
  */
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'expo-router';
@@ -56,16 +56,12 @@ export default function RootsScreen() {
     );
   }
 
-  const withWords = (bundle.roots as RootDefinition[]).filter(
-    (r) => (bundle.wordsByRoot.get(r.id)?.length ?? 0) > 0,
-  ).length;
-
   return (
     <View style={styles.container}>
       <View style={styles.header}>
         <Text style={styles.title}>词库</Text>
         <Text style={styles.count}>
-          {(bundle.roots as RootDefinition[]).length} 根 · {withWords} 有词 · 1300 词
+          {(bundle.roots as RootDefinition[]).length} 根 · 1300 词
         </Text>
       </View>
 
@@ -87,39 +83,21 @@ export default function RootsScreen() {
         {roots.length === 0 ? (
           <Text style={styles.empty}>没有匹配「{query}」的词根</Text>
         ) : (
-          roots.map(({ root, wordCount }) => {
-            const body = (
-              <>
+          roots.map(({ root, wordCount }) => (
+            <Link key={root.id} href={`/root/${root.id}`} asChild>
+              <Pressable style={({ pressed }) => [styles.row, pressed && styles.pressed]}>
                 <View style={styles.rowTop}>
                   <Text style={styles.rootId}>{root.id}</Text>
-                  {wordCount > 0 ? (
-                    <Text style={styles.wordsBadge}>{wordCount} 词</Text>
-                  ) : (
-                    <Text style={styles.lockBadge}>未编词</Text>
-                  )}
+                  <Text style={styles.wordsBadge}>{wordCount} 词</Text>
                 </View>
                 <Text style={styles.image}>{root.coreImage}</Text>
                 <Text style={styles.origin} numberOfLines={1}>
                   {root.sourceLang} · {root.originForm}
                 </Text>
-              </>
-            );
-            return wordCount > 0 ? (
-              <Link key={root.id} href={`/root/${root.id}`} asChild>
-                <Pressable style={({ pressed }) => [styles.row, pressed && styles.pressed]}>
-                  {body}
-                </Pressable>
-              </Link>
-            ) : (
-              <View key={root.id} style={[styles.row, styles.rowLocked]}>
-                {body}
-              </View>
-            );
-          })
+              </Pressable>
+            </Link>
+          ))
         )}
-        <Text style={styles.footNote}>
-          「未编词」= 该根经证据率探测无法凑满 5 个合格词源例词（Wiktionary 覆盖率所限，累计 40 根），非数据丢失。
-        </Text>
       </ScrollView>
     </View>
   );
@@ -155,7 +133,6 @@ const styles = StyleSheet.create({
     padding: 12,
     marginTop: 9,
   },
-  rowLocked: { opacity: 0.72 },
   pressed: { backgroundColor: '#EFF6FF' },
   rowTop: { flexDirection: 'row', alignItems: 'center', gap: 7 },
   rootId: { fontSize: 15, fontWeight: '800', color: '#111827' },
@@ -171,20 +148,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 7,
     paddingVertical: 2,
   },
-  lockBadge: {
-    marginLeft: 'auto',
-    fontSize: 10.5,
-    fontWeight: '600',
-    color: '#92400E',
-    backgroundColor: '#FFFBEB',
-    borderWidth: 1,
-    borderColor: '#FDE68A',
-    borderRadius: 999,
-    paddingHorizontal: 7,
-    paddingVertical: 2,
-  },
   image: { fontSize: 13, fontWeight: '600', color: '#374151', marginTop: 6 },
   origin: { fontSize: 11.5, color: '#9CA3AF', marginTop: 3 },
   empty: { textAlign: 'center', color: '#9CA3AF', fontSize: 13, marginTop: 36 },
-  footNote: { fontSize: 10.5, color: '#9CA3AF', lineHeight: 16, marginTop: 16, paddingHorizontal: 4 },
 });

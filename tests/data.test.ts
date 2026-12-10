@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import manifestJson from '../data/batches/manifest.json';
 import { CLOZE_NOTES } from '../data/cloze.notes.gen-nat-cog';
 import { ROOT_MEMORIES } from '../data/roots.memory.gen-nat-cog';
-import { ROOTS_SAMPLE } from '../data/roots.sample';
+import { RETIRED_ROOT_IDS, RETIRED_ROOTS, ROOTS_SAMPLE } from '../data/roots.sample';
 import { DISCRIMINATIONS } from '../data/discrimination.gen-nat-cog';
 import {
   ALL_QUESTIONS,
@@ -45,12 +45,22 @@ async function manifestCounts(): Promise<{ words: number; questions: number }> {
 }
 
 describe('数据闸门报告', () => {
-  it('errors 为空（学习流可下发）', async () => {
+  it('errors 为空（学习流可下发）；终态字面量同步', async () => {
     const report = validateBundleData();
     expect(report.errors).toEqual([]);
     const expected = await manifestCounts();
     expect(report.counts.words).toBe(expected.words);
     expect(report.counts.questions).toBe(expected.questions);
+    // brief-M5 §1 终态断言（唯一数字源 = validate 实测）
+    expect(report.counts.roots).toBe(260);
+    expect(report.warnings).toHaveLength(1829);
+    expect(report.counts.byType).toMatchObject({
+      'meaning-mcq': 1300,
+      spell: 1300,
+      cloze: 1300,
+      'morpheme-match': 260,
+    });
+    expect(MANIFEST.sources).toHaveLength(54);
   });
 
   it('根核验账本：gen/nat/cog 祖传 verified 无 warning；spect 未核验有 warning', () => {
@@ -75,8 +85,8 @@ describe('数据闸门报告', () => {
     ).toBe(true);
   });
 
-  it('UNVERIFIED_ROOT_IDS 派生自账本（297 = 300 − 3 祖传）', () => {
-    expect(UNVERIFIED_ROOT_IDS.size).toBe(297);
+  it('UNVERIFIED_ROOT_IDS 派生自账本（257 = 260 − 3 祖传）', () => {
+    expect(UNVERIFIED_ROOT_IDS.size).toBe(257);
     expect(UNVERIFIED_ROOT_IDS.has('spect')).toBe(true);
     for (const rid of ['gen', 'nat', 'cog']) {
       expect(UNVERIFIED_ROOT_IDS.has(rid)).toBe(false);
@@ -162,8 +172,8 @@ describe('数据闸门报告', () => {
     expect(spectQuestions.filter((q) => q.type === 'morpheme-match')).toHaveLength(1);
   });
 
-  it('300 根清单健壮性：全部过 validateRoot，账本派生集为其子集', async () => {
-    expect(ROOTS_SAMPLE).toHaveLength(300);
+  it('260 在编根清单健壮性：全部过 validateRoot，账本派生集为其子集', async () => {
+    expect(ROOTS_SAMPLE).toHaveLength(260);
     for (const root of ROOTS_SAMPLE) {
       expect(validateRoot(root)).toEqual([]);
     }
@@ -173,6 +183,38 @@ describe('数据闸门报告', () => {
     const expected = await manifestCounts();
     expect(ALL_WORDS).toHaveLength(expected.words);
     expect(ALL_QUESTIONS).toHaveLength(expected.questions);
+  });
+
+  it('D15 M5 退役迁移：40 根原样入 RETIRED_ROOTS，出清单零残留，260 根 100% 可教', () => {
+    expect(RETIRED_ROOTS).toHaveLength(40);
+    expect(ROOTS_SAMPLE).toHaveLength(260);
+    const retiredIds = new Set<string>(RETIRED_ROOT_IDS);
+    expect(retiredIds.size).toBe(40);
+    expect(ROOTS_SAMPLE.some((r) => retiredIds.has(r.id))).toBe(false);
+    for (const entry of RETIRED_ROOTS) {
+      expect(ROOTS_SAMPLE.some((r) => r.id === entry.root.id)).toBe(false);
+      expect(entry.reason.trim().length).toBeGreaterThan(0);
+      expect(validateRoot(entry.root)).toEqual([]);
+    }
+    // 在编 = 100% 可教（每根 5 词）；退役根 0 词
+    const bundle = getDataBundle();
+    for (const r of ROOTS_SAMPLE) {
+      expect(bundle.wordsByRoot.get(r.id), `${r.id} 词数`).toHaveLength(5);
+    }
+    for (const id of retiredIds) {
+      expect(bundle.wordsByRoot.get(id) ?? [], `${id} 退役根不应有词`).toHaveLength(0);
+    }
+    // 退役根 homograph 不得残留在在编根（悬空「见 X」会指向不存在的详情页）
+    for (const r of ROOTS_SAMPLE) {
+      for (const h of r.homographs ?? []) {
+        for (const id of retiredIds) {
+          const boundary = new RegExp(
+            `(^|[^A-Za-z0-9-])${id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![A-Za-z0-9-])`,
+          );
+          expect(boundary.test(h), `${r.id} homograph 悬空指向 ${id}`).toBe(false);
+        }
+      }
+    }
   });
 
   it('每根 5 词 + 1 morpheme-match + 5 cloze（全部有词的根）', () => {

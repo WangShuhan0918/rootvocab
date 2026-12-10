@@ -4,7 +4,7 @@
  * （或 npm run batch:sync-root-status [--apply]）
  *
  * 合并语义：
- *  - 冻结 300 根清单为基准；已有条目**原样保留**（verified 只增不减）；
+ *  - 在编 260 根清单（ROOTS_SAMPLE）为基准；已有条目**原样保留**（verified 只增不减）；
  *  - 缺失根批量补 {status:'ai-draft', lane:'pending-B'}（fail-safe）；
  *  - 不在冻结清单的孤儿条目不写入，单独报告。
  * --apply 前为 dry-run（只打印计划）。
@@ -82,7 +82,8 @@ export function renderRootStatusModule(entries: readonly RootStatusEntry[]): str
   lines.push("import type { ReviewStatus } from '../src/types/schema';");
   lines.push('');
   lines.push('/**');
-  lines.push(' * 根核验台账（app 扩展数据，schema.ts 冻结；D15 M3 起 300 条全覆盖）。');
+  lines.push(' * 根核验台账（app 扩展数据，schema.ts 冻结；D15 M3 起全覆盖，当前在编 260 条）。');
+  lines.push(' * 40 个证据封锁根 D15 M5 退役出清单，原样档案见 data/roots.sample 的 RETIRED_ROOTS。');
   lines.push(' *');
   lines.push(' * 一行 = 一个词根的 B 车道/签署状态。缺省语义：**不在台账 = ai-draft**');
   lines.push(' * （fail-safe，宁可多报不可漏报）。verified 只增不减（sync-root-status 合并保证）。');

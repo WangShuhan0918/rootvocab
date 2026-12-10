@@ -86,8 +86,9 @@ export function isRootVerified(
 }
 
 /**
- * 未核验根 id 集合（派生自账本 + 冻结清单）：
- * gen/nat/cog 祖传 verified（第五轮豁免），其余 297 根 ai-draft。
+ * 未核验根 id 集合（派生自账本 + 在编清单）：
+ * gen/nat/cog 祖传 verified（第五轮豁免），其余 257 根 ai-draft
+ * （40 证据封锁根 D15 M5 退役出 ROOTS_SAMPLE，见 RETIRED_ROOTS）。
  * 消费方（RootStatusBadge / root 详情 / warning 循环）零改动即可正确工作。
  */
 export const UNVERIFIED_ROOT_IDS = new Set(
