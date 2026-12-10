@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { getDataBundle } from '@/lib/data';
@@ -35,6 +35,22 @@ export default function DebugScreen() {
 
   const report = bundle.report;
 
+  // brief-M5 §3.2：1829 条 warning 全量渲染会卡——按 path 首段分类计数，
+  // 列表仅渲染前 100 条并标明截断（报告数组本身不变）。
+  const warningCats = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const w of report.warnings) {
+      const cat = w.path.split('.')[0] ?? 'other';
+      counts[cat] = (counts[cat] ?? 0) + 1;
+    }
+    return counts;
+  }, [report.warnings]);
+  const warningTotal = report.warnings.length;
+  const warningShown = Math.min(100, warningTotal);
+  const warningCatText = Object.entries(warningCats)
+    .map(([k, v]) => `${k} ${v}`)
+    .join(' · ');
+
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       <Link href="/" asChild>
@@ -58,14 +74,19 @@ export default function DebugScreen() {
             {e.path} — {e.message}
           </Text>
         ))}
-        <Text style={[styles.gate, report.warnings.length === 0 ? styles.ok : styles.warn]}>
-          warnings: {report.warnings.length}
+        <Text style={[styles.gate, warningTotal === 0 ? styles.ok : styles.warn]}>
+          warnings: {warningTotal}{warningCatText ? `（${warningCatText}）` : ''}
         </Text>
-        {report.warnings.map((e, i) => (
+        {report.warnings.slice(0, 100).map((e, i) => (
           <Text key={`warn-${i}`} style={styles.warnLine}>
             {e.path} — {e.message}
           </Text>
         ))}
+        {warningTotal > warningShown ? (
+          <Text style={styles.truncNote}>
+            仅显示前 {warningShown} / 共 {warningTotal} 条（分类计数见上行；报告数组未截断）
+          </Text>
+        ) : null}
       </View>
 
       <View style={styles.card}>
@@ -134,6 +155,7 @@ const styles = StyleSheet.create({
   warn: { color: '#B45309' },
   errorLine: { marginTop: 4, fontSize: 12, color: '#7F1D1D', lineHeight: 18 },
   warnLine: { marginTop: 4, fontSize: 12, color: '#78350F', lineHeight: 18 },
+  truncNote: { marginTop: 6, fontSize: 11, color: '#9CA3AF' },
   eventHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   eventActions: { flexDirection: 'row', gap: 14 },
   actionText: { fontSize: 13, color: '#2563EB' },

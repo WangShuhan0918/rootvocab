@@ -26,7 +26,7 @@
 
 英语可用词根约 400+，覆盖考试词汇的核心约 **200-300 个**。冻结口径以 PLAN.md 为准：
 
-- **冻结清单 300 个**（见 `data/roots.sample.ts`：`ROOTS_BASE` 起始 54 条 / 50 个教学序号 + `ROOTS_EXPANSION` 扩容 246 条 / order 51–257；同形异义已拆分为独立 id 并互指 homographs，按语义家族排序。来源为 Wikipedia 词根列表筛选，全部 ai-draft，核验表见 `data/cache/root-verify-batch{1,2,3}.md`）
+- **冻结清单 300 个**（见 `data/roots.sample.ts`：`ROOTS_BASE` 起始 54 条 / 50 个教学序号 + `ROOTS_EXPANSION` 扩容 246 条 / order 51–257；同形异义已拆分为独立 id 并互指 homographs，按语义家族排序。来源为 Wikipedia 词根列表筛选，全部 ai-draft，核验表见 `data/cache/root-verify-batch{1,2,3}.md`；**D15 M5 起在编 260 个**——40 个证据封锁根退役出 `ROOTS_SAMPLE`，原样档案见 `RETIRED_ROOTS`）
 - 覆盖 GRE/GMAT/考研核心词汇
 - 用户输入**未收录词根**时：进入「候选队列」，由 AI 生成草案 + 人工审核后入库，而非实时返回未审核结果
 
@@ -56,7 +56,7 @@
   ```
 
   首批 15 词跑通：15/15 与来源对齐（`congenital`、`degenerate` 后缀切分初稿有误，已按来源修正并记入 `irregularities`）。
-- **B · 300 词根主干外包核验**：`RootDefinition` 的 id、lemma、核心意象、同形异义根拆分（如 `gen` 身兼「生」与「类」）是全产品事实地基，外包给有词源背景的人核验签字。A 核「词条对不对」，B 核「骨架对不对」，不能互相替代。**同形异义一律拆成独立条目**（当前起始批次 54 条 / 50 个教学序号，`homographs` 互相指向、UI 分列展示）；词干变体（fac/fic、pel/puls、grad/gress）不算同形异义，保持合并。
+- **B · 在编 260 词根主干外包核验**：`RootDefinition` 的 id、lemma、核心意象、同形异义根拆分（如 `gen` 身兼「生」与「类」）是全产品事实地基，外包给有词源背景的人核验签字。A 核「词条对不对」，B 核「骨架对不对」，不能互相替代。**同形异义一律拆成独立条目**（当前起始批次 54 条 / 50 个教学序号，`homographs` 互相指向、UI 分列展示）；词干变体（fac/fic、pel/puls、grad/gress）不算同形异义，保持合并。
 - 争议仲裁：OED / Merriam-Webster etymology，低频调用。
 
 **教学车道（怎么讲，只能维护者判断）**：ipa、例句语法、搭配地道性、认知锚点、助记。`reviewStatus: ai-draft → verified` 由维护者签署；事实车道通过**不等于**可进学习流（`assertLearningReady()` 单独闸门）。
@@ -352,7 +352,7 @@ Esc   退出本轮
 
 | 风险 | 等级 | 对策 |
 | --- | --- | --- |
-| LLM 词源幻觉 | **高** | §1.3 两车道：A 引文比对（后缀误差按来源修正、不降级）；词根/前缀级矛盾 → C 降级只显家族；B 外包核验 300 词根主干（同形异义拆条目）；教学车道 `verified` 才入库 |
+| LLM 词源幻觉 | **高** | §1.3 两车道：A 引文比对（后缀误差按来源修正、不降级）；词根/前缀级矛盾 → C 降级只显家族；B 外包核验在编 260 词根主干（同形异义拆条目；40 证据封锁根已退役）；教学车道 `verified` 才入库 |
 | 无护城河，大厂复制 | **高** | 数据飞轮：confusionPair + 自建助记 + 审核词库 |
 | 进阶词判定标准错 | 中 | Phase 0 冻结 CEFR+词频双门槛，先小样本验证 |
 | 题目多解歧义 | 中 | 词性隔离规则（`assertClozeUnique`） |
