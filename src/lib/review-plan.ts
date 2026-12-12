@@ -340,3 +340,27 @@ export function planDisplay(plan: DailyReviewPlan): {
     hasBacklog: plan.backlog > 0,
   };
 }
+
+/**
+ * 「今日新词」总览页的批次分组（D23 修订 · 2026-12-12 用户「把每天要学的词根和单词
+ * 在点击『开始学新词』之后整体展示，不要直接进入 L1」）：
+ * 把 plan.newWords 按根聚合成有序批次——保持根出现顺序（即 root.order 学习顺序）
+ * 与组内词序，供总览页逐根渲染词表；「开始学习」从 batches[0] 那根进入 L1。
+ * 纯派生：不读时钟、不写状态、不影响 FSRS 排期。
+ */
+export interface NewWordBatchRoot {
+  rootId: string;
+  words: NewWordItem[];
+}
+
+export function groupNewWordsByRoot(
+  newWords: ReadonlyArray<NewWordItem>,
+): NewWordBatchRoot[] {
+  const byRoot = new Map<string, NewWordItem[]>();
+  for (const item of newWords) {
+    const list = byRoot.get(item.rootId);
+    if (list) list.push(item);
+    else byRoot.set(item.rootId, [item]);
+  }
+  return [...byRoot].map(([rootId, words]) => ({ rootId, words }));
+}

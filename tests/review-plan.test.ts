@@ -9,6 +9,7 @@ import {
   DAILY_NEW_CAP,
   DAILY_NEW_OPTIONS,
   DAILY_REVIEW_CAP,
+  groupNewWordsByRoot,
   isDueForPlan,
   isValidDailyNewCap,
   planDisplay,
@@ -372,5 +373,48 @@ describe('D23 学习计划：今日用量与闸门（先复习 → 再学新词�
       locked: true,
       reason: 'reviews',
     });
+  });
+});
+
+describe('D23 修订：今日新词批次分组（总览页逐根渲染）', () => {
+  it('按根聚合，保持根出现顺序与组内词序', () => {
+    const batch = groupNewWordsByRoot([
+      { wordId: 'congenital', rootId: 'gen' },
+      { wordId: 'progeny', rootId: 'gen' },
+      { wordId: 'nascent', rootId: 'nat' },
+      { wordId: 'innate', rootId: 'nat' },
+      { wordId: 'orthodox', rootId: 'orth' },
+    ]);
+    expect(batch.map((b) => b.rootId)).toEqual(['gen', 'nat', 'orth']);
+    expect(batch[0].words.map((w) => w.wordId)).toEqual(['congenital', 'progeny']);
+    expect(batch[2].words.map((w) => w.wordId)).toEqual(['orthodox']);
+  });
+
+  it('空输入 → 空批次；同根多次出现合并且组内保序', () => {
+    expect(groupNewWordsByRoot([])).toEqual([]);
+    const batch = groupNewWordsByRoot([
+      { wordId: 'a', rootId: 'x' },
+      { wordId: 'b', rootId: 'y' },
+      { wordId: 'c', rootId: 'x' },
+    ]);
+    expect(batch).toHaveLength(2);
+    expect(batch[0]).toEqual({
+      rootId: 'x',
+      words: [
+        { wordId: 'a', rootId: 'x' },
+        { wordId: 'c', rootId: 'x' },
+      ],
+    });
+  });
+
+  it('真实批次：15 词配额 → 3 个整根（每根 5 词），展平与 plan.newWords 完全一致', () => {
+    const plan = assemble([], {}, { newCap: 15, newUsedToday: 0 });
+    const batch = groupNewWordsByRoot(plan.newWords);
+    expect(batch).toHaveLength(3);
+    expect(batch.map((b) => b.words.length)).toEqual([5, 5, 5]);
+    // 总览页逐根渲染后再拼接，不能丢词、不能乱序
+    expect(batch.flatMap((b) => b.words.map((w) => w.wordId))).toEqual(
+      plan.newWords.map((w) => w.wordId),
+    );
   });
 });

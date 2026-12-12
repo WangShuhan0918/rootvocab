@@ -1,0 +1,405 @@
+/**
+ * 今日新词总览（D23 修订 · 用户 2026-12-12「把每天要学的词根和单词在点击『开始学新词』
+ * 之后整体展示，不要直接进入 L1 界面」）。
+ *
+ * 入口：首页计划页 ② 步骤「开始学新词」、复习收口页「学新词」。
+ * 行为：先整体展示今天要学的词根与单词（plan.newWords 按根聚合，见
+ * review-plan.groupNewWordsByRoot），再由「开始学习」进入首根 L1——不再点按钮直冲答题。
+ *
+ * 闸门口径与首页/quiz 同源（buildDailyReviewPlan → assembleDailyPlan 的 gate 字段）：
+ * 若深链进来时闸门已锁（先复习 / 配额已满），本页给对应状态与出口，不展示批次。
+ *
+ * 红线自检：不写 review_cards、不触发 applyRating；批次是 plan.newWords 的纯派生，
+ * FSRS 仍是唯一间隔调度器；now 注入（buildDailyReviewPlan 默认值由调用链注入），无墙钟。
+ */
+import { useCallback, useEffect, useState } from 'react';
+import { Link, useFocusEffect, useRouter } from 'expo-router';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+
+import { getDataBundle, type DataBundle } from '@/lib/data';
+import { buildDailyReviewPlan, type DailyReviewPlan } from '@/lib/review';
+import { groupNewWordsByRoot, SECONDS_PER_NEW_WORD } from '@/lib/review-plan';
+import { getCompletedRoots, initStorage } from '@/lib/storage';
+
+const POS_LABEL: Record<string, string> = {
+  n: '名',
+  v: '动',
+  adj: '形',
+  adv: '副',
+};
+
+export default function NewWordsScreen() {
+  const router = useRouter();
+  const [bundle, setBundle] = useState<DataBundle | null>(null);
+  const [dataError, setDataError] = useState<string | null>(null);
+  const [plan, setPlan] = useState<DailyReviewPlan | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+
+  // 数据包构建期已过 validate 闸门；此处只做一次性载入
+  useEffect(() => {
+    try {
+      setBundle(getDataBundle());
+    } catch (e) {
+      setDataError(e instanceof Error ? e.message : String(e));
+    }
+  }, []);
+
+  const reload = useCallback(async () => {
+    if (!bundle) return;
+    await initStorage();
+    const completed = await getCompletedRoots();
+    const p = await buildDailyReviewPlan(bundle, completed);
+    setPlan(p);
+    setLoadError(null); // 后续成功重载要清掉上一次的失败提示
+  }, [bundle]);
+
+  // 聚焦刷新：从 quiz 返回本页时批次可能已变化（完成一根 → 少 5 词）
+  useFocusEffect(
+    useCallback(() => {
+      let cancelled = false;
+      reload().catch((e) => {
+        if (!cancelled) setLoadError(e instanceof Error ? e.message : String(e));
+      });
+      return () => {
+        cancelled = true;
+      };
+    }, [reload]),
+  );
+
+  // 首屏纪律：plan 到齐前不出内容，避免闪现「0 词 / 今天没有待学新词」
+  const ready = plan !== null;
+
+  if (dataError) {
+    return (
+      <ScrollView style={styles.container} contentContainerStyle={styles.center}>
+        <Text style={styles.errorTitle}>数据加载失败</Text>
+        <Text style={styles.errorLine}>{dataError}</Text>
+        <Link href="/" asChild>
+          <Pressable accessibilityRole="button">
+            <Text style={styles.link}>← 返回首页</Text>
+          </Pressable>
+        </Link>
+      </ScrollView>
+    );
+  }
+
+  if (!ready && !loadError) {
+    // 服务端渲染与 JS 首帧都走这里——绝不能返回 null：
+    // 返回 null 会让 SSR HTML 只剩空壳，iPhone 上 JS 未接管时表现为「全空白」。
+    return (
+      <ScrollView style={styles.container} contentContainerStyle={styles.center}>
+        <Text style={styles.loading}>正在整理今日新词…</Text>
+      </ScrollView>
+    );
+  }
+
+  if (!plan) {
+    // reload 失败：给出错误与出口，不卡在无限 loading
+    return (
+      <ScrollView style={styles.container} contentContainerStyle={styles.center}>
+        <Text style={styles.errorTitle}>计划读取失败</Text>
+        <Text style={styles.errorLine}>{loadError ?? '未知错误'}</Text>
+        <Text style={styles.errorHint}>可先返回首页浏览词根，答题页会在需要时重试。</Text>
+        <Link href="/" asChild>
+          <Pressable accessibilityRole="button">
+            <Text style={styles.link}>← 返回首页</Text>
+          </Pressable>
+        </Link>
+      </ScrollView>
+    );
+  }
+
+  // plan 必非空（上方已收口），以下分支直接访问 plan 字段
+  const batch = groupNewWordsByRoot(plan.newWords);
+  const firstRootId = batch[0]?.rootId ?? null;
+  const newMinutes = Math.round((plan.newWords.length * SECONDS_PER_NEW_WORD) / 60);
+
+  // 闸门锁：深链/竞态进来时不给批次，给对应状态与出口（口径与 quiz 拦截屏一致）
+  if (plan.gate.locked && plan.gate.reason === 'reviews') {
+    return (
+      <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+        <View style={styles.header}>
+          <Text style={styles.title}>今日新词</Text>
+        </View>
+        <View style={[styles.gateCard, styles.gateCardAmber]}>
+          <Text style={styles.gateTitle}>今天先复习，再学新词</Text>
+          <Text style={styles.gateText}>
+            还有 {plan.gate.dueCount} 词到期待复习（本次可复习 {plan.gate.queueCount} 词），
+            完成复习后再来看今天要学的词。
+          </Text>
+          <Pressable
+            accessibilityRole="button"
+            style={({ pressed }) => [styles.startBtn, pressed ? styles.pressed : null]}
+            onPress={() => router.push('/review')}
+          >
+            <Text style={styles.startBtnText}>去复习（{plan.gate.queueCount} 词）</Text>
+          </Pressable>
+          <Link href="/" asChild>
+            <Pressable accessibilityRole="button">
+              <Text style={styles.link}>← 返回首页</Text>
+            </Pressable>
+          </Link>
+        </View>
+      </ScrollView>
+    );
+  }
+
+  if (plan.gate.locked && plan.gate.reason === 'quota') {
+    return (
+      <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+        <View style={styles.header}>
+          <Text style={styles.title}>今日新词</Text>
+        </View>
+        <View style={[styles.gateCard, styles.gateCardGreen]}>
+          <Text style={styles.gateTitle}>今日新词目标已完成</Text>
+          <Text style={styles.gateText}>
+            今天已学 {plan.gate.newUsed}/{plan.gate.configuredNewCap} 个新词，明天再继续。
+          </Text>
+          <Link href="/" asChild>
+            <Pressable accessibilityRole="button">
+              <Text style={styles.link}>← 返回首页</Text>
+            </Pressable>
+          </Link>
+        </View>
+      </ScrollView>
+    );
+  }
+
+  if (!firstRootId) {
+    // 防御态：闸门开但无批次（数据边界，正常数据不会到这）
+    return (
+      <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+        <View style={styles.header}>
+          <Text style={styles.title}>今日新词</Text>
+        </View>
+        <View style={styles.gateCard}>
+          <Text style={styles.gateTitle}>今天没有待学新词</Text>
+          <Text style={styles.gateText}>可去词库浏览已学词根，或回首页查看复习安排。</Text>
+          <Link href="/" asChild>
+            <Pressable accessibilityRole="button">
+              <Text style={styles.link}>← 返回首页</Text>
+            </Pressable>
+          </Link>
+        </View>
+      </ScrollView>
+    );
+  }
+
+  return (
+    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+      <View style={styles.header}>
+        <Text style={styles.title}>今日新词</Text>
+        <Text style={styles.subtitle}>先整体看一遍今天要学的词根和单词，再开始</Text>
+      </View>
+
+      {loadError ? (
+        <View style={styles.errorCard}>
+          <Text style={styles.errorLine}>计划读取失败：{loadError}</Text>
+          <Text style={styles.errorHint}>以下为最近一次成功读取的批次，可照常开始。</Text>
+        </View>
+      ) : null}
+
+      {/* ── 批次摘要 ── */}
+      <View style={styles.summaryCard}>
+        <View style={styles.summaryRow}>
+          <Text style={styles.summaryBig}>{plan.newWords.length}</Text>
+          <Text style={styles.summaryLabel}>个新词</Text>
+          <Text style={styles.summarySep}>·</Text>
+          <Text style={styles.summaryBig}>{batch.length}</Text>
+          <Text style={styles.summaryLabel}>个词根</Text>
+        </View>
+        <Text style={styles.summaryHint}>
+          {plan.newUsedToday > 0
+            ? `今天已学 ${plan.newUsedToday} 词 · 还剩 ${plan.newWords.length} 词 · `
+            : ''}
+          约 {newMinutes} 分钟 · 从 {firstRootId} 开始，按词根顺序逐根完成
+        </Text>
+      </View>
+
+      {/* ── 词根 + 单词清单 ── */}
+      {batch.map(({ rootId, words }, idx) => {
+        const root = bundle!.rootById.get(rootId);
+        return (
+          <View key={rootId} style={styles.rootCard}>
+            <View style={styles.rootHead}>
+              <View style={styles.rootIndex}>
+                <Text style={styles.rootIndexText}>{idx + 1}</Text>
+              </View>
+              <View style={styles.rootTitleWrap}>
+                <Text style={styles.rootLemma}>{rootId}</Text>
+                <Text style={styles.rootImage}>{root?.coreImage ?? ''}</Text>
+              </View>
+              <View style={styles.wordCountBadge}>
+                <Text style={styles.wordCountText}>{words.length} 词</Text>
+              </View>
+            </View>
+            {root ? (
+              <Text style={styles.rootOrigin}>
+                {root.originForm} · {root.sourceLang}
+              </Text>
+            ) : null}
+
+            <View style={styles.wordList}>
+              {words.map((w) => {
+                const def = bundle!.wordById.get(w.wordId);
+                return (
+                  <View key={w.wordId} style={styles.wordRow}>
+                    <Text style={styles.wordSurface}>{def?.surface ?? w.wordId}</Text>
+                    <Text style={styles.wordGloss} numberOfLines={1}>
+                      {def ? `${POS_LABEL[def.pos] ?? def.pos} ${def.gloss}` : ''}
+                    </Text>
+                  </View>
+                );
+              })}
+            </View>
+
+            <Text style={styles.rootFlow}>L1 盲测 → L2 语境 → L3 强化</Text>
+          </View>
+        );
+      })}
+
+      {/* ── 开始 ── */}
+      <Pressable
+        accessibilityRole="button"
+        style={({ pressed }) => [styles.startBtn, pressed ? styles.pressed : null]}
+        onPress={() =>
+          router.push({
+            pathname: '/quiz/[rootId]',
+            params: { rootId: firstRootId, level: '1' },
+          })
+        }
+      >
+        <Text style={styles.startBtnText}>开始学习（{firstRootId} 起）</Text>
+      </Pressable>
+      <Text style={styles.startHint}>完成一根后，回首页再点「开始学新词」即可看到剩余批次</Text>
+
+      <View style={styles.footerLinks}>
+        <Link href="/" asChild>
+          <Pressable accessibilityRole="button">
+            <Text style={styles.footerLink}>返回首页</Text>
+          </Pressable>
+        </Link>
+        <Link href="/roots" asChild>
+          <Pressable accessibilityRole="button">
+            <Text style={styles.footerLink}>浏览词库 →</Text>
+          </Pressable>
+        </Link>
+        <Link href="/settings" asChild>
+          <Pressable accessibilityRole="button">
+            <Text style={styles.footerLink}>调度设置 →</Text>
+          </Pressable>
+        </Link>
+      </View>
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1, backgroundColor: '#F9FAFB' },
+  content: { padding: 16, paddingBottom: 44 },
+  center: { flexGrow: 1, justifyContent: 'center', alignItems: 'center', padding: 24, gap: 12 },
+  loading: { fontSize: 14, color: '#6B7280' },
+  header: { marginBottom: 6 },
+  title: { fontSize: 24, fontWeight: '800', color: '#111827' },
+  subtitle: { marginTop: 4, fontSize: 13, color: '#6B7280' },
+
+  summaryCard: {
+    backgroundColor: '#EFF6FF',
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: '#BFDBFE',
+    padding: 16,
+    marginTop: 14,
+  },
+  summaryRow: { flexDirection: 'row', alignItems: 'baseline', gap: 6 },
+  summaryBig: { fontSize: 28, fontWeight: '800', color: '#1D4ED8' },
+  summaryLabel: { fontSize: 14, fontWeight: '600', color: '#1E40AF' },
+  summarySep: { fontSize: 18, color: '#93C5FD', marginHorizontal: 4 },
+  summaryHint: { marginTop: 8, fontSize: 12, color: '#1E40AF', lineHeight: 18 },
+
+  rootCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: '#E5E7EB',
+    padding: 16,
+    marginTop: 14,
+  },
+  rootHead: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  rootIndex: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    backgroundColor: '#2563EB',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  rootIndexText: { fontSize: 13, fontWeight: '800', color: '#FFFFFF' },
+  rootTitleWrap: { flex: 1 },
+  rootLemma: { fontSize: 20, fontWeight: '800', color: '#111827' },
+  rootImage: { fontSize: 12, fontWeight: '600', color: '#2563EB', marginTop: 1 },
+  wordCountBadge: {
+    backgroundColor: '#EFF6FF',
+    borderWidth: 1,
+    borderColor: '#BFDBFE',
+    borderRadius: 999,
+    paddingHorizontal: 9,
+    paddingVertical: 3,
+  },
+  wordCountText: { fontSize: 11, fontWeight: '700', color: '#1D4ED8' },
+  rootOrigin: { marginTop: 6, fontSize: 12, color: '#9CA3AF' },
+
+  wordList: { marginTop: 12, borderTopWidth: 1, borderTopColor: '#F3F4F6' },
+  wordRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingVertical: 9,
+    borderBottomWidth: 1,
+    borderBottomColor: '#F3F4F6',
+  },
+  wordSurface: { fontSize: 15, fontWeight: '600', color: '#111827' },
+  wordGloss: { flex: 1, marginLeft: 12, fontSize: 13, color: '#6B7280', textAlign: 'right' },
+  rootFlow: { marginTop: 10, fontSize: 11.5, color: '#9CA3AF', textAlign: 'center' },
+
+  startBtn: {
+    marginTop: 18,
+    backgroundColor: '#2563EB',
+    borderRadius: 12,
+    paddingVertical: 14,
+    alignItems: 'center',
+  },
+  startBtnText: { color: '#FFFFFF', fontSize: 16, fontWeight: '700' },
+  startHint: { marginTop: 8, fontSize: 11.5, color: '#9CA3AF', textAlign: 'center', lineHeight: 17 },
+
+  gateCard: {
+    marginTop: 14,
+    borderRadius: 16,
+    borderWidth: 1.5,
+    borderColor: '#E5E7EB',
+    backgroundColor: '#F9FAFB',
+    padding: 18,
+    gap: 12,
+  },
+  gateCardAmber: { borderColor: '#FCD34D', backgroundColor: '#FFFBEB' },
+  gateCardGreen: { borderColor: '#BBF7D0', backgroundColor: '#F0FDF4' },
+  gateTitle: { fontSize: 17, fontWeight: '800', color: '#111827' },
+  gateText: { fontSize: 13, color: '#374151', lineHeight: 20 },
+
+  errorCard: {
+    marginTop: 12,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: '#FECACA',
+    backgroundColor: '#FEF2F2',
+    padding: 12,
+  },
+  errorTitle: { fontSize: 17, fontWeight: '800', color: '#B91C1C' },
+  errorLine: { fontSize: 12.5, color: '#7F1D1D', lineHeight: 19, textAlign: 'center' },
+  errorHint: { marginTop: 4, fontSize: 11.5, color: '#9CA3AF', lineHeight: 17, textAlign: 'center' },
+  link: { fontSize: 14, color: '#2563EB', fontWeight: '600' },
+
+  footerLinks: { marginTop: 22, gap: 14, alignItems: 'center' },
+  footerLink: { fontSize: 13.5, color: '#2563EB', fontWeight: '600' },
+  pressed: { opacity: 0.7 },
+});

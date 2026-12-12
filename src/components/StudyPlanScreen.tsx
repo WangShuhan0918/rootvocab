@@ -220,7 +220,11 @@ export default function StudyPlanScreen({ standalone = false }: { standalone?: b
       ? `${plan.dueCount} 词待复习 · 约 ${reviewMinutes} 分钟`
       : '今日无到期复习';
 
-  const quotaReady = !!plan && plan.gate.reason === null && plan.newCap > 0;
+  const quotaReady =
+    !!plan &&
+    plan.gate.reason === null &&
+    plan.newCap > 0 &&
+    plan.newWords.length > 0;
   const step2Tone: StepTone = !plan
     ? 'locked'
     : plan.gate.reason === 'reviews'
@@ -242,8 +246,6 @@ export default function StudyPlanScreen({ standalone = false }: { standalone?: b
       : plan.gate.reason === 'quota'
         ? `今日已学 ${plan.newUsedToday}/${plan.configuredNewCap} 个新词`
         : `还可学 ${plan.newCap} 个新词 · 约 ${Math.round((plan.newCap * SECONDS_PER_NEW_WORD) / 60)} 分钟`;
-
-  const firstNewRootId = plan?.newWords[0]?.rootId ?? null;
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
@@ -339,16 +341,13 @@ export default function StudyPlanScreen({ standalone = false }: { standalone?: b
           tone={step2Tone}
           detail={step2Detail}
           action={
-            quotaReady && firstNewRootId ? (
+            quotaReady ? (
               <Pressable
                 accessibilityRole="button"
                 style={({ pressed }) => [styles.btn, pressed ? styles.pressed : null]}
-                onPress={() =>
-                  router.push({
-                    pathname: '/quiz/[rootId]',
-                    params: { rootId: firstNewRootId, level: '1' },
-                  })
-                }
+                // D23 修订（2026-12-12）：先到 /new-words 整体展示今日词根+单词，
+                // 再由总览页「开始学习」进首根 L1——不点按钮直冲答题
+                onPress={() => router.push('/new-words')}
               >
                 <Text style={styles.btnText}>开始学新词（{plan!.newWords.length} 词）</Text>
               </Pressable>

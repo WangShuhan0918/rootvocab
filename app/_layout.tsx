@@ -22,6 +22,7 @@ export default function RootLayout() {
         <Stack.Screen name="quiz/[rootId]" options={{ title: '答题', headerShown: false }} />
         <Stack.Screen name="summary" options={{ title: '训练总结', headerBackTitle: '返回' }} />
         <Stack.Screen name="plan" options={{ title: '学习计划', headerShown: false }} />
+        <Stack.Screen name="new-words" options={{ title: '今日新词', headerShown: false }} />
         <Stack.Screen name="debug" options={{ title: '调试', headerBackTitle: '返回' }} />
       </Stack>
     </>

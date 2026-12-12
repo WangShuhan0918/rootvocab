@@ -515,15 +515,7 @@ export default function ReviewScreen() {
             <Pressable
               accessibilityRole="button"
               style={({ pressed }) => [styles.btnPrimary, pressed ? styles.pressed : null]}
-              onPress={() => {
-                const first = plan?.newWords[0];
-                if (first) {
-                  router.push({
-                    pathname: '/quiz/[rootId]',
-                    params: { rootId: first.rootId, level: '1' },
-                  });
-                }
-              }}
+              onPress={() => router.push('/new-words')}
             >
               <Text style={styles.btnPrimaryText}>学新词（{afterGate.newCap} 词）</Text>
             </Pressable>
