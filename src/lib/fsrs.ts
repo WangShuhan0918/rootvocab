@@ -35,8 +35,18 @@ export type RetentionStep = (typeof RETENTION_STEPS)[number];
 export const FSRS6_WEIGHT_COUNT = 21;
 /** D22 §2.8：最大间隔（天） */
 export const MAX_INTERVAL_DAYS = 365;
-/** 新卡（重）学习步骤：Again/Hard 当日短步（D22 裁决 ④「Again → 当日 relearn」） */
-export const LEARNING_STEPS = ['10m'] as const;
+/**
+ * 新卡学习步骤（D22 裁决 ④ + D23 修订，用户 2026-12-11「第二天先复习」）。
+ *
+ * D23 把第二步从缺省改为 `1d`，使一次过（Good）的新词在**下一个自然日**到期：
+ * ts-fsrs 对 ≥1 天的步骤直接落 Review 态，配合 `review-plan.isDueForPlan` 的
+ * 按自然日呈现，得到「头天学、第二天一早先复习」的每日节奏。
+ * 实测（FSRS-6 官方权重、r=0.9、无 fuzz）：
+ *   Again → Learning +10 min · Hard → Learning +725 min（两步均值）·
+ *   Good → Review +1 d · Easy → Review +8 d
+ * Again 仍是 10 分钟短步，D22 裁决 ④ 的「当日 relearn」不变。
+ */
+export const LEARNING_STEPS = ['10m', '1d'] as const;
 /** 复习卡掉入再学习的步骤：10 分钟单步（D22 裁决 ④） */
 export const RELEARNING_STEPS = ['10m'] as const;
 
@@ -224,7 +234,11 @@ export function rowToCard(row: ReviewCardRow): FsrsCard {
   };
 }
 
-/** 行是否已到期（due ≤ now）；调度判定唯一入口，勿在别处手写日期比较 */
+/**
+ * 严格到期判定（due ≤ now，时间戳精度）。
+ * 计划「何时呈现」用的是 `review-plan.isDueForPlan`（Review 态按自然日，
+ * Learning/Relearning 仍走本函数的分钟精度）——两者是上下游关系，不是两套调度。
+ */
 export function isDue(row: ReviewCardRow, now: Date): boolean {
   return new Date(row.dueAt).getTime() <= now.getTime();
 }

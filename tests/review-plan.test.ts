@@ -5,8 +5,12 @@ import type { ReviewCardRow } from '../src/lib/fsrs';
 import {
   assembleDailyPlan,
   buildForecast,
+  buildStudyGate,
   DAILY_NEW_CAP,
+  DAILY_NEW_OPTIONS,
   DAILY_REVIEW_CAP,
+  isDueForPlan,
+  isValidDailyNewCap,
   planDisplay,
   SECONDS_PER_NEW_WORD,
   SECONDS_PER_REVIEW,
@@ -39,7 +43,13 @@ function row(wordId: string, dueAt: Date, over: Partial<ReviewCardRow> = {}): Re
 function assemble(
   rows: ReviewCardRow[],
   completedRoots: Record<string, string> = {},
-  caps: { newCap?: number; reviewCap?: number } = {},
+  opts: {
+    newCap?: number;
+    reviewCap?: number;
+    newUsedToday?: number;
+    /** 注入不同时刻（跨日/自然日边界测试用；缺省 NOW） */
+    now?: Date;
+  } = {},
 ) {
   return assembleDailyPlan({
     rows,
@@ -47,7 +57,7 @@ function assemble(
     wordsByRoot: bundle.wordsByRoot,
     rootOrderById: new Map(bundle.roots.map((r) => [r.id, r.order])),
     completedRoots,
-    ...caps,
+    ...opts,
   });
 }
 
@@ -230,7 +240,7 @@ describe('每日计划：退化与展示', () => {
     expect(plan.newWords.some((w) => w.wordId === w0.id)).toBe(false);
   });
 
-  it('自定义配额（设置页三档与测试注入）生效', () => {
+  it('自定义配额（计划页预设档与测试注入）生效', () => {
     const ids = bundle.words.map((w) => w.id).slice(0, 12);
     const rows = ids.map((id) => row(id, new Date(NOW.getTime() - DAY)));
     const plan = assemble(rows, {}, { newCap: 5, reviewCap: 10 });
@@ -240,5 +250,127 @@ describe('每日计划：退化与展示', () => {
     const ok = assemble([], {}, { newCap: 5, reviewCap: 10 });
     expect(ok.newWords).toHaveLength(5);
     expect(ok.newCap).toBe(5);
+    expect(ok.configuredNewCap).toBe(5);
+    expect(ok.reviewCap).toBe(10);
+  });
+});
+
+describe('D23 学习计划：配额预设与合法性闸门', () => {
+  it('预设档均为 5 的倍数且含默认 15；非法值拒绝', () => {
+    expect([...DAILY_NEW_OPTIONS]).toEqual([5, 10, 15, 20, 25, 30]);
+    expect(DAILY_NEW_OPTIONS).toContain(DAILY_NEW_CAP);
+    for (const n of DAILY_NEW_OPTIONS) expect(isValidDailyNewCap(n)).toBe(true);
+    expect(isValidDailyNewCap(7)).toBe(false);
+    expect(isValidDailyNewCap(35)).toBe(false);
+    expect(isValidDailyNewCap(0)).toBe(false);
+    expect(isValidDailyNewCap('15')).toBe(false);
+    expect(isValidDailyNewCap(15.5)).toBe(false);
+    expect(isValidDailyNewCap(Number.NaN)).toBe(false);
+  });
+});
+
+describe('D23 呈现口径：isDueForPlan（Review 按自然日，短步按时间戳）', () => {
+  const dayStartMs = startOfLocalDay(NOW).getTime();
+
+  it('Review 态：当天晚些到期 → 一早就算 due；明天到期 → 不算', () => {
+    const [r] = firstRoots(1);
+    const w = bundle.wordsByRoot.get(r)![0];
+    // 当天 20:00（本地）到期：严格时间戳下 now=凌晨时未到，自然日口径下已到
+    const morning = new Date(dayStartMs + 2 * 3_600_000); // 本地凌晨 2 点
+    const laterToday = row(w.id, new Date(dayStartMs + 20 * 3_600_000));
+    expect(isDueForPlan(laterToday, morning)).toBe(true);
+    // 明天中午到期（+36h 规避 DST 边界）→ 今天不算
+    const tomorrow = row(w.id, new Date(dayStartMs + 36 * 3_600_000));
+    expect(isDueForPlan(tomorrow, morning)).toBe(false);
+    // 昨天中午到期 → 超期，算 due
+    const yesterday = row(w.id, new Date(dayStartMs - 12 * 3_600_000));
+    expect(isDueForPlan(yesterday, morning)).toBe(true);
+  });
+
+  it('Review 态：非法 dueAt 不算 due（防御性，不阻断队列）', () => {
+    expect(isDueForPlan({ ...row('ghost', NOW), dueAt: 'not-a-date' }, NOW)).toBe(false);
+  });
+
+  it('Learning 态：10 分钟短步按时间戳，未到就是未到', () => {
+    const inTen = row('learn', new Date(NOW.getTime() + 10 * 60_000), {
+      state: 1,
+      scheduleStatus: 'learning',
+    });
+    expect(isDueForPlan(inTen, NOW)).toBe(false);
+    const past = row('learn', new Date(NOW.getTime() - 60_000), {
+      state: 1,
+      scheduleStatus: 'learning',
+    });
+    expect(isDueForPlan(past, NOW)).toBe(true);
+  });
+
+  it('计划装配采用 isDueForPlan：当天晚些到期的 Review 卡一早进入队列', () => {
+    const roots = firstRoots(1);
+    const w = bundle.wordsByRoot.get(roots[0])![0];
+    const morning = new Date(dayStartMs + 2 * 3_600_000);
+    const laterToday = row(w.id, new Date(dayStartMs + 20 * 3_600_000));
+    const plan = assemble([laterToday], {}, { now: morning });
+    expect(plan.dueCount).toBe(1);
+    expect(plan.review.map((x) => x.wordId)).toEqual([w.id]);
+    expect(plan.gate.reason).toBe('reviews');
+  });
+});
+
+describe('D23 学习计划：今日用量与闸门（先复习 → 再学新词）', () => {
+  it('用量抵扣剩余配额：10/15 已学 → 剩 5 词可学', () => {
+    const plan = assemble([], {}, { newCap: 15, newUsedToday: 10 });
+    expect(plan.newUsedToday).toBe(10);
+    expect(plan.newCap).toBe(5);
+    expect(plan.newWords).toHaveLength(5);
+    expect(plan.gate).toMatchObject({ locked: false, reason: null, newUsed: 10, newCap: 5 });
+  });
+
+  it('配额用尽 → 新词锁（reason quota），与积压暂停同为 0 但锁因不同', () => {
+    const plan = assemble([], {}, { newCap: 15, newUsedToday: 15 });
+    expect(plan.newCap).toBe(0);
+    expect(plan.newWords).toEqual([]);
+    expect(plan.gate).toMatchObject({ locked: true, reason: 'quota', newUsed: 15, configuredNewCap: 15 });
+    expect(planDisplay(plan).newText).toBe('0/15');
+
+    // 用量超过（中途调低配额）同样锁死
+    const lowered = assemble([], {}, { newCap: 10, newUsedToday: 15 });
+    expect(lowered.gate.reason).toBe('quota');
+  });
+
+  it('有到期复习 → 闸门 reason reviews，配额仍在但要先复习', () => {
+    const [r] = firstRoots(1);
+    const w = bundle.wordsByRoot.get(r)![0];
+    const plan = assemble([row(w.id, NOW)], {}, { newCap: 15, newUsedToday: 0 });
+    expect(plan.gate).toMatchObject({
+      locked: true,
+      reason: 'reviews',
+      dueCount: 1,
+      queueCount: 1,
+      newUsed: 0,
+      newCap: 15,
+    });
+    // 新词目标仍在（复习后可学 15），只是入口被闸门锁住
+    expect(plan.newWords).toHaveLength(15);
+  });
+
+  it('积压 → 新词配额整体暂停（D22 规则 2 保留），锁因归 reviews', () => {
+    const ids = bundle.words.map((w) => w.id).slice(0, 105);
+    const rows = ids.map((id, i) => row(id, new Date(NOW.getTime() - i * 3600_000)));
+    const plan = assemble(rows, {}, { newCap: 15, newUsedToday: 0 });
+    expect(plan.backlog).toBe(5);
+    expect(plan.newCap).toBe(0);
+    expect(plan.gate.reason).toBe('reviews'); // 有 100 词队列，先复习
+  });
+
+  it('buildStudyGate 裁决：队列 > 配额（reviews 优先），无队列才看配额', () => {
+    const base = { dueCount: 0, queueCount: 0, newUsed: 0, configuredNewCap: 15, newCap: 15 };
+    expect(buildStudyGate(base)).toMatchObject({ locked: false, reason: null });
+    expect(buildStudyGate({ ...base, queueCount: 3 })).toMatchObject({ locked: true, reason: 'reviews' });
+    expect(buildStudyGate({ ...base, newCap: 0 })).toMatchObject({ locked: true, reason: 'quota' });
+    // 队列与配额同耗尽：先报 reviews（有队列可清）
+    expect(buildStudyGate({ ...base, queueCount: 3, newCap: 0 })).toMatchObject({
+      locked: true,
+      reason: 'reviews',
+    });
   });
 });

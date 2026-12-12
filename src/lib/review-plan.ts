@@ -14,13 +14,34 @@
  *    已有 review_cards 的词防御性剔除（正常不会相交：播种与根完成同事务）。
  *    已完成根里的无卡词（L3 连败的 hard 词）不计入新词——走「重学该根」路径，
  *    3c 可另立「待补学」段。
+ *
+ * D23 增量（用户 2026-12-11「学习计划界面 + 第二天先复习」）：
+ *  - 新词配额可配：`newCap`（5/10/15/20/25/30，meta `daily_new_cap`）替代常量口径；
+ *  - 每日用量：`newUsedToday`（storage 按首次完成根累计）→ 剩余配额与「今日已满」闸门；
+ *  - 呈现口径：`isDueForPlan` 对 Review 态按自然日，落实「先复习再学新」的每日节奏；
+ *  - 闸门：`StudyGate`（reviews / quota）——纯展示决策，FSRS 仍是唯一间隔调度器。
  */
-import { isDue, type ReviewCardRow } from './fsrs';
+import { isDue, State, type ReviewCardRow } from './fsrs';
 
-/** D22 标准档（裁决 ②）：每日新词配额（= 3 个 5 词根） */
+/** D22 标准档（裁决 ②）：每日新词配额默认值（= 3 个 5 词根） */
 export const DAILY_NEW_CAP = 15;
 /** D22 标准档（裁决 ②）：每日复习配额（到期取满即停） */
 export const DAILY_REVIEW_CAP = 100;
+/**
+ * D23 学习计划（用户 2026-12-11「选择每天学习的单词数量」）：新词配额预设档。
+ * 每档都是 5 的倍数，与「每根 5 词」对齐；设置页/计划页按档写入 meta `daily_new_cap`。
+ */
+export const DAILY_NEW_OPTIONS = [5, 10, 15, 20, 25, 30] as const;
+export type DailyNewOption = (typeof DAILY_NEW_OPTIONS)[number];
+
+/** 新词配额合法性闸门（存储层写入前调用） */
+export function isValidDailyNewCap(n: unknown): n is DailyNewOption {
+  return (
+    typeof n === 'number' &&
+    Number.isInteger(n) &&
+    (DAILY_NEW_OPTIONS as readonly number[]).includes(n)
+  );
+}
 /** 单次词级回忆成本估计：cloze 主测约 12 s（§2.5 展示用） */
 export const SECONDS_PER_REVIEW = 12;
 /** 单个新词成本估计：root 学习会话 L1/L2/L3 全程约 90 s（§2.2 展示用） */
@@ -49,6 +70,42 @@ export interface ForecastDay {
   count: number;
 }
 
+export type StudyGateReason = 'reviews' | 'quota';
+
+/**
+ * 学习计划闸门（D23 用户 2026-12-11「第二天学习新词前先复习」）。
+ * 纯粹描述「现在能不能学新词」，不参与 FSRS 排期——间隔一律由 applyRating 决定。
+ */
+export interface StudyGate {
+  /** true = 新词学习入口被锁 */
+  locked: boolean;
+  /** 锁因：reviews = 有待复习队列（先复习）；quota = 今日新词配额已用完 */
+  reason: StudyGateReason | null;
+  /** 到期复习总数（含超出单次队列上限的顺延部分） */
+  dueCount: number;
+  /** 本次可入队复习数 = min(dueCount, reviewCap) */
+  queueCount: number;
+  /** 今日已学新词数（首次完成根的词数累计） */
+  newUsed: number;
+  /** 用户配置的新词日配额 */
+  configuredNewCap: number;
+  /** 生效剩余新词配额（积压时 0） */
+  newCap: number;
+}
+
+/** 闸门裁决：有复习队列 → 先复习；否则配额用尽 → 锁新词 */
+export function buildStudyGate(i: {
+  dueCount: number;
+  queueCount: number;
+  newUsed: number;
+  configuredNewCap: number;
+  newCap: number;
+}): StudyGate {
+  const reason: StudyGateReason | null =
+    i.queueCount > 0 ? 'reviews' : i.newCap <= 0 ? 'quota' : null;
+  return { locked: reason !== null, reason, ...i };
+}
+
 export interface DailyReviewPlan {
   /** 实际纳入今日队列的复习词（≤ reviewCap） */
   review: DueReviewItem[];
@@ -56,12 +113,20 @@ export interface DailyReviewPlan {
   dueCount: number;
   /** 顺延积压 = max(0, dueCount - reviewCap)；>0 时首页按 §2.5 标红并暂停新词 */
   backlog: number;
-  /** 今日可学新词（backlog>0 时恒为空） */
+  /** 今日可学新词（积压时恒为空；闸门锁定时仍保留以供「复习后解锁 N 词」展示） */
   newWords: NewWordItem[];
   /** 未完成根下的全部可学新词数（展示「15/820」这类总量时用） */
   newCount: number;
-  /** 生效新词配额：正常 15，积压时 0 */
+  /** 生效剩余新词配额 = max(0, configuredNewCap - newUsedToday)，积压时 0 */
   newCap: number;
+  /** 用户配置的新词日配额（展示分母，缺省 DAILY_NEW_CAP） */
+  configuredNewCap: number;
+  /** 单次复习入队上限（缺省 DAILY_REVIEW_CAP） */
+  reviewCap: number;
+  /** 今日已学新词（storage 按首次完成根累计，日期滚动自动清零） */
+  newUsedToday: number;
+  /** 学习计划闸门（先复习 / 配额已满） */
+  gate: StudyGate;
   /** 未来 7 日到期负载（首页柱状图；基于当前 due 快照，复习后自然前移） */
   forecast: ForecastDay[];
   /** 预计耗时（分钟，四舍五入；纯展示，不参与调度） */
@@ -78,9 +143,11 @@ export interface AssembleDailyPlanInput {
   rootOrderById: ReadonlyMap<string, number>;
   /** D15 已完成根表：rootId → 完成时间（空串 = 未完成） */
   completedRoots: Readonly<Record<string, string>>;
-  /** 覆盖默认配额（设置页三档 3c 接入；测试亦用） */
+  /** 覆盖默认新词配额（计划页预设档写入 meta；缺省 DAILY_NEW_CAP） */
   newCap?: number;
   reviewCap?: number;
+  /** 今日已学新词（storage 按首次完成根累计；缺省 0，测试与冷启动同口径） */
+  newUsedToday?: number;
 }
 
 /** 本地自然日零点：划分「超期 / 今日到期」的边界（与 Anki 收集日口径同类） */
@@ -98,10 +165,26 @@ function hash32(s: string): number {
   return h >>> 0;
 }
 
-/** YYYY-MM-DD（本地时区）：洗牌种子随日期变化 → 每天打乱方式不同 */
-function localDateKey(d: Date): string {
+/** YYYY-MM-DD（本地时区）：洗牌种子随日期变化 → 每天打乱方式不同；storage 累计用量亦用它 */
+export function localDateKey(d: Date): string {
   const p = (n: number) => String(n).padStart(2, '0');
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
+
+/**
+ * 计划呈现口径的到期判定（D23 用户 2026-12-11「第二天先复习」）。
+ * - Review 态按**本地自然日**：due 落在今天或更早即视为今天要复习。
+ *   头天晚上学的词（due = 次日此刻）第二天一早就在队列里，落实「先复习再学新」。
+ *   提前呈现不改 FSRS：applyRating 按实际流逝天数重算间隔（Anki 收集日同构）。
+ * - Learning/Relearning 按时间戳：Again → 10 分钟重测这类短步必须精确。
+ */
+export function isDueForPlan(row: ReviewCardRow, now: Date): boolean {
+  if (row.state === State.Review) {
+    const due = new Date(row.dueAt);
+    if (!Number.isFinite(due.getTime())) return false;
+    return localDateKey(due) <= localDateKey(now);
+  }
+  return isDue(row, now);
 }
 
 const DAY_MS = 86_400_000;
@@ -138,8 +221,9 @@ export function buildForecast(
 }
 
 export function assembleDailyPlan(input: AssembleDailyPlanInput): DailyReviewPlan {
-  const newCap = input.newCap ?? DAILY_NEW_CAP;
+  const configuredNewCap = input.newCap ?? DAILY_NEW_CAP;
   const reviewCap = input.reviewCap ?? DAILY_REVIEW_CAP;
+  const newUsedToday = input.newUsedToday ?? 0;
   const dayStartMs = startOfLocalDay(input.now).getTime();
   const dateKey = localDateKey(input.now);
   const rootOrder = (rootId: string | null): number =>
@@ -149,7 +233,7 @@ export function assembleDailyPlan(input: AssembleDailyPlanInput): DailyReviewPla
   const overdue: DueReviewItem[] = [];
   const today: DueReviewItem[] = [];
   for (const row of input.rows) {
-    if (!isDue(row, input.now)) continue;
+    if (!isDueForPlan(row, input.now)) continue;
     const rootId = findRootOfWord(input, row.wordId);
     const item: DueReviewItem = {
       wordId: row.wordId,
@@ -181,7 +265,8 @@ export function assembleDailyPlan(input: AssembleDailyPlanInput): DailyReviewPla
 
   // ── 新词：未完成根的词（root 会话发放，按 root.order 推进） ──
   const cardWordIds = new Set(input.rows.map((r) => r.wordId));
-  const newCapEffective = backlog > 0 ? 0 : newCap;
+  // D23：剩余配额 = 配置 - 今日已学；有顺延积压时按 D22 规则 2 整体暂停
+  const newCapEffective = backlog > 0 ? 0 : Math.max(0, configuredNewCap - newUsedToday);
   const newWords: NewWordItem[] = [];
   let newCount = 0;
   const rootEntries = [...input.wordsByRoot.entries()].sort(
@@ -204,6 +289,13 @@ export function assembleDailyPlan(input: AssembleDailyPlanInput): DailyReviewPla
         );
 
   const forecast = buildForecast(input.rows, input.now, 7);
+  const gate = buildStudyGate({
+    dueCount,
+    queueCount: review.length,
+    newUsed: newUsedToday,
+    configuredNewCap,
+    newCap: newCapEffective,
+  });
 
   return {
     review,
@@ -212,6 +304,10 @@ export function assembleDailyPlan(input: AssembleDailyPlanInput): DailyReviewPla
     newWords,
     newCount,
     newCap: newCapEffective,
+    configuredNewCap,
+    reviewCap,
+    newUsedToday,
+    gate,
     forecast,
     estimatedMinutes,
   };
@@ -228,15 +324,19 @@ function findRootOfWord(
   return null;
 }
 
-/** 首页展示分子：实际可复习/可学数（§2.5「42/100 · 12/15」） */
+/**
+ * 首页展示分子（§2.5「42/100 · 12/15」，D23 起分母改用计划实配额）：
+ * - reviewText = 到期数/单次上限（积压时超限标红）
+ * - newText = 今日剩余可学/配置配额（积压或已学满时 0，锁因由 plan.gate 说明）
+ */
 export function planDisplay(plan: DailyReviewPlan): {
   reviewText: string;
   newText: string;
   hasBacklog: boolean;
 } {
   return {
-    reviewText: `${plan.dueCount}/${DAILY_REVIEW_CAP}`,
-    newText: `${plan.newWords.length}/${DAILY_NEW_CAP}`,
+    reviewText: `${plan.dueCount}/${plan.reviewCap}`,
+    newText: `${plan.newWords.length}/${plan.configuredNewCap}`,
     hasBacklog: plan.backlog > 0,
   };
 }

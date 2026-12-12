@@ -10,12 +10,10 @@ import type { StartLevel } from '@/lib/session';
 import { partitionRootsByLearned } from '@/lib/progress';
 import {
   buildDailyReviewPlan,
-  DAILY_REVIEW_CAP,
   type DailyReviewPlan,
 } from '@/lib/review';
 import { planDisplay } from '@/lib/review-plan';
 import {
-  finishActiveSessions,
   getAnyActiveSession,
   getCompletedRoots,
   getRecentAccuracy,
@@ -54,21 +52,26 @@ const CATEGORIES: Array<{ key: Category; label: string }> = [
 ];
 
 /**
- * D22 首页「今日复习」状态卡：配额计数 + 7 日 forecast + 近 7 日答对率 + 开始复习。
- * - `dueCount/100`、`新词数/15` 为 §2.5 展示口径；backlog>0 整行标红并注明新词暂停
+ * D22+D23 首页「学习计划」状态卡：配额计数 + 7 日 forecast + 近 7 日答对率 + 今日两段流程。
+ * - `dueCount/上限`、`剩余新词/配置配额` 为 §2.5 展示口径；backlog>0 整行标红并注明新词暂停
  * - forecast = 未来 7 日到期负载柱（Anki forecast 同构；超期归首柱；纯展示）
+ * - 流程按钮随闸门切换：先复习（dueCount>0）→ 学新词（闸门开且有额度）
  * - 无 due 且无新词 → 「已全部完成」静默态
- * - 「设置」入口（r 三档 / 调度参数 / 优化器）挂在卡片头（D22 3c-1/4）
+ * - 卡片头挂「计划」（D23 配额预设 + 今日流程总览）与「设置」（r 三档 / 优化器）
  */
 function TodayReviewPanel({
   plan,
   accuracy,
   onStart,
+  onLearnNew,
+  onPlan,
   onSettings,
 }: {
   plan: DailyReviewPlan;
   accuracy: { correct: number; total: number } | null;
   onStart: () => void;
+  onLearnNew: (rootId: string) => void;
+  onPlan: () => void;
   onSettings: () => void;
 }) {
   const { reviewText, newText, hasBacklog } = planDisplay(plan);
@@ -81,11 +84,16 @@ function TodayReviewPanel({
   return (
     <View style={styles.todayCard}>
       <View style={styles.todayHeader}>
-        <Text style={styles.todayTitle}>今日复习</Text>
+        <Text style={styles.todayTitle}>学习计划</Text>
         {idle ? <Text style={styles.todayIdle}>已全部完成</Text> : null}
-        <Pressable accessibilityRole="button" onPress={onSettings}>
-          <Text style={styles.todaySettings}>设置</Text>
-        </Pressable>
+        <View style={styles.todayLinks}>
+          <Pressable accessibilityRole="button" onPress={onPlan}>
+            <Text style={styles.todaySettings}>计划</Text>
+          </Pressable>
+          <Pressable accessibilityRole="button" onPress={onSettings}>
+            <Text style={styles.todaySettings}>设置</Text>
+          </Pressable>
+        </View>
       </View>
       {idle ? null : (
         <>
@@ -126,7 +134,7 @@ function TodayReviewPanel({
             </Text>
           ) : null}
 
-          {/* D22 3b：开始复习 → /review 会话（无到期词则不出现） */}
+          {/* D22 3b + D23：先复习 → 闸门开后学新词（流程按钮随闸门切换） */}
           {plan.dueCount > 0 ? (
             <Pressable
               accessibilityRole="button"
@@ -135,14 +143,33 @@ function TodayReviewPanel({
             >
               <Text style={styles.todayBtnText}>开始复习（{plan.review.length} 词）</Text>
             </Pressable>
+          ) : !plan.gate.locked && plan.newCap > 0 && plan.newWords.length > 0 ? (
+            <Pressable
+              accessibilityRole="button"
+              style={({ pressed }) => [styles.todayBtn, pressed ? styles.pressed : null]}
+              onPress={() => {
+                const first = plan.newWords[0];
+                if (first) onLearnNew(first.rootId);
+              }}
+            >
+              <Text style={styles.todayBtnText}>学新词（{plan.newWords.length} 词）</Text>
+            </Pressable>
           ) : null}
           {hasBacklog ? (
             <Text style={styles.todayAlert}>
-              积压 {plan.backlog} 条超出配额将顺延（到期时刻不变，FSRS 排期不受影响）；新词已暂停发放
+              积压 {plan.backlog} 条超出配额将顺延（到期时刻不变，FSRS 排期不受影响）；先复习清积压，新词已暂停
+            </Text>
+          ) : plan.gate.reason === 'reviews' ? (
+            <Text style={styles.todayHint}>
+              先复习再学新词：完成 {plan.dueCount} 词复习后，解锁 {plan.newCap} 个新词
+            </Text>
+          ) : plan.gate.reason === 'quota' ? (
+            <Text style={styles.todayHint}>
+              今日新词目标已完成（{plan.newUsedToday}/{plan.configuredNewCap}），明天继续
             </Text>
           ) : (
             <Text style={styles.todayHint}>
-              到期取满 {DAILY_REVIEW_CAP} 条即止，余者顺延；新词配额 {plan.newCap}/日
+              到期取满 {plan.reviewCap} 条即止，余者顺延；今日还可学 {plan.newCap} 个新词
             </Text>
           )}
         </>
@@ -228,15 +255,13 @@ export default function HomeScreen() {
   }, [bundle, completedAtByRoot]);
 
   const startRoot = useCallback(
-    async (rootId: string, restart: boolean, level: StartLevel) => {
-      if (restart) {
-        // 重新开始 = 尊重所选层级（D11）；继续 = 在途恢复优先，level 会被忽略（D6）
-        await finishActiveSessions(rootId);
-        setActiveRootId((cur) => (cur === rootId ? null : cur));
-      }
+    (rootId: string, restart: boolean, level: StartLevel) => {
+      // 重新开始改走路由参数（restart=1）而非首页先 finishActiveSessions：
+      // D23 闸门在 useSession 内先于 finish 判定，被锁时**不会毁掉在途进度**。
+      // 继续 = 在途恢复优先，level 会被忽略（D6）；重开 = 尊重所选层级（D11）。
       router.push({
         pathname: '/quiz/[rootId]',
-        params: { rootId, level: String(level) },
+        params: { rootId, level: String(level), ...(restart ? { restart: '1' } : {}) },
       });
     },
     [router],
@@ -318,6 +343,8 @@ export default function HomeScreen() {
           plan={plan}
           accuracy={accuracy}
           onStart={() => router.push('/review')}
+          onLearnNew={(rootId) => startRoot(rootId, false, startLevels[rootId] ?? 1)}
+          onPlan={() => router.push('/plan')}
           onSettings={() => router.push('/settings')}
         />
       ) : null}
@@ -367,6 +394,9 @@ export default function HomeScreen() {
             const isActive = activeRootId === root.id;
             const learnedAt = completedAtByRoot[root.id];
             const learnedDate = formatShortDate(learnedAt);
+            // D23：未完成根 = 学新词路径 → 闸门锁定时改「先复习/已满」；
+            // 已完成根的重学是巩固复习，不锁（在途会话的继续也不锁）
+            const gateReason = !learnedAt && !isActive ? (plan?.gate.reason ?? null) : null;
         return (
           <View key={root.id} style={styles.card}>
             <View style={styles.cardHeader}>
@@ -458,7 +488,21 @@ export default function HomeScreen() {
             </View>
 
             <View style={styles.actions}>
-              {isActive ? (
+              {gateReason === 'reviews' ? (
+                <Pressable
+                  accessibilityRole="button"
+                  style={({ pressed }) => [styles.primaryBtn, styles.lockAmberBtn, pressed ? styles.pressed : null]}
+                  onPress={() => router.push('/review')}
+                >
+                  <Text style={styles.lockAmberText}>先复习（{plan!.gate.dueCount} 词）</Text>
+                </Pressable>
+              ) : gateReason === 'quota' ? (
+                <View style={[styles.primaryBtn, styles.lockGreenBtn]}>
+                  <Text style={styles.lockGreenText}>
+                    今日新词已完成 {plan!.gate.newUsed}/{plan!.gate.configuredNewCap}
+                  </Text>
+                </View>
+              ) : isActive ? (
                 <>
                   <Pressable
                     style={({ pressed }) => [styles.primaryBtn, pressed ? styles.pressed : null]}
@@ -616,6 +660,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   secondaryText: { color: '#374151', fontWeight: '600', fontSize: 15 },
+  // D23 闸门锁定态：amber = 先复习（可点）；green = 今日新词已满（只读）
+  lockAmberBtn: { backgroundColor: '#FEF3C7', borderWidth: 1.5, borderColor: '#FCD34D' },
+  lockAmberText: { color: '#92400E', fontWeight: '700', fontSize: 14 },
+  lockGreenBtn: { backgroundColor: '#DCFCE7', borderWidth: 1.5, borderColor: '#BBF7D0' },
+  lockGreenText: { color: '#15803D', fontWeight: '700', fontSize: 13 },
   pressed: { opacity: 0.7 },
   // D22 3a：首页「今日复习」状态卡
   todayCard: {
@@ -635,6 +684,7 @@ const styles = StyleSheet.create({
   todayHint: { marginTop: 8, fontSize: 11, color: '#60A5FA' },
   todayAlert: { marginTop: 8, fontSize: 11, color: '#B91C1C', lineHeight: 16 },
   todaySettings: { fontSize: 12, color: '#2563EB', fontWeight: '600' },
+  todayLinks: { flexDirection: 'row', gap: 12 },
   forecast: {
     flexDirection: 'row',
     justifyContent: 'space-between',

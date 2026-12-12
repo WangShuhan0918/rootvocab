@@ -13,6 +13,12 @@ import {
   type ReviewCardRow,
 } from './fsrs';
 import { normalizeSessionState, type SessionState } from './session';
+import {
+  DAILY_NEW_CAP,
+  DAILY_NEW_OPTIONS,
+  isValidDailyNewCap,
+  localDateKey,
+} from './review-plan';
 import { reviewCardMigrationSql, SCHEMA_SQL } from './storage-schema';
 
 const DB_NAME = 'rootvocab.db';
@@ -142,6 +148,62 @@ function isFinished(state: SessionState): boolean {
 
 /** 已学习词根登记键（meta 表）：JSON { rootId: 最近完成时间 }（D15） */
 const COMPLETED_ROOTS_KEY = 'completed_roots';
+/** 每日新词配额键（D23 计划页预设档）：十进制整数字符串，缺省 DAILY_NEW_CAP */
+const DAILY_NEW_CAP_KEY = 'daily_new_cap';
+/** 今日新词用量键（D23）：JSON { date: 'YYYY-MM-DD', words: number }，日期滚动自动清零 */
+const DAILY_NEW_USAGE_KEY = 'daily_new_usage';
+
+interface DailyNewUsage {
+  /** 用量所属本地日期键 */
+  date: string;
+  words: number;
+}
+
+/** 读今日新词用量；缺失/损坏一律按 0（不阻断学习） */
+async function readDailyNewUsageTx(db: SQLiteDatabase): Promise<DailyNewUsage> {
+  const row = await db.getFirstAsync<{ value: string }>(
+    `SELECT value FROM meta WHERE key = ?`,
+    DAILY_NEW_USAGE_KEY,
+  );
+  if (!row) return { date: '', words: 0 };
+  try {
+    const parsed: unknown = JSON.parse(row.value);
+    if (
+      parsed &&
+      typeof parsed === 'object' &&
+      typeof (parsed as DailyNewUsage).date === 'string' &&
+      typeof (parsed as DailyNewUsage).words === 'number' &&
+      Number.isFinite((parsed as DailyNewUsage).words) &&
+      (parsed as DailyNewUsage).words >= 0
+    ) {
+      const p = parsed as DailyNewUsage;
+      return { date: p.date, words: Math.floor(p.words) };
+    }
+  } catch {
+    // 损坏按 0 处理
+  }
+  return { date: '', words: 0 };
+}
+
+async function writeDailyNewUsageTx(db: SQLiteDatabase, usage: DailyNewUsage): Promise<void> {
+  await db.runAsync(
+    `INSERT INTO meta (key, value) VALUES (?, ?)
+     ON CONFLICT(key) DO UPDATE SET value = excluded.value`,
+    DAILY_NEW_USAGE_KEY,
+    JSON.stringify(usage),
+  );
+}
+
+/**
+ * 今日已学新词数（D23）。storage 写入路径只在「根首次完成」时累计，
+ * 日期键与完成时刻同源（本地自然日）→ 次日读取自动为 0，无需重置任务。
+ */
+export async function getDailyNewUsage(now: Date = new Date()): Promise<number> {
+  await initStorage();
+  const db = await getDb();
+  const usage = await readDailyNewUsageTx(db);
+  return usage.date === localDateKey(now) ? usage.words : 0;
+}
 
 /** 事务内读已学习表；meta 缺失/损坏一律返回空表（下次写入重建，不阻断落库） */
 async function readCompletedRootsTx(db: SQLiteDatabase): Promise<Record<string, string>> {
@@ -161,13 +223,19 @@ async function readCompletedRootsTx(db: SQLiteDatabase): Promise<Record<string, 
   return {};
 }
 
-/** 事务内登记根已完成（幂等；再次完成覆盖为更新的时间戳） */
+/**
+ * 事务内登记根已完成（幂等；再次完成覆盖为更新的时间戳）。
+ * D23：**仅首次完成**累加今日新词用量（`newWordCount` = 该会话词数）——
+ * 重学已完成的根是巩固复习，不占新词配额；用量与完成登记同事务，原子一致。
+ */
 async function recordRootCompletedTx(
   db: SQLiteDatabase,
   rootId: string,
   completedAt: string,
+  newWordCount: number,
 ): Promise<void> {
   const all = await readCompletedRootsTx(db);
+  const firstCompletion = !all[rootId]; // 重学根（已有记录）不计新词用量
   all[rootId] = completedAt;
   await db.runAsync(
     `INSERT INTO meta (key, value) VALUES (?, ?)
@@ -175,6 +243,14 @@ async function recordRootCompletedTx(
     COMPLETED_ROOTS_KEY,
     JSON.stringify(all),
   );
+  if (firstCompletion && newWordCount > 0) {
+    const dateKey = localDateKey(new Date(completedAt));
+    const usage = await readDailyNewUsageTx(db);
+    await writeDailyNewUsageTx(db, {
+      date: dateKey,
+      words: usage.date === dateKey ? usage.words + newWordCount : newWordCount,
+    });
+  }
 }
 
 /**
@@ -242,7 +318,12 @@ async function saveSessionTx(db: SQLiteDatabase, state: SessionState): Promise<v
   // 总结页重存都会登记；abort 路径（finishActiveSessions 直改 status、
   // 不带 phase=summary/finishedAt）天然不会被算作完成。
   if (isFinished(state) && state.finishedAt) {
-    await recordRootCompletedTx(db, state.rootId, state.finishedAt);
+    await recordRootCompletedTx(
+      db,
+      state.rootId,
+      state.finishedAt,
+      Object.keys(state.wordStatuses).length, // D23：首次完成计入今日新词用量
+    );
     await seedReviewCardsForCompletedSessionTx(db, state); // D22 3a：通关词播种 FSRS（幂等）
   }
 }
@@ -391,19 +472,48 @@ export interface AppSettings {
   desiredRetention: RetentionStep;
   /** 个性化 FSRS-6 权重；null = 官方默认 */
   optimizedWeights: number[] | null;
+  /** 每日新词配额（D23 计划页预设档；缺省 DAILY_NEW_CAP） */
+  dailyNewCap: number;
 }
 
-/** 用户调度设置（缺省 = D22 默认口径） */
+/** 用户调度设置（缺省 = D22/D23 默认口径） */
 export async function getSettings(): Promise<AppSettings> {
   await initStorage();
   const db = await getDb();
   const config = await readFsrsConfigTx(db);
+  const capRow = await db.getFirstAsync<{ value: string }>(
+    `SELECT value FROM meta WHERE key = ?`,
+    DAILY_NEW_CAP_KEY,
+  );
+  let dailyNewCap = DAILY_NEW_CAP;
+  if (capRow) {
+    const n = Number(capRow.value);
+    if (isValidDailyNewCap(n)) dailyNewCap = n;
+  }
   return {
     desiredRetention: (isValidRetention(config.desiredRetention)
       ? config.desiredRetention
       : DESIRED_RETENTION) as RetentionStep,
     optimizedWeights: config.weights ? [...config.weights] : null,
+    dailyNewCap,
   };
+}
+
+/** 写每日新词配额（D23 计划页预设档；非法值抛错不落库） */
+export async function setDailyNewCap(n: number): Promise<void> {
+  if (!isValidDailyNewCap(n)) {
+    throw new Error(
+      `非法每日新词配额：${String(n)}（须为 ${DAILY_NEW_OPTIONS.join('/')} 之一）`,
+    );
+  }
+  await initStorage();
+  const db = await getDb();
+  await db.runAsync(
+    `INSERT INTO meta (key, value) VALUES (?, ?)
+     ON CONFLICT(key) DO UPDATE SET value = excluded.value`,
+    DAILY_NEW_CAP_KEY,
+    String(n),
+  );
 }
 
 /** 写目标保持率（合法性由调用方 + 此处双闸） */
@@ -639,7 +749,8 @@ export async function clearAllData(): Promise<void> {
     await db.runAsync('DELETE FROM response_events');
     await db.runAsync('DELETE FROM sessions');
     await db.runAsync('DELETE FROM review_cards'); // D22 3a：复习调度状态一并清空
-    await db.runAsync('DELETE FROM meta WHERE key = ?', COMPLETED_ROOTS_KEY);
+    // 学习数据清空（含 D23 今日用量）；配额/保持率属偏好，与权重同留
+    await db.runAsync('DELETE FROM meta WHERE key IN (?, ?)', COMPLETED_ROOTS_KEY, DAILY_NEW_USAGE_KEY);
   });
 }
 

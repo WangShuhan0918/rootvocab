@@ -25,13 +25,41 @@ import {
 const T0 = new Date('2026-01-01T10:00:00.000Z');
 const MIN = 60_000;
 
-describe('fsrs 内核：配置口径（D22 裁决 ③④⑤）', () => {
-  it('FSRS-6 / r=0.9 / 最大间隔 365d / 10 分钟单步', () => {
+describe('fsrs 内核：配置口径（D22 裁决 ③④⑤ + D23 修订）', () => {
+  it('FSRS-6 / r=0.9 / 最大间隔 365d / 学习步 [10m, 1d]（Again 仍 10 分钟）', () => {
     expect(FSRS_VERSION).toBe('FSRS-6');
     expect(DESIRED_RETENTION).toBe(0.9);
     expect(MAX_INTERVAL_DAYS).toBe(365);
-    expect([...LEARNING_STEPS]).toEqual(['10m']);
+    // D23：第二步 1d → 一次过的新词次日到期（配合 review-plan 自然日呈现）
+    expect([...LEARNING_STEPS]).toEqual(['10m', '1d']);
     expect([...RELEARNING_STEPS]).toEqual(['10m']);
+  });
+
+  it('D23 次日首复习：Good 播种 → 次日 Review；Hard → 725min Learning；Easy → 8d', async () => {
+    const good = await seedCard('d23g', Rating.Good, T0);
+    expect(good.state).toBe(State.Review);
+    expect((good.dueAt.getTime() - T0.getTime()) / 86_400_000).toBeCloseTo(1, 6);
+
+    const hard = await seedCard('d23h', Rating.Hard, T0);
+    expect(hard.state).toBe(State.Learning);
+    // Hard = (10m + 1d) / 2 = 725 min（ts-fsrs 两步取均值）
+    expect((hard.dueAt.getTime() - T0.getTime()) / 60_000).toBeCloseTo(725, 4);
+
+    const easy = await seedCard('d23e', Rating.Easy, T0);
+    expect(easy.state).toBe(State.Review);
+    expect((easy.dueAt.getTime() - T0.getTime()) / 86_400_000).toBeCloseTo(8, 6);
+
+    // Again 短步不变（D22 裁决 ④「Again → 当日 relearn」）
+    const again = await seedCard('d23a', Rating.Again, T0);
+    expect((again.dueAt.getTime() - T0.getTime()) / MIN).toBeCloseTo(10, 6);
+  });
+
+  it('Learning 态补对：Again → 10min → Good 推进到 1d 步', async () => {
+    const card = await seedCard('d23l', Rating.Again, T0);
+    const afterGood = await applyRating('d23l', card, Rating.Good, card.dueAt);
+    // ts-fsrs 对 ≥1 天的步骤直接落 Review 态（计划按自然日呈现它）
+    expect(afterGood.state).toBe(State.Review);
+    expect((afterGood.dueAt.getTime() - card.dueAt.getTime()) / 86_400_000).toBeCloseTo(1, 6);
   });
 });
 

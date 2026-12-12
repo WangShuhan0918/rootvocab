@@ -27,13 +27,16 @@ const POS_LABEL: Record<string, string> = {
 
 export default function QuizScreen() {
   // D11：起始层级走路由参数，不落 SessionState；恢复分支会忽略它（D6）
-  const { rootId, level, words } = useLocalSearchParams<{
+  const { rootId, level, words, restart } = useLocalSearchParams<{
     rootId: string;
     level?: string;
     words?: string;
+    /** '1' = 显式重开（首页「重新开始」）；缺省 = 在途恢复优先 */
+    restart?: string;
   }>();
   const startLevel = parseStartLevel(level);
   const wordIds = words && words.trim() ? words.split(',').map((s) => s.trim()).filter(Boolean) : undefined;
+  const restartRequested = restart === '1';
   const router = useRouter();
   const bundle = useMemo<DataBundle>(() => getDataBundle(), []);
   const {
@@ -45,9 +48,10 @@ export default function QuizScreen() {
     lastPassNo,
     lastScaffolded,
     resumed,
+    blocked,
     submit,
     dismissResult,
-  } = useSession(rootId, { startLevel, wordIds });
+  } = useSession(rootId, { startLevel, wordIds, restart: restartRequested });
 
   const question = state ? getCurrentQuestion(state, bundle) : null;
   // 多遍拼写共用同一个 qid，必须把出现次序并进 key，否则后一遍不会清空前一遍的输入
@@ -149,6 +153,41 @@ export default function QuizScreen() {
         <Pressable style={styles.btn} onPress={() => router.back()}>
           <Text style={styles.btnText}>返回</Text>
         </Pressable>
+      </ScrollView>
+    );
+  }
+
+  // D23 学习计划闸门：先复习再学新词 / 今日新词配额已满 → 不建会话
+  if (blocked) {
+    const reviewFirst = blocked.reason === 'reviews';
+    return (
+      <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+        <View style={styles.blockCard}>
+          <Text style={styles.blockTitle}>
+            {reviewFirst ? '今天先复习，再学新词' : '今日新词目标已完成'}
+          </Text>
+          <Text style={styles.blockText}>
+            {reviewFirst
+              ? `还有 ${blocked.dueCount} 词到期待复习（本次可复习 ${blocked.queueCount} 词）。`
+              : `今天已学 ${blocked.newUsed}/${blocked.configuredNewCap} 个新词，明天继续。`}
+          </Text>
+          {reviewFirst ? (
+            <Pressable
+              accessibilityRole="button"
+              style={styles.btn}
+              onPress={() => router.push('/review')}
+            >
+              <Text style={styles.btnText}>去复习</Text>
+            </Pressable>
+          ) : null}
+          <Pressable
+            accessibilityRole="button"
+            style={styles.btnSecondary}
+            onPress={() => router.back()}
+          >
+            <Text style={styles.btnSecondaryText}>返回</Text>
+          </Pressable>
+        </View>
       </ScrollView>
     );
   }
@@ -610,6 +649,15 @@ const styles = StyleSheet.create({
   },
   btnDisabled: { backgroundColor: '#93C5FD' },
   btnText: { color: '#FFFFFF', fontWeight: '700', fontSize: 15 },
+  btnSecondary: {
+    marginTop: 10,
+    borderWidth: 1.5,
+    borderColor: '#D1D5DB',
+    borderRadius: 12,
+    paddingVertical: 12,
+    alignItems: 'center',
+  },
+  btnSecondaryText: { color: '#374151', fontWeight: '600', fontSize: 15 },
   pressed: { opacity: 0.7 },
   feedback: {},
   grade: { fontSize: 20, fontWeight: '800' },
@@ -652,4 +700,15 @@ const styles = StyleSheet.create({
   footerHint: { marginTop: 16, fontSize: 11, color: '#9CA3AF', textAlign: 'center' },
   errorTitle: { fontSize: 18, fontWeight: '800', color: '#B91C1C' },
   errorText: { marginTop: 8, fontSize: 13, color: '#7F1D1D', lineHeight: 19 },
+  // D23 学习计划闸门拦截屏（先复习 / 配额已满）
+  blockCard: {
+    marginTop: 40,
+    backgroundColor: '#FFFBEB',
+    borderWidth: 1,
+    borderColor: '#FCD34D',
+    borderRadius: 16,
+    padding: 20,
+  },
+  blockTitle: { fontSize: 19, fontWeight: '800', color: '#92400E' },
+  blockText: { marginTop: 10, fontSize: 14, color: '#78350F', lineHeight: 21 },
 });

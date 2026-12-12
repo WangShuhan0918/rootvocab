@@ -152,6 +152,16 @@ export default function SettingsScreen() {
         </Link>
       </View>
 
+      {/* D23：每日新词配额与今日流程在「学习计划」页维护 */}
+      <Link href="/plan" asChild>
+        <Pressable
+          accessibilityRole="button"
+          style={({ pressed }) => [styles.planRow, pressed && styles.pressed]}
+        >
+          <Text style={styles.planRowText}>学习计划（每日新词配额 / 今日流程）→</Text>
+        </Pressable>
+      </Link>
+
       {loading || !settings ? (
         <Text style={styles.loading}>载入中…</Text>
       ) : (
@@ -287,6 +297,17 @@ const styles = StyleSheet.create({
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 },
   title: { fontSize: 22, fontWeight: '800', color: '#111827' },
   back: { fontSize: 14, color: '#2563EB', fontWeight: '600' },
+  planRow: {
+    marginTop: 6,
+    marginBottom: 4,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: '#BFDBFE',
+    backgroundColor: '#EFF6FF',
+    paddingVertical: 12,
+    paddingHorizontal: 14,
+  },
+  planRowText: { fontSize: 13.5, fontWeight: '700', color: '#1D4ED8' },
   loading: { fontSize: 14, color: '#6B7280', marginTop: 20 },
   section: {
     backgroundColor: '#F9FAFB',

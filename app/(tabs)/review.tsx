@@ -14,7 +14,7 @@
  * schema.ts 零改动（mode='review' 已预埋）；now 全部注入，无生成物墙钟。
  */
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'expo-router';
+import { Link, useRouter } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { ClozeBlank } from '@/components/ClozeBlank';
@@ -37,11 +37,18 @@ import {
   type ReviewCardRow,
 } from '@/lib/fsrs';
 import { useHotkeys } from '@/lib/keyboard';
-import { assembleDailyPlan, DAILY_REVIEW_CAP, type DailyReviewPlan } from '@/lib/review-plan';
+import { checkStudyGate } from '@/lib/review';
+import {
+  assembleDailyPlan,
+  DAILY_REVIEW_CAP,
+  type DailyReviewPlan,
+  type StudyGate,
+} from '@/lib/review-plan';
 import { buildReviewVisit, type ReviewVisitItem } from '@/lib/review-session';
 import {
   getCompletedRoots,
   getConfusionPairs,
+  getDailyNewUsage,
   getSettings,
   initStorage,
   listReviewCards,
@@ -69,6 +76,7 @@ function formatElapsed(iso: string, nowMs: number): string {
 }
 
 export default function ReviewScreen() {
+  const router = useRouter();
   const [bundle, setBundle] = useState<DataBundle | null>(null);
   const [plan, setPlan] = useState<DailyReviewPlan | null>(null);
   const [visit, setVisit] = useState<ReviewVisitItem[]>([]);
@@ -104,6 +112,9 @@ export default function ReviewScreen() {
 
   const shownAtRef = useRef(Date.now());
   const latchRef = useRef(false); // 同步防重：键盘+按钮双触发时只提交一次
+  /** D23：收口页的后续闸门（去学新词 / 还有复习 / 配额已满） */
+  const [afterGate, setAfterGate] = useState<StudyGate | null>(null);
+  const [afterLoading, setAfterLoading] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -111,21 +122,26 @@ export default function ReviewScreen() {
       try {
         const b = getDataBundle();
         await initStorage();
-        const [completed, rows, pairs, appSettings] = await Promise.all([
+        const now = new Date();
+        const [completed, rows, pairs, appSettings, newUsedToday] = await Promise.all([
           getCompletedRoots(),
           listReviewCards(),
           getConfusionPairs(),
           getSettings(),
+          getDailyNewUsage(now),
         ]);
         if (cancelled) return;
 
-        const now = new Date();
         const assembled = assembleDailyPlan({
           rows,
           now,
           wordsByRoot: b.wordsByRoot,
           rootOrderById: new Map(b.roots.map((r) => [r.id, r.order])),
           completedRoots: completed,
+          // D23：计划页配额与今日用量一并生效（与首页/闸门同源）
+          newCap: appSettings.dailyNewCap,
+          reviewCap: DAILY_REVIEW_CAP,
+          newUsedToday,
         });
         const cardMap = new Map(rows.map((r) => [r.wordId, r]));
 
@@ -180,6 +196,27 @@ export default function ReviewScreen() {
       cancelled = true;
     };
   }, []);
+
+  // D23 收口页：本次复习后能否接学新词——实时判定（Again +10min、积压是否清掉
+  // 都要以现在的卡片状态为准，不能沿用 init 快照）。闸门不可用时不挡路。
+  useEffect(() => {
+    if (stage !== 'done') return;
+    let cancelled = false;
+    setAfterLoading(true);
+    checkStudyGate()
+      .then((g) => {
+        if (!cancelled) setAfterGate(g);
+      })
+      .catch(() => {
+        if (!cancelled) setAfterGate(null);
+      })
+      .finally(() => {
+        if (!cancelled) setAfterLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [stage]);
 
   const current = visit[index] ?? null;
   const word: WordCard | undefined =
@@ -461,6 +498,41 @@ export default function ReviewScreen() {
         {stats.aux > 0 ? (
           <Text style={styles.doneHint}>辅测（练习，不影响排期）{stats.aux} 次 · 通过 {stats.auxCorrect}</Text>
         ) : null}
+        {afterLoading ? <Text style={styles.doneHint}>安排后续任务…</Text> : null}
+        {!afterLoading && afterGate ? (
+          afterGate.locked && afterGate.reason === 'reviews' ? (
+            <>
+              <Text style={styles.doneHint}>还有 {afterGate.dueCount} 词待复习</Text>
+              <Pressable
+                accessibilityRole="button"
+                style={({ pressed }) => [styles.btnPrimary, pressed ? styles.pressed : null]}
+                onPress={() => router.push('/review')}
+              >
+                <Text style={styles.btnPrimaryText}>继续复习</Text>
+              </Pressable>
+            </>
+          ) : !afterGate.locked && afterGate.newCap > 0 && plan?.newWords[0] ? (
+            <Pressable
+              accessibilityRole="button"
+              style={({ pressed }) => [styles.btnPrimary, pressed ? styles.pressed : null]}
+              onPress={() => {
+                const first = plan?.newWords[0];
+                if (first) {
+                  router.push({
+                    pathname: '/quiz/[rootId]',
+                    params: { rootId: first.rootId, level: '1' },
+                  });
+                }
+              }}
+            >
+              <Text style={styles.btnPrimaryText}>学新词（{afterGate.newCap} 词）</Text>
+            </Pressable>
+          ) : afterGate.reason === 'quota' ? (
+            <Text style={styles.doneHint}>
+              今日新词目标已完成（{afterGate.newUsed}/{afterGate.configuredNewCap}），明天继续
+            </Text>
+          ) : null
+        ) : null}
         <Link href="/" asChild>
           <Pressable style={styles.btnPrimary}>
             <Text style={styles.btnPrimaryText}>返回首页</Text>
@@ -477,7 +549,7 @@ export default function ReviewScreen() {
       <View style={styles.header}>
         <Text style={styles.title}>今日复习</Text>
         <Text style={styles.quota}>
-          配额 {plan?.dueCount ?? 0}/{DAILY_REVIEW_CAP}
+          配额 {plan?.dueCount ?? 0}/{plan?.reviewCap ?? DAILY_REVIEW_CAP}
         </Text>
         <Link href="/" asChild>
           <Pressable accessibilityRole="button">
