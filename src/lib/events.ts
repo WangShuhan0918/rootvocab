@@ -105,6 +105,8 @@ export async function recordReviewResponse(input: {
   responseTimeMs: number;
   hintUsed: boolean;
   role: 'main' | 'aux';
+  /** 附加事件标记（如 review-zh2e：区分主测之外的考核环节） */
+  extraFlags?: string[];
   /** 注入时钟（测试/复现用；缺省取当前时刻） */
   createdAt?: Date;
 }): Promise<void> {
@@ -112,6 +114,7 @@ export async function recordReviewResponse(input: {
   const db = await getDb();
   const flags = [
     ...input.result.flags,
+    ...(input.extraFlags ?? []),
     input.role === 'main' ? 'review-main' : 'review-aux',
   ];
   await db.runAsync(

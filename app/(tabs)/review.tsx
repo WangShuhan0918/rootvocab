@@ -2,9 +2,12 @@
  * 每日复习会话（D22 3b · /review）。
  *
  * 形态：一次复习访问处理「今日到期队列」（日计划取前 M 词）。
- * 每词 = 1 主测（cloze，按 FSRS reps 渐进遮蔽）+ 0–1 辅测（拼写 / 辨析 MCQ，仅练习）。
+ * 每词 = 1 主测（新题 cloze：由词卡 examples 派生，非 L2 原题，按 FSRS reps 渐进遮蔽）
+ *      + 看中文选英文环节（始终出现，仅练习）
+ *      + 0–1 辅测（拼写 / 辨析 MCQ，仅练习）。
  * 主测作答 → mapResponseToRating → 对该词恰好一次 applyRating → 落 review_cards；
- * 辅测作答只写 response_events（review-aux），不改排期（防拼写弱死循环，见 review-session.ts）。
+ * 看中文选英文与辅测作答只写 response_events（review-aux；zh2e 额外带 review-zh2e 标记），
+ * 不改排期（防拼写弱死循环，见 review-session.ts）。
  *
  * **无 sessions 行、无断点状态**：复习进度就是 review_cards 的到期状态——
  * 任何一次作答都会把卡推出当前到期队列（Good/Hard 前移 due，Again 落 +10min relearn），
@@ -54,9 +57,9 @@ import {
   listReviewCards,
   upsertReviewCards,
 } from '@/lib/storage';
-import type { Pos, WordCard } from '@/types/schema';
+import type { ClozeQuestion, Pos, WordCard } from '@/types/schema';
 
-type Stage = 'loading' | 'main' | 'main-fb' | 'aux' | 'aux-fb' | 'done' | 'error';
+type Stage = 'loading' | 'main' | 'main-fb' | 'zh2e' | 'zh2e-fb' | 'aux' | 'aux-fb' | 'done' | 'error';
 
 function localDateKey(d: Date): string {
   const p = (n: number) => String(n).padStart(2, '0');
@@ -101,6 +104,8 @@ export default function ReviewScreen() {
   const [mainHint, setMainHint] = useState(false);
   const [mainAt, setMainAt] = useState<Date | null>(null);
   const [auxResult, setAuxResult] = useState<GradeResult | null>(null);
+  // D23 修订：看中文选英文环节的判分结果（不参与排期）
+  const [zh2eResult, setZh2eResult] = useState<GradeResult | null>(null);
 
   const [stats, setStats] = useState({
     correct: 0,
@@ -108,6 +113,8 @@ export default function ReviewScreen() {
     relearn: 0,
     aux: 0,
     auxCorrect: 0,
+    zh2e: 0,
+    zh2eCorrect: 0,
   });
 
   const shownAtRef = useRef(Date.now());
@@ -145,16 +152,18 @@ export default function ReviewScreen() {
         });
         const cardMap = new Map(rows.map((r) => [r.wordId, r]));
 
-        const clozeQ = new Map<string, string>();
+        // 主测派生用 bank cloze 对象（含 options 供新题与 zh2e 共用），而非 id
+        const clozeByWord = new Map<string, ClozeQuestion>();
         const mcqQ = new Map<string, string>();
         const spellQ = new Map<string, string>();
         for (const [wordId, qs] of b.questionsByWord) {
           for (const q of qs) {
-            if (q.type === 'cloze' && !clozeQ.has(wordId)) clozeQ.set(wordId, q.id);
+            if (q.type === 'cloze' && !clozeByWord.has(wordId)) clozeByWord.set(wordId, q);
             else if (q.type === 'meaning-mcq' && !mcqQ.has(wordId)) mcqQ.set(wordId, q.id);
             else if (q.type === 'spell' && !spellQ.has(wordId)) spellQ.set(wordId, q.id);
           }
         }
+        const wordsById = new Map(b.words.map((w) => [w.id, w]));
 
         const confused = new Map<string, Set<string>>();
         for (const p of pairs) {
@@ -166,7 +175,8 @@ export default function ReviewScreen() {
         const built = buildReviewVisit({
           wordIds: assembled.review.map((r) => r.wordId),
           cardByWord: cardMap,
-          clozeQuestionIdByWord: clozeQ,
+          clozeQuestionByWord: clozeByWord,
+          wordsById,
           mcqQuestionIdByWord: mcqQ,
           spellQuestionIdByWord: spellQ,
           confusedWithByWord: confused,
@@ -221,18 +231,26 @@ export default function ReviewScreen() {
   const current = visit[index] ?? null;
   const word: WordCard | undefined =
     bundle && current ? bundle.wordById.get(current.wordId) : undefined;
-  const mainQ =
-    bundle && current && current.main.questionId
-      ? bundle.questionById.get(current.main.questionId)
-      : undefined;
+  // 主测 = visit 内联携带的派生新题（或 bank cloze 回退），不再查 questionById
+  const mainQ = current?.main ?? undefined;
   const auxQ =
     bundle && current?.aux ? bundle.questionById.get(current.aux.questionId) : undefined;
+  // D23 修订：看中文选英文环节（gloss → 英文表面）
+  const zh2eQ = current?.zh2e ?? null;
+  const zh2eOptions: string[] = zh2eQ?.options ?? [];
   const root =
     bundle && word && word.rootIds[0] ? bundle.rootById.get(word.rootIds[0]) : undefined;
   const clozeNote =
     bundle && mainQ && mainQ.type === 'cloze'
       ? bundle.clozeNoteById.get(mainQ.id)
       : undefined;
+  // 派生新题无 clozeNote 时，用词卡例句译文 + 词素串讲兜底「句意 / 理解」
+  const mainFeedback =
+    clozeNote
+      ? { translation: clozeNote.translation, explanation: clozeNote.explanation }
+      : word
+        ? { translation: word.examples[0]?.zh ?? '', explanation: word.morphemeGloss }
+        : null;
 
   const mainOptions: string[] =
     bundle && mainQ && mainQ.type === 'cloze'
@@ -278,6 +296,7 @@ export default function ReviewScreen() {
     setInputText('');
     setMainResult(null);
     setAuxResult(null);
+    setZh2eResult(null);
     setMainAt(null);
     if (index + 1 >= visit.length) {
       setStage('done');
@@ -421,9 +440,72 @@ export default function ReviewScreen() {
     }
   };
 
+  /** D23 修订：看中文选英文环节——只写事件（role=aux + review-zh2e），不改排期 */
+  const submitZh2e = async () => {
+    if (latchRef.current || !current || !zh2eQ || selectedIndex === null) return;
+    latchRef.current = true;
+    setBusy(true);
+    try {
+      const responseTimeMs = Math.max(0, Date.now() - shownAtRef.current);
+      const result = gradeQuestion(zh2eQ, selectedIndex, {
+        responseTimeMs,
+        hintUsed: false,
+        wordPosById,
+      });
+      setZh2eResult(result);
+      setStats((s) => ({
+        ...s,
+        zh2eCorrect: s.zh2eCorrect + (result.isCorrect ? 1 : 0),
+      }));
+      try {
+        await recordReviewResponse({
+          sessionId,
+          question: zh2eQ,
+          wordId: current.wordId,
+          rootId: zh2eQ.rootIds[0] ?? word?.rootIds[0] ?? '',
+          result,
+          responseTimeMs,
+          hintUsed: false,
+          role: 'aux',
+          extraFlags: ['review-zh2e'],
+          createdAt: new Date(),
+        });
+      } catch (e) {
+        console.error('[review] 看中文选英文事件落库失败（环节照常继续）', e);
+      }
+      setStage('zh2e-fb');
+    } finally {
+      setBusy(false);
+      latchRef.current = false;
+    }
+  };
+
+  /** zh2e 完成 → 主测正确且有辅测则做辅测，否则收口该词 */
+  const continueAfterZh2eFb = () => {
+    if (!current) return;
+    if (mainResult?.isCorrect && current.aux) {
+      setSelectedIndex(null);
+      setInputText('');
+      setAuxResult(null);
+      setStats((s) => ({ ...s, aux: s.aux + 1 }));
+      shownAtRef.current = Date.now();
+      setStage('aux');
+    } else {
+      void finalizeWord();
+    }
+  };
+
   const continueAfterMainFb = () => {
     if (!current || !mainResult) return;
-    if (mainResult.isCorrect && current.aux) {
+    // D23 修订：主测后先进「看中文选英文」环节（始终出现），再按需做辅测
+    if (current.zh2e) {
+      setSelectedIndex(null);
+      setInputText('');
+      setZh2eResult(null);
+      setStats((s) => ({ ...s, zh2e: s.zh2e + 1 }));
+      shownAtRef.current = Date.now();
+      setStage('zh2e');
+    } else if (mainResult.isCorrect && current.aux) {
       setSelectedIndex(null);
       setInputText('');
       setAuxResult(null);
@@ -439,6 +521,8 @@ export default function ReviewScreen() {
     onDigit: (n) => {
       if (stage === 'main') {
         if (n >= 1 && n <= mainOptions.length) setSelectedIndex(n - 1);
+      } else if (stage === 'zh2e') {
+        if (n >= 1 && n <= zh2eOptions.length) setSelectedIndex(n - 1);
       } else if (stage === 'aux' && current?.aux?.kind === 'confusion-mcq') {
         if (n >= 1 && n <= auxOptions.length) setSelectedIndex(n - 1);
       }
@@ -448,6 +532,10 @@ export default function ReviewScreen() {
         if (selectedIndex !== null) void submitMain();
       } else if (stage === 'main-fb') {
         continueAfterMainFb();
+      } else if (stage === 'zh2e') {
+        if (selectedIndex !== null) void submitZh2e();
+      } else if (stage === 'zh2e-fb') {
+        continueAfterZh2eFb();
       } else if (stage === 'aux-fb') {
         void finalizeWord();
       } else if (stage === 'aux' && current?.aux?.kind === 'confusion-mcq') {
@@ -497,6 +585,9 @@ export default function ReviewScreen() {
         ) : null}
         {stats.aux > 0 ? (
           <Text style={styles.doneHint}>辅测（练习，不影响排期）{stats.aux} 次 · 通过 {stats.auxCorrect}</Text>
+        ) : null}
+        {stats.zh2e > 0 ? (
+          <Text style={styles.doneHint}>看中文选英文（练习，不影响排期）{stats.zh2e} 次 · 通过 {stats.zh2eCorrect}</Text>
         ) : null}
         {afterLoading ? <Text style={styles.doneHint}>安排后续任务…</Text> : null}
         {!afterLoading && afterGate ? (
@@ -647,14 +738,14 @@ export default function ReviewScreen() {
                   ? (bundle.wordById.get(mainQ.correctWordId)?.surface ?? mainQ.correctWordId)
                   : ''}
               </Text>
-              {clozeNote ? (
+              {mainFeedback ? (
                 <>
                   <Text style={styles.fbTitle}>句意</Text>
-                  <Text style={styles.fbText}>{clozeNote.translation}</Text>
+                  <Text style={styles.fbText}>{mainFeedback.translation}</Text>
                   {!mainResult?.isCorrect ? (
                     <>
                       <Text style={styles.fbTitle}>理解</Text>
-                      <Text style={styles.fbText}>{clozeNote.explanation}</Text>
+                      <Text style={styles.fbText}>{mainFeedback.explanation}</Text>
                     </>
                   ) : null}
                 </>
@@ -665,7 +756,78 @@ export default function ReviewScreen() {
                 onPress={continueAfterMainFb}
               >
                 <Text style={styles.btnPrimaryText}>
-                  {mainResult?.isCorrect && current?.aux ? '继续（做辅测）' : '继续'}
+                  {current?.zh2e
+                    ? '继续（看中文选英文）'
+                    : mainResult?.isCorrect && current?.aux
+                      ? '继续（做辅测）'
+                      : '继续'}
+                </Text>
+              </Pressable>
+            </View>
+          )}
+        </>
+      ) : null}
+
+      {stage === 'zh2e' || stage === 'zh2e-fb' ? (
+        <>
+          {stage === 'zh2e' ? (
+            <View>
+              <Text style={styles.kicker}>看中文选英文</Text>
+              <Text style={styles.zh2eStem}>{zh2eQ?.stem ?? ''}</Text>
+              <Text style={styles.zh2eHint}>根据中文释义，选出对应的英文单词</Text>
+              <View style={styles.options}>
+                <OptionGrid
+                  options={zh2eOptions}
+                  selectedIndex={selectedIndex}
+                  disabled={busy}
+                  onSelect={setSelectedIndex}
+                  columns={2}
+                />
+              </View>
+              <Pressable
+                accessibilityRole="button"
+                disabled={selectedIndex === null || busy}
+                style={({ pressed }) => [
+                  styles.btnPrimary,
+                  selectedIndex === null || busy ? styles.btnDisabled : null,
+                  pressed ? styles.pressed : null,
+                ]}
+                onPress={() => void submitZh2e()}
+              >
+                <Text style={styles.btnPrimaryText}>提交</Text>
+              </Pressable>
+              <Text style={styles.shortcut}>Web 快捷键：1-{zh2eOptions.length} 选择 · Enter 提交</Text>
+            </View>
+          ) : (
+            <View style={styles.feedback}>
+              <Text
+                style={[
+                  styles.grade,
+                  { color: zh2eResult?.isCorrect ? '#15803D' : '#B91C1C' },
+                ]}
+              >
+                {zh2eResult?.grade ?? 0} 分 · {zh2eResult?.isCorrect ? '正确' : '错误'}
+              </Text>
+              <Text style={styles.answerLine}>
+                正确答案：
+                {zh2eQ
+                  ? (bundle?.wordById.get(zh2eQ.optionWordIds[zh2eQ.correctIndex])?.surface ??
+                      zh2eQ.options[zh2eQ.correctIndex] ??
+                      '')
+                  : ''}
+              </Text>
+              {zh2eResult && !zh2eResult.isCorrect ? (
+                <Text style={styles.fbText}>
+                  中文 → 英文的回忆弱项会进入混淆分析，后续辅测会点名提示。
+                </Text>
+              ) : null}
+              <Pressable
+                accessibilityRole="button"
+                style={({ pressed }) => [styles.btnPrimary, pressed ? styles.pressed : null]}
+                onPress={continueAfterZh2eFb}
+              >
+                <Text style={styles.btnPrimaryText}>
+                  {mainResult?.isCorrect && current?.aux ? '继续（做辅测）' : '完成本词'}
                 </Text>
               </Pressable>
             </View>
@@ -803,6 +965,15 @@ const styles = StyleSheet.create({
   kicker: { fontSize: 12, fontWeight: '700', color: '#6B7280', marginBottom: 8 },
   options: { marginTop: 14 },
   shortcut: { marginTop: 10, fontSize: 11, color: '#9CA3AF', textAlign: 'center' },
+  // D23 修订：看中文选英文环节
+  zh2eStem: {
+    marginTop: 16,
+    fontSize: 22,
+    fontWeight: '800',
+    color: '#111827',
+    textAlign: 'center',
+  },
+  zh2eHint: { marginTop: 8, fontSize: 12, color: '#6B7280', textAlign: 'center' },
   btnPrimary: {
     marginTop: 16,
     backgroundColor: '#2563EB',

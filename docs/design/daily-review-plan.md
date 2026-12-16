@@ -104,15 +104,18 @@ I(r, S) = 9S · (1/r − 1)
 
 ### 2.3 一次复习呈现什么（题型配比）
 
-**每词每次复习 1 主测 + 0–1 辅测，总时长对齐 12–15 s/词：**
+**每词每次复习 = 1 主测 + 看中文选英文环节 + 0–1 辅测：**
 
 | 题型 | 触发条件 | 配比 | 依据 |
 | --- | --- | --- | --- |
-| **Cloze（语境填空）** | 默认 | 主测，每次都出 | 《科学之路》自监督隐藏-预测：对人做遮词预测 |
+| **Cloze（语境填空）** | 默认 | 主测，每次都出；**句 = 词卡 examples 派生的新句**（非 L2 原题；36/1300 词派生失败回退 bank cloze） | 《科学之路》自监督隐藏-预测：对人做遮词预测 |
+| **看中文选英文** | 默认 | 环节（始终出现，仅练习，不参与排期） | 中文→英文的产出式回忆；与 L1 的英→中方向相反 |
 | **辨析 MCQ（同根易混对）** | 该词存在 `ConfusionPair`（由 response_events 聚合） | 辅测，有对才加 | 对比学习式判别；rescind/rescission 这类近重复释义正是它的弹药 |
 | **拼写** | `lapses ≥ 1` 或用户在设置里调高拼写权重 | 辅测，低频 | 错过的词用产出式（productive）回忆加固 |
 
 - **渐进遮蔽（三档）**：第 1 次复习给词根提示 → 第 2 次只给词性 → 第 3 次起裸句。对应自监督「可见部分逐步收缩、预测难度递增」。
+- **主测用新句**（2026-12-12 修订，用户「在复习阶段不要做原来 L2 的题目，要出新题」）：不复用 L2 的 bank cloze——由词卡 `examples[0].en` 挖空目标词派生新句（`review-session.deriveNewCloze`），识别退化为「回译新句」而非「认出原题」；派生失败（句中无该词形，36/1300）回退 bank cloze。
+- **看中文选英文环节**（2026-12-12 修订，用户「加一个给中文选英文的环节」）：gloss → 英文表面 MCQ，始终出现、仅练习（`review-session.deriveZh2e`；干扰项 = bank cloze 选项；目标落位用 FNV-1a 稳定偏移，避免「总在第一位」可猜）；事件带 `review-zh2e` 标记。
 - **复习流 ≠ 学习流**：不重跑 L1 全套 / L3 drill 靶向组（那是 D11/D15 的学习路径）；复习就是短题快反馈。
 - 复习队列**按 root 交错 + 全局洗牌**（落实艾翁 Ch.9：顺序裸复读会大幅虚高正确率）。
 
@@ -197,7 +200,7 @@ I(r, S) = 9S · (1/r − 1)
 ## 4. 实施分期（裁决后执行）
 
 1. ✅ **3a · 调度内核（已落地）**：`ts-fsrs@^6.0.1`；`review_cards` 迁移（DDL 独立模块，12 列 + due 索引）；fsrs 封装（FSRS-6、cardId=wordId、评分折算）+ review-plan 纯函数核（配额 15/100、排序与洗牌、积压规则）+ 首页状态卡；学习流 `saveSessionTx` 同事务播种（seed-if-absent、无墙钟）。**验收证据**：typecheck 0 / **212 测试** / validate 绿 / Chrome DevTools E2E 实测（orth 根：4 clean + 1 drilled → 播种 5 卡 → 首页 `余 820→815`、`已学习 0→1`，控制台零错；09:06 UTC 复验 `复习 1/100`（orthodox 的 Again 播种卡 finishedAt+10min 如期到期入队，**播种→到期→计划闭环**）——详见 MVP D22 条。
-2. ✅ **3b · 复习会话（已落地）**：`app/review.tsx` —— 到期队列（日计划前 M 词）→ 每词 cloze 主测（reps 三档渐进遮蔽）+ 0–1 条件辅测（lapses≥1 拼写 / 有混淆对辨析 MCQ）；主测一次性 applyRating 落排期，辅测仅记事件（防拼写死循环）；`recordReviewResponse` mode='review'（schema 预埋，零改动）、无 sessions 行=进度即到期状态（幂等续接）；`getConfusionPairs` 聚合 + `review-session.ts` 纯函数核（9 单测）；首页「开始复习」按钮。**验收**：tsc 0 / 221 测试 / validate 绿 / **Chrome DevTools E2E**（orth 卡：一档遮蔽词根提示 → 主测答对 → 辨析辅测「误答为 orthographic、rescind」答对 → 收口 → 首页 复习 1/100→0/100，控制台零错）——详见 MVP D22 条。
+2. ✅ **3b · 复习会话（已落地；2026-12-12 修订：主测改新句 + 看中文选英文环节）**：`app/review.tsx` —— 到期队列（日计划前 M 词）→ 每词**新句 cloze 主测**（`deriveNewCloze` 由 examples 派生，非 L2 原题，回退 bank）+ **看中文选英文环节**（始终出现，仅练习）+ 0–1 条件辅测（lapses≥1 拼写 / 有混淆对辨析 MCQ）；主测一次性 applyRating 落排期，zh2e 与辅测仅记事件（zh2e 带 `review-zh2e` 标记）。`recordReviewResponse` 增 `extraFlags`；`review-session.ts` 纯函数核（`deriveNewCloze` / `deriveZh2e` / `blankSurfaceInSentence`）；验收见 MVP D22 条。
 3. ✅ **3c · 计划可视化与调优（已落地）**：`app/settings.tsx`（r 三档 0.85/0.9/0.95 + 自学习门槛/导出/导入/恢复默认）· `buildForecast` 7 日负载柱（纯函数 + plan 携带 + 首页渲染）· `RetrievabilityBar` R(t) 衰减/回升动画（答题前 100%→R、答对 R→100%）· `optimize.ts` + `scripts/optimize-fsrs.ts` CLI 闭环（1000 评分门槛 → 导出 → binding 训练 21 权重 + LogLoss 对比 → 导入）· 评分映射增 `isCorrect` 修正提示后对语义 · quiz「将进入 L3」文案修正。**验收**：tsc 0 / 235 测试 / validate 绿 / Chrome DevTools E2E（首页三件套 + R 条衰减→回升→辨析辅测→1/100→0/100）/ CLI E2E（1200 事件 → 21 权重，LogLoss 0.4979→0.4456）——详见 MVP D22 条。
 
 ---
@@ -227,6 +230,8 @@ I(r, S) = 9S · (1/r − 1)
 | 3 | 呈现 = `due <= now`（时间戳） | 新增 `isDueForPlan`：**Review 态按本地自然日**（Anki 收集日同构），Learning/Relearning 仍按时间戳 | 间隔仍只由 `applyRating` 按实际流逝天数计算；`buildForecast` 不动 |
 
 **新增概念**：`StudyGate`（reviews / quota）——纯展示闸门，「先复习再学新词」的入口锁；与积压暂停（backlog→newCap=0）是两条独立机制，锁因与文案不同。首页「重新开始」改传 `restart=1` 路由参数，由 `useSession` 在闸门**之后** finish，被锁时不毁在途进度。
+
+**2026-12-12 修订（用户「复习阶段不要做原来 L2 的题目，要出新题进行复习考核 + 加一个给中文选英文的环节」）**：① **主测改新句**——`review-session.deriveNewCloze` 由词卡 `examples[0].en` 挖空目标词派生（与 L2 bank cloze 不同句；36/1300 词例子不含词形，回退 bank cloze）；新题反馈的「句意/理解」用例句译文 + 词素串讲兜底。② **新增「看中文选英文」环节**——`deriveZh2e`（gloss → 英文表面，始终出现；选项 = 目标 + 3 干扰项取 bank cloze 选项，目标落位 FNV-1a 稳定偏移）；按 meaning-mcq 形状判分/记事件，`recordReviewResponse` 增 `extraFlags` 打 `review-zh2e` 标记。③ **排期纪律不变**：仅主测驱动 `applyRating`（一次性），zh2e 与辅测只写事件（防拼写弱死循环的原由仍成立）。
 
 **红线复核**：FSRS 仍是唯一调度器（学习步是 ts-fsrs 合法配置，间隔计算路径未动）；schema.ts 零改动、无新增 SQLite 表/列（全走 meta）；D22 裁决 ② 的「默认标准档 15/100」仍是缺省值。D22 遗留缺口（连续 7 天积压的调参三选一、「调大 M」入口）依赖「复习上限 M 可配 + 每日复习预算」，列为 D23 §10 后续，需另行裁决。
 
