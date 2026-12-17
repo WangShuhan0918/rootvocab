@@ -2,12 +2,18 @@
  * 每日复习会话（D22 3b · /review）。
  *
  * 形态：一次复习访问处理「今日到期队列」（日计划取前 M 词）。
- * 每词 = 1 主测（新题 cloze：由词卡 examples 派生，非 L2 原题，按 FSRS reps 渐进遮蔽）
- *      + 看中文选英文环节（始终出现，仅练习）
- *      + 0–1 辅测（拼写 / 辨析 MCQ，仅练习）。
- * 主测作答 → mapResponseToRating → 对该词恰好一次 applyRating → 落 review_cards；
- * 看中文选英文与辅测作答只写 response_events（review-aux；zh2e 额外带 review-zh2e 标记），
- * 不改排期（防拼写弱死循环，见 review-session.ts）。
+ * D25 修订（按词根批次复习，规避 zh2e 提前泄露答案）：到期队列按根分批，
+ * 每批三阶段逐词执行——
+ *  ① 选词填空阶段：本批词逐个填空，反馈只显示分数 + 正确词（句意/词源不露，
+ *     防止 gloss 由译文推出后，第二环节 zh2e 送分）；
+ *  ② 看中文选英文阶段：本批词按「词根 + 日期」确定性打乱做 zh2e，
+ *     反馈再展示句意 + 词源拆解 + 理解；
+ *  ③ 辅测阶段：本批主测答对且有辅测（拼写/辨析）的词逐个进行。
+ * 主测作答 → mapResponseToRating → 填空反馈「继续」时对该词恰好一次 applyRating →
+ * 落 review_cards；zh2e 与辅测作答只写 response_events（review-aux；zh2e 额外带
+ * review-zh2e 标记），不改排期（防拼写弱死循环，见 review-session.ts）。
+ *
+ * D24 修订：作答界面不显示词根提示（防剧透）；干扰项同根优先、全选项确定性打乱。
  *
  * **无 sessions 行、无断点状态**：复习进度就是 review_cards 的到期状态——
  * 任何一次作答都会把卡推出当前到期队列（Good/Hard 前移 due，Again 落 +10min relearn），
@@ -21,6 +27,7 @@ import { Link, useRouter } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { ClozeBlank } from '@/components/ClozeBlank';
+import { DecompositionChips } from '@/components/DecompositionChips';
 import { OptionGrid } from '@/components/OptionGrid';
 import { RetrievabilityBar } from '@/components/RetrievabilityBar';
 import { SpellInput } from '@/components/SpellInput';
@@ -47,7 +54,7 @@ import {
   type DailyReviewPlan,
   type StudyGate,
 } from '@/lib/review-plan';
-import { buildReviewVisit, type ReviewVisitItem } from '@/lib/review-session';
+import { buildReviewVisit, type ReviewRootBatch } from '@/lib/review-session';
 import {
   getCompletedRoots,
   getConfusionPairs,
@@ -82,7 +89,14 @@ export default function ReviewScreen() {
   const router = useRouter();
   const [bundle, setBundle] = useState<DataBundle | null>(null);
   const [plan, setPlan] = useState<DailyReviewPlan | null>(null);
-  const [visit, setVisit] = useState<ReviewVisitItem[]>([]);
+  // D25：按词根分批的复习会话（选词填空 → 看中文选英文 → 辅测，逐批执行）
+  const [batches, setBatches] = useState<ReviewRootBatch[]>([]);
+  const [batchIndex, setBatchIndex] = useState(0);
+  const [phase, setPhase] = useState<'cloze' | 'zh2e' | 'aux'>('cloze');
+  /** 主测答对记录（辅测门禁：只做主测答对的词） */
+  const [mainCorrectByWord, setMainCorrectByWord] = useState<Map<string, boolean>>(
+    new Map(),
+  );
   const [cardByWord, setCardByWord] = useState<Map<string, ReviewCardRow>>(new Map());
   const [wordPosById, setWordPosById] = useState<Record<string, Pos>>({});
   const [sessionId, setSessionId] = useState('review');
@@ -180,7 +194,11 @@ export default function ReviewScreen() {
           mcqQuestionIdByWord: mcqQ,
           spellQuestionIdByWord: spellQ,
           confusedWithByWord: confused,
+          // D25：zh2e 打乱种子带日期（同日同输入同序，跨会话可复现）
+          dateKey: localDateKey(now),
         });
+        // 防御：只保留有词的批次（无可用主测的批次不占进度）
+        const visibleBatches = built.filter((b) => b.items.length > 0);
 
         const posMap: Record<string, Pos> = {};
         for (const w of b.words) posMap[w.id] = w.pos;
@@ -188,12 +206,12 @@ export default function ReviewScreen() {
         if (cancelled) return;
         setBundle(b);
         setPlan(assembled);
-        setVisit(built);
+        setBatches(visibleBatches);
         setCardByWord(cardMap);
         setWordPosById(posMap);
         setSessionId(`review-${localDateKey(now)}`);
         setFsrsConfig(runtimeConfigFrom(appSettings));
-        setStage(built.length > 0 ? 'main' : 'done');
+        setStage(visibleBatches.length > 0 ? 'main' : 'done');
         shownAtRef.current = Date.now();
       } catch (e) {
         if (!cancelled) {
@@ -228,7 +246,18 @@ export default function ReviewScreen() {
     };
   }, [stage]);
 
-  const current = visit[index] ?? null;
+  // 当前词 = 当前批次内当前阶段（选词填空 / 看中文选英文 / 辅测）的词条
+  const batch = batches[batchIndex] ?? null;
+  const currentWordId =
+    phase === 'cloze'
+      ? batch?.items[index]?.wordId ?? null
+      : phase === 'zh2e'
+        ? batch?.zh2eOrder[index] ?? null
+        : batch?.auxOrder[index] ?? null;
+  const current =
+    batch && currentWordId ? (batch.items.find((i) => i.wordId === currentWordId) ?? null) : null;
+  /** 当前词主测是否答对（zh2e 反馈「理解」门禁） */
+  const currentMainCorrect = current ? mainCorrectByWord.get(current.wordId) : undefined;
   const word: WordCard | undefined =
     bundle && current ? bundle.wordById.get(current.wordId) : undefined;
   // 主测 = visit 内联携带的派生新题（或 bank cloze 回退），不再查 questionById
@@ -244,12 +273,14 @@ export default function ReviewScreen() {
     bundle && mainQ && mainQ.type === 'cloze'
       ? bundle.clozeNoteById.get(mainQ.id)
       : undefined;
-  // 派生新题无 clozeNote 时，用词卡例句译文 + 词素串讲兜底「句意 / 理解」
+  // 派生新题无 clozeNote 时，句意用词卡例句译文兜底；
+  // 词素串讲（morphemeGloss）由结果解析区的 DecompositionChips 统一展示，
+  // 此处只补 L2 bank cloze 的语境解析，避免同一段文本重复渲染。
   const mainFeedback =
     clozeNote
       ? { translation: clozeNote.translation, explanation: clozeNote.explanation }
       : word
-        ? { translation: word.examples[0]?.zh ?? '', explanation: word.morphemeGloss }
+        ? { translation: word.examples[0]?.zh ?? '', explanation: null }
         : null;
 
   const mainOptions: string[] =
@@ -291,6 +322,80 @@ export default function ReviewScreen() {
     };
   }, [stage, current, fsrsConfig, cardByWord]);
 
+  /** 批次内下一个有 zh2e 的词（顺序 = zh2eOrder）；-1 = 无 */
+  const nextZh2eIndex = (b: ReviewRootBatch, from: number): number => {
+    const itemByWord = new Map(b.items.map((i) => [i.wordId, i]));
+    for (let i = from; i < b.zh2eOrder.length; i++) {
+      if (itemByWord.get(b.zh2eOrder[i])?.zh2e) return i;
+    }
+    return -1;
+  };
+
+  /** 批次内下一个「主测答对 + 有辅测」的词（顺序 = auxOrder）；-1 = 无 */
+  const nextAuxIndex = (b: ReviewRootBatch, from: number): number => {
+    for (let i = from; i < b.auxOrder.length; i++) {
+      if (mainCorrectByWord.get(b.auxOrder[i])) return i;
+    }
+    return -1;
+  };
+
+  /** 推进到下一批（词根）；返回是否留在会话内 */
+  const advanceToNextBatch = (): boolean => {
+    if (batchIndex + 1 < batches.length) {
+      setBatchIndex((b) => b + 1);
+      setPhase('cloze');
+      setIndex(0);
+      setStage('main');
+      return true;
+    }
+    setStage('done');
+    return false;
+  };
+
+  /** 当前阶段结束 → 进入下一阶段（看中文选英文 / 辅测）或下一批 */
+  const enterNextPhase = (): boolean => {
+    const b = batches[batchIndex];
+    if (!b) {
+      setStage('done');
+      return false;
+    }
+    if (phase === 'zh2e') {
+      // zh2e 阶段结束 → 辅测（若有）→ 否则下一批
+      const start = nextAuxIndex(b, 0);
+      if (start >= 0) {
+        setPhase('aux');
+        setIndex(start);
+        setStats((s) => ({ ...s, aux: s.aux + 1 }));
+        setStage('aux');
+        return true;
+      }
+      return advanceToNextBatch();
+    }
+    if (phase === 'cloze') {
+      // 选词填空阶段结束 → zh2e（若有）→ 否则辅测 → 否则下一批
+      const zh2eStart = nextZh2eIndex(b, 0);
+      if (zh2eStart >= 0) {
+        setPhase('zh2e');
+        setIndex(zh2eStart);
+        setStats((s) => ({ ...s, zh2e: s.zh2e + 1 }));
+        setStage('zh2e');
+        return true;
+      }
+      const auxStart = nextAuxIndex(b, 0);
+      if (auxStart >= 0) {
+        setPhase('aux');
+        setIndex(auxStart);
+        setStats((s) => ({ ...s, aux: s.aux + 1 }));
+        setStage('aux');
+        return true;
+      }
+      return advanceToNextBatch();
+    }
+    // 辅测阶段结束 → 下一批
+    return advanceToNextBatch();
+  };
+
+  /** 推进当前阶段内的下一题（选词填空 / 看中文选英文 / 辅测） */
   const advance = () => {
     setSelectedIndex(null);
     setInputText('');
@@ -298,59 +403,38 @@ export default function ReviewScreen() {
     setAuxResult(null);
     setZh2eResult(null);
     setMainAt(null);
-    if (index + 1 >= visit.length) {
+    const b = batches[batchIndex];
+    if (!b) {
       setStage('done');
+      return;
+    }
+    if (phase === 'cloze') {
+      if (index + 1 < b.items.length) {
+        setIndex((i) => i + 1);
+        setStage('main');
+      } else {
+        enterNextPhase();
+      }
+    } else if (phase === 'zh2e') {
+      const next = nextZh2eIndex(b, index + 1);
+      if (next >= 0) {
+        setIndex(next);
+        setStats((s) => ({ ...s, zh2e: s.zh2e + 1 }));
+        setStage('zh2e');
+      } else {
+        enterNextPhase();
+      }
     } else {
-      setIndex((i) => i + 1);
-      setStage('main');
-      shownAtRef.current = Date.now();
+      const next = nextAuxIndex(b, index + 1);
+      if (next >= 0) {
+        setIndex(next);
+        setStats((s) => ({ ...s, aux: s.aux + 1 }));
+        setStage('aux');
+      } else {
+        enterNextPhase();
+      }
     }
-  };
-
-  const finalizeWord = async () => {
-    if (latchRef.current) return;
-    latchRef.current = true;
-    try {
-      if (!current || !mainResult || !mainAt || !mainQ) {
-        advance();
-        return;
-      }
-      const card = cardByWord.get(current.wordId);
-      if (!card) {
-        advance();
-        return;
-      }
-      // D22 裁决 ④：排期只由主测裁决；辅测作答不影响 rating（见模块头）
-      const rating: FsrsRating = mapResponseToRating({
-        isCorrect: mainResult.isCorrect,
-        grade: mainResult.grade,
-        hintUsed: mainHint,
-        responseTimeMs: mainMs,
-      });
-      const updated = await applyRating(
-        current.wordId,
-        rowToCard(card),
-        rating,
-        mainAt,
-        fsrsConfig ?? undefined,
-      );
-      const row = cardToRow(updated, mainAt);
-      await upsertReviewCards([row]);
-      setCardByWord((m) => {
-        const n = new Map(m);
-        n.set(current.wordId, row);
-        return n;
-      });
-      if (rating === Rating.Again) {
-        setStats((s) => ({ ...s, relearn: s.relearn + 1 }));
-      }
-      advance();
-    } catch (e) {
-      setErrorMsg(e instanceof Error ? e.message : String(e));
-      setStage('error');
-    } finally {
-      latchRef.current = false;
-    }
+    shownAtRef.current = Date.now();
   };
 
   const submitMain = async () => {
@@ -480,40 +564,63 @@ export default function ReviewScreen() {
     }
   };
 
-  /** zh2e 完成 → 主测正确且有辅测则做辅测，否则收口该词 */
+  /** zh2e 反馈「继续」→ 推进（下一题 / 下一阶段 / 下一批） */
   const continueAfterZh2eFb = () => {
-    if (!current) return;
-    if (mainResult?.isCorrect && current.aux) {
-      setSelectedIndex(null);
-      setInputText('');
-      setAuxResult(null);
-      setStats((s) => ({ ...s, aux: s.aux + 1 }));
-      shownAtRef.current = Date.now();
-      setStage('aux');
-    } else {
-      void finalizeWord();
-    }
+    advance();
   };
 
-  const continueAfterMainFb = () => {
-    if (!current || !mainResult) return;
-    // D23 修订：主测后先进「看中文选英文」环节（始终出现），再按需做辅测
-    if (current.zh2e) {
-      setSelectedIndex(null);
-      setInputText('');
-      setZh2eResult(null);
-      setStats((s) => ({ ...s, zh2e: s.zh2e + 1 }));
-      shownAtRef.current = Date.now();
-      setStage('zh2e');
-    } else if (mainResult.isCorrect && current.aux) {
-      setSelectedIndex(null);
-      setInputText('');
-      setAuxResult(null);
-      setStats((s) => ({ ...s, aux: s.aux + 1 }));
-      shownAtRef.current = Date.now();
-      setStage('aux');
-    } else {
-      void finalizeWord();
+  /**
+   * 填空反馈「继续」：主测裁决（applyRating 即时落库，不等 zh2e/辅测）→
+   * 记录主测结果（辅测门禁）→ 推进。
+   */
+  const continueAfterMainFb = async () => {
+    if (latchRef.current) return;
+    latchRef.current = true;
+    try {
+      if (!current || !mainResult || !mainAt || !mainQ) {
+        advance();
+        return;
+      }
+      const card = cardByWord.get(current.wordId);
+      if (!card) {
+        advance();
+        return;
+      }
+      // D22 裁决 ④：排期只由主测裁决；辅测作答不影响 rating（见 review-session 模块头）
+      const rating: FsrsRating = mapResponseToRating({
+        isCorrect: mainResult.isCorrect,
+        grade: mainResult.grade,
+        hintUsed: mainHint,
+        responseTimeMs: mainMs,
+      });
+      const updated = await applyRating(
+        current.wordId,
+        rowToCard(card),
+        rating,
+        mainAt,
+        fsrsConfig ?? undefined,
+      );
+      const row = cardToRow(updated, mainAt);
+      await upsertReviewCards([row]);
+      setCardByWord((m) => {
+        const n = new Map(m);
+        n.set(current.wordId, row);
+        return n;
+      });
+      setMainCorrectByWord((m) => {
+        const n = new Map(m);
+        n.set(current.wordId, mainResult.isCorrect);
+        return n;
+      });
+      if (rating === Rating.Again) {
+        setStats((s) => ({ ...s, relearn: s.relearn + 1 }));
+      }
+      advance();
+    } catch (e) {
+      setErrorMsg(e instanceof Error ? e.message : String(e));
+      setStage('error');
+    } finally {
+      latchRef.current = false;
     }
   };
 
@@ -531,13 +638,13 @@ export default function ReviewScreen() {
       if (stage === 'main') {
         if (selectedIndex !== null) void submitMain();
       } else if (stage === 'main-fb') {
-        continueAfterMainFb();
+        void continueAfterMainFb();
       } else if (stage === 'zh2e') {
         if (selectedIndex !== null) void submitZh2e();
       } else if (stage === 'zh2e-fb') {
         continueAfterZh2eFb();
       } else if (stage === 'aux-fb') {
-        void finalizeWord();
+        advance();
       } else if (stage === 'aux' && current?.aux?.kind === 'confusion-mcq') {
         if (selectedIndex !== null) void submitAux();
       }
@@ -568,13 +675,14 @@ export default function ReviewScreen() {
   }
 
   if (stage === 'done') {
-    const total = plan?.dueCount ?? visit.length;
+    const totalItems = batches.reduce((n, b) => n + b.items.length, 0);
+    const total = plan?.dueCount ?? totalItems;
     return (
       <ScrollView style={styles.container} contentContainerStyle={styles.center}>
-        <Text style={styles.doneTitle}>{visit.length === 0 ? '今日暂无到期复习' : '复习完成'}</Text>
-        {visit.length > 0 ? (
+        <Text style={styles.doneTitle}>{totalItems === 0 ? '今日暂无到期复习' : '复习完成'}</Text>
+        {totalItems > 0 ? (
           <Text style={styles.doneLine}>
-            已复习 {visit.length} 词 · 答对 {stats.correct} · 答错 {stats.wrong}
+            已复习 {totalItems} 词 · 答对 {stats.correct} · 答错 {stats.wrong}
             {stats.relearn > 0 ? ` · ${stats.relearn} 词已安排 10 分钟后重测` : ''}
           </Text>
         ) : (
@@ -625,7 +733,15 @@ export default function ReviewScreen() {
     );
   }
 
-  const at = plan ? `${Math.min(index + 1, visit.length)}/${visit.length}` : '0/0';
+  const phaseLen =
+    phase === 'cloze'
+      ? batch?.items.length ?? 0
+      : phase === 'zh2e'
+        ? batch?.zh2eOrder.length ?? 0
+        : batch?.auxOrder.length ?? 0;
+  const phaseLabel =
+    phase === 'cloze' ? '选词填空' : phase === 'zh2e' ? '看中文选英文' : '辅测';
+  const at = plan ? `${Math.min(index + 1, phaseLen)}/${phaseLen}` : '0/0';
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
@@ -640,19 +756,12 @@ export default function ReviewScreen() {
           </Pressable>
         </Link>
       </View>
-      <Text style={styles.progress}>进度 {at}</Text>
+      <Text style={styles.progress}>进度 {phaseLabel} {at}</Text>
 
       {stage === 'main' || stage === 'main-fb' ? (
         <>
           {stage === 'main' ? (
             <View>
-              {current?.tier === 'root-hint' && root ? (
-                <View style={styles.rootHint}>
-                  <Text style={styles.rootHintText}>
-                    词根提示：{root.id} · {root.coreImage}
-                  </Text>
-                </View>
-              ) : null}
               {current?.tier === 'pos-only' ? (
                 <View style={styles.tierBadge}>
                   <Text style={styles.tierBadgeText}>渐进遮蔽 · 第二档：只给词性</Text>
@@ -738,29 +847,17 @@ export default function ReviewScreen() {
                   ? (bundle.wordById.get(mainQ.correctWordId)?.surface ?? mainQ.correctWordId)
                   : ''}
               </Text>
-              {mainFeedback ? (
-                <>
-                  <Text style={styles.fbTitle}>句意</Text>
-                  <Text style={styles.fbText}>{mainFeedback.translation}</Text>
-                  {!mainResult?.isCorrect ? (
-                    <>
-                      <Text style={styles.fbTitle}>理解</Text>
-                      <Text style={styles.fbText}>{mainFeedback.explanation}</Text>
-                    </>
-                  ) : null}
-                </>
-              ) : null}
+              {/* 词根/句意/词源不在填空反馈展示（D25）：提前给出 gloss→surface 映射会让
+                  zh2e 送分；本词的完整解析（句意 + 词源 + 理解）移到看中文选英文反馈区展示 */}
               <Pressable
                 accessibilityRole="button"
                 style={({ pressed }) => [styles.btnPrimary, pressed ? styles.pressed : null]}
-                onPress={continueAfterMainFb}
+                onPress={() => void continueAfterMainFb()}
               >
                 <Text style={styles.btnPrimaryText}>
-                  {current?.zh2e
-                    ? '继续（看中文选英文）'
-                    : mainResult?.isCorrect && current?.aux
-                      ? '继续（做辅测）'
-                      : '继续'}
+                  {index + 1 < (batch?.items.length ?? 0)
+                    ? '继续（下一词填空）'
+                    : '继续（看中文选英文）'}
                 </Text>
               </Pressable>
             </View>
@@ -816,6 +913,26 @@ export default function ReviewScreen() {
                       '')
                   : ''}
               </Text>
+              {/* 词根与词源解析（D25）：本词的结果解析区——填空阶段不展示句意/词源，
+                  避免 gloss→surface 映射提前建立后，zh2e 送分 */}
+              {root ? (
+                <View style={styles.rootHint}>
+                  <Text style={styles.rootHintText}>词根：{root.id} · {root.coreImage}</Text>
+                </View>
+              ) : null}
+              {word ? <DecompositionChips card={word} /> : null}
+              {mainFeedback ? (
+                <>
+                  <Text style={styles.fbTitle}>句意</Text>
+                  <Text style={styles.fbText}>{mainFeedback.translation}</Text>
+                  {mainFeedback.explanation && currentMainCorrect !== true ? (
+                    <>
+                      <Text style={styles.fbTitle}>理解</Text>
+                      <Text style={styles.fbText}>{mainFeedback.explanation}</Text>
+                    </>
+                  ) : null}
+                </>
+              ) : null}
               {zh2eResult && !zh2eResult.isCorrect ? (
                 <Text style={styles.fbText}>
                   中文 → 英文的回忆弱项会进入混淆分析，后续辅测会点名提示。
@@ -827,7 +944,7 @@ export default function ReviewScreen() {
                 onPress={continueAfterZh2eFb}
               >
                 <Text style={styles.btnPrimaryText}>
-                  {mainResult?.isCorrect && current?.aux ? '继续（做辅测）' : '完成本词'}
+                  {currentMainCorrect && current?.aux ? '继续（做辅测）' : '继续'}
                 </Text>
               </Pressable>
             </View>
@@ -926,7 +1043,7 @@ export default function ReviewScreen() {
               <Pressable
                 accessibilityRole="button"
                 style={({ pressed }) => [styles.btnPrimary, pressed ? styles.pressed : null]}
-                onPress={() => void finalizeWord()}
+                onPress={() => advance()}
               >
                 <Text style={styles.btnPrimaryText}>继续</Text>
               </Pressable>
