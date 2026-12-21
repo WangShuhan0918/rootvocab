@@ -13,6 +13,7 @@
  * FSRS 仍是唯一间隔调度器；now 注入（buildDailyReviewPlan 默认值由调用链注入），无墙钟。
  */
 import { useCallback, useEffect, useState } from 'react';
+import { SCREEN_COLUMN } from '@/components/screen';
 import { Link, useFocusEffect, useRouter } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
@@ -71,7 +72,7 @@ export default function NewWordsScreen() {
 
   if (dataError) {
     return (
-      <ScrollView style={styles.container} contentContainerStyle={styles.center}>
+      <ScrollView style={styles.container} contentContainerStyle={[styles.center, SCREEN_COLUMN]}>
         <Text style={styles.errorTitle}>数据加载失败</Text>
         <Text style={styles.errorLine}>{dataError}</Text>
         <Link href="/" asChild>
@@ -87,7 +88,7 @@ export default function NewWordsScreen() {
     // 服务端渲染与 JS 首帧都走这里——绝不能返回 null：
     // 返回 null 会让 SSR HTML 只剩空壳，iPhone 上 JS 未接管时表现为「全空白」。
     return (
-      <ScrollView style={styles.container} contentContainerStyle={styles.center}>
+      <ScrollView style={styles.container} contentContainerStyle={[styles.center, SCREEN_COLUMN]}>
         <Text style={styles.loading}>正在整理今日新词…</Text>
       </ScrollView>
     );
@@ -96,7 +97,7 @@ export default function NewWordsScreen() {
   if (!plan) {
     // reload 失败：给出错误与出口，不卡在无限 loading
     return (
-      <ScrollView style={styles.container} contentContainerStyle={styles.center}>
+      <ScrollView style={styles.container} contentContainerStyle={[styles.center, SCREEN_COLUMN]}>
         <Text style={styles.errorTitle}>计划读取失败</Text>
         <Text style={styles.errorLine}>{loadError ?? '未知错误'}</Text>
         <Text style={styles.errorHint}>可先返回首页浏览词根，答题页会在需要时重试。</Text>
@@ -117,7 +118,7 @@ export default function NewWordsScreen() {
   // 闸门锁：深链/竞态进来时不给批次，给对应状态与出口（口径与 quiz 拦截屏一致）
   if (plan.gate.locked && plan.gate.reason === 'reviews') {
     return (
-      <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+      <ScrollView style={styles.container} contentContainerStyle={[styles.content, SCREEN_COLUMN]}>
         <View style={styles.header}>
           <Text style={styles.title}>今日新词</Text>
         </View>
@@ -146,7 +147,7 @@ export default function NewWordsScreen() {
 
   if (plan.gate.locked && plan.gate.reason === 'quota') {
     return (
-      <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+      <ScrollView style={styles.container} contentContainerStyle={[styles.content, SCREEN_COLUMN]}>
         <View style={styles.header}>
           <Text style={styles.title}>今日新词</Text>
         </View>
@@ -168,7 +169,7 @@ export default function NewWordsScreen() {
   if (!firstRootId) {
     // 防御态：闸门开但无批次（数据边界，正常数据不会到这）
     return (
-      <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+      <ScrollView style={styles.container} contentContainerStyle={[styles.content, SCREEN_COLUMN]}>
         <View style={styles.header}>
           <Text style={styles.title}>今日新词</Text>
         </View>
@@ -186,7 +187,7 @@ export default function NewWordsScreen() {
   }
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+    <ScrollView style={styles.container} contentContainerStyle={[styles.content, SCREEN_COLUMN]}>
       <View style={styles.header}>
         <Text style={styles.title}>今日新词</Text>
         <Text style={styles.subtitle}>先整体看一遍今天要学的词根和单词，再开始</Text>
@@ -216,19 +217,24 @@ export default function NewWordsScreen() {
         </Text>
       </View>
 
-      {/* ── 词根 + 单词清单 ── */}
+      {/* ── 词根 + 单词清单（词根/单词可点进拆解页） ── */}
       {batch.map(({ rootId, words }, idx) => {
         const root = bundle!.rootById.get(rootId);
         return (
           <View key={rootId} style={styles.rootCard}>
             <View style={styles.rootHead}>
-              <View style={styles.rootIndex}>
-                <Text style={styles.rootIndexText}>{idx + 1}</Text>
-              </View>
-              <View style={styles.rootTitleWrap}>
-                <Text style={styles.rootLemma}>{rootId}</Text>
-                <Text style={styles.rootImage}>{root?.coreImage ?? ''}</Text>
-              </View>
+              <Link href={`/root/${rootId}`} asChild>
+                <Pressable style={styles.monogram}>
+                  <Text style={styles.monogramText}>{rootId.slice(0, 2).toUpperCase()}</Text>
+                </Pressable>
+              </Link>
+              <Link href={`/root/${rootId}`} asChild>
+                <Pressable style={styles.rootTitleWrap}>
+                  <Text style={styles.orderLabel}>今日第 {idx + 1} 根</Text>
+                  <Text style={styles.rootLemma}>{rootId}</Text>
+                  <Text style={styles.rootImage}>{root?.coreImage ?? ''}</Text>
+                </Pressable>
+              </Link>
               <View style={styles.wordCountBadge}>
                 <Text style={styles.wordCountText}>{words.length} 词</Text>
               </View>
@@ -243,17 +249,19 @@ export default function NewWordsScreen() {
               {words.map((w) => {
                 const def = bundle!.wordById.get(w.wordId);
                 return (
-                  <View key={w.wordId} style={styles.wordRow}>
-                    <Text style={styles.wordSurface}>{def?.surface ?? w.wordId}</Text>
-                    <Text style={styles.wordGloss} numberOfLines={1}>
-                      {def ? `${POS_LABEL[def.pos] ?? def.pos} ${def.gloss}` : ''}
-                    </Text>
-                  </View>
+                  <Link key={w.wordId} href={`/word/${w.wordId}`} asChild>
+                    <Pressable style={styles.wordRow}>
+                      <Text style={styles.wordSurface}>{def?.surface ?? w.wordId}</Text>
+                      <Text style={styles.wordGloss} numberOfLines={1}>
+                        {def ? `${POS_LABEL[def.pos] ?? def.pos} ${def.gloss}` : ''}
+                      </Text>
+                    </Pressable>
+                  </Link>
                 );
               })}
             </View>
 
-            <Text style={styles.rootFlow}>L1 盲测 → L2 语境 → L3 强化</Text>
+            <Text style={styles.rootFlow}>L1 盲测 → L2 语境 → L3 强化 · 点词根或单词可看拆解</Text>
           </View>
         );
       })}
@@ -326,18 +334,19 @@ const styles = StyleSheet.create({
     marginTop: 14,
   },
   rootHead: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  rootIndex: {
-    width: 24,
-    height: 24,
-    borderRadius: 12,
-    backgroundColor: '#2563EB',
+  monogram: {
+    width: 40,
+    height: 40,
+    borderRadius: 10,
+    backgroundColor: '#0F172A',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  rootIndexText: { fontSize: 13, fontWeight: '800', color: '#FFFFFF' },
+  monogramText: { fontSize: 16, fontWeight: '800', color: '#FFFFFF', letterSpacing: 0.5 },
   rootTitleWrap: { flex: 1 },
-  rootLemma: { fontSize: 20, fontWeight: '800', color: '#111827' },
-  rootImage: { fontSize: 12, fontWeight: '600', color: '#2563EB', marginTop: 1 },
+  orderLabel: { fontSize: 11, fontWeight: '600', color: '#9CA3AF' },
+  rootLemma: { fontSize: 20, fontWeight: '800', color: '#111827', marginTop: 1 },
+  rootImage: { fontSize: 12, fontWeight: '700', color: '#0F766E', marginTop: 1 },
   wordCountBadge: {
     backgroundColor: '#EFF6FF',
     borderWidth: 1,
@@ -349,7 +358,13 @@ const styles = StyleSheet.create({
   wordCountText: { fontSize: 11, fontWeight: '700', color: '#1D4ED8' },
   rootOrigin: { marginTop: 6, fontSize: 12, color: '#9CA3AF' },
 
-  wordList: { marginTop: 12, borderTopWidth: 1, borderTopColor: '#F3F4F6' },
+  // 「词根连成线」：与词库卡同款主干线
+  wordList: {
+    marginTop: 12,
+    borderLeftWidth: 2,
+    borderLeftColor: '#BFDBFE',
+    paddingLeft: 12,
+  },
   wordRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',

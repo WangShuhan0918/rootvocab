@@ -11,15 +11,21 @@
  * 纯设置页：不读写 review_cards、不触发复习；落库与调度由 storage/fsrs 负责。
  */
 import { useCallback, useEffect, useState } from 'react';
+import { SCREEN_COLUMN } from '@/components/screen';
+import { Ionicons } from '@expo/vector-icons';
 import { Link } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
+import { ConfirmDialog } from '@/components/ConfirmDialog';
+import { FOUNDATION_ROOT_IDS } from '../../data/root-tiers';
 import {
+  clearAllData,
   countValidRatingEvents,
   getSettings,
   initStorage,
   listRecentEvents,
   setDesiredRetention,
+  setFoundationMode,
   setOptimizedWeights,
   type AppSettings,
 } from '@/lib/storage';
@@ -57,6 +63,7 @@ export default function SettingsScreen() {
   const [weightsText, setWeightsText] = useState('');
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [fallbackExport, setFallbackExport] = useState<string | null>(null);
+  const [clearConfirm, setClearConfirm] = useState(false);
   const [loading, setLoading] = useState(true);
 
   const reload = useCallback(async () => {
@@ -85,6 +92,22 @@ export default function SettingsScreen() {
       await setDesiredRetention(r);
       await reload();
       setMsg({ ok: true, text: `目标保持率已设为 ${r}（仅影响此后新算出的间隔）` });
+    } catch (e) {
+      setMsg({ ok: false, text: errorMessage(e) });
+    }
+  };
+
+  /** D26：词源启蒙模式开关 */
+  const chooseFoundation = async (on: boolean) => {
+    try {
+      await setFoundationMode(on);
+      await reload();
+      setMsg({
+        ok: true,
+        text: on
+          ? `词源启蒙模式已开启：新词只推 ${FOUNDATION_ROOT_IDS.length} 个启蒙根，学完自动进入进阶冲刺`
+          : '词源启蒙模式已关闭：新词恢复全量词根队列',
+      });
     } catch (e) {
       setMsg({ ok: false, text: errorMessage(e) });
     }
@@ -141,15 +164,26 @@ export default function SettingsScreen() {
   const activeRetention = settings?.desiredRetention ?? DESIRED_RETENTION;
   const hasCustom = !!settings?.optimizedWeights;
 
+  const doClear = async () => {
+    try {
+      await clearAllData();
+      await reload();
+      setMsg({ ok: true, text: '学习数据已清空；设置与个性化权重保留' });
+    } catch (e) {
+      setMsg({ ok: false, text: errorMessage(e) });
+    }
+  };
+
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-      <View style={styles.header}>
-        <Text style={styles.title}>设置</Text>
-        <Link href="/" asChild>
-          <Pressable accessibilityRole="button">
-            <Text style={styles.back}>返回首页</Text>
-          </Pressable>
-        </Link>
+    <ScrollView style={styles.container} contentContainerStyle={[styles.content, SCREEN_COLUMN]}>
+      <View style={styles.hero}>
+        <View style={styles.heroIconWrap}>
+          <Ionicons name="settings-outline" size={26} color="#FFFFFF" />
+        </View>
+        <View style={styles.heroTextWrap}>
+          <Text style={styles.heroTitle}>设置</Text>
+          <Text style={styles.heroHint}>学习节奏、调度参数与数据</Text>
+        </View>
       </View>
 
       {/* D23：每日新词配额与今日流程在「学习计划」页维护 */}
@@ -168,7 +202,10 @@ export default function SettingsScreen() {
         <>
           {/* ── D22 3c-1：目标保持率三档 ── */}
           <View style={styles.section}>
-            <Text style={styles.sectionTitle}>目标保持率 r</Text>
+            <View style={styles.sectionHead}>
+              <Ionicons name="speedometer-outline" size={16} color="#2563EB" />
+              <Text style={styles.sectionTitle}>目标保持率 r</Text>
+            </View>
             <Text style={styles.sectionHint}>
               决定「复习间隔多激进」：r 越高，遗忘风险越低，但每天复习量越大（I = 9S·(1/r − 1)）
             </Text>
@@ -200,9 +237,81 @@ export default function SettingsScreen() {
             </View>
           </View>
 
+          {/* ── D26：词源启蒙模式 ── */}
+          <View style={styles.section}>
+            <View style={styles.sectionHead}>
+              <Ionicons name="school-outline" size={16} color="#2563EB" />
+              <Text style={styles.sectionTitle}>词源启蒙模式</Text>
+            </View>
+            <Text style={styles.sectionHint}>
+              基础薄弱推荐开启：新词只推 {FOUNDATION_ROOT_IDS.length} 个最直观、无复杂音变的高频词根
+              （词源启蒙），其余 {260 - FOUNDATION_ROOT_IDS.length} 个根留作进阶冲刺。
+              启蒙根全部学完后自动解锁进阶，无需回来关闭。
+            </Text>
+            <View style={styles.chips}>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityState={{ selected: settings.foundationMode }}
+                style={({ pressed }) => [
+                  styles.chip,
+                  settings.foundationMode ? styles.chipSelected : null,
+                  pressed ? styles.pressed : null,
+                ]}
+                onPress={() => void chooseFoundation(true)}
+              >
+                <Text
+                  style={[
+                    styles.chipLabel,
+                    settings.foundationMode ? styles.chipLabelSelected : null,
+                  ]}
+                >
+                  开启
+                </Text>
+                <Text
+                  style={[
+                    styles.chipLoad,
+                    settings.foundationMode ? styles.chipLabelSelected : null,
+                  ]}
+                >
+                  只学启蒙根
+                </Text>
+              </Pressable>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityState={{ selected: !settings.foundationMode }}
+                style={({ pressed }) => [
+                  styles.chip,
+                  !settings.foundationMode ? styles.chipSelected : null,
+                  pressed ? styles.pressed : null,
+                ]}
+                onPress={() => void chooseFoundation(false)}
+              >
+                <Text
+                  style={[
+                    styles.chipLabel,
+                    !settings.foundationMode ? styles.chipLabelSelected : null,
+                  ]}
+                >
+                  关闭
+                </Text>
+                <Text
+                  style={[
+                    styles.chipLoad,
+                    !settings.foundationMode ? styles.chipLabelSelected : null,
+                  ]}
+                >
+                  全量词根
+                </Text>
+              </Pressable>
+            </View>
+          </View>
+
           {/* ── D22 3c-4：调度参数自学习 ── */}
           <View style={styles.section}>
-            <Text style={styles.sectionTitle}>调度参数（自学习）</Text>
+            <View style={styles.sectionHead}>
+              <Ionicons name="git-network-outline" size={16} color="#2563EB" />
+              <Text style={styles.sectionTitle}>调度参数（自学习）</Text>
+            </View>
             <Text style={styles.row}>模型：FSRS-6（19+2 权重）</Text>
             <Text style={styles.row}>
               权重来源：{hasCustom ? `个性化（${settings.optimizedWeights!.length} 条）` : '官方默认'}
@@ -273,7 +382,10 @@ export default function SettingsScreen() {
 
           {fallbackExport ? (
             <View style={styles.section}>
-              <Text style={styles.sectionTitle}>复习日志（复制下方 JSON）</Text>
+              <View style={styles.sectionHead}>
+                <Ionicons name="document-text-outline" size={16} color="#2563EB" />
+                <Text style={styles.sectionTitle}>复习日志（复制下方 JSON）</Text>
+              </View>
               <Text style={styles.exportText} selectable>
                 {fallbackExport}
               </Text>
@@ -282,11 +394,38 @@ export default function SettingsScreen() {
         </>
       )}
 
+      <View style={styles.section}>
+        <View style={styles.sectionHead}>
+          <Ionicons name="albums-outline" size={16} color="#2563EB" />
+          <Text style={styles.sectionTitle}>数据</Text>
+        </View>
+        <Text style={styles.row}>学习数据只存在本机浏览器 / 设备上，不会上传。</Text>
+        <Pressable
+          accessibilityRole="button"
+          style={({ pressed }) => [styles.dangerRow, pressed && styles.pressed]}
+          onPress={() => setClearConfirm(true)}
+        >
+          <Text style={styles.dangerText}>清空学习数据</Text>
+        </Pressable>
+      </View>
+
       <Link href="/debug" asChild>
         <Pressable style={({ pressed }) => [styles.debugRow, pressed && styles.pressed]}>
           <Text style={styles.debugText}>调试 · 事件表 / 闸门报告 →</Text>
         </Pressable>
       </Link>
+
+      <ConfirmDialog
+        visible={clearConfirm}
+        title="清空学习数据？"
+        message="将删除复习卡片、答题记录和已学词根；设置与个性化权重会保留。此操作不可撤销。"
+        confirmLabel="清空"
+        onConfirm={() => {
+          setClearConfirm(false);
+          void doClear();
+        }}
+        onCancel={() => setClearConfirm(false)}
+      />
     </ScrollView>
   );
 }
@@ -294,9 +433,37 @@ export default function SettingsScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#FFFFFF' },
   content: { padding: 18, paddingBottom: 44, gap: 4 },
-  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 },
-  title: { fontSize: 22, fontWeight: '800', color: '#111827' },
-  back: { fontSize: 14, color: '#2563EB', fontWeight: '600' },
+  hero: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    backgroundColor: '#0F172A',
+    borderRadius: 18,
+    padding: 16,
+    marginBottom: 14,
+  },
+  heroIconWrap: {
+    width: 46,
+    height: 46,
+    borderRadius: 14,
+    backgroundColor: 'rgba(37, 99, 235, 0.35)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  heroTextWrap: { flex: 1 },
+  heroTitle: { fontSize: 20, fontWeight: '800', color: '#FFFFFF' },
+  heroHint: { marginTop: 2, fontSize: 12, color: '#94A3B8' },
+  dangerRow: {
+    marginTop: 8,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: '#FECACA',
+    backgroundColor: '#FEF2F2',
+    paddingVertical: 10,
+    paddingHorizontal: 12,
+    alignItems: 'center',
+  },
+  dangerText: { fontSize: 13, fontWeight: '700', color: '#B91C1C' },
   planRow: {
     marginTop: 6,
     marginBottom: 4,
@@ -318,6 +485,7 @@ const styles = StyleSheet.create({
     marginTop: 10,
     gap: 6,
   },
+  sectionHead: { flexDirection: 'row', alignItems: 'center', gap: 7 },
   sectionTitle: { fontSize: 15, fontWeight: '800', color: '#111827' },
   sectionHint: { fontSize: 12, color: '#6B7280', lineHeight: 17 },
   row: { fontSize: 13, color: '#374151' },

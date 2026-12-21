@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
+import { SCREEN_COLUMN } from '@/components/screen';
 import { Link, useLocalSearchParams, useRouter } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import * as Speech from 'expo-speech';
 import { DecompositionChips } from '@/components/DecompositionChips';
 import { getDataBundle, resolveCognates } from '@/lib/data';
+import { speakEnglish } from '@/lib/speech';
 
 const POS_LABEL: Record<string, string> = {
   n: '名词',
@@ -12,95 +13,11 @@ const POS_LABEL: Record<string, string> = {
   adv: '副词',
 };
 
-// 系统默认 voice 不可控：本机 en-US 默认会挑中 Fred/Ralph 这类机械男声（听感「被扼住喉咙」）。
-// 按已知高质量 voice 名称优先级钉一个；web 传 voiceURI，iOS 传 identifier，同一字段。
-const VOICE_NAME_PRIORITY: Record<string, string[]> = {
-  'en-US': [
-    'Google US English',
-    'Microsoft Aria',
-    'Microsoft Jenny',
-    'Microsoft Guy',
-    'Alex',
-    'Samantha',
-    'Victoria',
-    'Vicki',
-  ],
-  'en-GB': [
-    'Google UK English Male',
-    'Google UK English Female',
-    'Daniel',
-    'Serena',
-    'Kate',
-    'Moira',
-  ],
-};
-
-// macOS 玩具/机械音：优先级全落空时也不退回这些
-const AVOID_VOICE_NAMES = new Set([
-  'albert',
-  'bahh',
-  'bad news',
-  'bells',
-  'boing',
-  'bubbles',
-  'cellos',
-  'fred',
-  'good news',
-  'jester',
-  'junior',
-  'organ',
-  'ralph',
-  'superstar',
-  'trinoids',
-  'whisper',
-  'wobble',
-  'zarvox',
-]);
-
-function pickBestVoice(voices: Speech.Voice[], lang: string): string | undefined {
-  const byLang = voices.filter((v) => v.language.toLowerCase().startsWith(lang.toLowerCase()));
-  if (byLang.length === 0) return undefined;
-
-  const usable = byLang.filter((v) => !AVOID_VOICE_NAMES.has(v.name.toLowerCase()));
-  const pool = usable.length > 0 ? usable : byLang;
-
-  for (const preferred of VOICE_NAME_PRIORITY[lang] ?? []) {
-    const hits = pool.filter((v) => v.name.toLowerCase().includes(preferred.toLowerCase()));
-    if (hits.length > 0) {
-      const enhanced = hits.find((v) => v.quality === Speech.VoiceQuality.Enhanced);
-      return (enhanced ?? hits[0]).identifier;
-    }
-  }
-
-  const enhanced = pool.find((v) => v.quality === Speech.VoiceQuality.Enhanced);
-  return (enhanced ?? pool[0]).identifier;
-}
-
 export default function WordDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
   const bundle = useMemo(() => getDataBundle(), []);
   const [expandedSyn, setExpandedSyn] = useState<string | null>(null);
-  const [pinnedVoices, setPinnedVoices] = useState<{ uk?: string; us?: string }>({});
-
-  useEffect(() => {
-    let alive = true;
-    Speech.getAvailableVoicesAsync()
-      .then((voices) => {
-        if (!alive) return;
-        setPinnedVoices({
-          uk: pickBestVoice(voices, 'en-GB'),
-          us: pickBestVoice(voices, 'en-US'),
-        });
-      })
-      .catch(() => {
-        // 无 TTS 或 voice 列表不可用：保持不传 voice，退回浏览器默认
-      });
-    return () => {
-      alive = false;
-    };
-  }, []);
-
   const card = id ? bundle.wordById.get(id) : undefined;
 
   if (!card) {
@@ -119,7 +36,7 @@ export default function WordDetailScreen() {
   const cognates = resolveCognates(card, bundle);
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+    <ScrollView style={styles.container} contentContainerStyle={[styles.content, SCREEN_COLUMN]}>
       <Link href="/" asChild>
         <Pressable style={styles.backRow}>
           <Text style={styles.back}>← 返回</Text>
@@ -178,10 +95,7 @@ export default function WordDetailScreen() {
           accessibilityRole="button"
           accessibilityLabel={`英式发音 ${card.surface}`}
           hitSlop={6}
-          onPress={() => {
-            void Speech.stop();
-            Speech.speak(card.surface, { language: 'en-GB', voice: pinnedVoices.uk });
-          }}
+          onPress={() => void speakEnglish(card.surface, 'uk')}
           style={({ pressed }) => [
             styles.tag,
             styles.tagLink,
@@ -194,10 +108,7 @@ export default function WordDetailScreen() {
           accessibilityRole="button"
           accessibilityLabel={`美式发音 ${card.surface}`}
           hitSlop={6}
-          onPress={() => {
-            void Speech.stop();
-            Speech.speak(card.surface, { language: 'en-US', voice: pinnedVoices.us });
-          }}
+          onPress={() => void speakEnglish(card.surface, 'us')}
           style={({ pressed }) => [
             styles.tag,
             styles.tagLink,
@@ -319,9 +230,33 @@ export default function WordDetailScreen() {
         </Section>
       ) : null}
 
-      <Pressable style={styles.quizBtn} onPress={() => router.push(`/quiz/${card.rootIds[0]}`)}>
-        <Text style={styles.quizText}>开始 {card.rootIds[0]} 组训练 →</Text>
-      </Pressable>
+      <View style={styles.actionRow}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={`只练 ${card.surface} 这一个词`}
+          style={({ pressed }) => [
+            styles.quizBtn,
+            styles.quizBtnSecondary,
+            pressed ? styles.pressed : null,
+          ]}
+          onPress={() =>
+            router.push({
+              pathname: '/quiz/[rootId]',
+              params: { rootId: card.rootIds[0], words: card.id, level: '1' },
+            })
+          }
+        >
+          <Text style={styles.quizBtnSecondaryText}>只练这个词</Text>
+        </Pressable>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={`开始 ${card.rootIds[0]} 整根训练`}
+          style={({ pressed }) => [styles.quizBtn, pressed ? styles.pressed : null]}
+          onPress={() => router.push(`/quiz/${card.rootIds[0]}`)}
+        >
+          <Text style={styles.quizText}>{card.rootIds[0]} 整根 →</Text>
+        </Pressable>
+      </View>
     </ScrollView>
   );
 }
@@ -415,13 +350,20 @@ const styles = StyleSheet.create({
   discAnchor: { marginTop: 8, fontSize: 12, color: '#9A3412', fontWeight: '600', lineHeight: 18 },
   tagPending: { backgroundColor: '#F9FAFB', borderWidth: 1, borderColor: '#E5E7EB', borderStyle: 'dashed' },
   tagPendingText: { color: '#9CA3AF' },
+  actionRow: { flexDirection: 'row', gap: 10, marginTop: 28 },
   quizBtn: {
-    marginTop: 28,
+    flex: 1,
     backgroundColor: '#2563EB',
     borderRadius: 12,
     paddingVertical: 14,
     alignItems: 'center',
   },
+  quizBtnSecondary: {
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1.5,
+    borderColor: '#BFDBFE',
+  },
+  quizBtnSecondaryText: { color: '#1D4ED8', fontWeight: '700', fontSize: 15 },
   quizText: { color: '#FFFFFF', fontWeight: '700', fontSize: 15 },
   missing: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12 },
   missingText: { fontSize: 15, color: '#6B7280' },

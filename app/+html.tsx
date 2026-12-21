@@ -18,7 +18,7 @@ export default function Root({ children }: { children: React.ReactNode }) {
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
         <meta
           name="viewport"
-          content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"
+          content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover"
         />
 
         {/* RNW 全高根链：#root/body/html{height:100%} + #root{display:flex}——

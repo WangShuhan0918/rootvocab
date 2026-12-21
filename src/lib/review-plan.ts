@@ -131,6 +131,8 @@ export interface DailyReviewPlan {
   forecast: ForecastDay[];
   /** 预计耗时（分钟，四舍五入；纯展示，不参与调度） */
   estimatedMinutes: number;
+  /** D26 启蒙模式剩余未完成启蒙根数；非启蒙模式为 null（UI 提示「启蒙模式 · 剩余 N 根」） */
+  foundationRemaining: number | null;
 }
 
 export interface AssembleDailyPlanInput {
@@ -148,6 +150,14 @@ export interface AssembleDailyPlanInput {
   reviewCap?: number;
   /** 今日已学新词（storage 按首次完成根累计；缺省 0，测试与冷启动同口径） */
   newUsedToday?: number;
+  /**
+   * D26 词源启蒙模式：true 时新词只推 foundationRootIds 内的根（按 order 推进）；
+   * 启蒙根全部完成后自动回落全量队列（解锁进阶，无需用户手动关）。
+   * 需要 foundationRootIds 配合；未传集合时本开关不生效（防御）。
+   */
+  foundationMode?: boolean;
+  /** 启蒙根集合（data/root-tiers FOUNDATION_ROOT_IDS 派生），与 foundationMode 成对传入 */
+  foundationRootIds?: ReadonlySet<string>;
 }
 
 /** 本地自然日零点：划分「超期 / 今日到期」的边界（与 Anki 收集日口径同类） */
@@ -267,6 +277,17 @@ export function assembleDailyPlan(input: AssembleDailyPlanInput): DailyReviewPla
   const cardWordIds = new Set(input.rows.map((r) => r.wordId));
   // D23：剩余配额 = 配置 - 今日已学；有顺延积压时按 D22 规则 2 整体暂停
   const newCapEffective = backlog > 0 ? 0 : Math.max(0, configuredNewCap - newUsedToday);
+  // D26 启蒙模式：开关开启且集合有效时，未完成的启蒙根数（解锁进阶前的新词池口径）
+  const foundationActive =
+    input.foundationMode === true && input.foundationRootIds instanceof Set &&
+    input.foundationRootIds.size > 0;
+  const foundationRemaining = foundationActive
+    ? [...(input.foundationRootIds as ReadonlySet<string>)].filter(
+        (id) => !input.completedRoots[id] && input.wordsByRoot.has(id),
+      ).length
+    : null;
+  // 启蒙根全部完成 → 自动解锁进阶（回落全量队列），无需用户手动关
+  const foundationLocked = foundationActive && (foundationRemaining ?? 0) > 0;
   const newWords: NewWordItem[] = [];
   let newCount = 0;
   const rootEntries = [...input.wordsByRoot.entries()].sort(
@@ -274,6 +295,9 @@ export function assembleDailyPlan(input: AssembleDailyPlanInput): DailyReviewPla
   );
   for (const [rootId, words] of rootEntries) {
     if (input.completedRoots[rootId]) continue; // 空串/缺失 = 未完成（与 D16 口径一致）
+    if (foundationLocked && !(input.foundationRootIds as ReadonlySet<string>).has(rootId)) {
+      continue; // 启蒙模式：进阶根不入新词池（启蒙完成后本开关自动失效）
+    }
     for (const w of words) {
       if (cardWordIds.has(w.id)) continue; // 防御：正常播种与根完成同事务，不应相交
       newCount += 1;
@@ -310,6 +334,7 @@ export function assembleDailyPlan(input: AssembleDailyPlanInput): DailyReviewPla
     gate,
     forecast,
     estimatedMinutes,
+    foundationRemaining,
   };
 }
 

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { FOUNDATION_ROOT_IDS } from '../data/root-tiers';
 import { getDataBundle } from '../src/lib/data';
 import type { ReviewCardRow } from '../src/lib/fsrs';
 import {
@@ -416,5 +417,106 @@ describe('D23 修订：今日新词批次分组（总览页逐根渲染）', () 
     expect(batch.flatMap((b) => b.words.map((w) => w.wordId))).toEqual(
       plan.newWords.map((w) => w.wordId),
     );
+  });
+});
+
+describe('D26 词源启蒙模式：新词队列按层过滤', () => {
+  const FOUNDATION = new Set(FOUNDATION_ROOT_IDS);
+  /** 启蒙根与进阶根各取一个（按 order 排序保证确定性） */
+  const sortedRoots = firstRoots(60);
+  const fRoot = sortedRoots.find((id) => FOUNDATION.has(id))!;
+  const aRoot = sortedRoots.find((id) => !FOUNDATION.has(id))!;
+  expect(fRoot).toBeDefined();
+  expect(aRoot).toBeDefined();
+
+  it('foundationMode=true：新词只出启蒙根，进阶根不入队', () => {
+    const plan = assembleDailyPlan({
+      rows: [],
+      now: NOW,
+      wordsByRoot: bundle.wordsByRoot,
+      rootOrderById: new Map(bundle.roots.map((r) => [r.id, r.order])),
+      completedRoots: {},
+      newCap: 100, // 放大配额，让两种根都会被扫到
+      foundationMode: true,
+      foundationRootIds: FOUNDATION,
+    });
+    const rootIds = new Set(plan.newWords.map((w) => w.rootId));
+    expect(rootIds.has(aRoot)).toBe(false);
+    expect(rootIds.has(fRoot)).toBe(true);
+    for (const id of rootIds) expect(FOUNDATION.has(id)).toBe(true);
+    // 剩余启蒙根数 = 未完成的启蒙根（有词可教的）
+    const expectedRemaining = [...FOUNDATION].filter(
+      (id) => bundle.wordsByRoot.has(id),
+    ).length;
+    expect(plan.foundationRemaining).toBe(expectedRemaining);
+  });
+
+  it('启蒙根全部完成后自动解锁进阶（foundationRemaining=0 → 全量队列）', () => {
+    const completed: Record<string, string> = {};
+    for (const id of FOUNDATION) {
+      if (bundle.wordsByRoot.has(id)) completed[id] = '2026-01-01T00:00:00.000Z';
+    }
+    const plan = assembleDailyPlan({
+      rows: [],
+      now: NOW,
+      wordsByRoot: bundle.wordsByRoot,
+      rootOrderById: new Map(bundle.roots.map((r) => [r.id, r.order])),
+      completedRoots: completed,
+      newCap: 15,
+      foundationMode: true,
+      foundationRootIds: FOUNDATION,
+    });
+    expect(plan.foundationRemaining).toBe(0);
+    // 全部新词来自进阶根
+    for (const w of plan.newWords) expect(FOUNDATION.has(w.rootId)).toBe(false);
+    expect(plan.newWords.length).toBeGreaterThan(0);
+  });
+
+  it('foundationMode=false：恢复全量队列（进阶根重新入队）', () => {
+    const plan = assembleDailyPlan({
+      rows: [],
+      now: NOW,
+      wordsByRoot: bundle.wordsByRoot,
+      rootOrderById: new Map(bundle.roots.map((r) => [r.id, r.order])),
+      completedRoots: {},
+      newCap: 100,
+      foundationMode: false,
+      foundationRootIds: FOUNDATION,
+    });
+    expect(plan.foundationRemaining).toBeNull();
+    // 按 order 推进的队列不受分层影响（首个根 = order 最小根）
+    expect(plan.newWords[0].rootId).toBe(firstRoots(1)[0]);
+  });
+
+  it('foundationMode=true 但未传集合：开关不生效（防御）', () => {
+    const plan = assembleDailyPlan({
+      rows: [],
+      now: NOW,
+      wordsByRoot: bundle.wordsByRoot,
+      rootOrderById: new Map(bundle.roots.map((r) => [r.id, r.order])),
+      completedRoots: {},
+      newCap: 15,
+      foundationMode: true,
+    });
+    expect(plan.foundationRemaining).toBeNull();
+    expect(plan.newWords[0].rootId).toBe(firstRoots(1)[0]);
+  });
+
+  it('积压暂停规则与启蒙模式叠加：backlog>0 → 新词为空', () => {
+    const dueRows = Array.from({ length: DAILY_REVIEW_CAP + 1 }, (_, i) =>
+      row(`overflow-${i}`, new Date(NOW.getTime() - (i + 1) * DAY)),
+    );
+    const plan = assembleDailyPlan({
+      rows: dueRows,
+      now: NOW,
+      wordsByRoot: bundle.wordsByRoot,
+      rootOrderById: new Map(bundle.roots.map((r) => [r.id, r.order])),
+      completedRoots: {},
+      foundationMode: true,
+      foundationRootIds: FOUNDATION,
+    });
+    expect(plan.backlog).toBeGreaterThan(0);
+    expect(plan.newWords).toHaveLength(0);
+    expect(plan.foundationRemaining).not.toBeNull();
   });
 });

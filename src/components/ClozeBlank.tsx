@@ -42,7 +42,7 @@ export function ClozeBlank({
 }
 
 const styles = StyleSheet.create({
-  sentence: { fontSize: 17, lineHeight: 26, color: '#111827' },
+  sentence: { fontSize: 19, lineHeight: 30, color: '#111827' },
   blank: { color: '#2563EB', fontWeight: '700', textDecorationLine: 'underline' },
   selected: { color: '#2563EB', fontWeight: '700' },
   hint: { marginTop: 10, fontSize: 13, color: '#6B7280' },

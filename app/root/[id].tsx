@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { SCREEN_COLUMN } from '@/components/screen';
 import { Link, useLocalSearchParams, useRouter } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { getDataBundle } from '@/lib/data';
@@ -32,7 +33,7 @@ export default function RootDetailScreen() {
   }
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+    <ScrollView style={styles.container} contentContainerStyle={[styles.content, SCREEN_COLUMN]}>
       <Link href="/" asChild>
         <Pressable style={styles.backRow}>
           <Text style={styles.back}>← 返回</Text>

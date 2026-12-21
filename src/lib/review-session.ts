@@ -1,5 +1,5 @@
 /**
- * 复习会话装配——纯函数核（D22 3b + D23 修订 · 2026-12-12）。
+ * 复习会话装配——纯函数核（D22 3b + D23/D25/D26 修订 · 2026-12-21）。
  * 无 DB / RN 依赖；tests/ 只测本模块。读库胶水在 app/review.tsx。
  *
  * 复习流（每词）：
@@ -10,32 +10,25 @@
  *     D24 修订：选项集改为「正确词 + 同根词（cognates 解析为在库 id）优先 + bank cloze
  *     补足」，呈现顺序由词 id 确定性打乱（防正确项位次偏置）；词根提示移出作答区，
  *     仅在提交后的结果解析区展示（见 review.tsx）。
- *  2. **看中文选英文**——gloss → 英文表面（D23 修订：用户「加一个给中文选英文的环节」）。
- *     始终出现，不参与排期（事件 role=aux，flags 带 review-zh2e）；判分/事件沿用 meaning-mcq 形状。
- *     D24 修订：4 选 1 干扰项同根优先（≥2 同根；不足 2 个从其他词根补足至 4 项），
- *     全选项确定性打乱（含正确项落位）。
+ *  2. **看英文选中文（e2zh，D26 修订）**——surface → gloss 的巩固题。D26 起填空反馈
+ *     立即给完整解析（句意/词素/助记，来自词卡字段），原「看中文选英文」会因解析里的
+ *     中文释义送分，故方向反转：看过解析后再做一次英→中提取（测试效应巩固）。
+ *     事件 flag `review-e2zh`（role=aux，不改排期）；巩固题错选不进混淆对
+ *     （storage.getConfusionPairs 排除该 flag——刚看过解析的混淆不是真实弱点）。
  *  3. **条件辅测**（D22 §2.3，每词 0–1 条）：`lapses ≥ 1` → 拼写；否则有混淆对 → 辨析 MCQ。
  *
- * D25 修订（按词根批次复习，规避 zh2e 提前泄露答案）：
- *  每词流拆成三个阶段，按词根分批执行——
- *  ① 选词填空阶段：本根当天到期词逐个填空，反馈只显示分数 + 正确词（句意/理解/词源
- *     一律不露，防止中文释义（gloss）由译文推出后，第二环节 zh2e 直接送分）；
- *  ② 看中文选英文阶段：本根到期词按「词根 + 日期」确定性打乱顺序做 zh2e，反馈再展示
- *     句意 + 词源拆解 + 理解；
- *  ③ 辅测阶段：本批主测答对且有辅测（拼写/辨析）的词逐个进行。
- *  zh2e 的打乱顺序 seed = `zh2e-${rootId}-${dateKey}`——同日同输入同序（跨会话可复现），
- *  日期滚动即换一种打乱方式（与 `assembleDailyPlan` 组内洗牌同纪律，不读墙钟）。
+ * D25 → D26 批次结构：按根分批的三阶段骨架保留（填空 → 巩固 → 辅测），但 D26 起解析
+ * 随填空反馈立即给出，防泄露约束解除；巩固题呈现顺序仍按「词根 + 日期」确定性打乱
+ * （seed = `consolidate-${rootId}-${dateKey}`，跨会话可复现，不读墙钟）。
  *
  * 排期纪律：**只有主测作答驱动 applyRating**（flags=review-main 一次性裁决），
- * 时机在填空反馈「继续」（不等 zh2e/辅测）；zh2e 与辅测只写 response_events——
- * 理由同 D22：若拼写弱触发 Again，会出现「拼写弱 → Again → 10min 后重测仍拼错 → Again」
- * 死循环；事件仍进入混淆分析与优化数据。
+ * 巩固题与辅测只写 response_events——理由同 D22：若拼写弱触发 Again，会出现
+ * 「拼写弱 → Again → 10min 后重测仍拼错 → Again」死循环；事件仍进入混淆分析与优化数据。
  */
 import type { ClozeQuestion, MeaningMcq, WordCard } from '../types/schema';
 import type { ReviewCardRow } from './fsrs';
 
 export type MaskingTier = 'root-hint' | 'pos-only' | 'bare';
-
 export type ReviewAux =
   | { kind: 'spell'; questionId: string }
   | {
@@ -51,25 +44,23 @@ export interface ReviewVisitItem {
   tier: MaskingTier;
   /** 主测：新题 cloze（由词卡 examples 派生；派生失败回退 bank cloze） */
   main: ClozeQuestion;
-  /** 看中文选英文环节（gloss → 英文表面）；无可用干扰项时为 null（防御） */
-  zh2e: MeaningMcq | null;
+  /** 看英文选中文巩固题（surface → gloss）；无可用干扰项时为 null（防御） */
+  e2zh: MeaningMcq | null;
   aux: ReviewAux | null;
 }
 
 /**
- * 词根批次（D25）：一个批次 = 一个词根当天到期的词，按三阶段执行——
- * `items`（选词填空顺序 = 到期队列序）→ `zh2eOrder`（打乱后的 zh2e 呈现顺序）
+ * 词根批次（D25/D26）：一个批次 = 一个词根当天到期的词，按三阶段执行——
+ * `items`（选词填空顺序 = 到期队列序）→ `consolidateOrder`（打乱后的巩固题呈现顺序）
  * → `auxOrder`（本批有辅测的词，选词填空顺序）。
- * 三阶段的间隔封堵「选词填空 → 看中文选英文」的同词邻接泄露；
- * 填空反馈不展示句意/词源，zh2e 反馈再展示，封堵 gloss→surface 的持久泄露。
  */
 export interface ReviewRootBatch {
   /** 根 id（词未归属任何根时为 null，防御） */
   rootId: string | null;
   /** 本批词条（按选词填空顺序 = 到期队列序） */
   items: ReviewVisitItem[];
-  /** zh2e 阶段的呈现顺序（本批词 id 的确定性打乱） */
-  zh2eOrder: string[];
+  /** 巩固题（e2zh）阶段的呈现顺序（本批词 id 的确定性打乱） */
+  consolidateOrder: string[];
   /** 辅测阶段的呈现顺序（本批有辅测的词 id，按选词填空顺序） */
   auxOrder: string[];
 }
@@ -95,7 +86,7 @@ export interface BuildReviewVisitInput {
    */
   spellAuxEnabled?: boolean;
   /**
-   * D25：zh2e 打乱种子的日期部分（YYYY-MM-DD）。缺省空串 = 跨会话同序
+   * D25/D26：巩固题打乱种子的日期部分（YYYY-MM-DD）。缺省空串 = 跨会话同序
    *（与 `assembleDailyPlan` 组内洗牌同纪律：同日同输入必须同序）。
    */
   dateKey?: string;
@@ -208,16 +199,17 @@ function deterministicShuffle<T>(items: readonly T[], seed: string): T[] {
 }
 
 /**
- * 看中文选英文环节（D23 修订·2026-12-12，用户「加一个给中文选英文的环节」；
- * D24：全选项确定性打乱）：
- * stem = gloss，options = 英文表面（目标 + 3 干扰项）。干扰项按「同根优先」口径由
- * 调用方经 `optionIdsFor` 传入（cognates 解析的在库 id 优先，不足由 bank/其他词根补足）；
- * 本函数只负责过滤（去目标/去重/限 3 个）与呈现顺序。
- * 全选项确定性打乱（含正确项落位），正确落位由打乱决定，避免「正确项总在固定位次」的可猜性。
- * 按 meaning-mcq 形状返回（判分/事件可直接复用），type 字段仍是题库最接近的既有变体。
+ * 看英文选中文巩固题（D26 修订，原「看中文选英文」zh2e）：
+ * stem = surface（英文词），options = 中文释义（目标 gloss + 3 干扰词 gloss）。
+ * 填空反馈已给完整解析（D26），本环节是看过解析后的提取巩固（测试效应），
+ * 不再是泄露敏感的真实测试——错选不入混淆对（见 getConfusionPairs）。
+ * 干扰项口径沿用「同根优先 + bank 补足」（`optionIdsFor`），本函数只负责过滤
+ * （去目标/去重/限 3 个）、gloss 解析与呈现顺序。
+ * 全选项确定性打乱（含正确项落位），正确落位由打乱决定。
+ * 按 meaning-mcq 形状返回（判分/事件可直接复用）。
  * 无可用干扰项时返回 null（防御；现有词库每词都有 bank cloze 选项或同根词）。
  */
-export function deriveZh2e(
+export function deriveE2zh(
   word: WordCard,
   distractorIds: readonly string[],
   wordsById: ReadonlyMap<string, WordCard>,
@@ -227,22 +219,24 @@ export function deriveZh2e(
   ].slice(0, 3);
   if (distractors.length === 0) return null;
 
-  // D24：4 选 1 全选项确定性打乱（正确项落位由打乱决定）
-  const options = deterministicShuffle([word.id, ...distractors], `zh2e-${word.id}`);
-  const correctIndex = options.indexOf(word.id);
+  // 全选项确定性打乱（正确项落位由打乱决定）；options 与 optionWordIds 同位：
+  // options[i] = 第 i 项释义，optionWordIds[i] = 该释义所属词 id
+  const ids = deterministicShuffle([word.id, ...distractors], `e2zh-${word.id}`);
+  const options = ids.map((id) => wordsById.get(id)?.gloss ?? id);
+  const correctIndex = ids.indexOf(word.id);
 
   return {
-    id: `zh2e-${word.id}`,
+    id: `e2zh-${word.id}`,
     type: 'meaning-mcq',
     wordIds: [word.id],
     rootIds: word.rootIds,
     difficulty: word.difficulty,
-    generatorVersion: 'review-zh2e@2',
+    generatorVersion: 'review-e2zh@3',
     provenance: word.provenance,
     reviewStatus: word.reviewStatus,
-    stem: word.gloss, // 中文释义（环节文案）
-    options, // 英文表面
-    optionWordIds: options.map((surface) => surface),
+    stem: word.surface, // 英文词（环节文案）
+    options, // 中文释义
+    optionWordIds: ids,
     correctIndex,
   };
 }
@@ -277,8 +271,8 @@ export function buildReviewVisit(input: BuildReviewVisitInput): ReviewRootBatch[
     const main = deriveNewCloze(word, bankCloze, cognateIds) ?? bankCloze;
     if (!main) continue; // 无语境题无法主测（现有词库全覆盖）
 
-    // zh2e 干扰项与主测同源：同根优先 + bank 补足（主测为 bank 回退时仍按同根优先）
-    const zh2e = deriveZh2e(word, optionIdsFor(word, bankCloze, cognateIds), input.wordsById);
+    // 巩固题干扰项与主测同源：同根优先 + bank 补足（主测为 bank 回退时仍按同根优先）
+    const e2zh = deriveE2zh(word, optionIdsFor(word, bankCloze, cognateIds), input.wordsById);
 
     let aux: ReviewAux | null = null;
     if (spellEnabled && card.lapses >= 1) {
@@ -300,31 +294,31 @@ export function buildReviewVisit(input: BuildReviewVisitInput): ReviewRootBatch[
       wordId,
       tier: maskingTierForReps(card.reps),
       main,
-      zh2e,
+      e2zh,
       aux,
     });
   }
 
-  // D25：按词根分批（保留队列序作为批序——超期最久优先 → 今日按根序）
+  // D25/D26：按词根分批（保留队列序作为批序——超期最久优先 → 今日按根序）
   const batches: ReviewRootBatch[] = [];
   const batchByRoot = new Map<string | null, ReviewRootBatch>();
   for (const item of items) {
     const rootId = input.wordsById.get(item.wordId)?.rootIds[0] ?? null;
     let batch = batchByRoot.get(rootId);
     if (!batch) {
-      batch = { rootId, items: [], zh2eOrder: [], auxOrder: [] };
+      batch = { rootId, items: [], consolidateOrder: [], auxOrder: [] };
       batchByRoot.set(rootId, batch);
       batches.push(batch);
     }
     batch.items.push(item);
   }
 
-  // D25：各阶段的呈现顺序——zh2e 按「词根+日期」确定性打乱（跨会话可复现，不读墙钟）；
+  // D25/D26：各阶段的呈现顺序——巩固题按「词根+日期」确定性打乱（跨会话可复现，不读墙钟）；
   // 辅测沿用选词填空顺序（词形已冷，产出式回忆在最后）。
   for (const batch of batches) {
-    batch.zh2eOrder = deterministicShuffle(
+    batch.consolidateOrder = deterministicShuffle(
       batch.items.map((i) => i.wordId),
-      `zh2e-${batch.rootId ?? 'none'}-${dateKey}`,
+      `consolidate-${batch.rootId ?? 'none'}-${dateKey}`,
     );
     batch.auxOrder = batch.items.filter((i) => i.aux).map((i) => i.wordId);
   }

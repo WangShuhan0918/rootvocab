@@ -21,6 +21,8 @@
  * reconcile 整树（390px WebKit 实测 12386 节点 = 「按键点了半天没反应」），故保留分页渲染参数。
  */
 import { useCallback, useEffect, useState } from 'react';
+import { SCREEN_COLUMN } from '@/components/screen';
+import { Ionicons } from '@expo/vector-icons';
 import { Link, useFocusEffect, useRouter } from 'expo-router';
 import { FlatList, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
@@ -29,6 +31,7 @@ import {
   getDataBundle,
   type DataBundle,
 } from '@/lib/data';
+import { FOUNDATION_ROOT_IDS, isFoundationRoot } from '../../data/root-tiers';
 import type { StartLevel } from '@/lib/session';
 import { partitionRootsByLearned } from '@/lib/progress';
 import { checkStudyGate, type StudyGate } from '@/lib/review';
@@ -61,12 +64,39 @@ function formatShortDate(iso: string | undefined): string | null {
   return `${d.getMonth() + 1}/${d.getDate()}`;
 }
 
+/** 地图视图：按词源语言着色，让 260 个根不再是同一张脸 */
+const LANG_COLORS: Record<string, string> = {
+  Latin: '#2563EB',
+  'Ancient Greek': '#7C3AED',
+  Greek: '#7C3AED',
+  'Old English': '#059669',
+  'Old Norse': '#D97706',
+  French: '#DB2777',
+  German: '#B45309',
+  Hebrew: '#0891B2',
+  Arabic: '#C2410C',
+  Sanskrit: '#4F46E5',
+  Other: '#64748B',
+};
+
+function langColor(lang: string): string {
+  return LANG_COLORS[lang] ?? '#64748B';
+}
+
 /** D16 分类选择键：全部（默认）/ 未学习 / 已学习 */
 type Category = 'all' | 'unlearned' | 'learned';
 const CATEGORIES: Array<{ key: Category; label: string }> = [
   { key: 'all', label: '全部' },
   { key: 'unlearned', label: '未学习' },
   { key: 'learned', label: '已学习' },
+];
+
+/** D26 分层筛选键：全部（默认）/ 词源启蒙 50 / 进阶冲刺（与学习状态分类正交） */
+type TierFilter = 'all' | 'foundation' | 'advanced';
+const TIER_FILTERS: Array<{ key: TierFilter; label: string }> = [
+  { key: 'all', label: '全部' },
+  { key: 'foundation', label: '词源启蒙' },
+  { key: 'advanced', label: '进阶冲刺' },
 ];
 
 export default function RootsScreen() {
@@ -80,10 +110,14 @@ export default function RootsScreen() {
   const [completedAtByRoot, setCompletedAtByRoot] = useState<Record<string, string>>({});
   // D16 分类筛选：全部（默认，两段分区同显）/ 仅未学习 / 仅已学习
   const [category, setCategory] = useState<Category>('all');
+  // D26 分层筛选：全部（默认）/ 词源启蒙 / 进阶冲刺（与分类正交，可叠加）
+  const [tierFilter, setTierFilter] = useState<TierFilter>('all');
   // 检索：id / 核心意象 / 词源（原 /roots 简表搜索框）
   const [query, setQuery] = useState('');
   // D23 闸门快照：仅驱动根卡「先复习 / 今日已满」锁定态，不装配完整计划
   const [gate, setGate] = useState<StudyGate | null>(null);
+  // 视图模式：列表 / 地图（按词源语言分组）
+  const [viewMode, setViewMode] = useState<'list' | 'map'>('list');
 
   useEffect(() => {
     try {
@@ -136,7 +170,7 @@ export default function RootsScreen() {
 
   if (dataError) {
     return (
-      <ScrollView style={styles.container} contentContainerStyle={styles.errorWrap}>
+      <ScrollView style={styles.container} contentContainerStyle={[styles.errorWrap, SCREEN_COLUMN]}>
         <Text style={styles.errorTitle}>数据校验失败，学习流已阻断</Text>
         {dataError.report.errors.map((e, i) => (
           <Text key={i} style={styles.errorLine}>
@@ -152,7 +186,7 @@ export default function RootsScreen() {
     // 服务端渲染与 JS 首帧都走这里——绝不能返回 null：
     // 返回 null 会让 SSR HTML 只剩底部 tab 栏，iPhone 上 JS 未接管时表现为「全空白」。
     return (
-      <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+      <ScrollView style={styles.container} contentContainerStyle={[styles.content, SCREEN_COLUMN]}>
         <View style={styles.header}>
           <Text style={styles.title}>词库</Text>
           <Text style={styles.subtitle}>正在载入词根与训练能力…</Text>
@@ -168,13 +202,33 @@ export default function RootsScreen() {
     .filter((r): r is RootDefinition => !!r)
     .sort((a, b) => a.order - b.order);
 
-  // 检索先于分区：搜索命中集内再分未学习/已学习，分类计数与命中集一致
+  // 检索先于分层与分区：搜索命中集内再按分层过滤、分未学习/已学习，计数与命中集一致
   const q = query.trim().toLowerCase();
-  const searchedRoots = q
+  const searchedRoots = (q
     ? allRoots.filter((r) =>
         [r.id, r.coreImage, r.originForm, r.sourceLang].join(' ').toLowerCase().includes(q),
       )
-    : allRoots;
+    : allRoots
+  ).filter((r) =>
+    tierFilter === 'all'
+      ? true
+      : tierFilter === 'foundation'
+        ? isFoundationRoot(r.id)
+        : !isFoundationRoot(r.id),
+  );
+  const tierCounts: Record<TierFilter, number> = {
+    all: q ? allRoots.filter((r) => [r.id, r.coreImage, r.originForm, r.sourceLang].join(' ').toLowerCase().includes(q)).length : allRoots.length,
+    foundation: 0,
+    advanced: 0,
+  };
+  for (const r of (q
+    ? allRoots.filter((r) =>
+        [r.id, r.coreImage, r.originForm, r.sourceLang].join(' ').toLowerCase().includes(q),
+      )
+    : allRoots)) {
+    if (isFoundationRoot(r.id)) tierCounts.foundation += 1;
+    else tierCounts.advanced += 1;
+  }
 
   // D15（用户 2026-12-03 指定）：未学习在前（原序），已学习沉底（最近完成的排最底）
   const { unlearned: unlearnedRoots, learned: learnedRoots } = partitionRootsByLearned(
@@ -194,6 +248,27 @@ export default function RootsScreen() {
   };
   const visibleSections =
     category === 'all' ? sections : sections.filter((section) => section.key === category);
+
+  // 地图视图：按词源语言分组，节点只显示 lemma / 核心意象 / 词数，点击进根详情
+  type MapGroup = { key: string; title: string; roots: RootDefinition[] };
+  const visibleRoots =
+    category === 'all' ? searchedRoots : category === 'unlearned' ? unlearnedRoots : learnedRoots;
+  const mapGroups: MapGroup[] = [];
+  {
+    const byLang = new Map<string, RootDefinition[]>();
+    for (const root of visibleRoots) {
+      const lang = root.sourceLang || '其他';
+      const list = byLang.get(lang) ?? [];
+      list.push(root);
+      byLang.set(lang, list);
+    }
+    const sorted = [...byLang.entries()].sort(
+      (a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]),
+    );
+    for (const [lang, roots] of sorted) {
+      mapGroups.push({ key: `map-${lang}`, title: lang, roots });
+    }
+  }
 
   // FlatList 虚拟化：见文件头注释，禁止改回 ScrollView 全量渲染
   type ListRow =
@@ -230,6 +305,39 @@ export default function RootsScreen() {
         />
       </View>
 
+      {/* D26 分层筛选：全部 / 启蒙 50 / 进阶（与学习状态分类正交叠加） */}
+      <View style={styles.categoryPicker}>
+        {TIER_FILTERS.map(({ key, label }) => {
+          const selected = tierFilter === key;
+          return (
+            <Pressable
+              key={key}
+              accessibilityRole="button"
+              accessibilityState={{ selected }}
+              style={({ pressed }) => [
+                styles.tierChip,
+                selected
+                  ? key === 'foundation'
+                    ? styles.tierChipFoundation
+                    : styles.tierChipSelected
+                  : null,
+                pressed ? styles.pressed : null,
+              ]}
+              onPress={() => setTierFilter(key)}
+            >
+              <Text
+                style={[
+                  styles.categoryChipText,
+                  selected ? styles.tierChipTextSelected : null,
+                ]}
+              >
+                {label} {tierCounts[key]}
+              </Text>
+            </Pressable>
+          );
+        })}
+      </View>
+
       {/* D16 顶部分类选择键（用户 2026-12-03 指定）：全部 / 未学习 / 已学习，带实时计数 */}
       <View style={styles.categoryPicker}>
         {CATEGORIES.map(({ key, label }) => {
@@ -258,6 +366,61 @@ export default function RootsScreen() {
           );
         })}
       </View>
+
+      <View style={styles.viewToggle}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityState={{ selected: viewMode === 'list' }}
+          style={({ pressed }) => [
+            styles.viewToggleBtn,
+            viewMode === 'list' ? styles.viewToggleBtnOn : null,
+            pressed ? styles.pressed : null,
+          ]}
+          onPress={() => setViewMode('list')}
+        >
+          <Ionicons
+            name="list"
+            size={14}
+            color={viewMode === 'list' ? '#FFFFFF' : '#6B7280'}
+          />
+          <Text
+            style={[styles.viewToggleText, viewMode === 'list' ? styles.viewToggleTextOn : null]}
+          >
+            列表
+          </Text>
+        </Pressable>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityState={{ selected: viewMode === 'map' }}
+          style={({ pressed }) => [
+            styles.viewToggleBtn,
+            viewMode === 'map' ? styles.viewToggleBtnOn : null,
+            pressed ? styles.pressed : null,
+          ]}
+          onPress={() => setViewMode('map')}
+        >
+          <Ionicons
+            name="map"
+            size={14}
+            color={viewMode === 'map' ? '#FFFFFF' : '#6B7280'}
+          />
+          <Text
+            style={[styles.viewToggleText, viewMode === 'map' ? styles.viewToggleTextOn : null]}
+          >
+            地图
+          </Text>
+        </Pressable>
+      </View>
+      {viewMode === 'map' ? (
+        <View style={styles.mapLegend}>
+          <View style={[styles.mapLegendDot, styles.mapLegendDotActive]} />
+          <Text style={styles.mapLegendText}>进行中</Text>
+          <View style={[styles.mapLegendDot, styles.mapLegendDotDone]} />
+          <Text style={styles.mapLegendText}>已学习</Text>
+          <View style={[styles.mapLegendDot, styles.mapLegendDotNew]} />
+          <Text style={styles.mapLegendText}>未学习</Text>
+        </View>
+      ) : null}
     </>
   );
 
@@ -282,10 +445,20 @@ export default function RootsScreen() {
         <View style={styles.cardHeader}>
           <View style={styles.rootTitleRow}>
             <Link href={`/root/${root.id}`} asChild>
+              <Pressable style={styles.monogram}>
+                <Text style={styles.monogramText}>{root.id.slice(0, 2).toUpperCase()}</Text>
+              </Pressable>
+            </Link>
+            <Link href={`/root/${root.id}`} asChild>
               <Pressable>
                 <Text style={styles.rootLemma}>{root.id}</Text>
               </Pressable>
             </Link>
+            {isFoundationRoot(root.id) ? (
+              <Text style={styles.tierBadgeFoundation}>启蒙</Text>
+            ) : (
+              <Text style={styles.tierBadgeAdvanced}>进阶</Text>
+            )}
             {learnedAt ? (
               <Text style={styles.learnedBadge}>
                 已学习{learnedDate ? ` ${learnedDate}` : ''}
@@ -410,14 +583,72 @@ export default function RootsScreen() {
     );
   };
 
+  const renderMapGroup = ({ item }: { item: MapGroup }) => {
+    const color = langColor(item.title);
+    return (
+      <View style={[styles.mapCard, { borderLeftColor: color }]}>
+        <View style={styles.mapCardHead}>
+          <View style={[styles.mapCardDot, { backgroundColor: color }]} />
+          <Text style={styles.mapCardTitle}>{item.title}</Text>
+          <Text style={styles.mapCardCount}>{item.roots.length} 根</Text>
+        </View>
+        <View style={styles.mapGrid}>
+          {item.roots.map((root) => {
+            const words = bundle.wordsByRoot.get(root.id) ?? [];
+            const learned = !!completedAtByRoot[root.id];
+            const active = activeRootId === root.id;
+            return (
+              <View key={root.id} style={styles.mapNodeWrap}>
+                <Link href={`/root/${root.id}`} asChild>
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel={`${root.id} ${root.coreImage}，${words.length} 词`}
+                    style={({ pressed }) => [
+                      styles.mapNode,
+                      { borderTopColor: color },
+                      learned ? styles.mapNodeDone : null,
+                      active ? styles.mapNodeActive : null,
+                      pressed ? styles.pressed : null,
+                    ]}
+                  >
+                    <Text style={styles.mapLemma} numberOfLines={1}>
+                      {root.id}
+                    </Text>
+                    <Text style={styles.mapImage} numberOfLines={1}>
+                      {root.coreImage}
+                    </Text>
+                    <View style={styles.mapWordDots}>
+                      {words.map((word) => (
+                        <View
+                          key={word.id}
+                          style={[styles.mapWordDot, learned ? styles.mapWordDotDone : null]}
+                        />
+                      ))}
+                    </View>
+                    <Text style={styles.mapWords}>{words.length} 词</Text>
+                  </Pressable>
+                </Link>
+              </View>
+            );
+          })}
+        </View>
+      </View>
+    );
+  };
+
+  const listDataOrMap: ListRow[] | MapGroup[] =
+    viewMode === 'list' ? listData : mapGroups;
+
   return (
-    <FlatList
+    <FlatList<ListRow | MapGroup>
       style={styles.container}
-      contentContainerStyle={styles.content}
-      data={listData}
+      contentContainerStyle={[styles.content, SCREEN_COLUMN]}
+      data={listDataOrMap}
       keyExtractor={(item) => item.key}
       ListHeaderComponent={listHeader}
-      renderItem={renderRow}
+      renderItem={({ item }) =>
+        'roots' in item ? renderMapGroup({ item }) : renderRow({ item })
+      }
       ListEmptyComponent={
         <Text style={styles.emptyState}>
           {query.trim()
@@ -462,6 +693,15 @@ const styles = StyleSheet.create({
   },
   cardHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   rootTitleRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  monogram: {
+    width: 40,
+    height: 40,
+    borderRadius: 10,
+    backgroundColor: '#0F172A',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  monogramText: { fontSize: 16, fontWeight: '800', color: '#FFFFFF', letterSpacing: 0.5 },
   rootLemma: { fontSize: 22, fontWeight: '800', color: '#111827' },
   sectionHeader: { marginTop: 22, marginBottom: 4 },
   sectionTitle: { fontSize: 15, fontWeight: '800', color: '#374151' },
@@ -487,6 +727,106 @@ const styles = StyleSheet.create({
   categoryChipSelected: { backgroundColor: '#EFF6FF', borderColor: '#BFDBFE' },
   categoryChipText: { fontSize: 14, fontWeight: '600', color: '#374151' },
   categoryChipTextSelected: { color: '#1D4ED8' },
+  // D26 分层筛选 chip 与根卡层徽标
+  tierChip: {
+    flex: 1,
+    borderWidth: 1.5,
+    borderColor: '#D1D5DB',
+    borderRadius: 10,
+    paddingVertical: 8,
+    alignItems: 'center',
+    backgroundColor: '#FFFFFF',
+  },
+  tierChipSelected: { backgroundColor: '#F0FDF4', borderColor: '#86EFAC' },
+  tierChipFoundation: { backgroundColor: '#F0FDF4', borderColor: '#16A34A' },
+  tierChipTextSelected: { color: '#15803D' },
+  tierBadgeFoundation: {
+    backgroundColor: '#DCFCE7',
+    borderRadius: 6,
+    paddingHorizontal: 6,
+    paddingVertical: 3,
+    fontSize: 10,
+    fontWeight: '700',
+    color: '#15803D',
+  },
+  tierBadgeAdvanced: {
+    backgroundColor: '#F1F5F9',
+    borderRadius: 6,
+    paddingHorizontal: 6,
+    paddingVertical: 3,
+    fontSize: 10,
+    fontWeight: '700',
+    color: '#64748B',
+  },
+  viewToggle: {
+    flexDirection: 'row',
+    gap: 6,
+    marginTop: 12,
+    backgroundColor: '#F3F4F6',
+    borderRadius: 10,
+    padding: 4,
+  },
+  viewToggleBtn: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 5,
+    paddingVertical: 7,
+    borderRadius: 8,
+  },
+  viewToggleBtnOn: { backgroundColor: '#FFFFFF', shadowColor: '#000000', shadowOpacity: 0.08, shadowRadius: 4, shadowOffset: { width: 0, height: 1 } },
+  viewToggleText: { fontSize: 12, fontWeight: '700', color: '#6B7280' },
+  viewToggleTextOn: { color: '#1D4ED8' },
+  mapLegend: { flexDirection: 'row', alignItems: 'center', gap: 5, marginTop: 10, paddingLeft: 2 },
+  mapLegendDot: { width: 7, height: 7, borderRadius: 4, marginRight: 2 },
+  mapLegendDotActive: { backgroundColor: '#2563EB' },
+  mapLegendDotDone: { backgroundColor: '#15803D' },
+  mapLegendDotNew: { backgroundColor: '#CBD5E1' },
+  mapLegendText: { fontSize: 10.5, color: '#6B7280', marginRight: 8 },
+  mapCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: '#E5E7EB',
+    borderLeftWidth: 4,
+    padding: 14,
+    marginTop: 12,
+  },
+  mapCardHead: { flexDirection: 'row', alignItems: 'center', gap: 7 },
+  mapCardDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: '#2563EB' },
+  mapCardTitle: { flex: 1, fontSize: 14, fontWeight: '800', color: '#111827' },
+  mapCardCount: { fontSize: 11, color: '#6B7280' },
+  mapGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 10 },
+  mapNodeWrap: {
+    flexBasis: '46%',
+    flexGrow: 1,
+    flexShrink: 1,
+    minWidth: 138,
+  },
+  mapNode: {
+    width: '100%',
+    height: '100%',
+    backgroundColor: '#F9FAFB',
+    borderWidth: 1,
+    borderColor: '#E5E7EB',
+    borderTopWidth: 3,
+    borderRadius: 12,
+    padding: 11,
+  },
+  mapNodeDone: { backgroundColor: '#F0FDF4', borderColor: '#BBF7D0' },
+  mapNodeActive: { backgroundColor: '#EFF6FF', borderColor: '#BFDBFE' },
+  mapLemma: { fontSize: 16, fontWeight: '800', color: '#111827' },
+  mapImage: { marginTop: 2, fontSize: 11, fontWeight: '600', color: '#2563EB' },
+  mapWordDots: { flexDirection: 'row', gap: 3, marginTop: 8 },
+  mapWordDot: {
+    width: 7,
+    height: 7,
+    borderRadius: 4,
+    backgroundColor: '#CBD5E1',
+  },
+  mapWordDotDone: { backgroundColor: '#15803D' },
+  mapWords: { marginTop: 5, fontSize: 10, color: '#6B7280' },
   emptyState: {
     marginTop: 26,
     textAlign: 'center',
@@ -495,7 +835,7 @@ const styles = StyleSheet.create({
     lineHeight: 20,
     paddingHorizontal: 24,
   },
-  rootImage: { fontSize: 14, fontWeight: '600', color: '#2563EB' },
+  rootImage: { fontSize: 14, fontWeight: '700', color: '#0F766E' },
   rootOrigin: { marginTop: 2, fontSize: 12, color: '#9CA3AF' },
   memoryPreview: {
     marginTop: 10,
@@ -509,7 +849,13 @@ const styles = StyleSheet.create({
   senseChip: { backgroundColor: '#DCFCE7', borderRadius: 6, paddingHorizontal: 8, paddingVertical: 3 },
   senseChipText: { fontSize: 11, color: '#15803D', fontWeight: '700' },
   memoryHook: { marginTop: 8, fontSize: 12, color: '#374151', lineHeight: 17 },
-  wordList: { marginTop: 12, borderTopWidth: 1, borderTopColor: '#F3F4F6' },
+  // 「词根连成线」：左侧主干线把 5 个派生词挂在词根上（树状可视化）
+  wordList: {
+    marginTop: 12,
+    borderLeftWidth: 2,
+    borderLeftColor: '#BFDBFE',
+    paddingLeft: 12,
+  },
   wordRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',

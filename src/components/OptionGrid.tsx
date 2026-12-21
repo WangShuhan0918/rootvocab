@@ -66,10 +66,12 @@ export function OptionGrid({
           >
             {showNumbers ? (
               <View style={[styles.number, isSelected ? styles.numberSelected : null]}>
-                <Text style={styles.numberText}>{i + 1}</Text>
+                <Text style={[styles.numberText, isSelected ? styles.numberTextSelected : null]}>
+                  {i + 1}
+                </Text>
               </View>
             ) : null}
-            <Text style={styles.label} numberOfLines={4}>
+            <Text style={[styles.label, isSelected ? styles.labelSelected : null]} numberOfLines={4}>
               {opt.label}
             </Text>
           </Pressable>
@@ -88,7 +90,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     padding: 12,
     margin: 4,
-    minHeight: 52,
+    minHeight: 56,
   },
   pressed: { opacity: 0.7 },
   number: {
@@ -102,5 +104,7 @@ const styles = StyleSheet.create({
   },
   numberSelected: { backgroundColor: '#2563EB' },
   numberText: { fontSize: 12, fontWeight: '700', color: '#374151' },
-  label: { flex: 1, fontSize: 14, color: '#111827', lineHeight: 20 },
+  numberTextSelected: { color: '#FFFFFF' },
+  label: { flex: 1, fontSize: 15, color: '#111827', lineHeight: 21 },
+  labelSelected: { color: '#1D4ED8', fontWeight: '700' },
 });

@@ -40,7 +40,7 @@ RootVocab 是一个面向中文高阶英语学习者（GRE / GMAT / 考研）的
 | 已入库词根卡 | 260 张（gen / nat / cog 祖传豁免 verified，其余 257 张 ai-draft） |
 | 词条 | 20 词 |
 | 题目 | 64 题（mcq / spell / cloze / morpheme-match） |
-| 自动化测试 | 119 例 |
+| 自动化测试 | 311 例 |
 
 ---
 
@@ -95,7 +95,7 @@ RootVocab 是一个面向中文高阶英语学习者（GRE / GMAT / 考研）的
 ```bash
 npm install
 npm run validate:data   # 数据闸门（0 error 为通过）
-npm test                # 119 个单测
+npm test                # 311 个单测
 npx expo start --web
 ```
 
@@ -270,7 +270,7 @@ src/components/ OptionGrid · SpellInput · ClozeBlank · HintPanel ·
                 LevelProgress · DecompositionChips · RootStatusBadge · WarningBanner
 scripts/        validate-phase0 CLI 闸门 · fetch-etymology · assemble-batch ·
                 batch-lib 批次纯函数库 · etymology-types
-tests/          状态机 / 判分 / 数据闸门 / 批次流水线单测（119 例）
+tests/          状态机 / 判分 / 数据闸门 / 复习收口 / 批次流水线单测（311 例）
 ```
 
 ### 数据协议

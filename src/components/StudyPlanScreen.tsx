@@ -18,6 +18,9 @@
  * 本页只决定「展示什么、何时呈现」；now 由调用方注入，无生成物墙钟。
  */
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import { FadeIn, ProgressRing } from '@/components/motion';
+import { SCREEN_COLUMN } from '@/components/screen';
+import { Ionicons } from '@expo/vector-icons';
 import { Link, useFocusEffect, useRouter } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
@@ -35,6 +38,7 @@ import {
   type DailyNewOption,
 } from '@/lib/review-plan';
 import {
+  getAnyActiveSession,
   getCompletedRoots,
   getRecentAccuracy,
   getSettings,
@@ -42,8 +46,16 @@ import {
   setDailyNewCap,
   type AppSettings,
 } from '@/lib/storage';
+import type { SessionState } from '@/lib/session';
 
 type StepTone = 'active' | 'done' | 'locked';
+
+const PHASE_LABEL: Record<SessionState['phase'], string> = {
+  l1: 'L1 盲测',
+  l2: 'L2 语境',
+  l3: 'L3 强化',
+  summary: '已完成',
+};
 
 function FlowStep({
   index,
@@ -110,6 +122,8 @@ export default function StudyPlanScreen({ standalone = false }: { standalone?: b
   const [msg, setMsg] = useState<string | null>(null);
   // D22 3c：近 7 日答对率（自原首页「今日复习」面板迁入，纯读不反写调度）
   const [accuracy, setAccuracy] = useState<{ correct: number; total: number } | null>(null);
+  // 在途训练：首页首屏给出「继续上次训练」入口，避免用户回到词库找根
+  const [activeSession, setActiveSession] = useState<SessionState | null>(null);
 
   // 数据包构建期已过 validate 闸门；此处只做一次性载入
   useEffect(() => {
@@ -125,16 +139,18 @@ export default function StudyPlanScreen({ standalone = false }: { standalone?: b
     await initStorage();
     const now = new Date();
     const weekAgo = new Date(now.getTime() - 7 * 86_400_000);
-    const [c, s, acc] = await Promise.all([
+    const [c, s, acc, active] = await Promise.all([
       getCompletedRoots(),
       getSettings(),
       getRecentAccuracy(weekAgo),
+      getAnyActiveSession(),
     ]);
     const p = await buildDailyReviewPlan(bundle, c, now);
     setCompleted(c);
     setSettings(s);
     setAccuracy(acc);
     setPlan(p);
+    setActiveSession(active);
     setLoadError(null); // 后续成功重载要清掉上一次的失败提示
   }, [bundle]);
 
@@ -169,7 +185,7 @@ export default function StudyPlanScreen({ standalone = false }: { standalone?: b
   if (dataError) {
     // 数据层失败是全局阻断：standalone 视图给「返回首页」，首页自身给「去词库」作退路
     return (
-      <ScrollView style={styles.container} contentContainerStyle={styles.center}>
+      <ScrollView style={styles.container} contentContainerStyle={[styles.center, SCREEN_COLUMN]}>
         <Text style={styles.errorTitle}>数据加载失败</Text>
         <Text style={styles.errorLine}>{dataError}</Text>
         <Link href={standalone ? '/' : '/roots'} asChild>
@@ -185,7 +201,7 @@ export default function StudyPlanScreen({ standalone = false }: { standalone?: b
     // 服务端渲染与 JS 首帧都走这里——绝不能返回 null：
     // 返回 null 会让 SSR HTML 只剩底部 tab 栏，iPhone 上 JS 未接管时表现为「全空白」。
     return (
-      <ScrollView style={styles.container} contentContainerStyle={styles.center}>
+      <ScrollView style={styles.container} contentContainerStyle={[styles.center, SCREEN_COLUMN]}>
         <Text style={styles.loading}>正在准备学习计划…</Text>
       </ScrollView>
     );
@@ -212,6 +228,21 @@ export default function StudyPlanScreen({ standalone = false }: { standalone?: b
   const reviewMinutes = plan && plan.review.length > 0
     ? Math.max(1, Math.round((plan.review.length * SECONDS_PER_REVIEW) / 60))
     : 0;
+  // 首屏 hero 的今日进度：复习（完成后 reload 才翻页）+ 新词（今日已用）
+  const heroReviewTarget = plan?.dueCount ?? 0;
+  const heroReviewDone = reviewPending ? 0 : plan?.review.length ?? 0;
+  const heroNewTarget = plan?.configuredNewCap ?? cap;
+  const heroNewDone = plan?.newUsedToday ?? 0;
+  const heroTarget = heroReviewTarget + heroNewTarget;
+  const heroDone = heroReviewDone + heroNewDone;
+  const heroPct = heroTarget > 0 ? Math.min(100, Math.round((heroDone / heroTarget) * 100)) : 0;
+  // 今日新词的词根分布（去重、展示前 4），hero 内容条
+  const todayRoots = plan ? Array.from(new Set(plan.newWords.map((w) => w.rootId))) : [];
+  const activePhaseLabel = activeSession ? PHASE_LABEL[activeSession.phase] : '';
+  const activeProgress =
+    activeSession && activeSession.levelQueue.length > 0
+      ? `${Math.min(activeSession.queueIndex + 1, activeSession.levelQueue.length)}/${activeSession.levelQueue.length}`
+      : '';
   const step1Tone: StepTone = !plan ? 'locked' : reviewPending ? 'active' : 'done';
   const step1Status = !plan ? '…' : reviewPending ? '待完成' : '已完成';
   const step1Detail = !plan
@@ -248,7 +279,7 @@ export default function StudyPlanScreen({ standalone = false }: { standalone?: b
         : `还可学 ${plan.newCap} 个新词 · 约 ${Math.round((plan.newCap * SECONDS_PER_NEW_WORD) / 60)} 分钟`;
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+    <ScrollView style={styles.container} contentContainerStyle={[styles.content, SCREEN_COLUMN]}>
       <View style={styles.header}>
         {standalone ? (
           <Link href="/" asChild>
@@ -267,6 +298,201 @@ export default function StudyPlanScreen({ standalone = false }: { standalone?: b
           <Text style={styles.errorHint}>仍可去词库浏览词根；答题页会在需要时重试。</Text>
         </View>
       ) : null}
+
+      {/* ── 首屏 Hero：今日进度（圆环为签名视觉） + 主行动 ── */}
+      <View style={styles.hero}>
+        <View style={styles.heroGlow} />
+        <View style={styles.heroGlow2} />
+        <View style={styles.heroTop}>
+          <Text style={styles.heroEyebrow}>TODAY'S PLAN</Text>
+          {activeSession && activeSession.phase !== 'summary' ? (
+            <View style={styles.heroChip}>
+              <Ionicons name="play-circle-outline" size={14} color="#BFDBFE" />
+              <Text style={styles.heroChipText}>
+                未完成 · {activePhaseLabel}
+                {activeProgress ? ` ${activeProgress}` : ''}
+              </Text>
+            </View>
+          ) : null}
+        </View>
+
+        <FadeIn duration={240}>
+          <View style={styles.heroMain}>
+            <View style={styles.heroMainLeft}>
+              <Text style={styles.heroTitle}>每天一小步，词根连成线。</Text>
+              <View style={styles.heroStats}>
+                <View style={styles.heroStat}>
+                  <Text style={styles.heroStatValue}>{heroReviewTarget}</Text>
+                  <Text style={styles.heroStatLabel}>待复习</Text>
+                </View>
+                <View style={styles.heroStatDivider} />
+                <View style={styles.heroStat}>
+                  <Text style={styles.heroStatValue}>
+                    {heroNewDone}/{heroNewTarget}
+                  </Text>
+                  <Text style={styles.heroStatLabel}>今日新词</Text>
+                </View>
+                <View style={styles.heroStatDivider} />
+                <View style={styles.heroStat}>
+                  <Text style={styles.heroStatValue}>{accPct === null ? '—' : `${accPct}%`}</Text>
+                  <Text style={styles.heroStatLabel}>7日答对</Text>
+                </View>
+              </View>
+            </View>
+            <ProgressRing pct={heroPct} label="今日完成" />
+          </View>
+        </FadeIn>
+
+        <Text style={styles.heroProgressText}>
+          今日完成 {heroDone}/{heroTarget} · {heroTarget > 0 ? `共 ${heroTarget} 项` : ''}
+        </Text>
+
+        {todayRoots.length > 0 ? (
+          <View style={styles.heroRootsRow}>
+            <Text style={styles.heroRootsLabel}>新词词根</Text>
+            {todayRoots.slice(0, 4).map((id) => (
+              <View key={id} style={styles.heroRootChip}>
+                <Text style={styles.heroRootChipText}>{id}</Text>
+              </View>
+            ))}
+            {todayRoots.length > 4 ? (
+              <Text style={styles.heroRootsLabel}>+{todayRoots.length - 4}</Text>
+            ) : null}
+          </View>
+        ) : null}
+
+        <View style={styles.heroActions}>
+          {activeSession && activeSession.phase !== 'summary' ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={`继续 ${activeSession.rootId} 的训练`}
+              style={({ pressed }) => [styles.heroBtn, pressed ? styles.pressed : null]}
+              onPress={() =>
+                router.push({
+                  pathname: '/quiz/[rootId]',
+                  params: {
+                    rootId: activeSession.rootId,
+                    level: String(activeSession.assessment.level),
+                  },
+                })
+              }
+            >
+              <Ionicons name="play" size={16} color="#FFFFFF" />
+              <Text style={styles.heroBtnText}>
+                继续 {activeSession.rootId} 训练
+              </Text>
+            </Pressable>
+          ) : reviewPending && plan ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={`开始复习，${plan.review.length} 个词`}
+              style={({ pressed }) => [styles.heroBtn, pressed ? styles.pressed : null]}
+              onPress={() => router.push('/review')}
+            >
+              <Ionicons name="repeat" size={16} color="#FFFFFF" />
+              <Text style={styles.heroBtnText}>
+                开始复习 · {plan.review.length} 词
+              </Text>
+            </Pressable>
+          ) : quotaReady && plan ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={`开始学新词，${plan.newWords.length} 个词`}
+              style={({ pressed }) => [styles.heroBtn, pressed ? styles.pressed : null]}
+              onPress={() => router.push('/new-words')}
+            >
+              <Ionicons name="sparkles" size={16} color="#FFFFFF" />
+              <Text style={styles.heroBtnText}>
+                开始学新词 · {plan.newWords.length} 词
+              </Text>
+            </Pressable>
+          ) : (
+            <View style={[styles.heroBtn, styles.heroBtnDone]}>
+              <Ionicons name="checkmark-circle" size={16} color="#86EFAC" />
+              <Text style={[styles.heroBtnText, styles.heroBtnTextDone]}>今日目标完成</Text>
+            </View>
+          )}
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="浏览词库"
+            style={({ pressed }) => [styles.heroGhostBtn, pressed ? styles.pressed : null]}
+            onPress={() => router.push('/roots')}
+          >
+            <Text style={styles.heroGhostBtnText}>浏览词库</Text>
+          </Pressable>
+        </View>
+      </View>
+
+      {/* ── 今日流程：先复习 → 学新词（主行动放在首屏）── */}
+      <View style={styles.card}>
+        <Text style={styles.cardTitle}>今日流程</Text>
+        <FlowStep
+          index={1}
+          title="复习到期单词"
+          status={step1Status}
+          tone={step1Tone}
+          detail={step1Detail}
+          action={
+            reviewPending && plan ? (
+              <View style={styles.actionStack}>
+                <Pressable
+                  accessibilityRole="button"
+                  style={({ pressed }) => [styles.btn, pressed ? styles.pressed : null]}
+                  onPress={() => router.push('/review')}
+                >
+                  <Text style={styles.btnText}>开始复习（{plan.review.length} 词）</Text>
+                </Pressable>
+                {/* D27 闪电复习：碎片时间微会话（5 词 ≈ 1 分钟，答完即走） */}
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel="闪电复习，5 个词，约 1 分钟"
+                  style={({ pressed }) => [styles.btnLightning, pressed ? styles.pressed : null]}
+                  onPress={() => router.push('/lightning')}
+                >
+                  <Ionicons name="flash" size={14} color="#1D4ED8" />
+                  <Text style={styles.btnLightningText}> 闪电复习 · 5 词（约 1 分钟）</Text>
+                </Pressable>
+              </View>
+            ) : null
+          }
+        />
+        <View style={styles.divider}>
+          <Text style={styles.dividerText}>
+            {!plan
+              ? ''
+              : reviewPending
+                ? '↓ 复习完成后解锁新词'
+                : '↓ 复习已完成'}
+          </Text>
+        </View>
+        <FlowStep
+          index={2}
+          title="学习新词"
+          status={step2Status}
+          tone={step2Tone}
+          detail={step2Detail}
+          action={
+            quotaReady ? (
+              <Pressable
+                accessibilityRole="button"
+                style={({ pressed }) => [styles.btn, pressed ? styles.pressed : null]}
+                // D23 修订（2026-12-12）：先到 /new-words 整体展示今日词根+单词，
+                // 再由总览页「开始学习」进首根 L1——不点按钮直冲答题
+                onPress={() => router.push('/new-words')}
+              >
+                <Text style={styles.btnText}>开始学新词（{plan!.newWords.length} 词）</Text>
+              </Pressable>
+            ) : null
+          }
+        />
+        {plan ? (
+          <Text style={styles.totalLine}>
+            {plan.foundationRemaining !== null
+              ? `词源启蒙模式 · 剩余 ${plan.foundationRemaining} 个启蒙根 · 预计 ${plan.estimatedMinutes} 分钟`
+              : `今日剩余预计 ${plan.estimatedMinutes} 分钟`}
+          </Text>
+        ) : null}
+      </View>
 
       {/* ── 配额：每日新词数 ── */}
       <View style={styles.card}>
@@ -301,61 +527,6 @@ export default function StudyPlanScreen({ standalone = false }: { standalone?: b
           <Text style={styles.cardHint}>
             按 {cap} 词/日，约还需 {daysLeft} 天学完新词（词库共 {totalWords} 词）
           </Text>
-        ) : null}
-      </View>
-
-      {/* ── 今日流程：先复习 → 学新词 ── */}
-      <View style={styles.card}>
-        <Text style={styles.cardTitle}>今日流程</Text>
-        <FlowStep
-          index={1}
-          title="复习到期单词"
-          status={step1Status}
-          tone={step1Tone}
-          detail={step1Detail}
-          action={
-            reviewPending && plan ? (
-              <Pressable
-                accessibilityRole="button"
-                style={({ pressed }) => [styles.btn, pressed ? styles.pressed : null]}
-                onPress={() => router.push('/review')}
-              >
-                <Text style={styles.btnText}>开始复习（{plan.review.length} 词）</Text>
-              </Pressable>
-            ) : null
-          }
-        />
-        <View style={styles.divider}>
-          <Text style={styles.dividerText}>
-            {!plan
-              ? ''
-              : reviewPending
-                ? '↓ 复习完成后解锁新词'
-                : '↓ 复习已完成'}
-          </Text>
-        </View>
-        <FlowStep
-          index={2}
-          title="学习新词"
-          status={step2Status}
-          tone={step2Tone}
-          detail={step2Detail}
-          action={
-            quotaReady ? (
-              <Pressable
-                accessibilityRole="button"
-                style={({ pressed }) => [styles.btn, pressed ? styles.pressed : null]}
-                // D23 修订（2026-12-12）：先到 /new-words 整体展示今日词根+单词，
-                // 再由总览页「开始学习」进首根 L1——不点按钮直冲答题
-                onPress={() => router.push('/new-words')}
-              >
-                <Text style={styles.btnText}>开始学新词（{plan!.newWords.length} 词）</Text>
-              </Pressable>
-            ) : null
-          }
-        />
-        {plan ? (
-          <Text style={styles.totalLine}>今日剩余预计 {plan.estimatedMinutes} 分钟</Text>
         ) : null}
       </View>
 
@@ -473,6 +644,112 @@ const styles = StyleSheet.create({
   back: { fontSize: 14, color: '#2563EB', fontWeight: '600' },
   title: { fontSize: 24, fontWeight: '800', color: '#111827' },
   subtitle: { marginTop: 4, fontSize: 13, color: '#6B7280' },
+  hero: {
+    position: 'relative',
+    overflow: 'hidden',
+    backgroundColor: '#0F172A',
+    borderRadius: 22,
+    padding: 20,
+    marginTop: 14,
+    shadowColor: '#0F172A',
+    shadowOpacity: 0.28,
+    shadowRadius: 18,
+    shadowOffset: { width: 0, height: 10 },
+    elevation: 8,
+  },
+  heroGlow: {
+    position: 'absolute',
+    width: 180,
+    height: 180,
+    borderRadius: 90,
+    backgroundColor: '#1D4ED8',
+    opacity: 0.38,
+    top: -80,
+    right: -40,
+  },
+  heroGlow2: {
+    position: 'absolute',
+    width: 140,
+    height: 140,
+    borderRadius: 70,
+    backgroundColor: '#7C3AED',
+    opacity: 0.22,
+    bottom: -70,
+    left: -30,
+  },
+  heroTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  heroEyebrow: { fontSize: 10, fontWeight: '800', letterSpacing: 1.5, color: '#93C5FD' },
+  heroChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    backgroundColor: 'rgba(147,197,253,0.16)',
+    borderWidth: 1,
+    borderColor: 'rgba(147,197,253,0.35)',
+    borderRadius: 999,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+  },
+  heroChipText: { fontSize: 10.5, fontWeight: '700', color: '#BFDBFE' },
+  heroTitle: { fontSize: 24, fontWeight: '800', color: '#FFFFFF', lineHeight: 30 },
+  heroMain: { flexDirection: 'row', alignItems: 'center', gap: 16, marginTop: 14 },
+  heroMainLeft: { flex: 1 },
+  heroStats: { flexDirection: 'row', alignItems: 'center', marginTop: 16 },
+  heroStat: { flex: 1 },
+  heroStatValue: { fontSize: 22, fontWeight: '800', color: '#FFFFFF' },
+  heroStatLabel: { marginTop: 2, fontSize: 11, color: '#94A3B8' },
+  heroStatDivider: {
+    width: 1,
+    height: 28,
+    backgroundColor: 'rgba(148,163,184,0.28)',
+    marginHorizontal: 10,
+  },
+  heroProgressText: { marginTop: 10, fontSize: 11, color: '#94A3B8' },
+  heroRootsRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: 6,
+    marginTop: 12,
+  },
+  heroRootsLabel: { fontSize: 11, fontWeight: '600', color: '#94A3B8', marginRight: 2 },
+  heroRootChip: {
+    backgroundColor: 'rgba(255,255,255,0.08)',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.22)',
+    borderRadius: 8,
+    paddingHorizontal: 9,
+    paddingVertical: 4,
+  },
+  heroRootChipText: { fontSize: 12, fontWeight: '700', color: '#E2E8F0', letterSpacing: 0.5 },
+  heroActions: { flexDirection: 'row', gap: 8, marginTop: 18 },
+  heroBtn: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    backgroundColor: '#2563EB',
+    borderRadius: 12,
+    paddingVertical: 13,
+  },
+  heroBtnDone: {
+    backgroundColor: 'rgba(34,197,94,0.18)',
+    borderWidth: 1,
+    borderColor: 'rgba(134,239,172,0.4)',
+  },
+  heroBtnText: { color: '#FFFFFF', fontSize: 14, fontWeight: '800' },
+  heroBtnTextDone: { color: '#86EFAC' },
+  heroGhostBtn: {
+    borderWidth: 1,
+    borderColor: 'rgba(148,163,184,0.45)',
+    borderRadius: 12,
+    paddingHorizontal: 14,
+    paddingVertical: 13,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  heroGhostBtnText: { color: '#CBD5E1', fontSize: 13, fontWeight: '700' },
   card: {
     backgroundColor: '#FFFFFF',
     borderRadius: 16,
@@ -521,12 +798,12 @@ const styles = StyleSheet.create({
   stepIndexText: { fontSize: 13, fontWeight: '800', color: '#6B7280' },
   stepIndexTextDone: { color: '#FFFFFF', fontSize: 13 },
   stepTitle: { flex: 1, fontSize: 15, fontWeight: '700', color: '#111827' },
-  stepStatus: { fontSize: 12, fontWeight: '700', color: '#9CA3AF' },
+  stepStatus: { fontSize: 12, fontWeight: '700', color: '#6B7280' },
   stepStatusActive: { color: '#1D4ED8' },
   stepStatusDone: { color: '#15803D' },
   stepDetail: { marginTop: 8, fontSize: 13, color: '#374151', lineHeight: 19 },
   divider: { alignItems: 'center', paddingVertical: 6 },
-  dividerText: { fontSize: 11, color: '#9CA3AF' },
+  dividerText: { fontSize: 12, color: '#6B7280' },
   btn: {
     marginTop: 12,
     backgroundColor: '#2563EB',
@@ -535,6 +812,20 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   btnText: { color: '#FFFFFF', fontSize: 14, fontWeight: '700' },
+  actionStack: { gap: 8 },
+  btnLightning: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    minHeight: 44,
+    borderWidth: 1.5,
+    borderColor: '#BFDBFE',
+    backgroundColor: '#EFF6FF',
+    borderRadius: 11,
+    paddingVertical: 10,
+    paddingHorizontal: 12,
+  },
+  btnLightningText: { color: '#1D4ED8', fontSize: 13, fontWeight: '700' },
   totalLine: { marginTop: 14, fontSize: 12, color: '#6B7280', textAlign: 'center' },
   forecast: {
     flexDirection: 'row',
@@ -544,10 +835,10 @@ const styles = StyleSheet.create({
     height: 52,
   },
   fcCol: { flex: 1, alignItems: 'center', justifyContent: 'flex-end' },
-  fcCount: { fontSize: 9, color: '#6B7280', marginBottom: 2, minHeight: 11 },
+  fcCount: { fontSize: 11, color: '#6B7280', marginBottom: 2, minHeight: 14 },
   fcBar: { width: 14, borderRadius: 4, backgroundColor: '#3B82F6' },
   fcBarEmpty: { backgroundColor: '#E5E7EB' },
-  fcLabel: { fontSize: 9, color: '#9CA3AF', marginTop: 3 },
+  fcLabel: { fontSize: 11, color: '#6B7280', marginTop: 3 },
   rowText: { marginTop: 8, fontSize: 13, color: '#374151' },
   progressTrack: {
     height: 8,

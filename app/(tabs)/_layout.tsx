@@ -86,6 +86,6 @@ const styles = StyleSheet.create({
     paddingTop: 7,
   },
   tab: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 3, minHeight: 46 },
-  label: { fontSize: 10.5, fontWeight: '600', color: '#9CA3AF' },
+  label: { fontSize: 12, fontWeight: '600', color: '#6B7280' },
   labelOn: { color: '#2563EB' },
 });

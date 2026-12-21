@@ -1,15 +1,20 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { SCREEN_COLUMN } from '@/components/screen';
 import { Link, useLocalSearchParams, useRouter } from 'expo-router';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { ClozeBlank } from '@/components/ClozeBlank';
+import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { DecompositionChips } from '@/components/DecompositionChips';
 import { HintPanel } from '@/components/HintPanel';
 import { LevelProgress } from '@/components/LevelProgress';
+import { ResultBanner } from '@/components/ResultBanner';
 import { OptionGrid } from '@/components/OptionGrid';
 import { SpellInput } from '@/components/SpellInput';
 import { useSession } from '@/hooks/useSession';
 import { getDataBundle, type DataBundle } from '@/lib/data';
 import type { GradeResult } from '@/lib/grading';
+import { speakEnglish } from '@/lib/speech';
 import { useHotkeys } from '@/lib/keyboard';
 import {
   getCurrentQuestion,
@@ -62,6 +67,7 @@ export default function QuizScreen() {
   const [inputText, setInputText] = useState('');
   const [hintUsed, setHintUsed] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [exitConfirm, setExitConfirm] = useState(false);
   const shownAtRef = useRef(Date.now());
 
   // 换题即重置本题交互态
@@ -114,6 +120,11 @@ export default function QuizScreen() {
     dismissResult();
   }, [lastResult, dismissResult]);
 
+  const handleExit = useCallback(() => {
+    if (router.canGoBack()) router.back();
+    else router.push('/');
+  }, [router]);
+
   useHotkeys(
     {
       onDigit: (n) => {
@@ -132,7 +143,7 @@ export default function QuizScreen() {
       onHint: () => {
         if (!lastResult) setHintUsed(true);
       },
-      onEsc: () => router.back(),
+      onEsc: () => setExitConfirm(true),
     },
     !busy,
   );
@@ -147,7 +158,7 @@ export default function QuizScreen() {
 
   if (error) {
     return (
-      <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+      <ScrollView style={styles.container} contentContainerStyle={[styles.content, SCREEN_COLUMN]}>
         <Text style={styles.errorTitle}>会话加载失败</Text>
         <Text style={styles.errorText}>{error.message}</Text>
         <Pressable style={styles.btn} onPress={() => router.back()}>
@@ -161,7 +172,7 @@ export default function QuizScreen() {
   if (blocked) {
     const reviewFirst = blocked.reason === 'reviews';
     return (
-      <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+      <ScrollView style={styles.container} contentContainerStyle={[styles.content, SCREEN_COLUMN]}>
         <View style={styles.blockCard}>
           <Text style={styles.blockTitle}>
             {reviewFirst ? '今天先复习，再学新词' : '今日新词目标已完成'}
@@ -204,12 +215,17 @@ export default function QuizScreen() {
     : null;
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+    <ScrollView style={styles.container} contentContainerStyle={[styles.content, SCREEN_COLUMN]}>
       <View style={styles.header}>
         <View style={styles.headerLeft}>
           <Text style={styles.rootId}>{state.rootId}</Text>
         </View>
-        <Pressable onPress={() => router.back()} hitSlop={8}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="退出本轮"
+          onPress={() => setExitConfirm(true)}
+          hitSlop={8}
+        >
           <Text style={styles.exit}>退出</Text>
         </Pressable>
       </View>
@@ -259,9 +275,23 @@ export default function QuizScreen() {
         )}
       </View>
 
-      <Text style={styles.footerHint}>
-        Web 快捷键：1-4 选择 · Enter/空格 提交 · ? 提示 · Esc 退出
-      </Text>
+      {Platform.OS === 'web' ? (
+        <Text style={styles.footerHint}>
+          Web 快捷键：1-4 选择 · Enter/空格 提交 · ? 提示 · Esc 退出
+        </Text>
+      ) : null}
+
+      <ConfirmDialog
+        visible={exitConfirm}
+        title="退出本轮？"
+        message="本轮进度已保存，可从首页或词库继续。"
+        confirmLabel="保存并退出"
+        onConfirm={() => {
+          setExitConfirm(false);
+          handleExit();
+        }}
+        onCancel={() => setExitConfirm(false)}
+      />
     </ScrollView>
   );
 }
@@ -449,16 +479,6 @@ function Feedback({
   scaffolded: boolean | null;
   onDismiss: () => void;
 }) {
-  const color = result.grade === 1 ? '#16A34A' : result.grade === 0 ? '#DC2626' : '#D97706';
-  const label =
-    result.grade === 1
-      ? '1 分 · 正确'
-      : result.grade === 0.5
-        ? '0.5 分 · 快速作答'
-        : result.grade === 0.25
-          ? '0.25 分 · 部分正确'
-          : '0 分 · 错误';
-
   let answerLine = '';
   let wrongChoice: { label: string; surface: string } | null = null;
   if (question.type === 'meaning-mcq') {
@@ -506,7 +526,7 @@ function Feedback({
 
   return (
     <View style={styles.feedback}>
-      <Text style={[styles.grade, { color }]}>{label}</Text>
+      <ResultBanner correct={result.isCorrect} grade={result.grade} />
       {question.type === 'spell' && passNo ? (
         <Text style={styles.passLine}>
           {`第${passNo}遍 · ${scaffolded ? '看着拆词拼' : passNo >= 3 ? '打乱盲拼' : '盲拼'}`}
@@ -523,6 +543,26 @@ function Feedback({
             }
             requiredPos={cloze.requiredPos}
           />
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="朗读例句"
+            hitSlop={6}
+            onPress={() =>
+              void speakEnglish(
+                cloze.sentence.replace(
+                  /_+/g,
+                  bundle.wordById.get(cloze.correctWordId)?.surface ?? '',
+                ),
+              )
+            }
+            style={({ pressed }) => [
+              styles.speakBtn,
+              pressed ? styles.pressed : null,
+            ]}
+          >
+            <Ionicons name="volume-high-outline" size={14} color="#0369A1" />
+            <Text style={styles.speakBtnText}> 朗读例句</Text>
+          </Pressable>
           <Text style={[styles.clozeNoteTitle, styles.clozeNoteTitleSecond]}>选项</Text>
           <OptionGrid
             options={cloze.options.map(
@@ -660,7 +700,7 @@ const styles = StyleSheet.create({
   btnSecondaryText: { color: '#374151', fontWeight: '600', fontSize: 15 },
   pressed: { opacity: 0.7 },
   feedback: {},
-  grade: { fontSize: 20, fontWeight: '800' },
+
   passLine: { marginTop: 6, fontSize: 13, color: '#7C3AED', fontWeight: '600' },
   answerLine: { marginTop: 8, fontSize: 15, color: '#111827', lineHeight: 21 },
   clozeNote: {
@@ -671,6 +711,20 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     padding: 12,
   },
+  speakBtn: {
+    alignSelf: 'flex-start',
+    marginTop: 10,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    borderWidth: 1,
+    borderColor: '#BAE6FD',
+    backgroundColor: '#E0F2FE',
+    borderRadius: 8,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+  },
+  speakBtnText: { fontSize: 12, fontWeight: '700', color: '#0369A1' },
   clozeNoteTitle: { fontSize: 13, fontWeight: '700', color: '#0369A1' },
   clozeNoteTitleSecond: { marginTop: 10 },
   clozeNoteText: { marginTop: 6, fontSize: 13, color: '#0C4A6E', lineHeight: 19 },
@@ -697,7 +751,7 @@ const styles = StyleSheet.create({
   mmSenseLine: { marginTop: 4, fontSize: 13, color: '#4C1D95', lineHeight: 19 },
   mmLink: { marginTop: 8, fontSize: 13, color: '#2563EB', fontWeight: '600' },
   flagLine: { marginTop: 6, fontSize: 13, color: '#6B7280' },
-  footerHint: { marginTop: 16, fontSize: 11, color: '#9CA3AF', textAlign: 'center' },
+  footerHint: { marginTop: 16, fontSize: 12, color: '#6B7280', textAlign: 'center' },
   errorTitle: { fontSize: 18, fontWeight: '800', color: '#B91C1C' },
   errorText: { marginTop: 8, fontSize: 13, color: '#7F1D1D', lineHeight: 19 },
   // D23 学习计划闸门拦截屏（先复习 / 配额已满）

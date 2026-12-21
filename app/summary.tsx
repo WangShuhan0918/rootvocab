@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { SCREEN_COLUMN } from '@/components/screen';
 import { Link, useLocalSearchParams, useRouter } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { getDataBundle } from '@/lib/data';
@@ -9,6 +10,7 @@ import {
   type StartLevel,
   type WordStatus,
 } from '@/lib/session';
+import type { WordCard } from '@/types/schema';
 
 const STATUS_LABEL: Record<WordStatus, { text: string; fg: string; bg: string }> = {
   clean: { text: '已掌握', fg: '#15803D', bg: '#DCFCE7' },
@@ -81,21 +83,27 @@ export default function SummaryScreen() {
   }
 
   const root = bundle.rootById.get(state.rootId);
-  const words = bundle.wordsByRoot.get(state.rootId) ?? [];
+  // 专项复练 / 单词练习只包含本次词集，不能按“全根 5 词”统计；
+  // 多根混合练习时以 wordStatuses 的键为准，避免把未测试词算成 pending。
+  const practiceWords = Object.keys(state.wordStatuses)
+    .map((id) => bundle.wordById.get(id))
+    .filter((w): w is WordCard => !!w);
+  const rootLabel =
+    state.assessment.rootIds.length > 1
+      ? `混合练习 · ${state.assessment.rootIds.length} 个词根`
+      : `${state.rootId} · ${root?.coreImage ?? ''}`;
   const counts = { clean: 0, drilled: 0, hard: 0, skipped: 0, pending: 0 };
-  for (const w of words) {
+  for (const w of practiceWords) {
     const s = state.wordStatuses[w.id] ?? 'pending';
     counts[s] += 1;
   }
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+    <ScrollView style={styles.container} contentContainerStyle={[styles.content, SCREEN_COLUMN]}>
       <View style={styles.headerRow}>
         <View>
           <Text style={styles.title}>训练完成</Text>
-          <Text style={styles.rootLine}>
-            {state.rootId} · {root?.coreImage ?? ''}
-          </Text>
+          <Text style={styles.rootLine}>{rootLabel}</Text>
         </View>
       </View>
 
@@ -108,7 +116,7 @@ export default function SummaryScreen() {
 
       <View style={styles.card}>
         <Text style={styles.cardTitle}>词条结果矩阵</Text>
-        {words.map((w) => {
+        {practiceWords.map((w) => {
           const status = state.wordStatuses[w.id] ?? 'pending';
           const badge = STATUS_LABEL[status];
           return (

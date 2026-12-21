@@ -1,5 +1,7 @@
 import { openDatabaseAsync, type SQLiteDatabase } from 'expo-sqlite';
 import type { Grade } from './grading';
+import type { ReviewEventRow, ReviewSessionSummary } from './review-summary';
+import { summarizeReviewEvents } from './review-summary';
 import {
   cardToRow,
   DESIRED_RETENTION,
@@ -150,6 +152,9 @@ function isFinished(state: SessionState): boolean {
 const COMPLETED_ROOTS_KEY = 'completed_roots';
 /** 每日新词配额键（D23 计划页预设档）：十进制整数字符串，缺省 DAILY_NEW_CAP */
 const DAILY_NEW_CAP_KEY = 'daily_new_cap';
+
+/** D26 词源启蒙模式开关（'1' = 开） */
+const FOUNDATION_MODE_KEY = 'foundation_mode';
 /** 今日新词用量键（D23）：JSON { date: 'YYYY-MM-DD', words: number }，日期滚动自动清零 */
 const DAILY_NEW_USAGE_KEY = 'daily_new_usage';
 
@@ -410,6 +415,11 @@ export async function getCompletedRoots(): Promise<Record<string, string>> {
  * 聚合混淆词对（D22 3b）：word_id 被误答成 confusion_word_id 的次数。
  * 数据源 = response_events（gradeCloze/gradeChoice 在答错时产出 confusionWordId），
  * 对应 schema「ConfusionPair 从 ResponseEvent 聚合而来」。供复习会话决定是否加辨析辅测。
+ * D26：排除看英文选中文巩固题（review-e2zh）的错选——巩固题作答前刚看过完整解析，
+ * 此时的混淆不是真实弱点，入库会污染辨析辅测的门禁。历史 review-zh2e（zh2e 时期，
+ * 作答前未见解析）是真实测试数据，保留。
+ * D27：排除闪电复习（review-lightning）的错选——回炉重考前刚展示过正确答案，
+ * 同为练习语境。
  */
 export async function getConfusionPairs(
   minCount = 1,
@@ -425,6 +435,7 @@ export async function getConfusionPairs(
     `SELECT word_id, confusion_word_id, COUNT(*) AS cnt, MAX(created_at) AS last_seen
      FROM response_events
      WHERE confusion_word_id IS NOT NULL AND word_id IS NOT NULL
+       AND (flags IS NULL OR (flags NOT LIKE '%review-e2zh%' AND flags NOT LIKE '%review-lightning%'))
      GROUP BY word_id, confusion_word_id
      HAVING COUNT(*) >= ?`,
     minCount,
@@ -474,6 +485,8 @@ export interface AppSettings {
   optimizedWeights: number[] | null;
   /** 每日新词配额（D23 计划页预设档；缺省 DAILY_NEW_CAP） */
   dailyNewCap: number;
+  /** D26 词源启蒙模式：新词队列只推 50 个启蒙根，完成后自动解锁进阶 */
+  foundationMode: boolean;
 }
 
 /** 用户调度设置（缺省 = D22/D23 默认口径） */
@@ -490,12 +503,17 @@ export async function getSettings(): Promise<AppSettings> {
     const n = Number(capRow.value);
     if (isValidDailyNewCap(n)) dailyNewCap = n;
   }
+  const foundationRow = await db.getFirstAsync<{ value: string }>(
+    `SELECT value FROM meta WHERE key = ?`,
+    FOUNDATION_MODE_KEY,
+  );
   return {
     desiredRetention: (isValidRetention(config.desiredRetention)
       ? config.desiredRetention
       : DESIRED_RETENTION) as RetentionStep,
     optimizedWeights: config.weights ? [...config.weights] : null,
     dailyNewCap,
+    foundationMode: foundationRow?.value === '1',
   };
 }
 
@@ -513,6 +531,18 @@ export async function setDailyNewCap(n: number): Promise<void> {
      ON CONFLICT(key) DO UPDATE SET value = excluded.value`,
     DAILY_NEW_CAP_KEY,
     String(n),
+  );
+}
+
+/** 写词源启蒙模式开关（D26） */
+export async function setFoundationMode(on: boolean): Promise<void> {
+  await initStorage();
+  const db = await getDb();
+  await db.runAsync(
+    `INSERT INTO meta (key, value) VALUES (?, ?)
+     ON CONFLICT(key) DO UPDATE SET value = excluded.value`,
+    FOUNDATION_MODE_KEY,
+    on ? '1' : '0',
   );
 }
 
@@ -741,6 +771,49 @@ export async function listRecentEvents(limit = 50): Promise<RecentEvent[]> {
     createdAt: r.created_at,
   }));
 }
+
+/**
+ * 按复习会话 id 聚合 response_events；读库映射在此，聚合逻辑在 review-summary 纯函数核。
+ * session_id 对复习会话是 `review-YYYY-MM-DD`；事件 role 由 flags 编码：
+ * review-main = 主测（裁决 FSRS），review-e2zh = 看英文选中文巩固题（D26；历史
+ * review-zh2e 同属巩固题），其余 review-aux = 辅测。
+ */
+export async function getReviewSessionSummary(
+  sessionId: string,
+): Promise<ReviewSessionSummary> {
+  await initStorage();
+  const db = await getDb();
+  const rows = await db.getAllAsync<{
+    word_id: string | null;
+    root_id: string | null;
+    type: string | null;
+    grade: number;
+    is_correct: number;
+    response_time_ms: number;
+    flags: string | null;
+    created_at: string;
+  }>(
+    `SELECT word_id, root_id, type, grade, is_correct, response_time_ms, flags, created_at
+     FROM response_events
+     WHERE session_id = ? AND mode = 'review'
+     ORDER BY created_at ASC`,
+    sessionId,
+  );
+
+  const events: ReviewEventRow[] = rows.map((row) => ({
+    wordId: row.word_id,
+    rootId: row.root_id,
+    type: row.type,
+    grade: row.grade,
+    isCorrect: row.is_correct === 1,
+    responseTimeMs: row.response_time_ms,
+    flags: row.flags ? row.flags.split(',').filter(Boolean) : [],
+    createdAt: row.created_at,
+  }));
+  return summarizeReviewEvents(sessionId, events);
+}
+
+export type { ReviewSessionSummary, ReviewSessionSummaryWord } from './review-summary';
 
 export async function clearAllData(): Promise<void> {
   await initStorage();

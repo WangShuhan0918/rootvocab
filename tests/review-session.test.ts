@@ -7,7 +7,7 @@ import {
   blankSurfaceInSentence,
   buildReviewVisit,
   deriveNewCloze,
-  deriveZh2e,
+  deriveE2zh,
   maskingTierForReps,
 } from '../src/lib/review-session';
 
@@ -165,28 +165,29 @@ describe('deriveNewCloze：复习新题主测（D23 修订，非 L2 原题）', 
   });
 });
 
-describe('deriveZh2e：看中文选英文环节（D23 修订）', () => {
-  it('stem = gloss，选项为英文表面，目标词落在稳定落位', () => {
+describe('deriveE2zh：看英文选中文巩固题（D26 修订）', () => {
+  it('stem = surface，选项为中文释义（gloss），目标释义落位由打乱决定', () => {
     const wordsById = new Map(
       ['w1', 'w2', 'w3', 'w4'].map((id) => [id, word(id)]),
     );
-    const zh2e = deriveZh2e(word('w1'), ['w2', 'w3', 'w4'], wordsById);
-    expect(zh2e).not.toBeNull();
-    expect(zh2e!.stem).toBe('w1 中文释义');
-    expect(zh2e!.options).toHaveLength(4);
-    expect(zh2e!.options).toContain('w1');
-    expect(zh2e!.options[zh2e!.correctIndex]).toBe('w1');
-    expect(zh2e!.id).toBe('zh2e-w1');
+    const e2zh = deriveE2zh(word('w1'), ['w2', 'w3', 'w4'], wordsById);
+    expect(e2zh).not.toBeNull();
+    expect(e2zh!.stem).toBe('w1');
+    expect(e2zh!.options).toHaveLength(4);
+    // options[i] 与 optionWordIds[i] 同位：目标词的选项 = 它的 gloss
+    expect(e2zh!.optionWordIds[e2zh!.correctIndex]).toBe('w1');
+    expect(e2zh!.options[e2zh!.correctIndex]).toBe('w1 中文释义');
+    expect(e2zh!.id).toBe('e2zh-w1');
     // 同词同落位（FNV-1a 稳定，跨会话可复现）
-    expect(deriveZh2e(word('w1'), ['w2', 'w3', 'w4'], wordsById)!.correctIndex).toBe(
-      zh2e!.correctIndex,
+    expect(deriveE2zh(word('w1'), ['w2', 'w3', 'w4'], wordsById)!.correctIndex).toBe(
+      e2zh!.correctIndex,
     );
   });
 
   it('干扰项不足 / 词库无此词 → null（防御，环节跳过）', () => {
     const wordsById = new Map(['w1', 'w2'].map((id) => [id, word(id)]));
-    expect(deriveZh2e(word('w1'), [], wordsById)).toBeNull();
-    expect(deriveZh2e(word('w1'), ['zzz'], wordsById)).toBeNull();
+    expect(deriveE2zh(word('w1'), [], wordsById)).toBeNull();
+    expect(deriveE2zh(word('w1'), ['zzz'], wordsById)).toBeNull();
   });
 });
 
@@ -225,20 +226,21 @@ describe('同根干扰项优先 + 确定性打乱（D24）', () => {
     expect(a!.options).toContain('w1');
   });
 
-  it('zh2e：≥2 同根干扰项；同根不足 2 个时由 bank 补足', () => {
+  it('e2zh：≥2 同根干扰项；同根不足 2 个时由 bank 补足', () => {
     const wordsById = new Map(['w1', 'w2', 'w3', 'w7', 'w8'].map((id) => [id, word(id)]));
     // 主测选项为同根优先：w1 + 2 同根 + 1 bank
     const main = deriveNewCloze(
       word('w1', { cognates: ['w2', 'w3'] }),
       bankCloze('cloze-w1', 'w1', ['w1', 'w7', 'w8']),
     );
-    const zh2e = deriveZh2e(word('w1'), main!.options, wordsById);
-    expect(zh2e).not.toBeNull();
-    expect(zh2e!.options).toHaveLength(4);
-    const distractors = zh2e!.options.filter((o) => o !== 'w1');
-    expect(distractors).toEqual(expect.arrayContaining(['w2', 'w3'])); // ≥2 同根
-    expect(distractors).toEqual(expect.arrayContaining(['w7'])); // 其余由 bank 补足
-    expect(zh2e!.options[zh2e!.correctIndex]).toBe('w1');
+    const e2zh = deriveE2zh(word('w1'), main!.options, wordsById);
+    expect(e2zh).not.toBeNull();
+    expect(e2zh!.options).toHaveLength(4);
+    // optionWordIds 含 ≥2 同根（w2、w3）+ bank 补足（w7）
+    const distractorIds = e2zh!.optionWordIds.filter((id) => id !== 'w1');
+    expect(distractorIds).toEqual(expect.arrayContaining(['w2', 'w3']));
+    expect(distractorIds).toEqual(expect.arrayContaining(['w7']));
+    expect(e2zh!.optionWordIds[e2zh!.correctIndex]).toBe('w1');
   });
 
   it('cognates（surface 串）解析为在库词 id：不在本批次的同根词不进任何选项', () => {
@@ -251,9 +253,9 @@ describe('同根干扰项优先 + 确定性打乱（D24）', () => {
     // 主测选项
     expect(visit[0].main.options).toContain('w2');
     expect(visit[0].main.options).not.toContain('ghost-not-in-batch');
-    // zh2e 与主测同源
-    expect(visit[0].zh2e!.options).toContain('w2');
-    expect(visit[0].zh2e!.options).not.toContain('ghost-not-in-batch');
+    // e2zh 与主测同源
+    expect(visit[0].e2zh!.optionWordIds).toContain('w2');
+    expect(visit[0].e2zh!.optionWordIds).not.toContain('ghost-not-in-batch');
   });
 
   it('id ≠ surface 时 cognates（surface 串）仍能解析到词', () => {
@@ -262,7 +264,7 @@ describe('同根干扰项优先 + 确定性打乱（D24）', () => {
     input.wordsById.set('w2', word('w2', { surface: 'W2' })); // surface ≠ id
     const visit = flattenBatches(buildReviewVisit(input));
     expect(visit[0].main.options).toContain('w2');
-    expect(visit[0].zh2e!.options).toContain('w2');
+    expect(visit[0].e2zh!.optionWordIds).toContain('w2');
   });
 });
 
@@ -286,8 +288,8 @@ describe('maskingTierForReps：渐进遮蔽三档（D22 §2.3）', () => {
   });
 });
 
-describe('buildReviewVisit：访视装配（D22 3b + D23 修订）', () => {
-  it('默认：每词主测为派生新题 + 看中文选英文，无辅测，tier 按各卡 reps', () => {
+describe('buildReviewVisit：访视装配（D22 3b + D23/D26 修订）', () => {
+  it('默认：每词主测为派生新题 + 看英文选中文巩固题，无辅测，tier 按各卡 reps', () => {
     const input = baseInput();
     input.cardByWord.get('w1')!.reps = 1;
     input.cardByWord.get('w3')!.reps = 2;
@@ -297,17 +299,17 @@ describe('buildReviewVisit：访视装配（D22 3b + D23 修订）', () => {
     // 主测 = examples 派生新题（非 L2 bank 句）
     expect(visit[0].main.sentence).toBe('The ____ example works.');
     expect(visit[0].main.id).toBe('review-cloze-w1');
-    // 看中文选英文环节始终出现
-    expect(visit[0].zh2e).not.toBeNull();
-    expect(visit[0].zh2e!.stem).toBe('w1 中文释义');
-    expect(visit[0].zh2e!.options).toHaveLength(4);
-    expect(visit[0].zh2e!.options[visit[0].zh2e!.correctIndex]).toBe('w1');
+    // 看英文选中文巩固题始终出现
+    expect(visit[0].e2zh).not.toBeNull();
+    expect(visit[0].e2zh!.stem).toBe('w1');
+    expect(visit[0].e2zh!.options).toHaveLength(4);
+    expect(visit[0].e2zh!.optionWordIds[visit[0].e2zh!.correctIndex]).toBe('w1');
     expect(visit[0].aux).toBeNull();
     expect(visit[2].tier).toBe('pos-only');
     expect(visit[4].tier).toBe('bare');
   });
 
-  it('例子不含词形 → 主测回退 bank cloze，zh2e 干扰项仍来自 bank', () => {
+  it('例子不含词形 → 主测回退 bank cloze，e2zh 干扰项仍来自 bank', () => {
     const input = baseInput();
     input.wordsById.set(
       'w1',
@@ -316,8 +318,8 @@ describe('buildReviewVisit：访视装配（D22 3b + D23 修订）', () => {
     const visit = flattenBatches(buildReviewVisit(input));
     expect(visit[0].main.id).toBe('cloze-w1'); // 回退 bank
     expect(visit[0].main.sentence).toBe('The w1 bank sentence.');
-    expect(visit[0].zh2e).not.toBeNull(); // 干扰项来自 bank 选项
-    expect(visit[0].zh2e!.options).toContain('w1');
+    expect(visit[0].e2zh).not.toBeNull(); // 干扰项来自 bank 选项
+    expect(visit[0].e2zh!.optionWordIds).toContain('w1');
   });
 
   it('lapses ≥ 1 → 拼写辅测', () => {
@@ -395,25 +397,25 @@ describe('按词根批次（D25）：buildReviewVisit 返回 ReviewRootBatch[]',
     expect(batches[1].items.map((i) => i.wordId)).toEqual(['w4', 'w5']);
   });
 
-  it('zh2e 呈现顺序：同日同输入同序（确定性打乱，不重复）', () => {
+  it('巩固题呈现顺序：同日同输入同序（确定性打乱，不重复）', () => {
     const input = baseInput();
     const a = buildReviewVisit(input);
     const b = buildReviewVisit(input);
     expect(a).toHaveLength(1); // 单根 → 单批
     expect(a[0].rootId).toBe('g');
-    expect(a[0].zh2eOrder).toEqual(b[0].zh2eOrder); // 同 seed 同结果（跨会话可复现）
-    expect(a[0].zh2eOrder).toHaveLength(5);
-    expect(new Set(a[0].zh2eOrder).size).toBe(5); // 不重复
-    expect(a[0].zh2eOrder.slice().sort()).toEqual(['w1', 'w2', 'w3', 'w4', 'w5']);
-    // 日期换 → seed 换（seed = zh2e-${rootId}-${dateKey}）
+    expect(a[0].consolidateOrder).toEqual(b[0].consolidateOrder); // 同 seed 同结果（跨会话可复现）
+    expect(a[0].consolidateOrder).toHaveLength(5);
+    expect(new Set(a[0].consolidateOrder).size).toBe(5); // 不重复
+    expect(a[0].consolidateOrder.slice().sort()).toEqual(['w1', 'w2', 'w3', 'w4', 'w5']);
+    // 日期换 → seed 换（seed = consolidate-${rootId}-${dateKey}）
     const withDate = buildReviewVisit({ ...input, dateKey: '2026-12-16' });
-    expect(withDate[0].zh2eOrder.slice().sort()).toEqual(['w1', 'w2', 'w3', 'w4', 'w5']);
+    expect(withDate[0].consolidateOrder.slice().sort()).toEqual(['w1', 'w2', 'w3', 'w4', 'w5']);
   });
 
-  it('zh2e 顺序相对选词填空序有打乱（非原样）', () => {
+  it('巩固题顺序相对选词填空序有打乱（非原样）', () => {
     const batches = buildReviewVisit(baseInput());
     const clozeOrder = batches[0].items.map((i) => i.wordId);
-    expect(batches[0].zh2eOrder).not.toEqual(clozeOrder);
+    expect(batches[0].consolidateOrder).not.toEqual(clozeOrder);
   });
 
   it('辅测顺序：本批有辅测的词按选词填空序', () => {
