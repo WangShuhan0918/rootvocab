@@ -27,7 +27,7 @@ export default function Root({ children }: { children: React.ReactNode }) {
         {headNodes}
 
         {/* PWA / iOS 添加到主屏幕 */}
-        <meta name="theme-color" content="#2563EB" />
+        <meta name="theme-color" content="#D5B665" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />

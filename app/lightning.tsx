@@ -22,6 +22,7 @@ import { SCREEN_COLUMN } from '@/components/screen';
 import { Link, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Animated, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { colors, radii, shadows } from '@/theme';
 
 import { FOUNDATION_ROOT_IDS } from '../data/root-tiers';
 
@@ -659,7 +660,7 @@ function ProgressDot({ filled }: { filled: boolean }) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#FFFFFF' },
+  container: { flex: 1, backgroundColor: colors.background },
   content: { padding: 18, paddingBottom: 40 },
   center: { flexGrow: 1, justifyContent: 'center', alignItems: 'center', padding: 24, gap: 12 },
   loading: { fontSize: 15, color: '#6B7280' },
@@ -671,7 +672,7 @@ const styles = StyleSheet.create({
   exit: { fontSize: 14, color: '#2563EB', fontWeight: '600' },
   progressRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 12 },
   progressDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: '#E5E7EB' },
-  progressDotFilled: { backgroundColor: '#2563EB' },
+  progressDotFilled: { backgroundColor: colors.primary },
   reheatBadge: { marginLeft: 8, fontSize: 12, fontWeight: '700', color: '#B45309' },
   tierBadge: { marginTop: 10 },
   tierBadgeText: { fontSize: 12, color: '#6B7280' },
@@ -682,7 +683,7 @@ const styles = StyleSheet.create({
     marginTop: 16,
     minHeight: 56,
     justifyContent: 'center',
-    backgroundColor: '#2563EB',
+    backgroundColor: colors.primary,
     borderRadius: 12,
     paddingVertical: 14,
     alignItems: 'center',
@@ -734,7 +735,7 @@ const styles = StyleSheet.create({
   doneContent: { padding: 18, paddingBottom: 60, paddingTop: 28 },
   doneHero: {
     width: '100%',
-    backgroundColor: '#0F172A',
+    backgroundColor: '#D5B665',
     borderRadius: 20,
     paddingVertical: 36,
     paddingHorizontal: 20,
@@ -749,10 +750,10 @@ const styles = StyleSheet.create({
   recapStatWrap: { flex: 1 },
   recapStat: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
-    borderRadius: 12,
+    backgroundColor: colors.surface,
+    borderRadius: 14,
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: colors.border,
     paddingVertical: 12,
     alignItems: 'center',
   },

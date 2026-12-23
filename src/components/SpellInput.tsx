@@ -1,4 +1,5 @@
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { colors } from '@/theme';
 
 interface Props {
   value: string;
@@ -61,12 +62,12 @@ const styles = StyleSheet.create({
   },
   disabled: { backgroundColor: '#F9FAFB', color: '#6B7280' },
   button: {
-    backgroundColor: '#2563EB',
+    backgroundColor: colors.primary,
     borderRadius: 12,
     paddingHorizontal: 18,
     paddingVertical: 12,
   },
-  buttonDisabled: { backgroundColor: '#93C5FD' },
+  buttonDisabled: { backgroundColor: '#EBC0B3' },
   pressed: { opacity: 0.7 },
   buttonText: { color: '#FFFFFF', fontWeight: '700', fontSize: 15 },
 });

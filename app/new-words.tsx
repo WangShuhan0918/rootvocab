@@ -16,6 +16,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { SCREEN_COLUMN } from '@/components/screen';
 import { Link, useFocusEffect, useRouter } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { colors, radii, shadows } from '@/theme';
 
 import { getDataBundle, type DataBundle } from '@/lib/data';
 import { buildDailyReviewPlan, type DailyReviewPlan } from '@/lib/review';
@@ -76,7 +77,7 @@ export default function NewWordsScreen() {
         <Text style={styles.errorTitle}>数据加载失败</Text>
         <Text style={styles.errorLine}>{dataError}</Text>
         <Link href="/" asChild>
-          <Pressable accessibilityRole="button">
+          <Pressable accessibilityRole="button" style={({ pressed }) => [styles.backButton, pressed ? styles.pressed : null]}>
             <Text style={styles.link}>← 返回首页</Text>
           </Pressable>
         </Link>
@@ -102,7 +103,7 @@ export default function NewWordsScreen() {
         <Text style={styles.errorLine}>{loadError ?? '未知错误'}</Text>
         <Text style={styles.errorHint}>可先返回首页浏览词根，答题页会在需要时重试。</Text>
         <Link href="/" asChild>
-          <Pressable accessibilityRole="button">
+          <Pressable accessibilityRole="button" style={({ pressed }) => [styles.backButton, pressed ? styles.pressed : null]}>
             <Text style={styles.link}>← 返回首页</Text>
           </Pressable>
         </Link>
@@ -136,7 +137,7 @@ export default function NewWordsScreen() {
             <Text style={styles.startBtnText}>去复习（{plan.gate.queueCount} 词）</Text>
           </Pressable>
           <Link href="/" asChild>
-            <Pressable accessibilityRole="button">
+            <Pressable accessibilityRole="button" style={({ pressed }) => [styles.backButton, pressed ? styles.pressed : null]}>
               <Text style={styles.link}>← 返回首页</Text>
             </Pressable>
           </Link>
@@ -157,7 +158,7 @@ export default function NewWordsScreen() {
             今天已学 {plan.gate.newUsed}/{plan.gate.configuredNewCap} 个新词，明天再继续。
           </Text>
           <Link href="/" asChild>
-            <Pressable accessibilityRole="button">
+            <Pressable accessibilityRole="button" style={({ pressed }) => [styles.backButton, pressed ? styles.pressed : null]}>
               <Text style={styles.link}>← 返回首页</Text>
             </Pressable>
           </Link>
@@ -177,7 +178,7 @@ export default function NewWordsScreen() {
           <Text style={styles.gateTitle}>今天没有待学新词</Text>
           <Text style={styles.gateText}>可去词库浏览已学词根，或回首页查看复习安排。</Text>
           <Link href="/" asChild>
-            <Pressable accessibilityRole="button">
+            <Pressable accessibilityRole="button" style={({ pressed }) => [styles.backButton, pressed ? styles.pressed : null]}>
               <Text style={styles.link}>← 返回首页</Text>
             </Pressable>
           </Link>
@@ -283,18 +284,18 @@ export default function NewWordsScreen() {
 
       <View style={styles.footerLinks}>
         <Link href="/" asChild>
-          <Pressable accessibilityRole="button">
+          <Pressable accessibilityRole="button" style={({ pressed }) => [styles.footerLinkBtn, pressed ? styles.pressed : null]}>
             <Text style={styles.footerLink}>返回首页</Text>
           </Pressable>
         </Link>
         <Link href="/roots" asChild>
-          <Pressable accessibilityRole="button">
-            <Text style={styles.footerLink}>浏览词库 →</Text>
+          <Pressable accessibilityRole="button" style={({ pressed }) => [styles.footerLinkBtn, pressed ? styles.pressed : null]}>
+            <Text style={styles.footerLink}>浏览词库</Text>
           </Pressable>
         </Link>
         <Link href="/settings" asChild>
-          <Pressable accessibilityRole="button">
-            <Text style={styles.footerLink}>调度设置 →</Text>
+          <Pressable accessibilityRole="button" style={({ pressed }) => [styles.footerLinkBtn, pressed ? styles.pressed : null]}>
+            <Text style={styles.footerLink}>调度设置</Text>
           </Pressable>
         </Link>
       </View>
@@ -303,42 +304,43 @@ export default function NewWordsScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F9FAFB' },
+  container: { flex: 1, backgroundColor: colors.background },
   content: { padding: 16, paddingBottom: 44 },
   center: { flexGrow: 1, justifyContent: 'center', alignItems: 'center', padding: 24, gap: 12 },
   loading: { fontSize: 14, color: '#6B7280' },
   header: { marginBottom: 6 },
-  title: { fontSize: 24, fontWeight: '800', color: '#111827' },
+  title: { fontSize: 26, fontWeight: '900', color: colors.ink, letterSpacing: -0.4 },
   subtitle: { marginTop: 4, fontSize: 13, color: '#6B7280' },
 
   summaryCard: {
-    backgroundColor: '#EFF6FF',
-    borderRadius: 16,
+    backgroundColor: '#F7F1DF',
+    borderRadius: radii.lg,
     borderWidth: 1,
-    borderColor: '#BFDBFE',
+    borderColor: '#D8CDA9',
     padding: 16,
     marginTop: 14,
   },
   summaryRow: { flexDirection: 'row', alignItems: 'baseline', gap: 6 },
-  summaryBig: { fontSize: 28, fontWeight: '800', color: '#1D4ED8' },
-  summaryLabel: { fontSize: 14, fontWeight: '600', color: '#1E40AF' },
-  summarySep: { fontSize: 18, color: '#93C5FD', marginHorizontal: 4 },
-  summaryHint: { marginTop: 8, fontSize: 12, color: '#1E40AF', lineHeight: 18 },
+  summaryBig: { fontSize: 28, fontWeight: '900', color: colors.primaryStrong },
+  summaryLabel: { fontSize: 14, fontWeight: '700', color: colors.primaryStrong },
+  summarySep: { fontSize: 18, color: '#B7A67A', marginHorizontal: 4 },
+  summaryHint: { marginTop: 8, fontSize: 12, color: colors.primaryStrong, lineHeight: 18 },
 
   rootCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 16,
+    backgroundColor: colors.surface,
+    borderRadius: radii.lg,
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: colors.border,
+    ...shadows.card,
     padding: 16,
     marginTop: 14,
   },
   rootHead: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   monogram: {
-    width: 40,
-    height: 40,
-    borderRadius: 10,
-    backgroundColor: '#0F172A',
+    width: 44,
+    height: 44,
+    borderRadius: 14,
+    backgroundColor: colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -379,10 +381,12 @@ const styles = StyleSheet.create({
 
   startBtn: {
     marginTop: 18,
-    backgroundColor: '#2563EB',
-    borderRadius: 12,
-    paddingVertical: 14,
+    backgroundColor: colors.primary,
+    borderRadius: 16,
+    minHeight: 56,
+    justifyContent: 'center',
     alignItems: 'center',
+    ...shadows.card,
   },
   startBtnText: { color: '#FFFFFF', fontSize: 16, fontWeight: '700' },
   startHint: { marginTop: 8, fontSize: 11.5, color: '#9CA3AF', textAlign: 'center', lineHeight: 17 },
@@ -397,7 +401,7 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   gateCardAmber: { borderColor: '#FCD34D', backgroundColor: '#FFFBEB' },
-  gateCardGreen: { borderColor: '#BBF7D0', backgroundColor: '#F0FDF4' },
+  gateCardGreen: { borderColor: '#D8CDA9', backgroundColor: '#F7F1DF' },
   gateTitle: { fontSize: 17, fontWeight: '800', color: '#111827' },
   gateText: { fontSize: 13, color: '#374151', lineHeight: 20 },
 
@@ -412,9 +416,30 @@ const styles = StyleSheet.create({
   errorTitle: { fontSize: 17, fontWeight: '800', color: '#B91C1C' },
   errorLine: { fontSize: 12.5, color: '#7F1D1D', lineHeight: 19, textAlign: 'center' },
   errorHint: { marginTop: 4, fontSize: 11.5, color: '#9CA3AF', lineHeight: 17, textAlign: 'center' },
-  link: { fontSize: 14, color: '#2563EB', fontWeight: '600' },
+  link: { fontSize: 14, color: colors.primaryStrong, fontWeight: '800' },
 
-  footerLinks: { marginTop: 22, gap: 14, alignItems: 'center' },
-  footerLink: { fontSize: 13.5, color: '#2563EB', fontWeight: '600' },
+  footerLinks: { marginTop: 22, flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 8 },
+  footerLinkBtn: {
+    minHeight: 44,
+    borderRadius: radii.pill,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+    paddingHorizontal: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  backButton: {
+    alignSelf: 'flex-start',
+    minHeight: 44,
+    borderRadius: radii.pill,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+    paddingHorizontal: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  footerLink: { fontSize: 13.5, color: colors.primaryStrong, fontWeight: '800' },
   pressed: { opacity: 0.7 },
 });

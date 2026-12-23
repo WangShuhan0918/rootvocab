@@ -1,5 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 import type { SessionState } from '@/lib/session';
+import { colors } from '@/theme';
 
 const PHASE_LABEL: Record<SessionState['phase'], string> = {
   l1: 'L1 盲测',
@@ -44,6 +45,6 @@ const styles = StyleSheet.create({
     marginTop: 6,
     overflow: 'hidden',
   },
-  fill: { height: '100%', backgroundColor: '#2563EB', borderRadius: 3 },
+  fill: { height: '100%', backgroundColor: colors.primary, borderRadius: 3 },
   level: { marginTop: 4, fontSize: 11, color: '#9CA3AF' },
 });

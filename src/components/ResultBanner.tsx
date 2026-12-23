@@ -7,6 +7,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { Animated, StyleSheet, Text } from 'react-native';
 
 import { usePopIn, useReducedMotion } from './motion';
+import { colors } from '@/theme';
 
 export function ResultBanner({ correct, grade }: { correct: boolean; grade: number }) {
   const reduced = useReducedMotion();
@@ -30,9 +31,9 @@ export function ResultBanner({ correct, grade }: { correct: boolean; grade: numb
       <Ionicons
         name={correct ? 'checkmark-circle' : 'close-circle'}
         size={20}
-        color={correct ? '#15803D' : '#B91C1C'}
+        color={correct ? '#695527' : '#A85D4C'}
       />
-      <Text style={[styles.feedbackBannerText, { color: correct ? '#15803D' : '#B91C1C' }]}>
+      <Text style={[styles.feedbackBannerText, { color: correct ? '#695527' : '#A85D4C' }]}>
         {label} · {grade} 分
       </Text>
     </Animated.View>
@@ -49,7 +50,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     marginTop: 4,
   },
-  feedbackBannerOk: { backgroundColor: '#F0FDF4', borderColor: '#BBF7D0' },
-  feedbackBannerBad: { backgroundColor: '#FEF2F2', borderColor: '#FECACA' },
+  feedbackBannerOk: { backgroundColor: '#F7F1DF', borderColor: '#D8CDA9' },
+  feedbackBannerBad: { backgroundColor: colors.destructiveSoft, borderColor: '#E8B8B2' },
   feedbackBannerText: { fontSize: 16, fontWeight: '800' },
 });

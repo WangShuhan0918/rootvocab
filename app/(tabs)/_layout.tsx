@@ -11,6 +11,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { colors, radii, shadows } from '@/theme';
+
 /** tabBar 回调参数类型：从 Tabs 组件 props 反推（expo-router 未根导出 BottomTabBarProps） */
 type TabBarProps = Exclude<
   ComponentProps<typeof Tabs>['tabBar'],
@@ -48,12 +50,16 @@ function AppTabBar({ state, navigateToTab, insets }: TabBarProps) {
             onPress={() => {
               if (!focused) navigateToTab(route.key);
             }}
-            style={styles.tab}
+            style={({ pressed }) => [
+              styles.tab,
+              focused ? styles.tabActive : null,
+              pressed ? styles.tabPressed : null,
+            ]}
           >
             <Ionicons
               name={focused ? meta.iconActive : meta.icon}
-              size={21}
-              color={focused ? '#2563EB' : '#9CA3AF'}
+              size={20}
+              color={focused ? colors.ink : '#988E82'}
             />
             <Text style={[styles.label, focused ? styles.labelOn : null]}>{meta.label}</Text>
           </Pressable>
@@ -80,12 +86,27 @@ export default function TabLayout() {
 const styles = StyleSheet.create({
   bar: {
     flexDirection: 'row',
-    backgroundColor: 'rgba(255,255,255,0.97)',
-    borderTopWidth: 1,
-    borderTopColor: '#E5E7EB',
-    paddingTop: 7,
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.border,
+    marginHorizontal: 12,
+    marginBottom: 8,
+    borderRadius: radii.xl,
+    paddingHorizontal: 6,
+    paddingTop: 6,
+    ...shadows.floating,
   },
-  tab: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 3, minHeight: 46 },
-  label: { fontSize: 12, fontWeight: '600', color: '#6B7280' },
-  labelOn: { color: '#2563EB' },
+  tab: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 2,
+    minHeight: 48,
+    marginHorizontal: 2,
+    borderRadius: 18,
+  },
+  tabActive: { backgroundColor: colors.lime },
+  tabPressed: { opacity: 0.82 },
+  label: { fontSize: 11, fontWeight: '700', color: '#988E82' },
+  labelOn: { color: colors.ink },
 });

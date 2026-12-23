@@ -8,7 +8,7 @@
  * ⚠️ 改本文件后：同时更新 PwaRegister 的注册 URL 查询参数（如 ?v=日期b）——
  * EAS 给 sw.js 的 cache-control 是 max-age=3600，URL 不变时 CDN 边缘会缓存旧版最长 1 小时。
  * 升级内容后把 CACHE 版本号 +1，旧缓存会在 activate 时清除。 */
-const CACHE = 'rootvocab-v4';
+const CACHE = 'rootvocab-v5';
 const PRECACHE = ['/', '/manifest.json', '/apple-touch-icon.png', '/icon-192.png', '/icon-512.png', '/favicon.png'];
 
 self.addEventListener('install', (event) => {
@@ -45,6 +45,28 @@ self.addEventListener('fetch', (event) => {
           return res;
         })
         .catch(() => caches.match(req).then((hit) => hit || caches.match('/')))
+    );
+    return;
+  }
+
+  const isStaticAsset =
+    /\.(?:js|mjs|css|json|woff2?|ttf|png|jpg|jpeg|webp|svg)$/i.test(url.pathname) ||
+    url.pathname.startsWith('/_expo/') ||
+    url.pathname.startsWith('/assets/');
+
+  if (isStaticAsset) {
+    // 代码、数据、字体等静态资源使用网络优先：部署新版本后，不让旧 bundle
+    // 在 PWA 中继续覆盖新题型逻辑；离线时仍回退到上次成功缓存。
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req))
     );
     return;
   }

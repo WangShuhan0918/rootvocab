@@ -16,6 +16,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { Link } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
+import { colors, radii, shadows } from '@/theme';
+
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { FOUNDATION_ROOT_IDS } from '../../data/root-tiers';
 import {
@@ -431,22 +433,23 @@ export default function SettingsScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#FFFFFF' },
+  container: { flex: 1, backgroundColor: colors.background },
   content: { padding: 18, paddingBottom: 44, gap: 4 },
   hero: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
-    backgroundColor: '#0F172A',
-    borderRadius: 18,
+    backgroundColor: '#D5B665',
+    borderRadius: radii.lg,
     padding: 16,
     marginBottom: 14,
+    ...shadows.floating,
   },
   heroIconWrap: {
     width: 46,
     height: 46,
     borderRadius: 14,
-    backgroundColor: 'rgba(37, 99, 235, 0.35)',
+    backgroundColor: 'rgba(200, 245, 106, 0.16)',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -455,7 +458,7 @@ const styles = StyleSheet.create({
   heroHint: { marginTop: 2, fontSize: 12, color: '#94A3B8' },
   dangerRow: {
     marginTop: 8,
-    borderRadius: 10,
+    borderRadius: 12,
     borderWidth: 1,
     borderColor: '#FECACA',
     backgroundColor: '#FEF2F2',
@@ -465,25 +468,28 @@ const styles = StyleSheet.create({
   },
   dangerText: { fontSize: 13, fontWeight: '700', color: '#B91C1C' },
   planRow: {
-    marginTop: 6,
-    marginBottom: 4,
-    borderRadius: 12,
+    marginTop: 8,
+    marginBottom: 6,
+    borderRadius: 16,
     borderWidth: 1,
-    borderColor: '#BFDBFE',
-    backgroundColor: '#EFF6FF',
-    paddingVertical: 12,
-    paddingHorizontal: 14,
+    borderColor: '#D8CDA9',
+    backgroundColor: '#F7F1DF',
+    paddingVertical: 14,
+    paddingHorizontal: 16,
+    minHeight: 52,
+    justifyContent: 'center',
   },
-  planRowText: { fontSize: 13.5, fontWeight: '700', color: '#1D4ED8' },
+  planRowText: { fontSize: 14, fontWeight: '800', color: colors.primaryStrong },
   loading: { fontSize: 14, color: '#6B7280', marginTop: 20 },
   section: {
-    backgroundColor: '#F9FAFB',
-    borderRadius: 14,
+    backgroundColor: colors.surface,
+    borderRadius: radii.lg,
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: colors.border,
     padding: 14,
     marginTop: 10,
     gap: 6,
+    ...shadows.card,
   },
   sectionHead: { flexDirection: 'row', alignItems: 'center', gap: 7 },
   sectionTitle: { fontSize: 15, fontWeight: '800', color: '#111827' },
@@ -499,15 +505,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: '#FFFFFF',
   },
-  chipSelected: { borderColor: '#2563EB', backgroundColor: '#EFF6FF' },
+  chipSelected: { borderColor: colors.primary, borderWidth: 2, backgroundColor: colors.primarySoft },
   chipLabel: { fontSize: 13, fontWeight: '700', color: '#374151' },
   chipLoad: { fontSize: 10, color: '#9CA3AF', marginTop: 3 },
-  chipLabelSelected: { color: '#1D4ED8' },
+  chipLabelSelected: { color: colors.primaryStrong },
   progressWrap: { marginTop: 6, gap: 6 },
   progressTrack: { height: 8, borderRadius: 4, backgroundColor: '#E5E7EB', overflow: 'hidden' },
-  progressFill: { height: 8, borderRadius: 4, backgroundColor: '#8B5CF6' },
+  progressFill: { height: 8, borderRadius: 4, backgroundColor: colors.coral },
   btnPrimary: {
-    backgroundColor: '#2563EB',
+    backgroundColor: colors.primary,
     borderRadius: 11,
     paddingVertical: 12,
     alignItems: 'center',

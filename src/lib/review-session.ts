@@ -110,9 +110,47 @@ function escapeRegExp(s: string): string {
  */
 export function blankSurfaceInSentence(sentence: string, surface: string): string | null {
   if (!sentence || !surface) return null;
-  const re = new RegExp(`\\b${escapeRegExp(surface)}\\b`, 'i');
-  if (!re.test(sentence)) return null;
-  return sentence.replace(re, '____');
+
+  // 复习例句允许词形变化（degenerate/degenerated、prospect/prospects）。
+  // 先命中原形，再按常见屈折/派生形式匹配，减少误回退到旧 bank cloze。
+  const candidates = [surface.toLowerCase()];
+  const lower = surface.toLowerCase();
+  if (lower.endsWith('e')) {
+    const stem = lower.slice(0, -1);
+    candidates.push(stem + 'ed', stem + 'ing', stem + 'er', stem + 'ers', stem + 's');
+  } else if (lower.endsWith('y')) {
+    const stem = lower.slice(0, -1);
+    candidates.push(stem + 'ies', stem + 'ied');
+  } else {
+    candidates.push(lower + 's', lower + 'es', lower + 'ed', lower + 'd', lower + 'ing', lower + 'er', lower + 'ers');
+  }
+  candidates.push(
+    lower + 'al', lower + 'ic', lower + 'ion', lower + 'ism', lower + 'ist',
+    lower + 'ive', lower + 'ory', lower + 'ly', lower + 'ment', lower + 'ance',
+    lower + 'ence', lower + 'ate', lower + 'ation', lower + 'y',
+  );
+
+  const unique = [...new Set(candidates)].sort((a, b) => b.length - a.length);
+  for (const candidate of unique) {
+    if (!candidate) continue;
+    const exact = new RegExp(`\\b${escapeRegExp(candidate)}\\b`, 'i');
+    if (exact.test(sentence)) return sentence.replace(exact, '____');
+
+    // 复合词 / 学科派生词可能把词根化为词内片段，例如 phototropism。
+    // 只对足够长的候选允许完整英文字母片段包含关系，避免短后缀误挖词。
+    if (candidate.length >= 6) {
+      const lowerSentence = sentence.toLowerCase();
+      const hit = lowerSentence.indexOf(candidate);
+      if (hit >= 0) {
+        let start = hit;
+        let end = hit + candidate.length;
+        while (start > 0 && /[A-Za-z]/.test(sentence[start - 1])) start--;
+        while (end < sentence.length && /[A-Za-z]/.test(sentence[end])) end++;
+        return `${sentence.slice(0, start)}____${sentence.slice(end)}`;
+      }
+    }
+  }
+  return null;
 }
 
 /**

@@ -3,6 +3,7 @@ import { SCREEN_COLUMN } from '@/components/screen';
 import { Link, useLocalSearchParams, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { colors, radii, shadows } from '@/theme';
 import { ClozeBlank } from '@/components/ClozeBlank';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { DecompositionChips } from '@/components/DecompositionChips';
@@ -636,7 +637,7 @@ function Feedback({
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F9FAFB' },
+  container: { flex: 1, backgroundColor: colors.background },
   content: { padding: 16, paddingBottom: 40 },
   center: { paddingVertical: 40, alignItems: 'center' },
   muted: { fontSize: 14, color: '#9CA3AF' },
@@ -658,12 +659,13 @@ const styles = StyleSheet.create({
   },
   resumeText: { fontSize: 12, color: '#1D4ED8' },
   card: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 16,
+    backgroundColor: colors.surface,
+    borderRadius: radii.lg,
     padding: 16,
     marginTop: 16,
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: colors.border,
+    ...shadows.card,
   },
   kicker: { fontSize: 12, fontWeight: '600', color: '#6B7280', marginBottom: 8 },
   stem: { fontSize: 24, fontWeight: '800', color: '#111827', marginBottom: 16 },
@@ -681,9 +683,10 @@ const styles = StyleSheet.create({
   hintArea: { marginTop: 18 },
   drillLine: { fontSize: 12, color: '#7C3AED', fontWeight: '600', marginBottom: 10 },
   btn: {
-    backgroundColor: '#2563EB',
-    borderRadius: 12,
-    paddingVertical: 13,
+    backgroundColor: colors.primary,
+    borderRadius: 14,
+    minHeight: 52,
+    justifyContent: 'center',
     alignItems: 'center',
     marginTop: 16,
   },
@@ -749,7 +752,7 @@ const styles = StyleSheet.create({
   },
   mmSensesTitle: { fontSize: 13, fontWeight: '700', color: '#6D28D9' },
   mmSenseLine: { marginTop: 4, fontSize: 13, color: '#4C1D95', lineHeight: 19 },
-  mmLink: { marginTop: 8, fontSize: 13, color: '#2563EB', fontWeight: '600' },
+  mmLink: { marginTop: 8, fontSize: 13, color: colors.primaryStrong, fontWeight: '700' },
   flagLine: { marginTop: 6, fontSize: 13, color: '#6B7280' },
   footerHint: { marginTop: 16, fontSize: 12, color: '#6B7280', textAlign: 'center' },
   errorTitle: { fontSize: 18, fontWeight: '800', color: '#B91C1C' },
@@ -757,9 +760,9 @@ const styles = StyleSheet.create({
   // D23 学习计划闸门拦截屏（先复习 / 配额已满）
   blockCard: {
     marginTop: 40,
-    backgroundColor: '#FFFBEB',
+    backgroundColor: colors.yellowSoft,
     borderWidth: 1,
-    borderColor: '#FCD34D',
+    borderColor: '#EBCB74',
     borderRadius: 16,
     padding: 20,
   },

@@ -31,6 +31,8 @@ import { Link, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { colors, radii, shadows } from '@/theme';
+
 import { FOUNDATION_ROOT_IDS } from '../../data/root-tiers';
 
 /** 启蒙根集合（模块级派生一次；data 常量不可变） */
@@ -746,7 +748,7 @@ export default function ReviewScreen() {
             <RecapStat
               value={accPct === null ? '—' : `${accPct}%`}
               label="答对率"
-              color="#15803D"
+              color="#695527"
             />
             <RecapStat value={reviewSummary.relearn} label="10min 重测" color="#B45309" />
             <RecapStat
@@ -864,10 +866,17 @@ export default function ReviewScreen() {
           ) : !afterGate.locked && afterGate.newCap > 0 && plan?.newWords[0] ? (
             <Pressable
               accessibilityRole="button"
-              style={({ pressed }) => [styles.btnPrimary, pressed ? styles.pressed : null]}
+              style={({ pressed }) => [styles.donePrimaryAction, pressed ? styles.donePressed : null]}
               onPress={() => router.push('/new-words')}
             >
-              <Text style={styles.btnPrimaryText}>学新词（{afterGate.newCap} 词）</Text>
+              <View style={styles.doneActionIconWrapGold}>
+                <Ionicons name="sparkles" size={18} color="#4A4438" />
+              </View>
+              <View style={styles.doneActionTextWrap}>
+                <Text style={styles.donePrimaryActionText}>学新词</Text>
+                <Text style={styles.donePrimaryActionMeta}>{afterGate.newCap} 个今日新词</Text>
+              </View>
+              <Ionicons name="arrow-forward" size={18} color="#4A4438" />
             </Pressable>
           ) : afterGate.reason === 'quota' ? (
             <Text style={styles.doneHint}>
@@ -875,11 +884,16 @@ export default function ReviewScreen() {
             </Text>
           ) : null
         ) : null}
-        <Link href="/" asChild>
-          <Pressable style={styles.btnPrimary}>
-            <Text style={styles.btnPrimaryText}>返回首页</Text>
-          </Pressable>
-        </Link>
+        <Pressable
+          accessibilityRole="button"
+          style={({ pressed }) => [styles.doneSecondaryAction, pressed ? styles.donePressed : null]}
+          onPress={() => router.push('/')}
+        >
+          <View style={styles.doneActionIconWrapSoft}>
+            <Ionicons name="home-outline" size={17} color="#695527" />
+          </View>
+          <Text style={styles.doneSecondaryActionText}>返回首页</Text>
+        </Pressable>
       </ScrollView>
     );
   }
@@ -1326,14 +1340,14 @@ function RecapStat({
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#FFFFFF' },
+  container: { flex: 1, backgroundColor: colors.background },
   content: { padding: 18, paddingBottom: 40 },
   center: { flexGrow: 1, justifyContent: 'center', alignItems: 'center', padding: 24, gap: 12 },
   loading: { fontSize: 15, color: '#6B7280' },
   errorTitle: { fontSize: 18, fontWeight: '800', color: '#B91C1C' },
   errorLine: { fontSize: 13, color: '#7F1D1D', textAlign: 'center' },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  title: { fontSize: 20, fontWeight: '800', color: '#111827' },
+  title: { fontSize: 22, fontWeight: '900', color: colors.ink },
   quota: { fontSize: 12, fontWeight: '700', color: '#6B7280' },
   exit: { fontSize: 14, color: '#2563EB', fontWeight: '600' },
   progress: { marginTop: 4, marginBottom: 14, fontSize: 12, color: '#9CA3AF' },
@@ -1388,10 +1402,12 @@ const styles = StyleSheet.create({
   speakBtnText: { fontSize: 12, fontWeight: '700', color: '#1D4ED8' },
   btnPrimary: {
     marginTop: 16,
-    backgroundColor: '#2563EB',
-    borderRadius: 12,
+    backgroundColor: colors.primary,
+    borderRadius: 14,
+    minHeight: 52,
     paddingVertical: 13,
     alignItems: 'center',
+    justifyContent: 'center',
   },
   btnPrimaryText: { color: '#FFFFFF', fontSize: 15, fontWeight: '700' },
   btnSecondary: {
@@ -1404,6 +1420,56 @@ const styles = StyleSheet.create({
   },
   btnSecondaryText: { color: '#374151', fontWeight: '600', fontSize: 15 },
   btnDisabled: { backgroundColor: '#93C5FD' },
+  donePrimaryAction: {
+    width: '100%',
+    maxWidth: 320,
+    minHeight: 64,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    marginTop: 4,
+    paddingHorizontal: 14,
+    borderRadius: 18,
+    backgroundColor: '#E5C86E',
+    borderWidth: 1,
+    borderColor: '#CDB65F',
+    ...shadows.card,
+  },
+  doneActionIconWrapGold: {
+    width: 38,
+    height: 38,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: 'rgba(255,253,247,0.46)',
+  },
+  doneActionIconWrapSoft: {
+    width: 34,
+    height: 34,
+    borderRadius: 11,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#F7F1DF',
+  },
+  doneActionTextWrap: { flex: 1 },
+  donePrimaryActionText: { fontSize: 16, fontWeight: '900', color: '#4A4438' },
+  donePrimaryActionMeta: { marginTop: 2, fontSize: 11.5, fontWeight: '700', color: '#71664F' },
+  doneSecondaryAction: {
+    width: '100%',
+    maxWidth: 320,
+    minHeight: 56,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 9,
+    marginTop: 2,
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: '#D8CDA9',
+    backgroundColor: '#FFFDF7',
+  },
+  doneSecondaryActionText: { fontSize: 15, fontWeight: '800', color: '#695527' },
+  donePressed: { opacity: 0.86, transform: [{ scale: 0.985 }] },
   pressed: { opacity: 0.7 },
   feedback: { gap: 6 },
   grade: { fontSize: 17, fontWeight: '800', marginTop: 4 },
@@ -1429,7 +1495,7 @@ const styles = StyleSheet.create({
     marginTop: 10,
     overflow: 'hidden',
   },
-  reviewProgressFill: { height: 6, borderRadius: 3, backgroundColor: '#2563EB' },
+  reviewProgressFill: { height: 6, borderRadius: 3, backgroundColor: colors.primary },
   reviewProgressMeta: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 5 },
   reviewProgressText: { fontSize: 11, color: '#6B7280' },
   feedbackBanner: {
@@ -1441,9 +1507,9 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     marginTop: 4,
   },
-  feedbackBannerOk: { backgroundColor: '#F0FDF4', borderColor: '#BBF7D0' },
-  feedbackBannerBad: { backgroundColor: '#FEF2F2', borderColor: '#FECACA' },
-  feedbackBannerText: { fontSize: 16, fontWeight: '800' },
+  feedbackBannerOk: { backgroundColor: '#F7F1DF', borderColor: '#D8CDA9' },
+  feedbackBannerBad: { backgroundColor: '#F7ECE7', borderColor: '#E8B8B2' },
+  feedbackBannerText: { fontSize: 16, fontWeight: '800', color: '#695527' },
   doneTitle: { fontSize: 20, fontWeight: '800', color: '#111827' },
   doneLine: { fontSize: 14, color: '#374151', textAlign: 'center' },
   doneHint: { fontSize: 12, color: '#6B7280', textAlign: 'center' },
@@ -1461,11 +1527,12 @@ const styles = StyleSheet.create({
   recapStatLabel: { marginTop: 2, fontSize: 11, color: '#6B7280' },
   recapCard: {
     width: '100%',
-    backgroundColor: '#FFFFFF',
-    borderRadius: 16,
+    backgroundColor: colors.surface,
+    borderRadius: radii.lg,
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: colors.border,
     padding: 16,
+    ...shadows.card,
   },
   recapTitle: { fontSize: 15, fontWeight: '800', color: '#111827' },
   recapHint: { marginTop: 4, marginBottom: 10, fontSize: 12, color: '#6B7280', lineHeight: 18 },
@@ -1473,7 +1540,7 @@ const styles = StyleSheet.create({
   recapGroupHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   recapGroupTitle: { fontSize: 13, fontWeight: '700', color: '#374151' },
   recapPractice: {
-    backgroundColor: '#EFF6FF',
+    backgroundColor: colors.primarySoft,
     borderWidth: 1,
     borderColor: '#BFDBFE',
     borderRadius: 8,

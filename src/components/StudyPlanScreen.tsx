@@ -24,6 +24,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { Link, useFocusEffect, useRouter } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { colors, radii, shadows } from '@/theme';
+
 import { getDataBundle, type DataBundle } from '@/lib/data';
 import {
   buildDailyReviewPlan,
@@ -283,8 +285,12 @@ export default function StudyPlanScreen({ standalone = false }: { standalone?: b
       <View style={styles.header}>
         {standalone ? (
           <Link href="/" asChild>
-            <Pressable accessibilityRole="button">
-              <Text style={styles.back}>← 返回首页</Text>
+            <Pressable
+              accessibilityRole="button"
+              style={({ pressed }) => [styles.backButton, pressed ? styles.pressed : null]}
+            >
+              <Ionicons name="arrow-back" size={16} color={colors.primaryStrong} />
+              <Text style={styles.back}>返回首页</Text>
             </Pressable>
           </Link>
         ) : null}
@@ -408,7 +414,7 @@ export default function StudyPlanScreen({ standalone = false }: { standalone?: b
             </Pressable>
           ) : (
             <View style={[styles.heroBtn, styles.heroBtnDone]}>
-              <Ionicons name="checkmark-circle" size={16} color="#86EFAC" />
+              <Ionicons name="checkmark-circle" size={16} color="#695527" />
               <Text style={[styles.heroBtnText, styles.heroBtnTextDone]}>今日目标完成</Text>
             </View>
           )}
@@ -606,12 +612,12 @@ export default function StudyPlanScreen({ standalone = false }: { standalone?: b
         {standalone ? (
           <>
             <Link href="/settings" asChild>
-              <Pressable accessibilityRole="button">
-                <Text style={styles.footerLink}>调度设置（保持率 / 权重）→</Text>
+              <Pressable accessibilityRole="button" style={({ pressed }) => [styles.footerLinkBtn, pressed ? styles.pressed : null]}>
+                <Text style={styles.footerLink}>调度设置</Text>
               </Pressable>
             </Link>
             <Link href="/" asChild>
-              <Pressable accessibilityRole="button">
+              <Pressable accessibilityRole="button" style={({ pressed }) => [styles.footerLinkBtn, pressed ? styles.pressed : null]}>
                 <Text style={styles.footerLink}>返回首页</Text>
               </Pressable>
             </Link>
@@ -619,13 +625,13 @@ export default function StudyPlanScreen({ standalone = false }: { standalone?: b
         ) : (
           <>
             <Link href="/roots" asChild>
-              <Pressable accessibilityRole="button">
-                <Text style={styles.footerLink}>浏览词库 →</Text>
+              <Pressable accessibilityRole="button" style={({ pressed }) => [styles.footerLinkBtn, pressed ? styles.pressed : null]}>
+                <Text style={styles.footerLink}>浏览词库</Text>
               </Pressable>
             </Link>
             <Link href="/settings" asChild>
-              <Pressable accessibilityRole="button">
-                <Text style={styles.footerLink}>调度设置（保持率 / 权重）→</Text>
+              <Pressable accessibilityRole="button" style={({ pressed }) => [styles.footerLinkBtn, pressed ? styles.pressed : null]}>
+                <Text style={styles.footerLink}>调度设置</Text>
               </Pressable>
             </Link>
           </>
@@ -636,33 +642,28 @@ export default function StudyPlanScreen({ standalone = false }: { standalone?: b
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F9FAFB' },
+  container: { flex: 1, backgroundColor: colors.background },
   content: { padding: 16, paddingBottom: 44 },
   center: { flexGrow: 1, justifyContent: 'center', alignItems: 'center', padding: 24, gap: 12 },
   loading: { fontSize: 14, color: '#6B7280' },
-  header: { marginBottom: 6 },
-  back: { fontSize: 14, color: '#2563EB', fontWeight: '600' },
-  title: { fontSize: 24, fontWeight: '800', color: '#111827' },
-  subtitle: { marginTop: 4, fontSize: 13, color: '#6B7280' },
+  header: { marginBottom: 8 },
+  title: { fontSize: 28, fontWeight: '900', color: colors.ink, letterSpacing: -0.5 },
+  subtitle: { marginTop: 5, fontSize: 13, color: colors.muted, lineHeight: 19 },
   hero: {
     position: 'relative',
     overflow: 'hidden',
-    backgroundColor: '#0F172A',
-    borderRadius: 22,
+    backgroundColor: '#D5B665',
+    borderRadius: radii.lg,
     padding: 20,
-    marginTop: 14,
-    shadowColor: '#0F172A',
-    shadowOpacity: 0.28,
-    shadowRadius: 18,
-    shadowOffset: { width: 0, height: 10 },
-    elevation: 8,
+    marginTop: 10,
+    ...shadows.floating,
   },
   heroGlow: {
     position: 'absolute',
     width: 180,
     height: 180,
     borderRadius: 90,
-    backgroundColor: '#1D4ED8',
+    backgroundColor: '#C9A85A',
     opacity: 0.38,
     top: -80,
     right: -40,
@@ -672,39 +673,39 @@ const styles = StyleSheet.create({
     width: 140,
     height: 140,
     borderRadius: 70,
-    backgroundColor: '#7C3AED',
+    backgroundColor: '#E7D18F',
     opacity: 0.22,
     bottom: -70,
     left: -30,
   },
   heroTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  heroEyebrow: { fontSize: 10, fontWeight: '800', letterSpacing: 1.5, color: '#93C5FD' },
+  heroEyebrow: { fontSize: 11, fontWeight: '900', letterSpacing: 1.2, color: '#5F512E' },
   heroChip: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: 'rgba(147,197,253,0.16)',
+    backgroundColor: 'rgba(74,68,56,0.08)',
     borderWidth: 1,
-    borderColor: 'rgba(147,197,253,0.35)',
+    borderColor: 'rgba(74,68,56,0.16)',
     borderRadius: 999,
     paddingHorizontal: 8,
     paddingVertical: 3,
   },
-  heroChipText: { fontSize: 10.5, fontWeight: '700', color: '#BFDBFE' },
-  heroTitle: { fontSize: 24, fontWeight: '800', color: '#FFFFFF', lineHeight: 30 },
+  heroChipText: { fontSize: 10.5, fontWeight: '700', color: '#4A4438' },
+  heroTitle: { fontSize: 26, fontWeight: '900', color: '#4A4438', lineHeight: 33, letterSpacing: -0.4 },
   heroMain: { flexDirection: 'row', alignItems: 'center', gap: 16, marginTop: 14 },
   heroMainLeft: { flex: 1 },
   heroStats: { flexDirection: 'row', alignItems: 'center', marginTop: 16 },
   heroStat: { flex: 1 },
-  heroStatValue: { fontSize: 22, fontWeight: '800', color: '#FFFFFF' },
-  heroStatLabel: { marginTop: 2, fontSize: 11, color: '#94A3B8' },
+  heroStatValue: { fontSize: 22, fontWeight: '800', color: '#4A4438' },
+  heroStatLabel: { marginTop: 2, fontSize: 11, color: '#71664F' },
   heroStatDivider: {
     width: 1,
     height: 28,
     backgroundColor: 'rgba(148,163,184,0.28)',
     marginHorizontal: 10,
   },
-  heroProgressText: { marginTop: 10, fontSize: 11, color: '#94A3B8' },
+  heroProgressText: { marginTop: 10, fontSize: 11, color: '#71664F' },
   heroRootsRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -712,53 +713,56 @@ const styles = StyleSheet.create({
     gap: 6,
     marginTop: 12,
   },
-  heroRootsLabel: { fontSize: 11, fontWeight: '600', color: '#94A3B8', marginRight: 2 },
+  heroRootsLabel: { fontSize: 11, fontWeight: '600', color: '#71664F', marginRight: 2 },
   heroRootChip: {
-    backgroundColor: 'rgba(255,255,255,0.08)',
+    backgroundColor: 'rgba(255,255,255,0.28)',
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.22)',
+    borderColor: 'rgba(74,68,56,0.14)',
     borderRadius: 8,
     paddingHorizontal: 9,
     paddingVertical: 4,
   },
-  heroRootChipText: { fontSize: 12, fontWeight: '700', color: '#E2E8F0', letterSpacing: 0.5 },
+  heroRootChipText: { fontSize: 12, fontWeight: '700', color: '#4A4438', letterSpacing: 0.5 },
   heroActions: { flexDirection: 'row', gap: 8, marginTop: 18 },
   heroBtn: {
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 6,
-    backgroundColor: '#2563EB',
-    borderRadius: 12,
-    paddingVertical: 13,
+    gap: 7,
+    backgroundColor: colors.ink,
+    borderRadius: 16,
+    minHeight: 54,
+    ...shadows.card,
   },
   heroBtnDone: {
-    backgroundColor: 'rgba(34,197,94,0.18)',
+    backgroundColor: 'rgba(255,253,247,0.18)',
     borderWidth: 1,
-    borderColor: 'rgba(134,239,172,0.4)',
+    borderColor: 'rgba(74,68,56,0.22)',
   },
-  heroBtnText: { color: '#FFFFFF', fontSize: 14, fontWeight: '800' },
-  heroBtnTextDone: { color: '#86EFAC' },
+  heroBtnText: { color: '#FFFDF7', fontSize: 14, fontWeight: '900' },
+  heroBtnTextDone: { color: '#4A4438' },
   heroGhostBtn: {
     borderWidth: 1,
-    borderColor: 'rgba(148,163,184,0.45)',
-    borderRadius: 12,
-    paddingHorizontal: 14,
-    paddingVertical: 13,
+    borderColor: 'rgba(74,68,56,0.20)',
+    backgroundColor: 'rgba(255,255,255,0.32)',
+    borderRadius: 16,
+    paddingHorizontal: 16,
+    minHeight: 54,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  heroGhostBtnText: { color: '#CBD5E1', fontSize: 13, fontWeight: '700' },
+  heroGhostBtnText: { color: '#4A4438', fontSize: 13, fontWeight: '800' },
   card: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 16,
+    backgroundColor: colors.surface,
+    borderRadius: radii.lg,
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: colors.border,
     padding: 16,
     marginTop: 14,
+    ...shadows.card,
   },
-  cardTitle: { fontSize: 15, fontWeight: '800', color: '#111827' },
+  cardTitle: { fontSize: 15, fontWeight: '800', color: colors.ink },
   cardHint: { marginTop: 8, fontSize: 12, color: '#6B7280', lineHeight: 18 },
   chips: { flexDirection: 'row', gap: 7, marginTop: 14 },
   chip: {
@@ -770,9 +774,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: '#FFFFFF',
   },
-  chipSelected: { backgroundColor: '#EFF6FF', borderColor: '#2563EB' },
+  chipSelected: { backgroundColor: colors.limeSoft, borderColor: colors.primary, borderWidth: 2 },
   chipText: { fontSize: 15, fontWeight: '700', color: '#374151' },
-  chipTextSelected: { color: '#1D4ED8' },
+  chipTextSelected: { color: colors.primaryStrong },
   step: {
     marginTop: 12,
     borderRadius: 12,
@@ -781,8 +785,8 @@ const styles = StyleSheet.create({
     padding: 14,
     backgroundColor: '#FFFFFF',
   },
-  stepActive: { borderColor: '#BFDBFE', backgroundColor: '#EFF6FF' },
-  stepDone: { borderColor: '#BBF7D0', backgroundColor: '#F0FDF4' },
+  stepActive: { borderColor: '#D7C58F', backgroundColor: '#FBF7E8' },
+  stepDone: { borderColor: '#D8CDA9', backgroundColor: '#F7F1DF' },
   stepLocked: { borderColor: '#E5E7EB', backgroundColor: '#F9FAFB' },
   stepHead: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   stepIndex: {
@@ -793,23 +797,25 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  stepIndexActive: { backgroundColor: '#2563EB' },
-  stepIndexDone: { backgroundColor: '#15803D' },
+  stepIndexActive: { backgroundColor: colors.primary },
+  stepIndexDone: { backgroundColor: colors.primary },
   stepIndexText: { fontSize: 13, fontWeight: '800', color: '#6B7280' },
   stepIndexTextDone: { color: '#FFFFFF', fontSize: 13 },
   stepTitle: { flex: 1, fontSize: 15, fontWeight: '700', color: '#111827' },
   stepStatus: { fontSize: 12, fontWeight: '700', color: '#6B7280' },
-  stepStatusActive: { color: '#1D4ED8' },
-  stepStatusDone: { color: '#15803D' },
+  stepStatusActive: { color: colors.primaryStrong },
+  stepStatusDone: { color: colors.primaryStrong },
   stepDetail: { marginTop: 8, fontSize: 13, color: '#374151', lineHeight: 19 },
   divider: { alignItems: 'center', paddingVertical: 6 },
   dividerText: { fontSize: 12, color: '#6B7280' },
   btn: {
     marginTop: 12,
-    backgroundColor: '#2563EB',
-    borderRadius: 10,
+    backgroundColor: colors.primary,
+    borderRadius: 14,
+    minHeight: 52,
     paddingVertical: 11,
     alignItems: 'center',
+    justifyContent: 'center',
   },
   btnText: { color: '#FFFFFF', fontSize: 14, fontWeight: '700' },
   actionStack: { gap: 8 },
@@ -817,15 +823,15 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    minHeight: 44,
+    minHeight: 48,
     borderWidth: 1.5,
-    borderColor: '#BFDBFE',
-    backgroundColor: '#EFF6FF',
+    borderColor: '#C9CDED',
+    backgroundColor: colors.yellowSoft,
     borderRadius: 11,
     paddingVertical: 10,
     paddingHorizontal: 12,
   },
-  btnLightningText: { color: '#1D4ED8', fontSize: 13, fontWeight: '700' },
+  btnLightningText: { color: colors.ink, fontSize: 13, fontWeight: '800' },
   totalLine: { marginTop: 14, fontSize: 12, color: '#6B7280', textAlign: 'center' },
   forecast: {
     flexDirection: 'row',
@@ -836,7 +842,7 @@ const styles = StyleSheet.create({
   },
   fcCol: { flex: 1, alignItems: 'center', justifyContent: 'flex-end' },
   fcCount: { fontSize: 11, color: '#6B7280', marginBottom: 2, minHeight: 14 },
-  fcBar: { width: 14, borderRadius: 4, backgroundColor: '#3B82F6' },
+  fcBar: { width: 14, borderRadius: 4, backgroundColor: colors.coral },
   fcBarEmpty: { backgroundColor: '#E5E7EB' },
   fcLabel: { fontSize: 11, color: '#6B7280', marginTop: 3 },
   rowText: { marginTop: 8, fontSize: 13, color: '#374151' },
@@ -847,13 +853,13 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     marginTop: 10,
   },
-  progressFill: { height: 8, borderRadius: 4, backgroundColor: '#8B5CF6' },
+  progressFill: { height: 8, borderRadius: 4, backgroundColor: colors.coral },
   ruleCard: {
     marginTop: 14,
-    borderRadius: 16,
+    borderRadius: radii.lg,
     borderWidth: 1,
-    borderColor: '#E5E7EB',
-    backgroundColor: '#F3F4F6',
+    borderColor: colors.border,
+    backgroundColor: '#F1EEE5',
     padding: 16,
   },
   ruleTitle: { fontSize: 14, fontWeight: '800', color: '#111827' },
@@ -874,12 +880,36 @@ const styles = StyleSheet.create({
     marginTop: 12,
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: '#BBF7D0',
-    backgroundColor: '#F0FDF4',
+    borderColor: '#D8CDA9',
+    backgroundColor: '#F7F1DF',
     padding: 10,
   },
-  msgText: { fontSize: 12.5, color: '#15803D' },
-  footerLinks: { marginTop: 18, gap: 14, alignItems: 'center' },
-  footerLink: { fontSize: 13.5, color: '#2563EB', fontWeight: '600' },
+  msgText: { fontSize: 12.5, color: colors.primaryStrong },
+  footerLinks: { marginTop: 18, flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 8 },
+  footerLink: { fontSize: 13.5, color: colors.primaryStrong, fontWeight: '800' },
+  footerLinkBtn: {
+    minHeight: 44,
+    borderRadius: radii.pill,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+    paddingHorizontal: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  backButton: {
+    alignSelf: 'flex-start',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    minHeight: 44,
+    marginBottom: 8,
+    paddingHorizontal: 12,
+    borderRadius: radii.pill,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+  },
+  back: { fontSize: 13.5, color: colors.primaryStrong, fontWeight: '800' },
   pressed: { opacity: 0.7 },
 });

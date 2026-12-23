@@ -196,7 +196,7 @@ export function ProgressRing({ pct, size = 92, strokeWidth = 9, label }: Progres
           cx={size / 2}
           cy={size / 2}
           r={r}
-          stroke="rgba(148,163,184,0.28)"
+          stroke="rgba(74,68,56,0.16)"
           strokeWidth={strokeWidth}
           fill="none"
         />
@@ -204,7 +204,7 @@ export function ProgressRing({ pct, size = 92, strokeWidth = 9, label }: Progres
           cx={size / 2}
           cy={size / 2}
           r={r}
-          stroke="#60A5FA"
+          stroke="#6E8061"
           strokeWidth={strokeWidth}
           fill="none"
           strokeLinecap="round"
@@ -216,11 +216,11 @@ export function ProgressRing({ pct, size = 92, strokeWidth = 9, label }: Progres
       <View style={StyleSheet.absoluteFill} pointerEvents="none">
         <View style={{ alignItems: 'center', justifyContent: 'center', flex: 1 }}>
           <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
-            <CountUp to={clamped} duration={800} style={{ fontSize: 22, fontWeight: '800', color: '#FFFFFF' }} />
-            <Text style={{ fontSize: 12, fontWeight: '700', color: '#93C5FD', marginLeft: 1 }}>%</Text>
+            <CountUp to={clamped} duration={800} style={{ fontSize: 22, fontWeight: '800', color: '#4A4438' }} />
+            <Text style={{ fontSize: 12, fontWeight: '700', color: '#695527', marginLeft: 1 }}>%</Text>
           </View>
           {label ? (
-            <Text style={{ marginTop: 2, fontSize: 10, fontWeight: '600', color: '#94A3B8' }}>{label}</Text>
+            <Text style={{ marginTop: 2, fontSize: 10, fontWeight: '600', color: '#71664F' }}>{label}</Text>
           ) : null}
         </View>
       </View>

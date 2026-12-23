@@ -131,6 +131,18 @@ describe('blankSurfaceInSentence：把目标词挖成空位', () => {
       'The ____ plan.',
     );
   });
+
+  it('识别常见屈折与派生形式，避免误回退旧题库', () => {
+    expect(blankSurfaceInSentence('The protest began with fresh prospects.', 'prospect')).toBe(
+      'The protest began with fresh ____.',
+    );
+    expect(blankSurfaceInSentence('The protest degenerated into rioting.', 'degenerate')).toBe(
+      'The protest ____ into rioting.',
+    );
+    expect(blankSurfaceInSentence('Phototropism curved the seedling.', 'tropism')).toBe(
+      '____ curved the seedling.',
+    );
+  });
 });
 
 describe('deriveNewCloze：复习新题主测（D23 修订，非 L2 原题）', () => {

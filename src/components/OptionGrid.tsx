@@ -1,4 +1,5 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { colors } from '@/theme';
 
 export interface GridOption {
   label: string;
@@ -41,12 +42,12 @@ export function OptionGrid({
         let borderColor = '#D1D5DB';
         let backgroundColor = '#FFFFFF';
         if (isSelected && correctIndex === null) {
-          borderColor = '#2563EB';
-          backgroundColor = '#EFF6FF';
+          borderColor = colors.primary;
+          backgroundColor = colors.primarySoft;
         }
         if (isCorrect && disabled) {
-          borderColor = '#16A34A';
-          backgroundColor = '#F0FDF4';
+          borderColor = colors.green;
+          backgroundColor = colors.greenSoft;
         }
         if (isWrongSelected && disabled) {
           borderColor = '#DC2626';
@@ -102,9 +103,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginRight: 8,
   },
-  numberSelected: { backgroundColor: '#2563EB' },
+  numberSelected: { backgroundColor: colors.primary },
   numberText: { fontSize: 12, fontWeight: '700', color: '#374151' },
   numberTextSelected: { color: '#FFFFFF' },
   label: { flex: 1, fontSize: 15, color: '#111827', lineHeight: 21 },
-  labelSelected: { color: '#1D4ED8', fontWeight: '700' },
+  labelSelected: { color: colors.primaryStrong, fontWeight: '700' },
 });

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { SCREEN_COLUMN } from '@/components/screen';
 import { Link, useLocalSearchParams, useRouter } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { colors, radii, shadows } from '@/theme';
 import { getDataBundle } from '@/lib/data';
 import { finishActiveSessions, getLastSession, initStorage } from '@/lib/storage';
 import {
@@ -13,11 +14,11 @@ import {
 import type { WordCard } from '@/types/schema';
 
 const STATUS_LABEL: Record<WordStatus, { text: string; fg: string; bg: string }> = {
-  clean: { text: '已掌握', fg: '#15803D', bg: '#DCFCE7' },
+  clean: { text: '已掌握', fg: '#695527', bg: '#F7F1DF' },
   skipped: { text: '—（无题跳过）', fg: '#6B7280', bg: '#F3F4F6' },
-  drilled: { text: '强化通过', fg: '#1D4ED8', bg: '#DBEAFE' },
+  drilled: { text: '强化通过', fg: colors.primaryStrong, bg: colors.primarySoft },
   hard: { text: '三次未过', fg: '#B91C1C', bg: '#FEE2E2' },
-  pending: { text: '未覆盖', fg: '#92400E', bg: '#FEF3C7' },
+  pending: { text: '未覆盖', fg: '#8A5A24', bg: colors.yellowSoft },
 };
 
 export default function SummaryScreen() {
@@ -108,7 +109,7 @@ export default function SummaryScreen() {
       </View>
 
       <View style={styles.statRow}>
-        <Stat value={counts.clean} label="已掌握" color="#15803D" />
+        <Stat value={counts.clean} label="已掌握" color="#695527" />
         <Stat value={counts.drilled} label="强化通过" color="#1D4ED8" />
         <Stat value={counts.hard} label="三次未过" color="#B91C1C" />
         <Stat value={counts.skipped} label="跳过" color="#6B7280" />
@@ -191,32 +192,33 @@ function Stat({ value, label, color }: { value: number; label: string; color: st
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F9FAFB' },
+  container: { flex: 1, backgroundColor: colors.background },
   content: { padding: 16, paddingBottom: 40 },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 14 },
   muted: { fontSize: 14, color: '#9CA3AF' },
   headerRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  title: { fontSize: 24, fontWeight: '800', color: '#111827' },
+  title: { fontSize: 26, fontWeight: '900', color: colors.ink },
   rootLine: { marginTop: 4, fontSize: 14, color: '#6B7280' },
   statRow: { flexDirection: 'row', gap: 8, marginTop: 18 },
   stat: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
-    borderRadius: 12,
+    backgroundColor: colors.surface,
+    borderRadius: 14,
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: colors.border,
     paddingVertical: 12,
     alignItems: 'center',
   },
   statValue: { fontSize: 22, fontWeight: '800' },
   statLabel: { marginTop: 2, fontSize: 11, color: '#6B7280' },
   card: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 16,
+    backgroundColor: colors.surface,
+    borderRadius: radii.lg,
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: colors.border,
     padding: 16,
     marginTop: 16,
+    ...shadows.card,
   },
   cardTitle: { fontSize: 13, fontWeight: '700', color: '#6B7280', marginBottom: 10 },
   row: {
@@ -239,31 +241,37 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     borderWidth: 1.5,
-    borderColor: '#BFDBFE',
-    backgroundColor: '#EFF6FF',
+    borderColor: '#ECC0AF',
+    backgroundColor: colors.primarySoft,
     borderRadius: 12,
     paddingHorizontal: 14,
     paddingVertical: 12,
   },
-  wrongWordText: { fontSize: 15, fontWeight: '700', color: '#1D4ED8' },
-  wrongWordHint: { fontSize: 12, fontWeight: '600', color: '#2563EB' },
+  wrongWordText: { fontSize: 15, fontWeight: '700', color: colors.primaryStrong },
+  wrongWordHint: { fontSize: 12, fontWeight: '700', color: colors.primary },
   actions: { flexDirection: 'row', gap: 10, marginTop: 22 },
   btn: {
     flex: 1,
-    backgroundColor: '#2563EB',
-    borderRadius: 12,
+    backgroundColor: colors.primary,
+    borderRadius: 16,
+    minHeight: 52,
     paddingVertical: 13,
     alignItems: 'center',
+    justifyContent: 'center',
+    ...shadows.card,
   },
   btnText: { color: '#FFFFFF', fontWeight: '700', fontSize: 15 },
   btnSecondary: {
     flex: 1,
-    borderWidth: 1.5,
-    borderColor: '#D1D5DB',
-    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: colors.borderStrong,
+    backgroundColor: colors.surface,
+    borderRadius: 16,
+    minHeight: 52,
     paddingVertical: 13,
     alignItems: 'center',
+    justifyContent: 'center',
   },
-  btnSecondaryText: { color: '#374151', fontWeight: '600', fontSize: 15 },
+  btnSecondaryText: { color: colors.primaryStrong, fontWeight: '800', fontSize: 15 },
   pressed: { opacity: 0.7 },
 });
