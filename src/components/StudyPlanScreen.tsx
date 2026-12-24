@@ -45,6 +45,8 @@ import {
   getRecentAccuracy,
   getSettings,
   initStorage,
+  isStorageInvalidStateError,
+  resetStorageConnection,
   setDailyNewCap,
   type AppSettings,
 } from '@/lib/storage';
@@ -138,21 +140,36 @@ export default function StudyPlanScreen({ standalone = false }: { standalone?: b
 
   const reload = useCallback(async () => {
     if (!bundle) return;
-    await initStorage();
-    const now = new Date();
-    const weekAgo = new Date(now.getTime() - 7 * 86_400_000);
-    const [c, s, acc, active] = await Promise.all([
-      getCompletedRoots(),
-      getSettings(),
-      getRecentAccuracy(weekAgo),
-      getAnyActiveSession(),
-    ]);
-    const p = await buildDailyReviewPlan(bundle, c, now);
-    setCompleted(c);
-    setSettings(s);
-    setAccuracy(acc);
-    setPlan(p);
-    setActiveSession(active);
+    const loadOnce = async () => {
+      await initStorage();
+      const now = new Date();
+      const weekAgo = new Date(now.getTime() - 7 * 86_400_000);
+      const [c, s, acc, active] = await Promise.all([
+        getCompletedRoots(),
+        getSettings(),
+        getRecentAccuracy(weekAgo),
+        getAnyActiveSession(),
+      ]);
+      const p = await buildDailyReviewPlan(bundle, c, now);
+      return { c, s, acc, active, p };
+    };
+
+    let loaded: Awaited<ReturnType<typeof loadOnce>>;
+    try {
+      loaded = await loadOnce();
+    } catch (e) {
+      if (!isStorageInvalidStateError(e)) throw e;
+      // PWA/OPFS 句柄升级或后台恢复后可能处于 InvalidState：丢弃句柄重开，不清用户数据。
+      await resetStorageConnection();
+      await initStorage();
+      loaded = await loadOnce();
+    }
+
+    setCompleted(loaded.c);
+    setSettings(loaded.s);
+    setAccuracy(loaded.acc);
+    setPlan(loaded.p);
+    setActiveSession(loaded.active);
     setLoadError(null); // 后续成功重载要清掉上一次的失败提示
   }, [bundle]);
 

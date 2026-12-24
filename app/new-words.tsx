@@ -37,7 +37,9 @@ import {
   getCompletedRoots,
   getDailyNewRerollSeed,
   initStorage,
+  isStorageInvalidStateError,
   listReviewCards,
+  resetStorageConnection,
   setDailyNewRerollSeed,
 } from '@/lib/storage';
 
@@ -68,15 +70,30 @@ export default function NewWordsScreen() {
 
   const reload = useCallback(async () => {
     if (!bundle) return;
-    await initStorage();
-    const now = new Date();
-    const [completed, cards, savedSeed] = await Promise.all([
-      getCompletedRoots(),
-      listReviewCards(),
-      getDailyNewRerollSeed(now),
-    ]);
-    const p = await buildDailyReviewPlan(bundle, completed, now);
 
+    const loadOnce = async () => {
+      await initStorage();
+      const now = new Date();
+      const [completed, cards, savedSeed] = await Promise.all([
+        getCompletedRoots(),
+        listReviewCards(),
+        getDailyNewRerollSeed(now),
+      ]);
+      const p = await buildDailyReviewPlan(bundle, completed, now);
+      return { now, completed, cards, savedSeed, p };
+    };
+
+    let loaded: Awaited<ReturnType<typeof loadOnce>>;
+    try {
+      loaded = await loadOnce();
+    } catch (e) {
+      if (!isStorageInvalidStateError(e)) throw e;
+      await resetStorageConnection();
+      await initStorage();
+      loaded = await loadOnce();
+    }
+
+    const { now, p, completed, cards, savedSeed } = loaded;
     let nextPlan = p;
     if (savedSeed > 0 && p.newWords.length > 0) {
       const baseRootIds = new Set(p.newWords.map((word) => word.rootId));

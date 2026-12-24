@@ -26,6 +26,17 @@ import { reviewCardMigrationSql, SCHEMA_SQL } from './storage-schema';
 const DB_NAME = 'rootvocab.db';
 /** OPFS 同文件只允许一个 sync access handle——多标签打开冲突的特征串 */
 const HANDLE_CONFLICT = 'Access Handles cannot be created';
+const INVALID_STATE_MARKERS = [
+  'InvalidStateError',
+  'invalid state',
+  'object is in an invalid state',
+];
+
+export function isStorageInvalidStateError(error: unknown): boolean {
+  const msg = error instanceof Error ? `${error.name}: ${error.message}` : String(error);
+  const lower = msg.toLowerCase();
+  return INVALID_STATE_MARKERS.some((marker) => lower.includes(marker.toLowerCase()));
+}
 
 let dbPromise: Promise<SQLiteDatabase> | null = null;
 let schemaReady: Promise<void> | null = null;
@@ -35,6 +46,19 @@ const sleep = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms
 export function getDb(): Promise<SQLiteDatabase> {
   if (!dbPromise) dbPromise = openDatabaseAsync(DB_NAME);
   return dbPromise;
+}
+
+/**
+ * 断开并丢弃可能处于 InvalidState 的 SQLite/OPFS句柄。
+ * 用于 PWA 热切换、后台恢复或旧 SW 升级后首读失败；只重开连接，不清用户数据。
+ */
+export async function resetStorageConnection(): Promise<void> {
+  const oldDb = dbPromise ? await dbPromise.catch(() => null) : null;
+  dbPromise = null;
+  schemaReady = null;
+  await oldDb?.closeAsync().catch(() => undefined);
+  dbPromise = null;
+  schemaReady = null;
 }
 
 export async function initStorage(): Promise<void> {
@@ -70,7 +94,7 @@ async function openWithRetry(): Promise<void> {
     } catch (e) {
       lastErr = e;
       const msg = e instanceof Error ? e.message : String(e);
-      if (!msg.includes(HANDLE_CONFLICT)) throw e;
+      if (!msg.includes(HANDLE_CONFLICT) && !isStorageInvalidStateError(e)) throw e;
       // 彻底放手：关掉可能半开的连接（成功取到句柄后又失败的自锁场景），再丢弃单例
       if (dbPromise) {
         const db = await dbPromise.catch(() => null);
