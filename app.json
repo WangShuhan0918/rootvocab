@@ -63,6 +63,12 @@
         "projectId": "4b7c21c6-7d7e-403c-9624-5bdb3fc0e2fa"
       }
     },
-    "owner": "shuhan0918"
+    "owner": "shuhan0918",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/4b7c21c6-7d7e-403c-9624-5bdb3fc0e2fa"
+    }
   }
 }
