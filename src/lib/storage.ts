@@ -157,6 +157,8 @@ const DAILY_NEW_CAP_KEY = 'daily_new_cap';
 const FOUNDATION_MODE_KEY = 'foundation_mode';
 /** 今日新词用量键（D23）：JSON { date: 'YYYY-MM-DD', words: number }，日期滚动自动清零 */
 const DAILY_NEW_USAGE_KEY = 'daily_new_usage';
+/** 今日新词换组种子键：JSON { date: 'YYYY-MM-DD', seed: number }，跨刷新保留当天组合口径 */
+const DAILY_NEW_REROLL_KEY = 'daily_new_reroll';
 
 interface DailyNewUsage {
   /** 用量所属本地日期键 */
@@ -208,6 +210,51 @@ export async function getDailyNewUsage(now: Date = new Date()): Promise<number> 
   const db = await getDb();
   const usage = await readDailyNewUsageTx(db);
   return usage.date === localDateKey(now) ? usage.words : 0;
+}
+
+interface DailyNewReroll {
+  date: string;
+  seed: number;
+}
+
+/** 今日换组种子；跨日或损坏数据回落 0，不影响排期与复习卡。 */
+export async function getDailyNewRerollSeed(now: Date = new Date()): Promise<number> {
+  await initStorage();
+  const db = await getDb();
+  const row = await db.getFirstAsync<{ value: string }>(
+    `SELECT value FROM meta WHERE key = ?`,
+    DAILY_NEW_REROLL_KEY,
+  );
+  if (!row) return 0;
+  try {
+    const parsed = JSON.parse(row.value) as Partial<DailyNewReroll>;
+    if (
+      parsed.date === localDateKey(now) &&
+      typeof parsed.seed === 'number' &&
+      Number.isFinite(parsed.seed) &&
+      parsed.seed >= 0
+    ) {
+      return Math.floor(parsed.seed);
+    }
+  } catch {
+    // 损坏即回落默认组合
+  }
+  return 0;
+}
+
+/** 记录一次用户主动换组；只保存纯展示种子，不写 review_cards、不触发评分。 */
+export async function setDailyNewRerollSeed(seed: number, now: Date = new Date()): Promise<void> {
+  if (!Number.isFinite(seed) || !Number.isInteger(seed) || seed < 0) {
+    throw new Error(`非法今日换组种子：${String(seed)}`);
+  }
+  await initStorage();
+  const db = await getDb();
+  await db.runAsync(
+    `INSERT INTO meta (key, value) VALUES (?, ?)
+     ON CONFLICT(key) DO UPDATE SET value = excluded.value`,
+    DAILY_NEW_REROLL_KEY,
+    JSON.stringify({ date: localDateKey(now), seed: Math.floor(seed) } satisfies DailyNewReroll),
+  );
 }
 
 /** 事务内读已学习表；meta 缺失/损坏一律返回空表（下次写入重建，不阻断落库） */
@@ -823,7 +870,12 @@ export async function clearAllData(): Promise<void> {
     await db.runAsync('DELETE FROM sessions');
     await db.runAsync('DELETE FROM review_cards'); // D22 3a：复习调度状态一并清空
     // 学习数据清空（含 D23 今日用量）；配额/保持率属偏好，与权重同留
-    await db.runAsync('DELETE FROM meta WHERE key IN (?, ?)', COMPLETED_ROOTS_KEY, DAILY_NEW_USAGE_KEY);
+    await db.runAsync(
+      'DELETE FROM meta WHERE key IN (?, ?, ?)',
+      COMPLETED_ROOTS_KEY,
+      DAILY_NEW_USAGE_KEY,
+      DAILY_NEW_REROLL_KEY,
+    );
   });
 }
 

@@ -389,3 +389,86 @@ export function groupNewWordsByRoot(
   }
   return [...byRoot].map(([rootId, words]) => ({ rootId, words }));
 }
+
+/**
+ * 今日新词「换一组」纯函数（用户若对当前词根组合不满意，可重新生成）。
+ *
+ * 口径：仍只从未完成根、未生成复习卡的可用词中选；保留当前配额（count）；
+ * 优先避开当前组合，并按根聚合、每组最多取 5 词，以保持“整根”学习体验。
+ * seed 由页面以“本地日期 + 换组序号”生成，禁 Math.random；同日同 seed 可复现。
+ * 此函数只返回展示队列，不写 review_cards、不触发 applyRating、不改 FSRS 排期。
+ */
+export interface RerollNewWordSelectionInput {
+  wordsByRoot: ReadonlyMap<string, ReadonlyArray<{ id: string }>>;
+  rootOrderById: ReadonlyMap<string, number>;
+  completedRoots: Readonly<Record<string, string>>;
+  count: number;
+  seed: string;
+  excludeRootIds?: ReadonlySet<string>;
+  excludeWordIds?: ReadonlySet<string>;
+  foundationMode?: boolean;
+  foundationRootIds?: ReadonlySet<string>;
+}
+
+export function rerollNewWordSelection(input: RerollNewWordSelectionInput): NewWordItem[] {
+  const count = Number.isFinite(input.count) ? Math.max(0, Math.floor(input.count)) : 0;
+  if (count === 0) return [];
+
+  const excludeRoots = input.excludeRootIds ?? new Set<string>();
+  const excludeWords = input.excludeWordIds ?? new Set<string>();
+  const foundationActive =
+    input.foundationMode === true &&
+    input.foundationRootIds instanceof Set &&
+    input.foundationRootIds.size > 0;
+
+  const rootOrder = (rootId: string): number =>
+    input.rootOrderById.get(rootId) ?? Number.MAX_SAFE_INTEGER;
+
+  const buildCandidates = (allowExcludedRoots: boolean): string[] => {
+    const candidates = [...input.wordsByRoot.entries()].filter(([rootId, words]) => {
+      if (input.completedRoots[rootId]) return false;
+      if (!allowExcludedRoots && excludeRoots.has(rootId)) return false;
+      if (foundationActive && !(input.foundationRootIds as ReadonlySet<string>).has(rootId)) {
+        return false;
+      }
+      return words.some((word) => !excludeWords.has(word.id));
+    });
+
+    return candidates
+      .map(([rootId, words]) => {
+        const available = words.filter((word) => !excludeWords.has(word.id));
+        const h = hash32(`${input.seed}:${rootId}`);
+        return { rootId, available, h };
+      })
+      .sort((a, b) =>
+        a.h - b.h ||
+        rootOrder(a.rootId) - rootOrder(b.rootId) ||
+        a.rootId.localeCompare(b.rootId),
+      )
+      .map((entry) => entry.rootId);
+  };
+
+  // 优先避开当前组合；候选不足时追加回落候选（含原组合），保证配额仍可满足。
+  const candidateRootIds: string[] = [];
+  const seenCandidates = new Set<string>();
+  for (const rootId of [...buildCandidates(false), ...buildCandidates(true)]) {
+    if (seenCandidates.has(rootId)) continue;
+    seenCandidates.add(rootId);
+    candidateRootIds.push(rootId);
+  }
+
+  const out: NewWordItem[] = [];
+  for (const rootId of candidateRootIds) {
+    if (out.length >= count) break;
+    const words = (input.wordsByRoot.get(rootId) ?? [])
+      .filter((word) => !excludeWords.has(word.id))
+      .map((word) => ({ wordId: word.id, h: hash32(`${input.seed}:${rootId}:${word.id}`) }))
+      .sort((a, b) => a.h - b.h || a.wordId.localeCompare(b.wordId));
+
+    const take = Math.min(5, count - out.length, words.length);
+    for (const word of words.slice(0, take)) {
+      out.push({ wordId: word.wordId, rootId });
+    }
+  }
+  return out;
+}

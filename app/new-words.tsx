@@ -26,8 +26,20 @@ import { colors, radii, shadows } from '@/theme';
 
 import { getDataBundle, type DataBundle } from '@/lib/data';
 import { buildDailyReviewPlan, type DailyReviewPlan } from '@/lib/review';
-import { groupNewWordsByRoot, SECONDS_PER_NEW_WORD } from '@/lib/review-plan';
-import { getCompletedRoots, initStorage } from '@/lib/storage';
+import {
+  groupNewWordsByRoot,
+  localDateKey,
+  rerollNewWordSelection,
+  SECONDS_PER_NEW_WORD,
+} from '@/lib/review-plan';
+import { FOUNDATION_ROOT_IDS } from '../data/root-tiers';
+import {
+  getCompletedRoots,
+  getDailyNewRerollSeed,
+  initStorage,
+  listReviewCards,
+  setDailyNewRerollSeed,
+} from '@/lib/storage';
 
 const POS_LABEL: Record<string, string> = {
   n: '名',
@@ -42,6 +54,8 @@ export default function NewWordsScreen() {
   const [dataError, setDataError] = useState<string | null>(null);
   const [plan, setPlan] = useState<DailyReviewPlan | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [rerollSeed, setRerollSeed] = useState(0);
+  const [rerollMessage, setRerollMessage] = useState<string | null>(null);
 
   // 数据包构建期已过 validate 闸门；此处只做一次性载入
   useEffect(() => {
@@ -55,9 +69,35 @@ export default function NewWordsScreen() {
   const reload = useCallback(async () => {
     if (!bundle) return;
     await initStorage();
-    const completed = await getCompletedRoots();
-    const p = await buildDailyReviewPlan(bundle, completed);
-    setPlan(p);
+    const now = new Date();
+    const [completed, cards, savedSeed] = await Promise.all([
+      getCompletedRoots(),
+      listReviewCards(),
+      getDailyNewRerollSeed(now),
+    ]);
+    const p = await buildDailyReviewPlan(bundle, completed, now);
+
+    let nextPlan = p;
+    if (savedSeed > 0 && p.newWords.length > 0) {
+      const baseRootIds = new Set(p.newWords.map((word) => word.rootId));
+      const rerolled = rerollNewWordSelection({
+        wordsByRoot: bundle.wordsByRoot,
+        rootOrderById: new Map(bundle.roots.map((root) => [root.id, root.order])),
+        completedRoots: completed,
+        count: p.newWords.length,
+        seed: `${localDateKey(now)}:reroll-${savedSeed}`,
+        excludeRootIds: baseRootIds,
+        excludeWordIds: new Set(cards.map((card) => card.wordId)),
+        foundationMode: p.foundationRemaining !== null && p.foundationRemaining > 0,
+        foundationRootIds: new Set(FOUNDATION_ROOT_IDS),
+      });
+      if (rerolled.length === p.newWords.length) {
+        nextPlan = { ...p, newWords: rerolled };
+      }
+    }
+
+    setRerollSeed(savedSeed);
+    setPlan(nextPlan);
     setLoadError(null); // 后续成功重载要清掉上一次的失败提示
   }, [bundle]);
 
@@ -73,6 +113,43 @@ export default function NewWordsScreen() {
       };
     }, [reload]),
   );
+
+  const handleReroll = useCallback(async () => {
+    if (!bundle || !plan || plan.newWords.length === 0) return;
+    try {
+      await initStorage();
+      const now = new Date();
+      const [completed, cards] = await Promise.all([
+        getCompletedRoots(),
+        listReviewCards(),
+      ]);
+      const nextSeed = rerollSeed + 1;
+      const currentRootIds = new Set(plan.newWords.map((word) => word.rootId));
+      const rerolled = rerollNewWordSelection({
+        wordsByRoot: bundle.wordsByRoot,
+        rootOrderById: new Map(bundle.roots.map((root) => [root.id, root.order])),
+        completedRoots: completed,
+        count: plan.newWords.length,
+        seed: `${localDateKey(now)}:reroll-${nextSeed}`,
+        excludeRootIds: currentRootIds,
+        excludeWordIds: new Set(cards.map((card) => card.wordId)),
+        foundationMode: plan.foundationRemaining !== null && plan.foundationRemaining > 0,
+        foundationRootIds: new Set(FOUNDATION_ROOT_IDS),
+      });
+
+      if (rerolled.length !== plan.newWords.length) {
+        setRerollMessage('可用词根不足，暂时无法保持完整配额；请稍后再试。');
+        return;
+      }
+
+      await setDailyNewRerollSeed(nextSeed, now);
+      setRerollSeed(nextSeed);
+      setPlan({ ...plan, newWords: rerolled });
+      setRerollMessage('已重新生成新的词根组合。');
+    } catch (e) {
+      setRerollMessage(e instanceof Error ? e.message : '换组失败，请重试。');
+    }
+  }, [bundle, plan, rerollSeed]);
 
   // 首屏纪律：plan 到齐前不出内容，避免闪现「0 词 / 今天没有待学新词」
   const ready = plan !== null;
@@ -222,6 +299,15 @@ export default function NewWordsScreen() {
             : ''}
           约 {newMinutes} 分钟 · 从 {firstRootId} 开始，按词根顺序逐根完成
         </Text>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="重新生成今天的新词根组合"
+          style={({ pressed }) => [styles.rerollBtn, pressed ? styles.pressed : null]}
+          onPress={() => { void handleReroll(); }}
+        >
+          <Text style={styles.rerollBtnText}>换一组词根</Text>
+        </Pressable>
+        {rerollMessage ? <Text style={styles.rerollMessage}>{rerollMessage}</Text> : null}
       </View>
 
       {/* ── 词根 + 单词清单（词根/单词可点进拆解页） ── */}
@@ -329,6 +415,20 @@ const styles = StyleSheet.create({
   summaryLabel: { fontSize: 14, fontWeight: '700', color: colors.primaryStrong },
   summarySep: { fontSize: 18, color: '#B7A67A', marginHorizontal: 4 },
   summaryHint: { marginTop: 8, fontSize: 12, color: colors.primaryStrong, lineHeight: 18 },
+  rerollBtn: {
+    alignSelf: 'flex-start',
+    marginTop: 12,
+    minHeight: 40,
+    borderRadius: radii.pill,
+    borderWidth: 1,
+    borderColor: '#D8CDA9',
+    backgroundColor: colors.surface,
+    paddingHorizontal: 14,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  rerollBtnText: { fontSize: 13, fontWeight: '800', color: colors.primaryStrong },
+  rerollMessage: { marginTop: 8, fontSize: 12, color: '#6B7280', lineHeight: 18 },
 
   rootCard: {
     backgroundColor: colors.surface,

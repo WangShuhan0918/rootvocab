@@ -14,6 +14,7 @@ import {
   isDueForPlan,
   isValidDailyNewCap,
   planDisplay,
+  rerollNewWordSelection,
   SECONDS_PER_NEW_WORD,
   SECONDS_PER_REVIEW,
   startOfLocalDay,
@@ -417,6 +418,71 @@ describe('D23 修订：今日新词批次分组（总览页逐根渲染）', () 
     expect(batch.flatMap((b) => b.words.map((w) => w.wordId))).toEqual(
       plan.newWords.map((w) => w.wordId),
     );
+  });
+});
+
+describe('今日新词换组：重新生成词根组合', () => {
+  it('保留配额，优先避开当前根，并按根聚合、同日同 seed 可复现', () => {
+    const roots = firstRoots(30);
+    const current = new Set(roots.slice(0, 3));
+    const input = {
+      wordsByRoot: bundle.wordsByRoot,
+      rootOrderById: new Map(bundle.roots.map((r) => [r.id, r.order])),
+      completedRoots: {},
+      count: 15,
+      seed: '2026-01-08:reroll-1',
+      excludeRootIds: current,
+    };
+
+    const first = rerollNewWordSelection(input);
+    const second = rerollNewWordSelection(input);
+    expect(second).toEqual(first);
+    expect(first).toHaveLength(15);
+    expect(new Set(first.map((w) => w.rootId)).size).toBeGreaterThanOrEqual(3);
+    expect(first.every((w) => !current.has(w.rootId))).toBe(true);
+    for (const batch of groupNewWordsByRoot(first)) {
+      expect(batch.words.length).toBeLessThanOrEqual(5);
+    }
+  });
+
+  it('排除已完成根和已有复习卡词，且启蒙模式只从启蒙根中换组', () => {
+    const roots = firstRoots(60);
+    const foundation = new Set(roots.slice(0, 10));
+    const completed: Record<string, string> = {};
+    completed[roots[0]] = '2026-01-08T10:00:00.000Z';
+    const oneWordId = bundle.wordsByRoot.get(roots[1])![0].id;
+
+    const rerolled = rerollNewWordSelection({
+      wordsByRoot: bundle.wordsByRoot,
+      rootOrderById: new Map(bundle.roots.map((r) => [r.id, r.order])),
+      completedRoots: completed,
+      count: 10,
+      seed: '2026-01-08:reroll-2',
+      excludeWordIds: new Set([oneWordId]),
+      foundationMode: true,
+      foundationRootIds: foundation,
+    });
+
+    expect(rerolled).toHaveLength(10);
+    expect(rerolled.every((w) => foundation.has(w.rootId))).toBe(true);
+    expect(rerolled.every((w) => w.rootId !== roots[0])).toBe(true);
+    expect(rerolled.every((w) => w.wordId !== oneWordId)).toBe(true);
+  });
+
+  it('候选不足时允许回落到原组合，但只返回可用且不重复的词根', () => {
+    const roots = firstRoots(3);
+    const rerolled = rerollNewWordSelection({
+      wordsByRoot: bundle.wordsByRoot,
+      rootOrderById: new Map(bundle.roots.map((r) => [r.id, r.order])),
+      completedRoots: {},
+      count: 15,
+      seed: '2026-01-08:reroll-fallback',
+      excludeRootIds: new Set(roots),
+      foundationMode: true,
+      foundationRootIds: new Set(roots),
+    });
+    expect(rerolled).toHaveLength(15);
+    expect(new Set(rerolled.map((w) => w.rootId)).size).toBe(3);
   });
 });
 
