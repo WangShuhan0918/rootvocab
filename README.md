@@ -51,7 +51,7 @@ RootVocab 是一个面向中文高阶英语学习者（GRE / GMAT / 考研）的
 - **两车道词源核验**：事实车道 A 用 Wiktionary 引文逐项比对拆解（可机器化），B 核验在编 260 词根骨架；教学车道由维护者审核「怎么讲」。事实通过 ≠ 可进学习流，两道闸门独立。
 - **核验账本 fail-safe**：`data/root-status.ts` 是核验状态唯一事实源，缺省即 ai-draft（不在台账即未核验），杜绝写死白名单。
 - **全键盘流（Web）**：从选词到通关全程键盘可达；移动端纯触控，功能对等。
-- **英 / 美双发音**：词条详情页音标下「英」「美」两枚 chip，经 `expo-speech` 系统 TTS 播 `en-GB` / `en-US`。
+- **英 / 美双发音**：词条详情页音标下「英」「美」两枚 chip，L1 盲测/拼写题干同样挂音标+读音 chip（D29）；桌面 web 与原生端经 `expo-speech` 系统 TTS 播 `en-GB` / `en-US`，**移动端 web（PWA）走真实音频流外放通道**（`src/lib/read-aloud.ts` 端点 + `speech.ts` 媒体播放），与 iOS 静音键/蓝牙路由无关，端点失败自动回退 TTS。
 - **答题事件全量埋点**：grade / 延迟 / flags / 混淆词 / 提示 / 轮次落 SQLite，调试页可查最近 50 条，为后续混淆词对聚合与自适应干扰项打基础。
 - **断点恢复**：会话状态持久化到 SQLite，刷新 / 重启后从中断处继续，拼写遍次与脚手架判定天然正确。
 
@@ -74,7 +74,7 @@ RootVocab 是一个面向中文高阶英语学习者（GRE / GMAT / 考研）的
 | 移动端 / Web | Expo SDK 58 · React Native 0.88 · React 19.3 · TypeScript |
 | 路由 | expo-router（typed routes） |
 | 本地存储 | expo-sqlite（词库 + 题库 + 复习状态全离线） |
-| 语音 | expo-speech（系统 TTS） |
+| 语音 | 桌面/原生：expo-speech（系统 TTS）；移动端 web：外放音频流（免费 TTS 端点，失败回退 TTS） |
 | 动画 | react-native-reanimated |
 | 测试 | Vitest（纯逻辑单测） |
 | 数据管线 | tsx 脚本（Wiktionary 词源 / IPA 抽取 → 模板出题 → 形状闸门 → 签署） |

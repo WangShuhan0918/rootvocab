@@ -6,6 +6,7 @@ import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-n
 import { colors, radii, shadows } from '@/theme';
 import { ClozeBlank } from '@/components/ClozeBlank';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
+import { PhoneticChips } from '@/components/PhoneticChips';
 import { DecompositionChips } from '@/components/DecompositionChips';
 import { HintPanel } from '@/components/HintPanel';
 import { LevelProgress } from '@/components/LevelProgress';
@@ -324,6 +325,9 @@ function QuestionBody({
 }) {
   const spellCard =
     question.type === 'spell' ? bundle.wordById.get(question.wordIds[0]) : undefined;
+  // D29：盲测题干每个单词后加音标+读音（用户 2026-12-24）；morpheme-match 测的是词根不渲染
+  const mcqCard =
+    question.type === 'meaning-mcq' ? bundle.wordById.get(question.wordIds[0]) : undefined;
   // D12 拼写三遍：第 1 遍 scaffold，第 2 遍盲拼，第 3 遍（尾段，L1 only）打乱盲拼。
   // 由已持久化 levelQueue + queueIndex 推导 → 断点恢复天然正确，SessionState 零改动。
   const spellPassNo = question.type === 'spell' ? occurrenceNo(state, question.id) : 0;
@@ -364,6 +368,7 @@ function QuestionBody({
         <>
           <Text style={styles.kicker}>选出正确释义</Text>
           <Text style={styles.stem}>{question.stem}</Text>
+          <PhoneticChips surface={mcqCard?.surface ?? question.stem} card={mcqCard} />
           <View style={styles.options}>
             <OptionGrid
               options={question.options}
@@ -399,6 +404,8 @@ function QuestionBody({
                 : '第二遍 · 盲拼'}
           </Text>
           <Text style={styles.clue}>{question.clueZh}</Text>
+          {/* 盲拼也给音标+读音：听音拼词是拼写题的本意，IPA 不泄露拼写 */}
+          <PhoneticChips surface={spellCard?.surface ?? question.wordIds[0]} card={spellCard} />
           {scaffoldPass && spellCard ? (
             <View style={styles.scaffoldBox}>
               <DecompositionChips card={spellCard} />

@@ -8,7 +8,7 @@
  * ⚠️ 改本文件后：同时更新 PwaRegister 的注册 URL 查询参数（如 ?v=日期b）——
  * EAS 给 sw.js 的 cache-control 是 max-age=3600，URL 不变时 CDN 边缘会缓存旧版最长 1 小时。
  * 升级内容后把 CACHE 版本号 +1，旧缓存会在 activate 时清除。 */
-const CACHE = 'rootvocab-v5';
+const CACHE = 'rootvocab-v6';
 const PRECACHE = ['/', '/manifest.json', '/apple-touch-icon.png', '/icon-192.png', '/icon-512.png', '/favicon.png'];
 
 self.addEventListener('install', (event) => {

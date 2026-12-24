@@ -4,7 +4,13 @@
  *
  * 入口：首页计划页 ② 步骤「开始学新词」、复习收口页「学新词」。
  * 行为：先整体展示今天要学的词根与单词（plan.newWords 按根聚合，见
- * review-plan.groupNewWordsByRoot），再由「开始学习」进入首根 L1——不再点按钮直冲答题。
+ * review-plan.groupNewWordsByRoot），再由「开始学习」进入首根的词库学习界面
+ * （/root/[id]：含义束/记忆钩子/本组词条）——不直冲答题。
+ *
+ * D29 修订（用户 2026-12-24「点击开始学新词后要跳转到词库中相应词根和单词的学习界面，
+ * 而不是直接进入L1盲测」）：「开始学习」不再 push /quiz/[rootId]?level=1 直进 L1 盲测，
+ * 改进 /root/[firstRootId] 词根学习界面；由用户在根屏点「开始 {root} 组训练」再进答题。
+ * 闸门口径不变：根屏「开始训练」→ /quiz 仍受 useSession 的 checkStudyGate 单点裁决。
  *
  * 闸门口径与首页/quiz 同源（buildDailyReviewPlan → assembleDailyPlan 的 gate 字段）：
  * 若深链进来时闸门已锁（先复习 / 配额已满），本页给对应状态与出口，不展示批次。
@@ -270,15 +276,13 @@ export default function NewWordsScreen() {
       {/* ── 开始 ── */}
       <Pressable
         accessibilityRole="button"
+        accessibilityLabel={`进入 ${firstRootId} 学习界面`}
         style={({ pressed }) => [styles.startBtn, pressed ? styles.pressed : null]}
-        onPress={() =>
-          router.push({
-            pathname: '/quiz/[rootId]',
-            params: { rootId: firstRootId, level: '1' },
-          })
-        }
+        // D29 修订（2026-12-24）：先进首根的词库学习界面（词根+单词可逐个点进拆解页），
+        // 不再直进 L1 盲测；根屏「开始 {root} 组训练」才进答题。
+        onPress={() => router.push(`/root/${firstRootId}`)}
       >
-        <Text style={styles.startBtnText}>开始学习（{firstRootId} 起）</Text>
+        <Text style={styles.startBtnText}>进入学习界面（{firstRootId} 起）</Text>
       </Pressable>
       <Text style={styles.startHint}>完成一根后，回首页再点「开始学新词」即可看到剩余批次</Text>
 
