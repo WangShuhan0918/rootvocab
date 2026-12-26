@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { GlobalErrorOverlay } from '@/components/GlobalErrorOverlay';
 import { PwaRegister } from '@/components/PwaRegister';
+import { SyncScheduler } from '@/components/SyncScheduler';
 
 export const unstable_settings = {
   anchor: '(tabs)',
@@ -15,6 +16,7 @@ export default function RootLayout() {
       <StatusBar style="auto" />
       <GlobalErrorOverlay />
       <PwaRegister />
+      <SyncScheduler />
       <Stack>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="word/[id]" options={{ title: '词条详情', headerBackTitle: '返回' }} />

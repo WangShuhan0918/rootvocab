@@ -65,6 +65,7 @@ import {
 } from '@/lib/fsrs';
 import { useHotkeys } from '@/lib/keyboard';
 import { checkStudyGate } from '@/lib/review';
+import { maybeAutoSync } from '@/lib/sync';
 import {
   assembleDailyPlan,
   DAILY_REVIEW_CAP,
@@ -286,6 +287,8 @@ export default function ReviewScreen() {
     getReviewSessionSummary(sessionId)
       .then((s) => {
         if (!cancelled) setReviewSummary(s);
+        // 复习收口后静默同步（未登录/离线不抛错）
+        void maybeAutoSync();
       })
       .catch(() => {
         if (!cancelled) setReviewSummary(null);

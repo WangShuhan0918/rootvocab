@@ -52,6 +52,16 @@ import {
   optimizeProgress,
   parseOptimizedWeights,
 } from '@/lib/optimize';
+import {
+  getSyncSnapshot,
+  refreshAuthSnapshot,
+  signIn,
+  signOut,
+  signUp,
+  subscribeSync,
+  syncNow,
+  type SyncSnapshot,
+} from '@/lib/sync';
 
 const RETENTION_META: Record<string, { label: string; load: string }> = {
   '0.85': { label: '宽松', load: '复习量约 0.63×' },
@@ -68,6 +78,13 @@ function errorMessage(e: unknown): string {
   return e instanceof Error ? e.message : String(e);
 }
 
+function formatSyncTime(iso: string): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return iso;
+  const p = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
 export default function SettingsScreen() {
   const [settings, setSettings] = useState<AppSettings | null>(null);
   const [ratingCount, setRatingCount] = useState(0);
@@ -80,6 +97,17 @@ export default function SettingsScreen() {
   const [backupText, setBackupText] = useState('');
   const [pendingRestore, setPendingRestore] = useState<BackupPayload | null>(null);
   const [restoreSummary, setRestoreSummary] = useState<RestoreSummary | null>(null);
+  const [syncSnap, setSyncSnap] = useState<SyncSnapshot>(() => getSyncSnapshot());
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [syncMsg, setSyncMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [syncBusy, setSyncBusy] = useState(false);
+
+  useEffect(() => {
+    const unsubscribe = subscribeSync(setSyncSnap);
+    void refreshAuthSnapshot().catch(() => undefined);
+    return unsubscribe;
+  }, []);
 
   const reload = useCallback(async () => {
     await initStorage();
@@ -261,6 +289,83 @@ export default function SettingsScreen() {
       setMsg({ ok: false, text: errorMessage(e) });
     } finally {
       setBackupBusy(false);
+    }
+  };
+
+  // ── 阶段 1：账号与同步 ──
+
+  const doSignIn = async () => {
+    setSyncBusy(true);
+    setSyncMsg(null);
+    try {
+      await signIn(email, password);
+      setPassword('');
+      const outcome = await syncNow();
+      setSyncMsg({
+        ok: true,
+        text: `已登录并同步：拉取 ${outcome.pulled} 条，推送 ${outcome.pushed} 条`,
+      });
+      await reload().catch(() => undefined);
+    } catch (e) {
+      setSyncMsg({ ok: false, text: errorMessage(e) });
+    } finally {
+      setSyncBusy(false);
+    }
+  };
+
+  const doSignUp = async () => {
+    setSyncBusy(true);
+    setSyncMsg(null);
+    try {
+      const { needsEmailConfirm } = await signUp(email, password);
+      if (needsEmailConfirm) {
+        setSyncMsg({
+          ok: true,
+          text: '注册成功：当前项目开启了邮箱确认，请先查收邮件完成验证再登录',
+        });
+        return;
+      }
+      setPassword('');
+      const outcome = await syncNow();
+      setSyncMsg({
+        ok: true,
+        text: `注册并登录成功，已同步：拉取 ${outcome.pulled} 条，推送 ${outcome.pushed} 条`,
+      });
+      await reload().catch(() => undefined);
+    } catch (e) {
+      setSyncMsg({ ok: false, text: errorMessage(e) });
+    } finally {
+      setSyncBusy(false);
+    }
+  };
+
+  const doSignOut = async () => {
+    setSyncBusy(true);
+    setSyncMsg(null);
+    try {
+      await signOut();
+      setSyncMsg({ ok: true, text: '已退出登录；本机数据保留，可继续离线使用' });
+    } catch (e) {
+      setSyncMsg({ ok: false, text: errorMessage(e) });
+    } finally {
+      setSyncBusy(false);
+    }
+  };
+
+  const doSyncNow = async () => {
+    setSyncBusy(true);
+    setSyncMsg(null);
+    try {
+      const outcome = await syncNow();
+      setSyncMsg({
+        ok: true,
+        text: `同步完成：拉取 ${outcome.pulled} 条，推送 ${outcome.pushed} 条`,
+      });
+      await reload().catch(() => undefined);
+    } catch (e) {
+      setSyncMsg({ ok: false, text: errorMessage(e) });
+    } finally {
+      setSyncBusy(false);
     }
   };
 
@@ -483,6 +588,123 @@ export default function SettingsScreen() {
           ) : null}
         </>
       )}
+
+      <View style={styles.section}>
+        <View style={styles.sectionHead}>
+          <Ionicons name="cloud-outline" size={16} color="#2563EB" />
+          <Text style={styles.sectionTitle}>账号与同步</Text>
+        </View>
+        <Text style={styles.sectionHint}>
+          可选：登录后学习进度会在多台设备间自动合并同步（按时间取新，不丢进度）。不登录也能完整使用，数据只存本机。
+        </Text>
+
+        {!syncSnap.configured ? (
+          <Text style={styles.sectionHint}>同步服务尚未配置，暂不可用。</Text>
+        ) : syncSnap.email ? (
+          <>
+            <Text style={styles.row}>当前账号：{syncSnap.email}</Text>
+            <Text style={styles.sectionHint}>
+              上次同步：{syncSnap.lastSyncAt ? formatSyncTime(syncSnap.lastSyncAt) : '尚未同步'}
+              {syncSnap.lastSummary
+                ? ` · 拉取 ${syncSnap.lastSummary.pulled} / 推送 ${syncSnap.lastSummary.pushed}`
+                : ''}
+            </Text>
+            <View style={styles.btnRow}>
+              <Pressable
+                accessibilityRole="button"
+                style={({ pressed }) => [
+                  styles.btnPrimary,
+                  styles.btnFlex,
+                  syncBusy || syncSnap.syncing ? styles.btnDisabled : null,
+                  pressed ? styles.pressed : null,
+                ]}
+                disabled={syncBusy || syncSnap.syncing}
+                onPress={() => void doSyncNow()}
+              >
+                <Text style={styles.btnPrimaryText}>
+                  {syncBusy || syncSnap.syncing ? '同步中…' : '立即同步'}
+                </Text>
+              </Pressable>
+              <Pressable
+                accessibilityRole="button"
+                style={({ pressed }) => [
+                  styles.btnSecondary,
+                  styles.btnFlex,
+                  syncBusy ? styles.btnDisabledOutline : null,
+                  pressed ? styles.pressed : null,
+                ]}
+                disabled={syncBusy}
+                onPress={() => void doSignOut()}
+              >
+                <Text style={styles.btnSecondaryText}>退出登录</Text>
+              </Pressable>
+            </View>
+          </>
+        ) : (
+          <>
+            <TextInput
+              style={styles.input}
+              value={email}
+              onChangeText={setEmail}
+              autoCapitalize="none"
+              autoCorrect={false}
+              keyboardType="email-address"
+              placeholder="邮箱"
+              placeholderTextColor="#9CA3AF"
+            />
+            <TextInput
+              style={styles.input}
+              value={password}
+              onChangeText={setPassword}
+              secureTextEntry
+              autoCapitalize="none"
+              autoCorrect={false}
+              placeholder="密码（至少 6 位）"
+              placeholderTextColor="#9CA3AF"
+            />
+            <View style={styles.btnRow}>
+              <Pressable
+                accessibilityRole="button"
+                style={({ pressed }) => [
+                  styles.btnPrimary,
+                  styles.btnFlex,
+                  !email.trim() || !password || syncBusy ? styles.btnDisabled : null,
+                  pressed ? styles.pressed : null,
+                ]}
+                disabled={!email.trim() || !password || syncBusy}
+                onPress={() => void doSignIn()}
+              >
+                <Text style={styles.btnPrimaryText}>{syncBusy ? '请稍候…' : '登录'}</Text>
+              </Pressable>
+              <Pressable
+                accessibilityRole="button"
+                style={({ pressed }) => [
+                  styles.btnSecondary,
+                  styles.btnFlex,
+                  !email.trim() || !password || syncBusy ? styles.btnDisabledOutline : null,
+                  pressed ? styles.pressed : null,
+                ]}
+                disabled={!email.trim() || !password || syncBusy}
+                onPress={() => void doSignUp()}
+              >
+                <Text style={styles.btnSecondaryText}>注册新账号</Text>
+              </Pressable>
+            </View>
+            <Text style={styles.sectionHint}>
+              注册即登录（无需邮箱验证）。首次登录会把本机学习进度合并上传到账号，之后在另一台设备登录同一账号即可拉取。
+            </Text>
+          </>
+        )}
+
+        {syncMsg ? (
+          <View style={[styles.msg, syncMsg.ok ? styles.msgOk : styles.msgErr]}>
+            <Text style={syncMsg.ok ? styles.msgOkText : styles.msgErrText}>{syncMsg.text}</Text>
+          </View>
+        ) : null}
+        {syncSnap.lastError ? (
+          <Text style={styles.syncErrHint}>最近一次自动同步失败：{syncSnap.lastError}</Text>
+        ) : null}
+      </View>
 
       <View style={styles.section}>
         <View style={styles.sectionHead}>
@@ -743,6 +965,18 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
     textAlignVertical: 'top',
   },
+  input: {
+    marginTop: 6,
+    height: 44,
+    borderWidth: 1.5,
+    borderColor: '#D1D5DB',
+    borderRadius: 10,
+    paddingHorizontal: 12,
+    fontSize: 14,
+    color: '#111827',
+    backgroundColor: '#FFFFFF',
+  },
+  syncErrHint: { fontSize: 12, color: '#B45309', lineHeight: 17 },
   msg: { borderRadius: 10, padding: 10, marginTop: 10 },
   msgOk: { backgroundColor: '#F0FDF4', borderWidth: 1, borderColor: '#BBF7D0' },
   msgErr: { backgroundColor: '#FEF2F2', borderWidth: 1, borderColor: '#FECACA' },

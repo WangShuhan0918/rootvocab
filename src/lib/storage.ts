@@ -22,6 +22,7 @@ import {
   localDateKey,
 } from './review-plan';
 import { reviewCardMigrationSql, SCHEMA_SQL } from './storage-schema';
+import { SYNC_LAST_AT_KEY, SYNC_META_UPDATED_KEY } from './sync-merge';
 
 const DB_NAME = 'rootvocab.db';
 /** OPFS 同文件只允许一个 sync access handle——多标签打开冲突的特征串 */
@@ -223,6 +224,47 @@ async function writeDailyNewUsageTx(db: SQLiteDatabase, usage: DailyNewUsage): P
     DAILY_NEW_USAGE_KEY,
     JSON.stringify(usage),
   );
+  await stampMetaUpdatedTx(db, [DAILY_NEW_USAGE_KEY]);
+}
+
+// ─────────────────────── 同步时间戳（sync_meta_updated） ───────────────────────
+
+/** 读 meta 各同步键的最近本地修改时间；缺失/损坏按空表（LWW 视为最旧） */
+async function readMetaUpdatedTx(db: SQLiteDatabase): Promise<Record<string, string>> {
+  const row = await db.getFirstAsync<{ value: string }>(
+    `SELECT value FROM meta WHERE key = ?`,
+    SYNC_META_UPDATED_KEY,
+  );
+  if (!row) return {};
+  try {
+    const parsed: unknown = JSON.parse(row.value);
+    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+      const out: Record<string, string> = {};
+      for (const [k, v] of Object.entries(parsed)) {
+        if (typeof v === 'string') out[k] = v;
+      }
+      return out;
+    }
+  } catch {
+    // 损坏按空表处理
+  }
+  return {};
+}
+
+async function stampMetaUpdatedTx(
+  db: SQLiteDatabase,
+  keys: string[],
+  at: string = new Date().toISOString(),
+): Promise<void> {
+  if (keys.length === 0) return;
+  const map = await readMetaUpdatedTx(db);
+  for (const key of keys) map[key] = at;
+  await db.runAsync(
+    `INSERT INTO meta (key, value) VALUES (?, ?)
+     ON CONFLICT(key) DO UPDATE SET value = excluded.value`,
+    SYNC_META_UPDATED_KEY,
+    JSON.stringify(map),
+  );
 }
 
 /**
@@ -273,12 +315,15 @@ export async function setDailyNewRerollSeed(seed: number, now: Date = new Date()
   }
   await initStorage();
   const db = await getDb();
-  await db.runAsync(
-    `INSERT INTO meta (key, value) VALUES (?, ?)
-     ON CONFLICT(key) DO UPDATE SET value = excluded.value`,
-    DAILY_NEW_REROLL_KEY,
-    JSON.stringify({ date: localDateKey(now), seed: Math.floor(seed) } satisfies DailyNewReroll),
-  );
+  await db.withTransactionAsync(async () => {
+    await db.runAsync(
+      `INSERT INTO meta (key, value) VALUES (?, ?)
+       ON CONFLICT(key) DO UPDATE SET value = excluded.value`,
+      DAILY_NEW_REROLL_KEY,
+      JSON.stringify({ date: localDateKey(now), seed: Math.floor(seed) } satisfies DailyNewReroll),
+    );
+    await stampMetaUpdatedTx(db, [DAILY_NEW_REROLL_KEY], now.toISOString());
+  });
 }
 
 /** 事务内读已学习表；meta 缺失/损坏一律返回空表（下次写入重建，不阻断落库） */
@@ -319,6 +364,7 @@ async function recordRootCompletedTx(
     COMPLETED_ROOTS_KEY,
     JSON.stringify(all),
   );
+  await stampMetaUpdatedTx(db, [COMPLETED_ROOTS_KEY]);
   if (firstCompletion && newWordCount > 0) {
     const dateKey = localDateKey(new Date(completedAt));
     const usage = await readDailyNewUsageTx(db);
@@ -597,24 +643,30 @@ export async function setDailyNewCap(n: number): Promise<void> {
   }
   await initStorage();
   const db = await getDb();
-  await db.runAsync(
-    `INSERT INTO meta (key, value) VALUES (?, ?)
-     ON CONFLICT(key) DO UPDATE SET value = excluded.value`,
-    DAILY_NEW_CAP_KEY,
-    String(n),
-  );
+  await db.withTransactionAsync(async () => {
+    await db.runAsync(
+      `INSERT INTO meta (key, value) VALUES (?, ?)
+       ON CONFLICT(key) DO UPDATE SET value = excluded.value`,
+      DAILY_NEW_CAP_KEY,
+      String(n),
+    );
+    await stampMetaUpdatedTx(db, [DAILY_NEW_CAP_KEY]);
+  });
 }
 
 /** 写词源启蒙模式开关（D26） */
 export async function setFoundationMode(on: boolean): Promise<void> {
   await initStorage();
   const db = await getDb();
-  await db.runAsync(
-    `INSERT INTO meta (key, value) VALUES (?, ?)
-     ON CONFLICT(key) DO UPDATE SET value = excluded.value`,
-    FOUNDATION_MODE_KEY,
-    on ? '1' : '0',
-  );
+  await db.withTransactionAsync(async () => {
+    await db.runAsync(
+      `INSERT INTO meta (key, value) VALUES (?, ?)
+       ON CONFLICT(key) DO UPDATE SET value = excluded.value`,
+      FOUNDATION_MODE_KEY,
+      on ? '1' : '0',
+    );
+    await stampMetaUpdatedTx(db, [FOUNDATION_MODE_KEY]);
+  });
 }
 
 /** 写目标保持率（合法性由调用方 + 此处双闸） */
@@ -622,12 +674,15 @@ export async function setDesiredRetention(r: number): Promise<void> {
   if (!isValidRetention(r)) throw new Error(`非法目标保持率：${String(r)}`);
   await initStorage();
   const db = await getDb();
-  await db.runAsync(
-    `INSERT INTO meta (key, value) VALUES (?, ?)
-     ON CONFLICT(key) DO UPDATE SET value = excluded.value`,
-    RETENTION_KEY,
-    String(r),
-  );
+  await db.withTransactionAsync(async () => {
+    await db.runAsync(
+      `INSERT INTO meta (key, value) VALUES (?, ?)
+       ON CONFLICT(key) DO UPDATE SET value = excluded.value`,
+      RETENTION_KEY,
+      String(r),
+    );
+    await stampMetaUpdatedTx(db, [RETENTION_KEY]);
+  });
 }
 
 /** 写 / 清个性化权重（null = 恢复官方默认） */
@@ -635,16 +690,22 @@ export async function setOptimizedWeights(weights: number[] | null): Promise<voi
   await initStorage();
   const db = await getDb();
   if (weights === null) {
-    await db.runAsync(`DELETE FROM meta WHERE key = ?`, WEIGHTS_KEY);
+    await db.withTransactionAsync(async () => {
+      await db.runAsync(`DELETE FROM meta WHERE key = ?`, WEIGHTS_KEY);
+      await stampMetaUpdatedTx(db, [WEIGHTS_KEY]);
+    });
     return;
   }
   if (!isValidWeights(weights)) throw new Error('非法权重：须 21 条有限正数（FSRS-6）');
-  await db.runAsync(
-    `INSERT INTO meta (key, value) VALUES (?, ?)
-     ON CONFLICT(key) DO UPDATE SET value = excluded.value`,
-    WEIGHTS_KEY,
-    JSON.stringify(weights),
-  );
+  await db.withTransactionAsync(async () => {
+    await db.runAsync(
+      `INSERT INTO meta (key, value) VALUES (?, ?)
+       ON CONFLICT(key) DO UPDATE SET value = excluded.value`,
+      WEIGHTS_KEY,
+      JSON.stringify(weights),
+    );
+    await stampMetaUpdatedTx(db, [WEIGHTS_KEY]);
+  });
 }
 
 /** 近 N 日答对率（首页展示用；纯读，不反写调度） */
@@ -901,6 +962,49 @@ export async function clearAllData(): Promise<void> {
       DAILY_NEW_REROLL_KEY,
     );
   });
+}
+
+// ─────────────────────── 阶段 1：账号同步的本地辅助 ───────────────────────
+
+/** 各同步 meta 键的最近本地修改时间（sync_meta_updated）；缺失/损坏返回空表 */
+export async function getSyncMetaUpdated(): Promise<Record<string, string>> {
+  await initStorage();
+  const db = await getDb();
+  return readMetaUpdatedTx(db);
+}
+
+/** 覆盖写入同步 meta 时间戳表（拉取远端 meta / 首次推送落时间后由 sync.ts 调用） */
+export async function setSyncMetaUpdated(map: Record<string, string>): Promise<void> {
+  await initStorage();
+  const db = await getDb();
+  await db.runAsync(
+    `INSERT INTO meta (key, value) VALUES (?, ?)
+     ON CONFLICT(key) DO UPDATE SET value = excluded.value`,
+    SYNC_META_UPDATED_KEY,
+    JSON.stringify(map),
+  );
+}
+
+/** 上次成功同步时间（ISO）；未同步过返回 null */
+export async function getSyncLastAt(): Promise<string | null> {
+  await initStorage();
+  const db = await getDb();
+  const row = await db.getFirstAsync<{ value: string }>(
+    `SELECT value FROM meta WHERE key = ?`,
+    SYNC_LAST_AT_KEY,
+  );
+  return row?.value ?? null;
+}
+
+export async function setSyncLastAt(iso: string): Promise<void> {
+  await initStorage();
+  const db = await getDb();
+  await db.runAsync(
+    `INSERT INTO meta (key, value) VALUES (?, ?)
+     ON CONFLICT(key) DO UPDATE SET value = excluded.value`,
+    SYNC_LAST_AT_KEY,
+    iso,
+  );
 }
 
 export interface StorageInternals {

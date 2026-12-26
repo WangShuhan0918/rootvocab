@@ -5,6 +5,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { colors, radii, shadows } from '@/theme';
 import { getDataBundle } from '@/lib/data';
 import { finishActiveSessions, getLastSession, initStorage } from '@/lib/storage';
+import { maybeAutoSync } from '@/lib/sync';
 import {
   parseStartLevel,
   type SessionState,
@@ -38,6 +39,8 @@ export default function SummaryScreen() {
         await initStorage();
         const last = rootId ? await getLastSession(rootId) : null;
         if (!cancelled) setState(last);
+        // 训练收口后静默同步（未登录/离线不抛错）
+        void maybeAutoSync();
       } finally {
         if (!cancelled) setLoading(false);
       }
