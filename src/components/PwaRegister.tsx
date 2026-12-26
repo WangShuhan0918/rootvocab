@@ -5,6 +5,9 @@
 import { useEffect } from 'react';
 import { Platform } from 'react-native';
 
+// 副作用 import：模块顶层挂 beforeinstallprompt 监听（事件可能在页面加载早期触发）
+import '@/lib/install';
+
 export function PwaRegister() {
   useEffect(() => {
     if (Platform.OS !== 'web') return;

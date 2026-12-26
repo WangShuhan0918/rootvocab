@@ -14,7 +14,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { SCREEN_COLUMN } from '@/components/screen';
 import { Ionicons } from '@expo/vector-icons';
 import { Link } from 'expo-router';
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Linking, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { colors, radii, shadows } from '@/theme';
 
@@ -23,6 +23,7 @@ import { FOUNDATION_ROOT_IDS } from '../../data/root-tiers';
 import {
   clearAllData,
   countValidRatingEvents,
+  getDb,
   getSettings,
   initStorage,
   listRecentEvents,
@@ -31,6 +32,14 @@ import {
   setOptimizedWeights,
   type AppSettings,
 } from '@/lib/storage';
+import {
+  backupFileName,
+  parseBackup,
+  readBackup,
+  restoreBackup,
+  type BackupPayload,
+  type RestoreSummary,
+} from '@/lib/backup';
 import {
   DESIRED_RETENTION,
   RETENTION_STEPS,
@@ -67,6 +76,10 @@ export default function SettingsScreen() {
   const [fallbackExport, setFallbackExport] = useState<string | null>(null);
   const [clearConfirm, setClearConfirm] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [backupBusy, setBackupBusy] = useState(false);
+  const [backupText, setBackupText] = useState('');
+  const [pendingRestore, setPendingRestore] = useState<BackupPayload | null>(null);
+  const [restoreSummary, setRestoreSummary] = useState<RestoreSummary | null>(null);
 
   const reload = useCallback(async () => {
     await initStorage();
@@ -173,6 +186,81 @@ export default function SettingsScreen() {
       setMsg({ ok: true, text: '学习数据已清空；设置与个性化权重保留' });
     } catch (e) {
       setMsg({ ok: false, text: errorMessage(e) });
+    }
+  };
+
+  /** 阶段 0：本地完整备份——导出（全量学习数据 JSON） */
+  const doExportBackup = async () => {
+    try {
+      setBackupBusy(true);
+      const db = await getDb();
+      const payload = await readBackup(db);
+      const text = JSON.stringify(payload, null, 2);
+      if (typeof document !== 'undefined') {
+        const blob = new Blob([text], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = backupFileName();
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        setMsg({
+          ok: true,
+          text: `已导出备份：${payload.reviewCards.length} 张复习卡 · ${payload.events.length} 条答题记录`,
+        });
+      } else {
+        setFallbackExport(text);
+        setMsg({ ok: true, text: '当前环境无法下载，备份 JSON 已显示在下方（可手动复制保存）' });
+      }
+    } catch (e) {
+      setMsg({ ok: false, text: errorMessage(e) });
+    } finally {
+      setBackupBusy(false);
+    }
+  };
+
+  const doPickBackupFile = () => {
+    if (typeof document === 'undefined') return;
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'application/json,.json';
+    input.onchange = () => {
+      const file = input.files?.[0];
+      if (!file) return;
+      file
+        .text()
+        .then((text) => setPendingRestore(parseBackup(text)))
+        .catch((e) => setMsg({ ok: false, text: errorMessage(e) }));
+    };
+    input.click();
+  };
+
+  const doParseBackupText = () => {
+    try {
+      setPendingRestore(parseBackup(backupText));
+      setBackupText('');
+    } catch (e) {
+      setMsg({ ok: false, text: errorMessage(e) });
+    }
+  };
+
+  const doRestoreBackup = async (payload: BackupPayload) => {
+    try {
+      setBackupBusy(true);
+      const db = await getDb();
+      const summary = await restoreBackup(db, payload);
+      setRestoreSummary(summary);
+      await reload();
+      setMsg({
+        ok: true,
+        text: `备份已合并：新增/更新 ${summary.reviewCards} 张复习卡、${summary.events} 条答题记录、${summary.sessions} 个会话`,
+      });
+    } catch (e) {
+      setMsg({ ok: false, text: errorMessage(e) });
+    } finally {
+      setBackupBusy(false);
     }
   };
 
@@ -401,13 +489,100 @@ export default function SettingsScreen() {
           <Ionicons name="albums-outline" size={16} color="#2563EB" />
           <Text style={styles.sectionTitle}>数据</Text>
         </View>
-        <Text style={styles.row}>学习数据只存在本机浏览器 / 设备上，不会上传。</Text>
+        <Text style={styles.row}>
+          学习数据默认只存在本机浏览器 / 设备上，不会上传。换设备前可导出备份。
+        </Text>
+        <View style={styles.btnRow}>
+          <Pressable
+            accessibilityRole="button"
+            style={({ pressed }) => [
+              styles.btnPrimary,
+              styles.btnFlex,
+              backupBusy ? styles.btnDisabled : null,
+              pressed ? styles.pressed : null,
+            ]}
+            disabled={backupBusy}
+            onPress={() => void doExportBackup()}
+          >
+            <Text style={styles.btnPrimaryText}>导出备份（JSON）</Text>
+          </Pressable>
+          <Pressable
+            accessibilityRole="button"
+            style={({ pressed }) => [
+              styles.btnSecondary,
+              styles.btnFlex,
+              backupBusy ? styles.btnDisabled : null,
+              pressed ? styles.pressed : null,
+            ]}
+            disabled={backupBusy}
+            onPress={doPickBackupFile}
+          >
+            <Text style={styles.btnSecondaryText}>导入备份（文件）</Text>
+          </Pressable>
+        </View>
+        <TextInput
+          style={styles.textarea}
+          value={backupText}
+          onChangeText={setBackupText}
+          multiline
+          autoCapitalize="none"
+          autoCorrect={false}
+          placeholder="或粘贴备份 JSON 内容，再点下方「从粘贴内容恢复」"
+          placeholderTextColor="#9CA3AF"
+        />
+        <Pressable
+          accessibilityRole="button"
+          style={({ pressed }) => [
+            styles.btnSecondary,
+            !backupText.trim() ? styles.btnDisabledOutline : null,
+            pressed ? styles.pressed : null,
+          ]}
+          disabled={!backupText.trim() || backupBusy}
+          onPress={doParseBackupText}
+        >
+          <Text style={styles.btnSecondaryText}>从粘贴内容恢复</Text>
+        </Pressable>
+        <Text style={styles.sectionHint}>
+          备份导出会包含：复习卡片、答题记录、会话与学习设置；恢复时按「较新的数据优先」合并，不会覆盖较新的进度。
+        </Text>
+        {restoreSummary ? (
+          <Text style={styles.sectionHint}>
+            上次恢复：复习卡 {restoreSummary.reviewCards} · 答题记录 {restoreSummary.events} · 会话{' '}
+            {restoreSummary.sessions} · 设置 {restoreSummary.meta}
+          </Text>
+        ) : null}
         <Pressable
           accessibilityRole="button"
           style={({ pressed }) => [styles.dangerRow, pressed && styles.pressed]}
           onPress={() => setClearConfirm(true)}
         >
           <Text style={styles.dangerText}>清空学习数据</Text>
+        </Pressable>
+      </View>
+
+      <View style={styles.section}>
+        <View style={styles.sectionHead}>
+          <Ionicons name="information-circle-outline" size={16} color="#2563EB" />
+          <Text style={styles.sectionTitle}>关于</Text>
+        </View>
+        <Link href="/privacy" asChild>
+          <Pressable
+            accessibilityRole="link"
+            style={({ pressed }) => [styles.linkRow, pressed && styles.pressed]}
+          >
+            <Text style={styles.linkText}>隐私说明（数据怎么存、怎么用）→</Text>
+          </Pressable>
+        </Link>
+        <Pressable
+          accessibilityRole="link"
+          style={({ pressed }) => [styles.linkRow, pressed && styles.pressed]}
+          onPress={() =>
+            void Linking.openURL('https://github.com/WangShuhan0918/rootvocab/issues').catch(
+              () => undefined,
+            )
+          }
+        >
+          <Text style={styles.linkText}>反馈与建议（GitHub Issues）→</Text>
         </Pressable>
       </View>
 
@@ -427,6 +602,23 @@ export default function SettingsScreen() {
           void doClear();
         }}
         onCancel={() => setClearConfirm(false)}
+      />
+
+      <ConfirmDialog
+        visible={pendingRestore !== null}
+        title="恢复这份备份？"
+        message={
+          pendingRestore
+            ? `包含 ${pendingRestore.reviewCards.length} 张复习卡、${pendingRestore.events.length} 条答题记录、${pendingRestore.sessions.length} 个会话。将与本机数据合并（较新的数据优先），不会删除本机已有进度。`
+            : ''
+        }
+        confirmLabel="恢复"
+        onConfirm={() => {
+          const payload = pendingRestore;
+          setPendingRestore(null);
+          if (payload) void doRestoreBackup(payload);
+        }}
+        onCancel={() => setPendingRestore(null)}
       />
     </ScrollView>
   );
@@ -531,7 +723,14 @@ const styles = StyleSheet.create({
   btnSecondaryText: { color: '#374151', fontSize: 14, fontWeight: '600' },
   btnRow: { flexDirection: 'row', gap: 8 },
   btnFlex: { flex: 1, marginTop: 6 },
-  btnDisabled: { backgroundColor: '#93C5FD' },
+  btnDisabled: { backgroundColor: '#C9BFAA' },
+  btnDisabledOutline: { opacity: 0.5 },
+  linkRow: {
+    marginTop: 4,
+    paddingVertical: 10,
+    paddingHorizontal: 4,
+  },
+  linkText: { fontSize: 13, fontWeight: '600', color: colors.primaryStrong },
   textarea: {
     marginTop: 8,
     minHeight: 76,

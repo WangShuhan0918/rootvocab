@@ -19,6 +19,7 @@
  */
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { FadeIn, ProgressRing } from '@/components/motion';
+import { InstallHint } from '@/components/InstallHint';
 import { SCREEN_COLUMN } from '@/components/screen';
 import { Ionicons } from '@expo/vector-icons';
 import { Link, useFocusEffect, useRouter } from 'expo-router';
@@ -321,6 +322,8 @@ export default function StudyPlanScreen({ standalone = false }: { standalone?: b
           <Text style={styles.errorHint}>仍可去词库浏览词根；答题页会在需要时重试。</Text>
         </View>
       ) : null}
+
+      {!standalone ? <InstallHint /> : null}
 
       {/* ── 首屏 Hero：今日进度（圆环为签名视觉） + 主行动 ── */}
       <View style={styles.hero}>
